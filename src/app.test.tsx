@@ -1,23 +1,53 @@
-import { mockIPC } from '@tauri-apps/api/mocks'
 import { render, screen, waitForElementToBeRemoved } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
+import { fakeProjects } from '@/test/fake-projects'
 import { App } from './app'
 
-it('opens on Home', () => {
+beforeEach(() => {
+  fakeProjects('payments', 'store')
+})
+
+it('opens on Home', async () => {
   render(<App />)
 
-  expect(screen.getByRole('heading', { name: 'Horizon' })).toBeInTheDocument()
+  expect(
+    await screen.findByRole('heading', { name: 'Pick up where you left off' }),
+  ).toBeInTheDocument()
   expect(screen.getByRole('button', { current: 'page' })).toHaveAccessibleName('Home')
 })
 
-it('shows the version the core answers', async () => {
-  mockIPC((command) => (command === 'app_info' ? { version: '1.2.3' } : undefined))
+it('opens a new project at once, with its name selected', async () => {
   render(<App />)
 
-  await userEvent.click(screen.getByRole('button', { name: 'Show version' }))
+  await userEvent.click(await screen.findByRole('button', { name: 'New project' }))
+  const field = await screen.findByRole('textbox', { name: 'Project name' })
+  expect(field).toHaveFocus()
+  await userEvent.keyboard('orders{Enter}')
 
-  expect(await screen.findByText('Version 1.2.3')).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'orders' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  expect(field).not.toHaveFocus()
+})
+
+it('finds a project by its name', async () => {
+  render(<App />)
+  await screen.findByRole('button', { name: 'store' })
+
+  await userEvent.click(screen.getByRole('button', { name: /^Search or run/ }))
+  await userEvent.keyboard('stor{Enter}')
+
+  expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('store')
+})
+
+it('opens a project from the sidebar', async () => {
+  render(<App />)
+
+  await userEvent.click(await screen.findByRole('button', { name: 'store' }))
+
+  expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('store')
 })
 
 it('goes to a page from the sidebar', async () => {
@@ -38,7 +68,6 @@ it('goes to a page from "Search or run"', async () => {
 })
 
 it('opens with the splash, ends on Home and does not show it again', async () => {
-  mockIPC((command) => (command === 'app_info' ? { version: '1.2.3' } : undefined))
   render(<App />)
   expect(screen.getByTestId('splash')).toBeInTheDocument()
 
@@ -46,6 +75,6 @@ it('opens with the splash, ends on Home and does not show it again', async () =>
   await userEvent.click(screen.getByRole('button', { name: 'Kit' }))
   await userEvent.click(screen.getByRole('button', { name: 'Home' }))
 
-  expect(screen.getByRole('heading', { name: 'Horizon' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Pick up where you left off' })).toBeInTheDocument()
   expect(screen.queryByTestId('splash')).not.toBeInTheDocument()
 })

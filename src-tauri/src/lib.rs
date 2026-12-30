@@ -28,8 +28,12 @@ fn registered() -> Builder<tauri::Wry> {
             commands::rename_project,
             commands::duplicate_project,
             commands::delete_project,
+            commands::list_trash,
+            commands::restore_project,
+            commands::delete_project_forever,
             commands::open_project,
             commands::get_diagram,
+            commands::recent_changes,
             commands::apply_batch,
             commands::undo,
             commands::redo,
@@ -59,11 +63,13 @@ pub fn run() -> tauri::Result<()> {
             registered.mount_events(app)?;
             let handle = app.handle().clone();
             let folder = app.path().app_data_dir()?;
-            app.manage(App::open(&folder, move |change| {
+            let state = App::open(&folder, move |change| {
                 if let Err(error) = change.emit(&handle) {
                     eprintln!("the interface was not told about a change: {error}");
                 }
-            }));
+            });
+            state.start();
+            app.manage(state);
             Ok(())
         })
         .run(tauri::generate_context!())

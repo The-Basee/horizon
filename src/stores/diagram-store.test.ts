@@ -1,4 +1,4 @@
-import { clearMocks, mockIPC } from '@tauri-apps/api/mocks'
+import { mockIPC } from '@tauri-apps/api/mocks'
 import { afterEach, expect, it, vi } from 'vitest'
 import { type DiagramView, events } from '@/ipc'
 import { openDiagram, useDiagramStore } from './diagram-store'
@@ -8,12 +8,7 @@ const OTHER = '01931b9e-7c1a-7000-8000-000000000002'
 
 let stop = () => {}
 
-afterEach(async () => {
-  stop()
-  // the listener is taken away in the next task, and needs the mock
-  await new Promise((resolve) => setTimeout(resolve))
-  clearMocks()
-})
+afterEach(() => stop())
 
 /** A Rust side whose reads are answered by hand, in the order they were asked. */
 function rust() {

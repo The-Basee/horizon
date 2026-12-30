@@ -486,6 +486,65 @@ fn a_layout_has_a_limit_and_is_json() {
     }
 }
 
+#[test]
+fn the_last_changes_are_told_in_words() {
+    let bench = Bench::new();
+    let ids = bench.send(sample()).unwrap().created;
+    let last = || {
+        recent_changes(&bench.db, bench.id, 1)
+            .unwrap()
+            .remove(0)
+            .text
+    };
+    assert_eq!(last(), "Added API and 4 more");
+
+    for (operation, text) in [
+        (
+            json!({ "op": "connect", "from": ids["web"], "to": ids["db"] }),
+            "Connected Web to DB",
+        ),
+        (
+            json!({ "op": "disconnect", "target": ids["self"] }),
+            "Disconnected API from API",
+        ),
+        (
+            json!({ "op": "update_connection", "target": ids["sql"], "patch": { "label": "TCP" } }),
+            "Changed the connection from API to DB",
+        ),
+        (
+            json!({ "op": "pin", "target": ids["db"], "position": { "x": 1, "y": 1 } }),
+            "Moved DB",
+        ),
+        (
+            json!({ "op": "update_component", "target": ids["db"], "patch": { "name": "Data" } }),
+            "Changed Data",
+        ),
+        (
+            json!({ "op": "update_group", "target": ids["inner"], "patch": { "color": "red" } }),
+            "Changed Inner",
+        ),
+        (
+            json!({ "op": "remove_component", "target": ids["db"] }),
+            "Removed Data",
+        ),
+        (
+            json!({ "op": "set_diagram", "title": "New" }),
+            "Changed the diagram",
+        ),
+        (json!({ "op": "relayout" }), "Tidied up"),
+    ] {
+        bench.send(json!([operation])).unwrap();
+        assert_eq!(last(), text);
+    }
+
+    bench.undo().unwrap();
+    bench.undo().unwrap();
+    let changes = recent_changes(&bench.db, bench.id, 3).unwrap();
+    let texts: Vec<_> = changes.iter().map(|change| change.text.as_str()).collect();
+    assert_eq!(texts, ["Removed Data", "Changed Inner", "Changed Data"]);
+    assert_eq!(changes[0].actor, "user");
+}
+
 /// Turns numbers into an operation on items that exist, or on the ones this batch creates.
 fn operation(index: usize, [op, a, b, c]: [usize; 4], diagram: &Diagram) -> Value {
     let pick = |ids: Vec<ItemId>, n: usize| ids.get(n % ids.len().max(1)).copied();

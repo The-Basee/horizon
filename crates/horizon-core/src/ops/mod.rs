@@ -3,6 +3,7 @@
 mod apply;
 #[cfg(test)]
 mod apply_tests;
+mod changes;
 mod check;
 mod history;
 mod inverse;
@@ -16,6 +17,7 @@ use crate::model::{
 };
 
 pub use apply::IconLookup;
+pub use changes::{Change, recent_changes};
 pub use check::{check, parse};
 pub use history::{
     Actor, ApplyError, BatchRequest, BatchResult, DiagramView, HistoryStep, MAX_GEOMETRY_BYTES,

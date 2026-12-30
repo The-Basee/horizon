@@ -9,9 +9,23 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 }
+// jsdom draws nothing, so everything is on screen
+globalThis.IntersectionObserver ??= class {
+  tell: IntersectionObserverCallback
+  constructor(tell: IntersectionObserverCallback) {
+    this.tell = tell
+  }
+  observe() {
+    this.tell([{ isIntersecting: true } as IntersectionObserverEntry], this as never)
+  }
+  unobserve() {}
+  disconnect() {}
+} as never
 Element.prototype.scrollIntoView ??= () => {}
 
-afterEach(() => {
+afterEach(async () => {
   cleanup()
+  // a listener of Tauri is taken away in the next task, and still needs the mock
+  await new Promise((resolve) => setTimeout(resolve))
   clearMocks()
 })

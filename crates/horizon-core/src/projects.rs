@@ -4,18 +4,19 @@ use std::collections::{HashMap, HashSet};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use rusqlite::{Connection, OptionalExtension, Row};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use specta::Type;
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::db::{Db, DbError, diagram};
-use crate::model::{AssetKey, Diagram, Field, ItemId, Problem};
+use crate::model::{AssetKey, Diagram, Field, FileError, ItemId, Problem, read_file};
 use crate::ops::Patch;
 
 /// What the lists show about a project.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
 pub struct ProjectSummary {
     pub id: ItemId,
+    pub diagram_id: ItemId,
     pub name: String,
     /// The code folder it is linked to.
     pub folder: Option<String>,
@@ -26,19 +27,14 @@ pub struct ProjectSummary {
     pub components: u32,
 }
 
-/// A project and its diagram.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
-pub struct OpenedProject {
-    pub project: ProjectSummary,
-    pub diagram_id: ItemId,
-}
-
 #[derive(Debug, thiserror::Error)]
 pub enum ProjectError {
     #[error("this project does not exist, or it is in the trash")]
     NotFound,
     #[error(transparent)]
     Name(#[from] Problem),
+    #[error("this template cannot be read")]
+    Template(#[from] FileError),
     #[error(transparent)]
     Db(#[from] DbError),
 }
@@ -56,13 +52,45 @@ pub(crate) fn now() -> i64 {
         .map_or(0, |time| time.as_millis() as i64)
 }
 
+/// How long a project stays in the trash: 30 days, in milliseconds.
+const TRASH_TIME: i64 = 30 * 24 * 60 * 60 * 1000;
+
+const EXAMPLE_NAME: &str = "Example project";
+
+/// A diagram to start from. Its files have the form of `diagram.json`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum Template {
+    WebApp,
+    EventDriven,
+    MobileBackend,
+    DataPipeline,
+    Microservices,
+}
+
+impl Template {
+    /// With new ids, so that one template can be used many times.
+    fn diagram(self) -> Result<Diagram, FileError> {
+        let file = match self {
+            Self::WebApp => include_str!("../../../kit/templates/web-app.json"),
+            Self::EventDriven => include_str!("../../../kit/templates/event-driven.json"),
+            Self::MobileBackend => include_str!("../../../kit/templates/mobile-backend.json"),
+            Self::DataPipeline => include_str!("../../../kit/templates/data-pipeline.json"),
+            Self::Microservices => include_str!("../../../kit/templates/microservices.json"),
+        };
+        Ok(with_new_ids(read_file(file)?, &HashMap::new()))
+    }
+}
+
 const SUMMARY: &str = "SELECT id, name, folder_path, updated_at,
+    (SELECT d.id FROM diagrams d WHERE d.project_id = projects.id) AS diagram_id,
     (SELECT count(*) FROM components c JOIN diagrams d ON d.id = c.diagram_id WHERE d.project_id = projects.id) AS components
-    FROM projects WHERE deleted_at IS NULL";
+    FROM projects WHERE";
 
 fn summary(row: &Row) -> rusqlite::Result<ProjectSummary> {
     Ok(ProjectSummary {
         id: diagram::word(row, "id")?,
+        diagram_id: diagram::word(row, "diagram_id")?,
         name: row.get("name")?,
         folder: row.get("folder_path")?,
         updated_at: row.get("updated_at")?,
@@ -71,7 +99,7 @@ fn summary(row: &Row) -> rusqlite::Result<ProjectSummary> {
 }
 
 fn find(db: &Connection, id: ItemId) -> Result<ProjectSummary, ProjectError> {
-    db.prepare_cached(&format!("{SUMMARY} AND id = ?1"))?
+    db.prepare_cached(&format!("{SUMMARY} deleted_at IS NULL AND id = ?1"))?
         .query_row([id.to_string()], summary)
         .optional()?
         .ok_or(ProjectError::NotFound)
@@ -82,24 +110,54 @@ fn find(db: &Connection, id: ItemId) -> Result<ProjectSummary, ProjectError> {
 /// # Errors
 /// The error of the database.
 pub fn list(db: &Db) -> Result<Vec<ProjectSummary>, DbError> {
+    select(
+        db,
+        "deleted_at IS NULL ORDER BY coalesce(last_opened_at, created_at) DESC, id DESC",
+    )
+}
+
+/// The projects in the trash, the last deleted first.
+///
+/// # Errors
+/// The error of the database.
+pub fn list_trash(db: &Db) -> Result<Vec<ProjectSummary>, DbError> {
+    select(
+        db,
+        "deleted_at IS NOT NULL ORDER BY deleted_at DESC, id DESC",
+    )
+}
+
+fn select(db: &Db, which: &str) -> Result<Vec<ProjectSummary>, DbError> {
     db.read(|db| {
-        let order = "ORDER BY coalesce(last_opened_at, created_at) DESC, id DESC";
-        let mut statement = db.prepare_cached(&format!("{SUMMARY} {order}"))?;
+        let mut statement = db.prepare_cached(&format!("{SUMMARY} {which}"))?;
         let projects = statement.query_map([], summary)?;
         Ok(projects.collect::<Result<_, _>>()?)
     })
 }
 
-/// Makes a project with an empty diagram.
+/// Makes a project with the diagram of a template, or an empty one.
 ///
 /// # Errors
 /// `Name` when the name breaks the rules of a name.
-pub fn create(db: &Db, name: &str) -> Result<ProjectSummary, ProjectError> {
+pub fn create(
+    db: &Db,
+    name: &str,
+    template: Option<Template>,
+) -> Result<ProjectSummary, ProjectError> {
     let name = Field::Name.clean(name)?;
+    let diagram = template.map(Template::diagram).transpose()?;
     db.write(|db| {
-        let (id, _) = insert(db, &name)?;
+        let (id, diagram_id) = insert(db, &name)?;
+        if let Some(diagram) = diagram {
+            fill(db, diagram_id, &diagram)?;
+        }
         find(db, id)
     })
+}
+
+/// Writes a whole diagram into an empty one.
+fn fill(db: &Connection, id: ItemId, diagram: &Diagram) -> Result<(), DbError> {
+    diagram::save(db, id, &Patch::between(&Diagram::default(), diagram), 0)
 }
 
 /// Answers the ids of the project and of its diagram.
@@ -139,26 +197,95 @@ pub fn delete(db: &Db, id: ItemId) -> Result<(), ProjectError> {
     })
 }
 
-/// Gives the diagram of a project, and puts the project first in the list.
+/// Takes a project out of the trash, with all it holds.
 ///
 /// # Errors
-/// `NotFound`.
-pub fn open(db: &Db, id: ItemId) -> Result<OpenedProject, ProjectError> {
+/// `NotFound` when it is not in the trash.
+pub fn restore(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
     db.write(|db| {
-        let project = find(db, id)?;
-        db.prepare_cached("UPDATE projects SET last_opened_at = ?2 WHERE id = ?1")?
-            .execute((id.to_string(), now()))?;
-        Ok(OpenedProject {
-            project,
-            diagram_id: diagram_of(db, id)?,
-        })
+        db.prepare_cached(
+            "UPDATE projects SET deleted_at = NULL WHERE id = ?1 AND deleted_at IS NOT NULL",
+        )?
+        .execute([id.to_string()])
+        .map_err(ProjectError::from)
+        .and_then(at_least_one)?;
+        find(db, id)
     })
 }
 
-fn diagram_of(db: &Connection, project: ItemId) -> Result<ItemId, DbError> {
-    Ok(db
-        .prepare_cached("SELECT id FROM diagrams WHERE project_id = ?1")?
-        .query_row([project.to_string()], |row| diagram::word(row, "id"))?)
+/// Deletes a project that is in the trash. This cannot be undone. Its linked folder is not touched.
+///
+/// # Errors
+/// `NotFound` when it is not in the trash.
+pub fn delete_forever(db: &Db, id: ItemId) -> Result<(), ProjectError> {
+    db.write(|db| {
+        db.prepare_cached("DELETE FROM projects WHERE id = ?1 AND deleted_at IS NOT NULL")?
+            .execute([id.to_string()])
+            .map_err(ProjectError::from)
+            .and_then(at_least_one)
+    })
+}
+
+fn at_least_one(changed: usize) -> Result<(), ProjectError> {
+    if changed == 0 {
+        Err(ProjectError::NotFound)
+    } else {
+        Ok(())
+    }
+}
+
+/// What is done once at each start: empties the old trash, and makes the example at the first one.
+///
+/// # Errors
+/// The error of the database.
+pub fn start(db: &Db) -> Result<(), DbError> {
+    purge(db, now())?;
+    make_example(db)
+}
+
+/// A clock that was set back makes the date of the trash later than now: such a project stays.
+fn purge(db: &Db, now: i64) -> Result<(), DbError> {
+    db.write(|db| {
+        db.execute(
+            "DELETE FROM projects WHERE deleted_at <= ?1",
+            [now - TRASH_TIME],
+        )?;
+        Ok(())
+    })
+}
+
+fn make_example(db: &Db) -> Result<(), DbError> {
+    db.write(|db| {
+        // a person who deletes the example does not get it again
+        let is_first = db.execute(
+            "INSERT OR IGNORE INTO settings (key, value) VALUES ('example_made', 'true')",
+            [],
+        )?;
+        let has_projects: bool =
+            db.query_row("SELECT EXISTS (SELECT 1 FROM projects)", [], |row| {
+                row.get(0)
+            })?;
+        if is_first == 1
+            && !has_projects
+            && let Ok(example) = Template::WebApp.diagram()
+        {
+            let (_, diagram_id) = insert(db, EXAMPLE_NAME)?;
+            fill(db, diagram_id, &example)?;
+        }
+        Ok(())
+    })
+}
+
+/// Puts the project first in the list.
+///
+/// # Errors
+/// `NotFound`.
+pub fn open(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
+    db.write(|db| {
+        db.prepare_cached("UPDATE projects SET last_opened_at = ?2 WHERE id = ?1")?
+            .execute((id.to_string(), now()))?;
+        find(db, id)
+    })
 }
 
 /// Copies the diagram, the document and the pictures, with new ids. The history and the linked folder are not copied.
@@ -167,15 +294,14 @@ fn diagram_of(db: &Connection, project: ItemId) -> Result<ItemId, DbError> {
 /// `NotFound`.
 pub fn duplicate(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
     db.write(|db| {
-        let name = copy_name(&find(db, id)?.name, &names(db)?);
-        let source = diagram_of(db, id)?;
-        let (diagram, _) = diagram::load(db, source)?.ok_or(ProjectError::NotFound)?;
+        let source = find(db, id)?;
+        let name = copy_name(&source.name, &names(db)?);
+        let (diagram, _) = diagram::load(db, source.diagram_id)?.ok_or(ProjectError::NotFound)?;
         let (copy, copy_diagram) = insert(db, &name)?;
 
         let pictures = copy_pictures(db, id, copy)?;
         let diagram = with_new_ids(diagram, &pictures);
-        let patch = Patch::between(&Diagram::default(), &diagram);
-        diagram::save(db, copy_diagram, &patch, 0)?;
+        fill(db, copy_diagram, &diagram)?;
         db.prepare_cached(
             "INSERT INTO documents (project_id, markdown, updated_at)
              SELECT ?2, markdown, updated_at FROM documents WHERE project_id = ?1",
@@ -320,8 +446,8 @@ mod tests {
     #[test]
     fn projects_are_listed_the_last_opened_first() {
         let (db, _folder) = store();
-        let a = create(&db, "  A ").unwrap();
-        let b = create(&db, "B").unwrap();
+        let a = create(&db, "  A ", None).unwrap();
+        let b = create(&db, "B", None).unwrap();
         opened_at(&db, a.id, 2);
         opened_at(&db, b.id, 1);
 
@@ -333,9 +459,9 @@ mod tests {
     #[test]
     fn a_name_is_checked() {
         let (db, _folder) = store();
-        let project = create(&db, "A").unwrap();
+        let project = create(&db, "A", None).unwrap();
 
-        assert!(matches!(create(&db, " "), Err(ProjectError::Name(_))));
+        assert!(matches!(create(&db, " ", None), Err(ProjectError::Name(_))));
         assert!(matches!(
             rename(&db, project.id, &"a".repeat(81)),
             Err(ProjectError::Name(_))
@@ -347,7 +473,7 @@ mod tests {
     #[test]
     fn a_project_in_the_trash_cannot_be_used() {
         let (db, _folder) = store();
-        let id = create(&db, "A").unwrap().id;
+        let id = create(&db, "A", None).unwrap().id;
         let diagram = open(&db, id).unwrap().diagram_id;
         send(
             &db,
@@ -371,7 +497,7 @@ mod tests {
     #[test]
     fn a_duplicate_is_separate_from_its_original() {
         let (db, _folder) = store();
-        let original = create(&db, "A").unwrap();
+        let original = create(&db, "A", None).unwrap();
         let picture = ItemId::new();
         db.write(|t| {
             t.execute_batch(&format!(
@@ -433,6 +559,118 @@ mod tests {
         .unwrap();
         assert_eq!(read_diagram(&db, diagram).unwrap().unwrap(), before);
         assert_eq!(duplicate(&db, original.id).unwrap().name, "A (copy 2)");
+    }
+
+    #[test]
+    fn trash_and_restore() {
+        let (db, _folder) = store();
+        let project = create(&db, "A", None).unwrap();
+        let diagram = open(&db, project.id).unwrap().diagram_id;
+        send(
+            &db,
+            diagram,
+            json!([{ "op": "add_component", "name": "API" }]),
+        )
+        .unwrap();
+        let before = read_diagram(&db, diagram).unwrap();
+
+        assert!(matches!(
+            restore(&db, project.id),
+            Err(ProjectError::NotFound)
+        ));
+        assert!(matches!(
+            delete_forever(&db, project.id),
+            Err(ProjectError::NotFound)
+        ));
+        delete(&db, project.id).unwrap();
+        assert_eq!(list_trash(&db).unwrap()[0].id, project.id);
+        restore(&db, project.id).unwrap();
+
+        assert_eq!(list_trash(&db).unwrap(), []);
+        assert_eq!(listed(&db), ["A"]);
+        assert_eq!(read_diagram(&db, diagram).unwrap(), before);
+        assert!(undo(&db, diagram).unwrap().is_some());
+    }
+
+    #[test]
+    fn purge_after_30_days() {
+        let (db, _folder) = store();
+        let id = create(&db, "A", None).unwrap().id;
+        create(&db, "Kept", None).unwrap();
+        delete(&db, id).unwrap();
+        let deleted = now();
+
+        purge(&db, deleted + TRASH_TIME - 60_000).unwrap();
+        // the clock was set back
+        purge(&db, deleted - 2 * TRASH_TIME).unwrap();
+        assert_eq!(list_trash(&db).unwrap().len(), 1);
+        purge(&db, deleted + TRASH_TIME).unwrap();
+
+        assert_eq!(list_trash(&db).unwrap(), []);
+        assert_eq!(listed(&db), ["Kept"]);
+    }
+
+    #[test]
+    fn purge_keeps_linked_files() {
+        let (db, folder) = store();
+        let code = folder.path().join("code");
+        std::fs::create_dir(&code).unwrap();
+        std::fs::write(code.join("arch.md"), "# A").unwrap();
+        let id = create(&db, "A", None).unwrap().id;
+        db.write(|t| {
+            t.execute(
+                "UPDATE projects SET folder_path = ?2 WHERE id = ?1",
+                (id.to_string(), code.to_str()),
+            )
+            .map_err(DbError::from)
+        })
+        .unwrap();
+
+        delete(&db, id).unwrap();
+        delete_forever(&db, id).unwrap();
+
+        assert_eq!(list_trash(&db).unwrap(), []);
+        assert_eq!(
+            std::fs::read_to_string(code.join("arch.md")).unwrap(),
+            "# A"
+        );
+    }
+
+    #[test]
+    fn a_template_can_be_used_many_times() {
+        let (db, _folder) = store();
+        for template in [
+            Template::WebApp,
+            Template::EventDriven,
+            Template::MobileBackend,
+            Template::DataPipeline,
+            Template::Microservices,
+        ] {
+            create(&db, "A", Some(template)).unwrap();
+            let project = create(&db, "A", Some(template)).unwrap();
+
+            let view = read_diagram(&db, project.diagram_id).unwrap().unwrap();
+            assert_eq!(view.diagram.components.len(), project.components as usize);
+            assert!((6..=14).contains(&project.components), "{template:?}");
+            assert_eq!(view.diagram.clone().check(), Ok(view.diagram));
+        }
+    }
+
+    #[test]
+    fn the_example_is_made_once() {
+        let (db, _folder) = store();
+
+        start(&db).unwrap();
+        let example = list(&db).unwrap().remove(0);
+        assert_eq!(
+            (example.name.as_str(), example.components),
+            (EXAMPLE_NAME, 8)
+        );
+        delete(&db, example.id).unwrap();
+        delete_forever(&db, example.id).unwrap();
+        start(&db).unwrap();
+
+        assert_eq!(listed(&db), [""; 0]);
     }
 
     #[test]

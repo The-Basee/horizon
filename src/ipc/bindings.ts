@@ -9,13 +9,23 @@ export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/** The last opened first, without the ones in the trash. */
 	listProjects: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_projects", undefined, options),
-	createProject: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("create_project", { name }, options),
+	/** Empty without a template. */
+	createProject: (name: string, template: Template | null, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("create_project", { name, template }, options),
 	renameProject: (id: string, name: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("rename_project", { id, name }, options),
 	duplicateProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("duplicate_project", { id }, options),
 	/** Moves it to the trash. */
 	deleteProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project", { id }, options),
-	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<OpenedProject>("open_project", { id }, options),
+	/** The last deleted first. */
+	listTrash: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_trash", undefined, options),
+	/** Takes it out of the trash. */
+	restoreProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("restore_project", { id }, options),
+	/** Only from the trash. It cannot be undone. */
+	deleteProjectForever: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project_forever", { id }, options),
+	/** Puts it first in the list. */
+	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
 	getDiagram: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<DiagramView>("get_diagram", { diagramId }, options),
+	/** The last changes in words, the newest first. At most 50. */
+	recentChanges: (diagramId: string, count: number, options?: InvokeOptions) => __TAURI_INVOKE<Change[]>("recent_changes", { diagramId, count }, options),
 	/** All the operations or none. Refused, the error holds every problem. */
 	applyBatch: (diagramId: string, operations: Operations, expectedRevision: number | null, options?: InvokeOptions) => __TAURI_INVOKE<BatchResult>("apply_batch", { diagramId, operations, expectedRevision }, options),
 	/** `null` when there is nothing to undo. */
@@ -104,6 +114,17 @@ export type BatchResult = {
 
 /**  The line around a group. */
 export type Border = "solid" | "dashed";
+
+/**  One batch, in words. */
+export type Change = {
+	id: ItemId,
+	/**  "Connected Worker to Stripe". */
+	text: string,
+	/**  `user`, or `agent:<name>`. */
+	actor: string,
+	/**  Milliseconds since 1970. */
+	at: number,
+};
 
 /**  A name of the palette. The theme decides the real colour. */
 export type Color = "slate" | "blue" | "green" | "amber" | "red" | "violet" | "pink" | "teal";
@@ -253,12 +274,6 @@ export type OpError = {
 	suggestions: string[],
 };
 
-/**  A project and its diagram. */
-export type OpenedProject = {
-	project: ProjectSummary,
-	diagram_id: ItemId,
-};
-
 /**
  *  One change. A batch is a list of them, applied completely or not at all.
  * 
@@ -306,6 +321,7 @@ export type Point = {
 /**  What the lists show about a project. */
 export type ProjectSummary = {
 	id: ItemId,
+	diagram_id: ItemId,
 	name: string,
 	/**  The code folder it is linked to. */
 	folder?: string | null,
@@ -316,6 +332,9 @@ export type ProjectSummary = {
 
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;
+
+/**  A diagram to start from. Its files have the form of `diagram.json`. */
+export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;
