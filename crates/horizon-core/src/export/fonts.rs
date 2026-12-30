@@ -8,10 +8,13 @@ use resvg::usvg::fontdb::{Database, ID};
 static FONTS: LazyLock<Arc<Database>> = LazyLock::new(|| {
     let mut fonts = Database::new();
     fonts.load_font_data(include_bytes!("../../fonts/fonts.ttc").to_vec());
+    // an imported image can name any font
+    fonts.set_serif_family("Inter");
+    fonts.set_sans_serif_family("Inter");
     Arc::new(fonts)
 });
 
-pub(super) fn all() -> Arc<Database> {
+pub(crate) fn all() -> Arc<Database> {
     Arc::clone(&FONTS)
 }
 

@@ -1492,6 +1492,7 @@ dependencies = [
 name = "horizon-core"
 version = "0.1.0"
 dependencies = [
+ "image",
  "pdf-writer",
  "proptest",
  "pulldown-cmark",
@@ -1758,6 +1759,7 @@ dependencies = [
  "byteorder-lite",
  "color_quant",
  "gif 0.14.2",
+ "image-webp",
  "moxcms",
  "num-traits",
  "png 0.18.1",

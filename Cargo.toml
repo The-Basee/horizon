@@ -14,6 +14,7 @@ license = "MIT"
 horizon-core = { path = "crates/horizon-core" }
 horizon-mcp = { path = "crates/horizon-mcp" }
 # outside crates
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
 interprocess = { version = "2.4.11", features = ["tokio"] }
 proptest = { version = "1", default-features = false, features = ["std"] }
 pulldown-cmark = { version = "0.13.6", default-features = false }
