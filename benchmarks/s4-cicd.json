@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "title": "From commit to production",
+  "components": [
+    {
+      "id": "4bf23dfb-1c21-5d32-b742-664416f8be6a",
+      "name": "Production",
+      "icon": "kubernetes"
+    },
+    {
+      "id": "81ff50d9-6ef2-584b-a592-18309db79420",
+      "name": "Staging",
+      "icon": "kubernetes"
+    },
+    {
+      "id": "84c5689c-2f2f-5511-aa8c-a5d0dcd541b0",
+      "name": "Test runner"
+    },
+    {
+      "id": "91919381-5e3f-5ec8-a818-cb023f3afcd5",
+      "name": "Monitoring",
+      "icon": "grafana"
+    },
+    {
+      "id": "aa49d374-9fe2-50ca-9b31-33dffb5c06ec",
+      "name": "Git repository",
+      "icon": "git"
+    },
+    {
+      "id": "cea23316-7011-5eac-a05e-4a910bf8636f",
+      "name": "CI pipeline"
+    },
+    {
+      "id": "d377cf4c-def0-57c8-9e40-183ee9ed2dbd",
+      "name": "Image registry",
+      "icon": "docker"
+    },
+    {
+      "id": "fafd8e91-649d-55ba-b65c-1a0f8cfd8552",
+      "name": "Developer",
+      "form": "icon"
+    }
+  ],
+  "connections": [
+    {
+      "id": "0d7dd911-a57a-5935-b727-6809e02fbfc3",
+      "from": "cea23316-7011-5eac-a05e-4a910bf8636f",
+      "to": "84c5689c-2f2f-5511-aa8c-a5d0dcd541b0",
+      "label": "Run"
+    },
+    {
+      "id": "78a7b3e5-8def-5626-bdec-173240cfdd10",
+      "from": "84c5689c-2f2f-5511-aa8c-a5d0dcd541b0",
+      "to": "aa49d374-9fe2-50ca-9b31-33dffb5c06ec",
+      "label": "Report the status"
+    },
+    {
+      "id": "7d533237-6e7f-59a0-9ac9-4182ef369e59",
+      "from": "fafd8e91-649d-55ba-b65c-1a0f8cfd8552",
+      "to": "aa49d374-9fe2-50ca-9b31-33dffb5c06ec",
+      "label": "Push"
+    },
+    {
+      "id": "8a21109b-965d-5c5b-af59-cf9abce8d1de",
+      "from": "81ff50d9-6ef2-584b-a592-18309db79420",
+      "to": "4bf23dfb-1c21-5d32-b742-664416f8be6a",
+      "label": "Approve"
+    },
+    {
+      "id": "922a72f3-e5b6-59a2-8ef6-249718278dd2",
+      "from": "cea23316-7011-5eac-a05e-4a910bf8636f",
+      "to": "d377cf4c-def0-57c8-9e40-183ee9ed2dbd",
+      "label": "Push the image"
+    },
+    {
+      "id": "9771a78a-2fd2-5940-bd78-ce47b1620c5a",
+      "from": "aa49d374-9fe2-50ca-9b31-33dffb5c06ec",
+      "to": "cea23316-7011-5eac-a05e-4a910bf8636f",
+      "kind": "async",
+      "label": "Webhook"
+    },
+    {
+      "id": "a33c520a-8f33-5edd-b235-f3e5b1ad4354",
+      "from": "4bf23dfb-1c21-5d32-b742-664416f8be6a",
+      "to": "91919381-5e3f-5ec8-a818-cb023f3afcd5",
+      "label": "Metrics"
+    },
+    {
+      "id": "b8e6f260-7350-5c2f-bf4d-d2db54797a29",
+      "from": "91919381-5e3f-5ec8-a818-cb023f3afcd5",
+      "to": "fafd8e91-649d-55ba-b65c-1a0f8cfd8552",
+      "kind": "async",
+      "label": "Alert"
+    },
+    {
+      "id": "ca88cfef-d517-56b7-ac80-ab23ae362260",
+      "from": "d377cf4c-def0-57c8-9e40-183ee9ed2dbd",
+      "to": "81ff50d9-6ef2-584b-a592-18309db79420",
+      "kind": "async",
+      "label": "Deploy"
+    }
+  ]
+}

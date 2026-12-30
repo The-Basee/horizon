@@ -1,0 +1,505 @@
+{
+  "format": 1,
+  "title": "Two regions, one service",
+  "groups": [
+    {
+      "id": "317df201-3a61-560b-becb-c42a7e880de1",
+      "name": "Private network",
+      "group": "9f0f62d4-69ff-54bf-88fd-f3dda78f5ba8"
+    },
+    {
+      "id": "5df8819e-0b5f-5ab9-a078-d30f42b595cd",
+      "name": "Services",
+      "group": "f92399e4-f62f-595f-8981-5772e311e639",
+      "icon": "kubernetes",
+      "color": "violet"
+    },
+    {
+      "id": "6f30b65f-6833-5975-92d0-fffa80c35d86",
+      "name": "Data",
+      "group": "f92399e4-f62f-595f-8981-5772e311e639",
+      "color": "green"
+    },
+    {
+      "id": "9f0f62d4-69ff-54bf-88fd-f3dda78f5ba8",
+      "name": "Europe",
+      "color": "blue",
+      "border": "dashed"
+    },
+    {
+      "id": "a21ada2d-9a6d-5e70-977a-99a3d7d72532",
+      "name": "Services",
+      "group": "317df201-3a61-560b-becb-c42a7e880de1",
+      "icon": "kubernetes",
+      "color": "violet"
+    },
+    {
+      "id": "c51c5b56-447a-5d83-82bf-cf824d9dee39",
+      "name": "Data",
+      "group": "317df201-3a61-560b-becb-c42a7e880de1",
+      "color": "green"
+    },
+    {
+      "id": "d3611a3b-d82f-5b98-a26d-4acf3bd3b003",
+      "name": "America",
+      "color": "red",
+      "border": "dashed"
+    },
+    {
+      "id": "f92399e4-f62f-595f-8981-5772e311e639",
+      "name": "Private network",
+      "group": "d3611a3b-d82f-5b98-a26d-4acf3bd3b003"
+    }
+  ],
+  "components": [
+    {
+      "id": "0071ee6d-a0c6-5f67-a592-9a02d834ab84",
+      "name": "Load balancer",
+      "group": "9f0f62d4-69ff-54bf-88fd-f3dda78f5ba8"
+    },
+    {
+      "id": "0452d96b-dea7-55dc-81d3-970dfb82088e",
+      "name": "Files",
+      "group": "d3611a3b-d82f-5b98-a26d-4acf3bd3b003"
+    },
+    {
+      "id": "10412de4-5a77-5699-9216-4d0c0b2a7079",
+      "name": "Worker",
+      "icon": "go",
+      "group": "a21ada2d-9a6d-5e70-977a-99a3d7d72532"
+    },
+    {
+      "id": "123f4496-d9b8-54f2-9c8b-93e9983555a5",
+      "name": "Failover",
+      "subtitle": "A person confirms"
+    },
+    {
+      "id": "1ee22351-166f-5c93-8b36-ac293aba499e",
+      "name": "Users",
+      "form": "illustration"
+    },
+    {
+      "id": "21589a2c-9537-59cf-b3a7-e5314171d49a",
+      "name": "Backups",
+      "subtitle": "Third region"
+    },
+    {
+      "id": "31349162-7ea0-5e9a-b001-5d7d97246a8a",
+      "name": "Global DNS",
+      "subtitle": "Nearest healthy region"
+    },
+    {
+      "id": "3b1d0631-d30d-51dd-86bb-c68e2e0677f0",
+      "name": "Logs",
+      "icon": "loki",
+      "group": "d3611a3b-d82f-5b98-a26d-4acf3bd3b003"
+    },
+    {
+      "id": "45c2a06a-5ede-52dc-8e45-ff9601a1fc3f",
+      "name": "Autoscaler",
+      "group": "5df8819e-0b5f-5ab9-a078-d30f42b595cd"
+    },
+    {
+      "id": "475c76d1-d934-57a6-90f1-b6f14cdc3359",
+      "name": "On-call engineer",
+      "form": "icon"
+    },
+    {
+      "id": "4e494d8c-24d7-5917-864c-a9a3592f8c77",
+      "name": "Standby database",
+      "icon": "postgresql",
+      "group": "6f30b65f-6833-5975-92d0-fffa80c35d86"
+    },
+    {
+      "id": "4ffc408f-4a88-5009-8415-20a0603dede8",
+      "name": "Keys",
+      "icon": "vault",
+      "group": "d3611a3b-d82f-5b98-a26d-4acf3bd3b003"
+    },
+    {
+      "id": "5266fef8-06e7-54c0-b0dd-880b2d7aeb17",
+      "name": "Cache",
+      "icon": "redis",
+      "group": "6f30b65f-6833-5975-92d0-fffa80c35d86"
+    },
+    {
+      "id": "60430d92-0e3f-54e6-9262-f90ed5ea6ab7",
+      "name": "Search",
+      "icon": "elasticsearch",
+      "group": "a21ada2d-9a6d-5e70-977a-99a3d7d72532"
+    },
+    {
+      "id": "71bb1c57-cdb0-5bc7-b84c-f5d04f8aad83",
+      "name": "Queue",
+      "icon": "kafka",
+      "group": "6f30b65f-6833-5975-92d0-fffa80c35d86"
+    },
+    {
+      "id": "74422f0c-b4c6-5845-b045-ed9a41339a90",
+      "name": "Web",
+      "icon": "nextjs",
+      "group": "5df8819e-0b5f-5ab9-a078-d30f42b595cd"
+    },
+    {
+      "id": "7d6271ca-215a-5dfd-b828-abba8feb912b",
+      "name": "Read replica",
+      "icon": "postgresql",
+      "group": "6f30b65f-6833-5975-92d0-fffa80c35d86"
+    },
+    {
+      "id": "7f1c708f-7571-5f51-b249-7270818738b3",
+      "name": "API",
+      "icon": "go",
+      "group": "a21ada2d-9a6d-5e70-977a-99a3d7d72532"
+    },
+    {
+      "id": "820e3d73-ecc9-5fe1-8ab2-8f5f9cc5a07f",
+      "name": "Autoscaler",
+      "group": "a21ada2d-9a6d-5e70-977a-99a3d7d72532"
+    },
+    {
+      "id": "88278acc-23b3-5666-82e5-d34124784e4d",
+      "name": "Metrics",
+      "icon": "prometheus"
+    },
+    {
+      "id": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "name": "Primary database",
+      "icon": "postgresql",
+      "group": "c51c5b56-447a-5d83-82bf-cf824d9dee39"
+    },
+    {
+      "id": "9a95370e-a855-5bce-b610-842576aba474",
+      "name": "Search",
+      "icon": "elasticsearch",
+      "group": "5df8819e-0b5f-5ab9-a078-d30f42b595cd"
+    },
+    {
+      "id": "a3bff99e-76ee-5995-99f4-9bfccbd13fe2",
+      "name": "Cache",
+      "icon": "redis",
+      "group": "c51c5b56-447a-5d83-82bf-cf824d9dee39"
+    },
+    {
+      "id": "b41cc065-a139-5240-9d3c-c83d779ae5bf",
+      "name": "Queue",
+      "icon": "kafka",
+      "group": "c51c5b56-447a-5d83-82bf-cf824d9dee39"
+    },
+    {
+      "id": "b7a305e0-805c-58b1-aa9d-df31e8269414",
+      "name": "API",
+      "icon": "go",
+      "group": "5df8819e-0b5f-5ab9-a078-d30f42b595cd"
+    },
+    {
+      "id": "ccbb0e05-6b66-593f-acd2-e324e865706b",
+      "name": "Files",
+      "group": "9f0f62d4-69ff-54bf-88fd-f3dda78f5ba8"
+    },
+    {
+      "id": "dad2099b-3ba2-58ca-a721-2c2f9d8a86cf",
+      "name": "CDN"
+    },
+    {
+      "id": "dbc9c11c-00c8-5e51-8bbd-83182caecd85",
+      "name": "Web",
+      "icon": "nextjs",
+      "group": "a21ada2d-9a6d-5e70-977a-99a3d7d72532"
+    },
+    {
+      "id": "df866758-b708-56cf-9221-7a324bb26016",
+      "name": "Read replica",
+      "icon": "postgresql",
+      "group": "c51c5b56-447a-5d83-82bf-cf824d9dee39"
+    },
+    {
+      "id": "e5f6bf8a-c207-5ba7-85f9-478d1764208a",
+      "name": "Worker",
+      "icon": "go",
+      "group": "5df8819e-0b5f-5ab9-a078-d30f42b595cd"
+    },
+    {
+      "id": "eb1049df-a524-56c8-a72b-643f7518e2a1",
+      "name": "Logs",
+      "icon": "loki",
+      "group": "9f0f62d4-69ff-54bf-88fd-f3dda78f5ba8"
+    },
+    {
+      "id": "f7e383af-a9fd-53ec-bf0d-be25dbf68764",
+      "name": "Keys",
+      "icon": "vault",
+      "group": "9f0f62d4-69ff-54bf-88fd-f3dda78f5ba8"
+    },
+    {
+      "id": "f95e9d32-3b9b-5ace-99f6-d04272be5635",
+      "name": "Load balancer",
+      "group": "d3611a3b-d82f-5b98-a26d-4acf3bd3b003"
+    },
+    {
+      "id": "fe22287b-6d17-5655-b0af-ab0816a40b8d",
+      "name": "Health checks"
+    }
+  ],
+  "connections": [
+    {
+      "id": "02ce5688-96c3-5090-b860-e49284bb0ff5",
+      "from": "b7a305e0-805c-58b1-aa9d-df31e8269414",
+      "to": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "label": "Write, until the failover makes the standby primary"
+    },
+    {
+      "id": "1debbaa2-2645-5b15-93da-604c7352d519",
+      "from": "a21ada2d-9a6d-5e70-977a-99a3d7d72532",
+      "to": "eb1049df-a524-56c8-a72b-643f7518e2a1",
+      "kind": "async"
+    },
+    {
+      "id": "1fb02cb0-a4ad-5394-9abc-9f6d1d591ef5",
+      "from": "7f1c708f-7571-5f51-b249-7270818738b3",
+      "to": "df866758-b708-56cf-9221-7a324bb26016",
+      "label": "Read"
+    },
+    {
+      "id": "27caa4ef-0d34-56b8-9cd1-5a7ca7647ae9",
+      "from": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "to": "df866758-b708-56cf-9221-7a324bb26016",
+      "kind": "async"
+    },
+    {
+      "id": "2b48caf3-a466-50b1-9ce7-ad9581272eaa",
+      "from": "b41cc065-a139-5240-9d3c-c83d779ae5bf",
+      "to": "10412de4-5a77-5699-9216-4d0c0b2a7079",
+      "kind": "async"
+    },
+    {
+      "id": "3478aeb9-6728-5b4c-b499-8f9a0de0ae1c",
+      "from": "0071ee6d-a0c6-5f67-a592-9a02d834ab84",
+      "to": "dbc9c11c-00c8-5e51-8bbd-83182caecd85"
+    },
+    {
+      "id": "3945c0b5-cd59-5336-8f70-417baab0cc58",
+      "from": "e5f6bf8a-c207-5ba7-85f9-478d1764208a",
+      "to": "9a95370e-a855-5bce-b610-842576aba474"
+    },
+    {
+      "id": "4234da75-904b-5b58-bee6-29f855e70c94",
+      "from": "4e494d8c-24d7-5917-864c-a9a3592f8c77",
+      "to": "7d6271ca-215a-5dfd-b828-abba8feb912b",
+      "kind": "async"
+    },
+    {
+      "id": "4da35fd6-7964-5875-a935-a1787c84ab16",
+      "from": "dbc9c11c-00c8-5e51-8bbd-83182caecd85",
+      "to": "7f1c708f-7571-5f51-b249-7270818738b3"
+    },
+    {
+      "id": "53c8fd43-f288-571a-8ac5-514e61d7be56",
+      "from": "74422f0c-b4c6-5845-b045-ed9a41339a90",
+      "to": "b7a305e0-805c-58b1-aa9d-df31e8269414"
+    },
+    {
+      "id": "5648a372-4e6b-55f4-8da8-966b2f4c7223",
+      "from": "fe22287b-6d17-5655-b0af-ab0816a40b8d",
+      "to": "88278acc-23b3-5666-82e5-d34124784e4d",
+      "kind": "async"
+    },
+    {
+      "id": "63633ca2-0a10-5998-9b19-74e8f42a2c72",
+      "from": "5df8819e-0b5f-5ab9-a078-d30f42b595cd",
+      "to": "3b1d0631-d30d-51dd-86bb-c68e2e0677f0",
+      "kind": "async"
+    },
+    {
+      "id": "683c0609-bf4f-5d5c-ba5b-820e66432606",
+      "from": "31349162-7ea0-5e9a-b001-5d7d97246a8a",
+      "to": "0071ee6d-a0c6-5f67-a592-9a02d834ab84",
+      "label": "Europe"
+    },
+    {
+      "id": "68f16e18-934c-56fe-ab56-b7c9dbd98b58",
+      "from": "71bb1c57-cdb0-5bc7-b84c-f5d04f8aad83",
+      "to": "e5f6bf8a-c207-5ba7-85f9-478d1764208a",
+      "kind": "async"
+    },
+    {
+      "id": "6a36d580-3e42-5b9c-9d3b-3fd980886e9d",
+      "from": "b7a305e0-805c-58b1-aa9d-df31e8269414",
+      "to": "7d6271ca-215a-5dfd-b828-abba8feb912b",
+      "label": "Read"
+    },
+    {
+      "id": "73326ea0-41ac-5d0d-82f9-2665b4fd0224",
+      "from": "123f4496-d9b8-54f2-9c8b-93e9983555a5",
+      "to": "4e494d8c-24d7-5917-864c-a9a3592f8c77",
+      "label": "Promote"
+    },
+    {
+      "id": "783508b0-3998-5d53-a8e3-fef26e67274f",
+      "from": "7f1c708f-7571-5f51-b249-7270818738b3",
+      "to": "60430d92-0e3f-54e6-9262-f90ed5ea6ab7",
+      "label": "Query"
+    },
+    {
+      "id": "81d7cdd8-234c-544f-9a38-885b76fe0e0c",
+      "from": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "to": "4e494d8c-24d7-5917-864c-a9a3592f8c77",
+      "kind": "async",
+      "label": "Changes"
+    },
+    {
+      "id": "83c39680-726f-50b5-8e05-d7ea9ea8b641",
+      "from": "f95e9d32-3b9b-5ace-99f6-d04272be5635",
+      "to": "74422f0c-b4c6-5845-b045-ed9a41339a90"
+    },
+    {
+      "id": "893650e7-37b8-59c1-bdd3-eb3e50f93e7e",
+      "from": "123f4496-d9b8-54f2-9c8b-93e9983555a5",
+      "to": "31349162-7ea0-5e9a-b001-5d7d97246a8a",
+      "label": "Change the weights"
+    },
+    {
+      "id": "893d3b45-2fcb-5eb3-92ae-f23a2bac139f",
+      "from": "88278acc-23b3-5666-82e5-d34124784e4d",
+      "to": "475c76d1-d934-57a6-90f1-b6f14cdc3359",
+      "kind": "async"
+    },
+    {
+      "id": "8a3a1292-6236-5476-adae-eca1a5fbb933",
+      "from": "1ee22351-166f-5c93-8b36-ac293aba499e",
+      "to": "dad2099b-3ba2-58ca-a721-2c2f9d8a86cf"
+    },
+    {
+      "id": "8dfed812-1431-5421-933a-89792f3a371c",
+      "from": "5df8819e-0b5f-5ab9-a078-d30f42b595cd",
+      "to": "4ffc408f-4a88-5009-8415-20a0603dede8"
+    },
+    {
+      "id": "8ed423cd-02d3-5130-8ce4-b17c8120025e",
+      "from": "b7a305e0-805c-58b1-aa9d-df31e8269414",
+      "to": "9a95370e-a855-5bce-b610-842576aba474",
+      "label": "Query"
+    },
+    {
+      "id": "aeb3a867-277f-567b-acdb-02540417c381",
+      "from": "475c76d1-d934-57a6-90f1-b6f14cdc3359",
+      "to": "123f4496-d9b8-54f2-9c8b-93e9983555a5"
+    },
+    {
+      "id": "b14e9fc5-111a-5313-965c-0f754c3f39eb",
+      "from": "fe22287b-6d17-5655-b0af-ab0816a40b8d",
+      "to": "123f4496-d9b8-54f2-9c8b-93e9983555a5",
+      "kind": "async"
+    },
+    {
+      "id": "ba1e824d-4891-5350-9bf1-98fdc65f7d10",
+      "from": "ccbb0e05-6b66-593f-acd2-e324e865706b",
+      "to": "0452d96b-dea7-55dc-81d3-970dfb82088e",
+      "kind": "two_way",
+      "label": "Copy"
+    },
+    {
+      "id": "bbb9d9c4-a7f0-561b-bad8-21c02643e9b1",
+      "from": "dad2099b-3ba2-58ca-a721-2c2f9d8a86cf",
+      "to": "0452d96b-dea7-55dc-81d3-970dfb82088e"
+    },
+    {
+      "id": "bbe3a196-7019-5ff0-8591-5200e59c4816",
+      "from": "b7a305e0-805c-58b1-aa9d-df31e8269414",
+      "to": "5266fef8-06e7-54c0-b0dd-880b2d7aeb17"
+    },
+    {
+      "id": "c7127954-8b95-57c7-b8f7-f3632175372d",
+      "from": "b41cc065-a139-5240-9d3c-c83d779ae5bf",
+      "to": "71bb1c57-cdb0-5bc7-b84c-f5d04f8aad83",
+      "kind": "two_way",
+      "label": "Mirror"
+    },
+    {
+      "id": "c862e91e-2e82-5a71-8fc6-9e3c55cf9c94",
+      "from": "a21ada2d-9a6d-5e70-977a-99a3d7d72532",
+      "to": "f7e383af-a9fd-53ec-bf0d-be25dbf68764"
+    },
+    {
+      "id": "cb8e2861-5dfd-5d80-a3b7-705835e50a0d",
+      "from": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "to": "4e494d8c-24d7-5917-864c-a9a3592f8c77",
+      "kind": "async",
+      "label": "Full copy on Sunday"
+    },
+    {
+      "id": "cbb46cdc-c981-5292-a31e-52520f447f46",
+      "from": "7f1c708f-7571-5f51-b249-7270818738b3",
+      "to": "b41cc065-a139-5240-9d3c-c83d779ae5bf",
+      "kind": "async"
+    },
+    {
+      "id": "cfb48b34-c2b7-520a-bdb5-deeba00ddc75",
+      "from": "31349162-7ea0-5e9a-b001-5d7d97246a8a",
+      "to": "f95e9d32-3b9b-5ace-99f6-d04272be5635",
+      "label": "America"
+    },
+    {
+      "id": "d3d3ab9c-6b6c-5370-a522-0ff1bf47c19b",
+      "from": "fe22287b-6d17-5655-b0af-ab0816a40b8d",
+      "to": "0071ee6d-a0c6-5f67-a592-9a02d834ab84",
+      "label": "Every 10 s"
+    },
+    {
+      "id": "d5d53433-69db-53b9-ae3e-01605a5c4ac1",
+      "from": "10412de4-5a77-5699-9216-4d0c0b2a7079",
+      "to": "60430d92-0e3f-54e6-9262-f90ed5ea6ab7"
+    },
+    {
+      "id": "d6881c6a-f735-5717-a771-463e85761fd9",
+      "from": "b7a305e0-805c-58b1-aa9d-df31e8269414",
+      "to": "71bb1c57-cdb0-5bc7-b84c-f5d04f8aad83",
+      "kind": "async"
+    },
+    {
+      "id": "dec369f9-45be-58a1-8b94-34329816b86e",
+      "from": "820e3d73-ecc9-5fe1-8ab2-8f5f9cc5a07f",
+      "to": "10412de4-5a77-5699-9216-4d0c0b2a7079",
+      "label": "More copies"
+    },
+    {
+      "id": "e1c41d81-84f6-5764-b6eb-ee158b24e52d",
+      "from": "45c2a06a-5ede-52dc-8e45-ff9601a1fc3f",
+      "to": "e5f6bf8a-c207-5ba7-85f9-478d1764208a",
+      "label": "More copies"
+    },
+    {
+      "id": "e80ffe84-fe0c-5d0a-97dc-8163769b4e39",
+      "from": "1ee22351-166f-5c93-8b36-ac293aba499e",
+      "to": "31349162-7ea0-5e9a-b001-5d7d97246a8a"
+    },
+    {
+      "id": "e9b43477-99b0-5992-8998-b01dc1baee2f",
+      "from": "dad2099b-3ba2-58ca-a721-2c2f9d8a86cf",
+      "to": "ccbb0e05-6b66-593f-acd2-e324e865706b"
+    },
+    {
+      "id": "f0ae9669-5057-532e-bc08-41874623b7b5",
+      "from": "7f1c708f-7571-5f51-b249-7270818738b3",
+      "to": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "label": "Write"
+    },
+    {
+      "id": "f1fea3a8-3532-54d5-9814-4e761fa5d827",
+      "from": "936471c7-a7f0-550f-8cd1-ce751a633f2d",
+      "to": "21589a2c-9537-59cf-b3a7-e5314171d49a",
+      "kind": "async"
+    },
+    {
+      "id": "f7eddc49-66fe-57cd-bf95-9bf049ff27ca",
+      "from": "7f1c708f-7571-5f51-b249-7270818738b3",
+      "to": "a3bff99e-76ee-5995-99f4-9bfccbd13fe2"
+    },
+    {
+      "id": "fa46b927-06d4-59be-8f07-34ea6635dc77",
+      "from": "fe22287b-6d17-5655-b0af-ab0816a40b8d",
+      "to": "f95e9d32-3b9b-5ace-99f6-d04272be5635",
+      "label": "Every 10 s"
+    }
+  ]
+}

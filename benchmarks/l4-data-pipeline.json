@@ -1,0 +1,491 @@
+{
+  "format": 1,
+  "title": "Sales figures of 300 shops",
+  "groups": [
+    {
+      "id": "188fb463-3637-505a-81ad-93e03b166640",
+      "name": "Control",
+      "color": "teal"
+    },
+    {
+      "id": "1c1a172f-5191-5c45-9c65-ba9c449b6a8d",
+      "name": "Gold",
+      "color": "violet"
+    },
+    {
+      "id": "77587e17-e7e8-5490-b827-c492a0c2df81",
+      "name": "Silver",
+      "icon": "spark"
+    },
+    {
+      "id": "78ea8897-e438-505f-b499-931e8e7c9651",
+      "name": "Serve",
+      "color": "green"
+    },
+    {
+      "id": "8e7ea87c-2526-5208-a64c-ac5f1060b472",
+      "name": "Collect",
+      "color": "blue"
+    },
+    {
+      "id": "c505cced-cfaf-51de-8e4c-1237d4121ddf",
+      "name": "Bronze",
+      "color": "red"
+    },
+    {
+      "id": "ec53afd7-a49a-5eb3-8fa7-46fe67a7ebce",
+      "name": "Shops",
+      "color": "amber"
+    }
+  ],
+  "components": [
+    {
+      "id": "00f4e93b-eb96-5872-89a5-805a5aff1313",
+      "name": "Change capture",
+      "icon": "debezium",
+      "group": "8e7ea87c-2526-5208-a64c-ac5f1060b472"
+    },
+    {
+      "id": "02053279-6b04-5f42-916b-66969df0b421",
+      "name": "Rejected",
+      "icon": "kafka",
+      "group": "8e7ea87c-2526-5208-a64c-ac5f1060b472"
+    },
+    {
+      "id": "072cfc93-8bf6-5cc0-927b-3ba7dd5625a0",
+      "name": "Counts",
+      "subtitle": "In and out",
+      "group": "c505cced-cfaf-51de-8e4c-1237d4121ddf"
+    },
+    {
+      "id": "16503965-28b9-52ac-a0f9-2dfcadbce1e8",
+      "name": "Exchange rates",
+      "subtitle": "Central bank"
+    },
+    {
+      "id": "1d7dec32-031e-5c43-979a-ee3407ce50af",
+      "name": "Clean",
+      "group": "77587e17-e7e8-5490-b827-c492a0c2df81"
+    },
+    {
+      "id": "274c1905-80d9-5a37-95a2-ef3cb2154cc4",
+      "name": "Margins",
+      "group": "1c1a172f-5191-5c45-9c65-ba9c449b6a8d"
+    },
+    {
+      "id": "27880d14-0fe8-520a-8719-faa470e30405",
+      "name": "Raw topic",
+      "icon": "kafka",
+      "group": "8e7ea87c-2526-5208-a64c-ac5f1060b472"
+    },
+    {
+      "id": "29699197-dced-5808-9dfc-8e3b0dba2ee2",
+      "name": "Scheduler",
+      "icon": "airflow",
+      "group": "188fb463-3637-505a-81ad-93e03b166640"
+    },
+    {
+      "id": "33db6228-0460-5edd-9519-78634998f7d1",
+      "name": "Data team",
+      "form": "illustration"
+    },
+    {
+      "id": "36b943cf-bb38-50be-ade5-851129ce7c37",
+      "name": "Accounting export",
+      "group": "78ea8897-e438-505f-b499-931e8e7c9651"
+    },
+    {
+      "id": "3eaa65fc-76d8-5a8c-871d-ced3317a9911",
+      "name": "File upload",
+      "subtitle": "CSV every night",
+      "group": "8e7ea87c-2526-5208-a64c-ac5f1060b472"
+    },
+    {
+      "id": "3f2dd55e-2c23-5df2-91d3-f205955622b8",
+      "name": "Tills",
+      "group": "ec53afd7-a49a-5eb3-8fa7-46fe67a7ebce"
+    },
+    {
+      "id": "47619064-18b2-5b05-9480-30c0f453e9b4",
+      "name": "Forecast",
+      "icon": "python",
+      "group": "1c1a172f-5191-5c45-9c65-ba9c449b6a8d"
+    },
+    {
+      "id": "529ad863-7f56-5393-a09e-71da82e06590",
+      "name": "Raw files",
+      "group": "c505cced-cfaf-51de-8e4c-1237d4121ddf"
+    },
+    {
+      "id": "68266458-dbff-5e2f-87de-6527ddb1f79d",
+      "name": "Spreadsheets",
+      "group": "78ea8897-e438-505f-b499-931e8e7c9651"
+    },
+    {
+      "id": "8629c38c-01ab-54ac-aa0f-4beb17a26623",
+      "name": "Sales of the day",
+      "group": "1c1a172f-5191-5c45-9c65-ba9c449b6a8d"
+    },
+    {
+      "id": "974d511d-1faa-57dc-8a72-da8c14bb38b7",
+      "name": "Catalog",
+      "group": "188fb463-3637-505a-81ad-93e03b166640"
+    },
+    {
+      "id": "989ed009-2f2c-5357-93d7-f441be48cbed",
+      "name": "Partner API",
+      "icon": "fastapi",
+      "group": "8e7ea87c-2526-5208-a64c-ac5f1060b472"
+    },
+    {
+      "id": "98f39d8b-7ba0-5234-a0f3-6c34bda624fb",
+      "name": "Lineage",
+      "group": "188fb463-3637-505a-81ad-93e03b166640"
+    },
+    {
+      "id": "9cc0815b-1662-5e08-93da-e5e29beff851",
+      "name": "Web orders",
+      "icon": "shopify",
+      "group": "ec53afd7-a49a-5eb3-8fa7-46fe67a7ebce"
+    },
+    {
+      "id": "9ea43d39-1ca4-5a04-8e84-3fc7b378591e",
+      "name": "Join",
+      "group": "77587e17-e7e8-5490-b827-c492a0c2df81"
+    },
+    {
+      "id": "a125a602-22ac-5009-929b-87bd995545ef",
+      "name": "Quality tests",
+      "group": "188fb463-3637-505a-81ad-93e03b166640"
+    },
+    {
+      "id": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "name": "Clean tables",
+      "group": "77587e17-e7e8-5490-b827-c492a0c2df81"
+    },
+    {
+      "id": "ab06b00e-412a-59bd-8fe1-b701ebfb208b",
+      "name": "Schema registry",
+      "group": "c505cced-cfaf-51de-8e4c-1237d4121ddf"
+    },
+    {
+      "id": "add7ba1e-415b-5ca0-8861-4e531ceb334a",
+      "name": "Hide names",
+      "group": "77587e17-e7e8-5490-b827-c492a0c2df81"
+    },
+    {
+      "id": "b39b4f84-d5f0-5e47-9c70-c99e1ff638e6",
+      "name": "Cache",
+      "icon": "redis",
+      "group": "78ea8897-e438-505f-b499-931e8e7c9651"
+    },
+    {
+      "id": "c49f68c2-ea44-5b60-8873-261f8a4278fb",
+      "name": "Loyalty cards",
+      "group": "ec53afd7-a49a-5eb3-8fa7-46fe67a7ebce"
+    },
+    {
+      "id": "cdb332e7-edfa-56a9-9a77-01014dc86c4e",
+      "name": "Archive",
+      "subtitle": "10 years"
+    },
+    {
+      "id": "d14f3fa5-9c71-5dd1-83e9-9a88afe639a1",
+      "name": "Currencies",
+      "group": "77587e17-e7e8-5490-b827-c492a0c2df81"
+    },
+    {
+      "id": "dc6c8770-5500-5182-9d31-ccf0ae0acda2",
+      "name": "Marts",
+      "icon": "clickhouse",
+      "group": "1c1a172f-5191-5c45-9c65-ba9c449b6a8d"
+    },
+    {
+      "id": "de64b1ac-c3c6-5f6c-b121-3758195b656f",
+      "name": "Manager app",
+      "icon": "flutter",
+      "group": "78ea8897-e438-505f-b499-931e8e7c9651"
+    },
+    {
+      "id": "e1c809dc-ac27-5e5f-8def-1b0f85a54d3d",
+      "name": "Definitions",
+      "subtitle": "One meaning for each figure",
+      "group": "78ea8897-e438-505f-b499-931e8e7c9651"
+    },
+    {
+      "id": "e1e70680-197a-5777-a3c0-31b8302100f4",
+      "name": "Alerts",
+      "icon": "slack",
+      "group": "188fb463-3637-505a-81ad-93e03b166640"
+    },
+    {
+      "id": "f2a098d5-49aa-5c9a-96b5-57736ccb15e5",
+      "name": "Remove doubles",
+      "group": "77587e17-e7e8-5490-b827-c492a0c2df81"
+    },
+    {
+      "id": "f411812f-40d5-534d-8679-6243d9970732",
+      "name": "Stock terminals",
+      "group": "ec53afd7-a49a-5eb3-8fa7-46fe67a7ebce"
+    },
+    {
+      "id": "f6e4865c-62d4-575c-83f1-e53ce5c7fffc",
+      "name": "Dashboards",
+      "icon": "grafana",
+      "group": "78ea8897-e438-505f-b499-931e8e7c9651"
+    }
+  ],
+  "connections": [
+    {
+      "id": "0eb23f39-1961-5d7a-9712-9c2fdde9fd4e",
+      "from": "f411812f-40d5-534d-8679-6243d9970732",
+      "to": "3eaa65fc-76d8-5a8c-871d-ced3317a9911"
+    },
+    {
+      "id": "1425f4a7-27e5-5d4d-b25d-fd9d96189800",
+      "from": "c49f68c2-ea44-5b60-8873-261f8a4278fb",
+      "to": "989ed009-2f2c-5357-93d7-f441be48cbed",
+      "label": "HTTPS"
+    },
+    {
+      "id": "1a028f5d-f133-5166-ac9d-cd3dd1e56a08",
+      "from": "29699197-dced-5808-9dfc-8e3b0dba2ee2",
+      "to": "a125a602-22ac-5009-929b-87bd995545ef"
+    },
+    {
+      "id": "1a1b6121-1dae-536f-95e6-63b6ac720925",
+      "from": "e1c809dc-ac27-5e5f-8def-1b0f85a54d3d",
+      "to": "36b943cf-bb38-50be-ade5-851129ce7c37"
+    },
+    {
+      "id": "20686454-378f-5116-93e3-1ca16b028706",
+      "from": "29699197-dced-5808-9dfc-8e3b0dba2ee2",
+      "to": "77587e17-e7e8-5490-b827-c492a0c2df81",
+      "label": "02:00"
+    },
+    {
+      "id": "264768c3-45b7-597c-85af-b3e468ef9b24",
+      "from": "a125a602-22ac-5009-929b-87bd995545ef",
+      "to": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "label": "Again at noon"
+    },
+    {
+      "id": "26ca4729-8d5e-585b-b98d-ee094bb1afcc",
+      "from": "16503965-28b9-52ac-a0f9-2dfcadbce1e8",
+      "to": "d14f3fa5-9c71-5dd1-83e9-9a88afe639a1",
+      "label": "16:00"
+    },
+    {
+      "id": "28896c03-c5af-5a1e-9510-1cd2a969fc27",
+      "from": "29699197-dced-5808-9dfc-8e3b0dba2ee2",
+      "to": "1c1a172f-5191-5c45-9c65-ba9c449b6a8d",
+      "label": "04:00"
+    },
+    {
+      "id": "2914db46-c5f0-5df8-8d17-c0c96a6d26f8",
+      "from": "02053279-6b04-5f42-916b-66969df0b421",
+      "to": "e1e70680-197a-5777-a3c0-31b8302100f4",
+      "kind": "async"
+    },
+    {
+      "id": "2c1e4ed5-db58-5803-b364-aba812d200bd",
+      "from": "a125a602-22ac-5009-929b-87bd995545ef",
+      "to": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "label": "Before the shops open"
+    },
+    {
+      "id": "2e0079a6-cc46-527a-8a4b-f79a0a98ce77",
+      "from": "dc6c8770-5500-5182-9d31-ccf0ae0acda2",
+      "to": "e1c809dc-ac27-5e5f-8def-1b0f85a54d3d"
+    },
+    {
+      "id": "33ff0ba7-476e-58fc-9a42-4b1fd2bb7edf",
+      "from": "add7ba1e-415b-5ca0-8861-4e531ceb334a",
+      "to": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7"
+    },
+    {
+      "id": "35686fa6-5b11-5c82-80b1-c1e3f66930cc",
+      "from": "33db6228-0460-5edd-9519-78634998f7d1",
+      "to": "974d511d-1faa-57dc-8a72-da8c14bb38b7"
+    },
+    {
+      "id": "3bec243a-950c-52a0-9863-775faa4767aa",
+      "from": "1d7dec32-031e-5c43-979a-ee3407ce50af",
+      "to": "d14f3fa5-9c71-5dd1-83e9-9a88afe639a1"
+    },
+    {
+      "id": "41911bd6-9059-58b9-ad26-ca7f78156a4c",
+      "from": "27880d14-0fe8-520a-8719-faa470e30405",
+      "to": "ab06b00e-412a-59bd-8fe1-b701ebfb208b",
+      "label": "Check"
+    },
+    {
+      "id": "49dde3bc-175f-5fe5-bb0f-345571c1f505",
+      "from": "3f2dd55e-2c23-5df2-91d3-f205955622b8",
+      "to": "00f4e93b-eb96-5872-89a5-805a5aff1313",
+      "kind": "async"
+    },
+    {
+      "id": "53e3734c-0574-5304-bf0f-2dcf9838b6b4",
+      "from": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "to": "274c1905-80d9-5a37-95a2-ef3cb2154cc4"
+    },
+    {
+      "id": "5c379131-c52b-5c04-b69f-73dafde92f72",
+      "from": "529ad863-7f56-5393-a09e-71da82e06590",
+      "to": "072cfc93-8bf6-5cc0-927b-3ba7dd5625a0"
+    },
+    {
+      "id": "5faf7408-a60b-5065-9f53-cdfffef4f722",
+      "from": "27880d14-0fe8-520a-8719-faa470e30405",
+      "to": "02053279-6b04-5f42-916b-66969df0b421",
+      "kind": "async",
+      "label": "Wrong schema"
+    },
+    {
+      "id": "69a8b7c8-19dd-5b05-98e3-16716b92fce4",
+      "from": "f2a098d5-49aa-5c9a-96b5-57736ccb15e5",
+      "to": "1d7dec32-031e-5c43-979a-ee3407ce50af"
+    },
+    {
+      "id": "6bf93d74-b6d8-5456-bd31-deecb6f451b3",
+      "from": "f2a098d5-49aa-5c9a-96b5-57736ccb15e5",
+      "to": "9ea43d39-1ca4-5a04-8e84-3fc7b378591e",
+      "label": "Customers and shops"
+    },
+    {
+      "id": "77a9d247-9008-5547-90dd-bd1055e33513",
+      "from": "e1e70680-197a-5777-a3c0-31b8302100f4",
+      "to": "33db6228-0460-5edd-9519-78634998f7d1",
+      "kind": "async"
+    },
+    {
+      "id": "79428410-0bf6-5fac-999e-a68f9a2133bd",
+      "from": "3eaa65fc-76d8-5a8c-871d-ced3317a9911",
+      "to": "27880d14-0fe8-520a-8719-faa470e30405",
+      "kind": "async"
+    },
+    {
+      "id": "7e36f348-135e-5a5f-997a-f20e934f563e",
+      "from": "e1c809dc-ac27-5e5f-8def-1b0f85a54d3d",
+      "to": "b39b4f84-d5f0-5e47-9c70-c99e1ff638e6"
+    },
+    {
+      "id": "816ef7c4-e1d1-5817-9472-439bd8acfc97",
+      "from": "8629c38c-01ab-54ac-aa0f-4beb17a26623",
+      "to": "dc6c8770-5500-5182-9d31-ccf0ae0acda2"
+    },
+    {
+      "id": "90155c58-6d1c-5844-9e2e-d606c8edefb3",
+      "from": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "to": "98f39d8b-7ba0-5234-a0f3-6c34bda624fb",
+      "kind": "async"
+    },
+    {
+      "id": "9885745b-812c-567d-9df9-38ea55bdf56e",
+      "from": "274c1905-80d9-5a37-95a2-ef3cb2154cc4",
+      "to": "dc6c8770-5500-5182-9d31-ccf0ae0acda2"
+    },
+    {
+      "id": "9ce8397d-36b4-5ffa-8092-54240695ec84",
+      "from": "9ea43d39-1ca4-5a04-8e84-3fc7b378591e",
+      "to": "add7ba1e-415b-5ca0-8861-4e531ceb334a",
+      "label": "Customers, shops and products joined by day"
+    },
+    {
+      "id": "a0cb3456-f69b-5894-82ef-8e248661cbaf",
+      "from": "e1c809dc-ac27-5e5f-8def-1b0f85a54d3d",
+      "to": "68266458-dbff-5e2f-87de-6527ddb1f79d"
+    },
+    {
+      "id": "a82d7de3-ba29-5353-a4a3-4a7e1cf4d6db",
+      "from": "529ad863-7f56-5393-a09e-71da82e06590",
+      "to": "f2a098d5-49aa-5c9a-96b5-57736ccb15e5"
+    },
+    {
+      "id": "b214585e-6f5c-5fd2-983c-5ccbe39282fc",
+      "from": "00f4e93b-eb96-5872-89a5-805a5aff1313",
+      "to": "27880d14-0fe8-520a-8719-faa470e30405",
+      "kind": "async"
+    },
+    {
+      "id": "b822a8df-8aac-5ca3-812e-9cd79fc620f9",
+      "from": "a125a602-22ac-5009-929b-87bd995545ef",
+      "to": "e1e70680-197a-5777-a3c0-31b8302100f4",
+      "kind": "async"
+    },
+    {
+      "id": "bba339ea-b222-5947-9376-fe109a04bcbe",
+      "from": "9cc0815b-1662-5e08-93da-e5e29beff851",
+      "to": "989ed009-2f2c-5357-93d7-f441be48cbed",
+      "label": "HTTPS"
+    },
+    {
+      "id": "bc6b1b2b-bb2f-53f6-957d-398eb565937f",
+      "from": "d14f3fa5-9c71-5dd1-83e9-9a88afe639a1",
+      "to": "9ea43d39-1ca4-5a04-8e84-3fc7b378591e",
+      "label": "Sales"
+    },
+    {
+      "id": "c22bcbed-349c-5de3-839f-c67f3b041327",
+      "from": "b39b4f84-d5f0-5e47-9c70-c99e1ff638e6",
+      "to": "f6e4865c-62d4-575c-83f1-e53ce5c7fffc"
+    },
+    {
+      "id": "c948e96c-f291-511f-a4ab-38fd1866f8bc",
+      "from": "47619064-18b2-5b05-9480-30c0f453e9b4",
+      "to": "dc6c8770-5500-5182-9d31-ccf0ae0acda2"
+    },
+    {
+      "id": "cdc7b1b4-d2c6-512c-8be2-12d3bfb3d86b",
+      "from": "27880d14-0fe8-520a-8719-faa470e30405",
+      "to": "529ad863-7f56-5393-a09e-71da82e06590",
+      "kind": "async"
+    },
+    {
+      "id": "ce3d5177-610e-51a8-854c-81f85eae744b",
+      "from": "98f39d8b-7ba0-5234-a0f3-6c34bda624fb",
+      "to": "974d511d-1faa-57dc-8a72-da8c14bb38b7"
+    },
+    {
+      "id": "d7543df4-4065-5dd7-bb23-cd3592461ac3",
+      "from": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "to": "47619064-18b2-5b05-9480-30c0f453e9b4",
+      "label": "3 years"
+    },
+    {
+      "id": "db93199f-5e21-5886-bd20-49525e6ee91c",
+      "from": "b39b4f84-d5f0-5e47-9c70-c99e1ff638e6",
+      "to": "de64b1ac-c3c6-5f6c-b121-3758195b656f"
+    },
+    {
+      "id": "ebac2cdd-6ab9-5955-b292-8abea7760cd9",
+      "from": "a3c3ddd5-a7ad-5931-ba6d-c2fbca6232a7",
+      "to": "8629c38c-01ab-54ac-aa0f-4beb17a26623"
+    },
+    {
+      "id": "f2b56aba-7150-5a64-b8fc-64f33f8292b5",
+      "from": "33db6228-0460-5edd-9519-78634998f7d1",
+      "to": "29699197-dced-5808-9dfc-8e3b0dba2ee2",
+      "label": "Run again"
+    },
+    {
+      "id": "f3fb51ee-b5c8-5695-9a71-1172198960c4",
+      "from": "989ed009-2f2c-5357-93d7-f441be48cbed",
+      "to": "27880d14-0fe8-520a-8719-faa470e30405",
+      "kind": "async"
+    },
+    {
+      "id": "f6a79d87-c3bf-53d8-8d9b-8bb8324e7d7f",
+      "from": "529ad863-7f56-5393-a09e-71da82e06590",
+      "to": "cdb332e7-edfa-56a9-9a77-01014dc86c4e",
+      "kind": "async"
+    },
+    {
+      "id": "f9bd872d-d8c2-5384-be8f-b12b4635745f",
+      "from": "dc6c8770-5500-5182-9d31-ccf0ae0acda2",
+      "to": "98f39d8b-7ba0-5234-a0f3-6c34bda624fb",
+      "kind": "async"
+    }
+  ]
+}

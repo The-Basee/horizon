@@ -1,0 +1,37 @@
+title: Card payments
+direction: TB
+about: Many connections between the same pairs, each with its own label
+covers: loop, parallel, long-label
+
+shop "Shop"
+sdk "Payment form" icon=typescript
+group core "Payment core" color=violet
+  api "Payments API" icon=rust
+  fraud "Fraud check" icon=python
+  vault "Card vault" subtitle="Tokens only"
+  ledger "Ledger" icon=postgresql
+  events "Event log" icon=kafka
+  hooks "Webhook sender"
+acquirer "Acquirer"
+network "Card network"
+issuer "Bank of the buyer"
+report "Reconciliation" subtitle="Every morning"
+
+shop > api: Create a payment
+shop > api: Capture
+shop > api: Refund
+sdk > vault: Card number, sent once over a separate connection
+vault > sdk: Token
+api > fraud: Score
+api > vault: Token to card
+api > ledger: Two lines for each movement
+api > acquirer: Authorise
+acquirer > network: ISO 8583
+network > issuer: Authorise
+issuer > network: Approved or declined
+network > acquirer: Answer
+api ~> events
+events ~> hooks
+hooks ~> shop: payment.succeeded, payment.failed, refund.created
+acquirer ~> report: Settlement file
+report > ledger: Compare

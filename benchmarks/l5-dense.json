@@ -1,0 +1,629 @@
+{
+  "format": 1,
+  "title": "Hospital information system",
+  "direction": "TB",
+  "groups": [
+    {
+      "id": "111fd4e0-61ed-54c4-baa8-e6db357b508c",
+      "name": "Diagnosis",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c",
+      "color": "violet"
+    },
+    {
+      "id": "2adafe37-92a9-5083-a6cf-986991db40ac",
+      "name": "Office",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "color": "red"
+    },
+    {
+      "id": "6e13964c-d243-5c6e-b24b-9914c501035c",
+      "name": "Care",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "color": "blue"
+    },
+    {
+      "id": "7d6a52f5-54a7-5772-abe8-41b80099f106",
+      "name": "Machines",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "color": "pink"
+    },
+    {
+      "id": "9f37547b-443c-5f44-a277-8666b992905d",
+      "name": "Access",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "color": "teal"
+    },
+    {
+      "id": "b23a224e-1b49-5d4a-b3cf-6cbe9a170b61",
+      "name": "Data",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "color": "green"
+    },
+    {
+      "id": "c1447f34-ac76-5d36-83bb-d2d5e3fb6c8e",
+      "name": "Support",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "color": "amber"
+    },
+    {
+      "id": "fc352b3b-9a0d-503f-b425-5393bae44619",
+      "name": "Hospital",
+      "border": "dashed"
+    }
+  ],
+  "components": [
+    {
+      "id": "0c3543d7-d544-571f-93ee-40aa65086b9e",
+      "name": "Kitchen",
+      "group": "c1447f34-ac76-5d36-83bb-d2d5e3fb6c8e"
+    },
+    {
+      "id": "1a0d4fec-ed3f-58e4-a54b-7f3e0405cab0",
+      "name": "Reading assistant",
+      "icon": "pytorch",
+      "group": "111fd4e0-61ed-54c4-baa8-e6db357b508c"
+    },
+    {
+      "id": "1de4f69d-3873-5ebe-b0ca-2c9bbb8cb946",
+      "name": "Patient",
+      "form": "illustration"
+    },
+    {
+      "id": "2ab98209-efd0-53a8-9f8c-df2f89ad9e04",
+      "name": "Emergency",
+      "icon": "java",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c"
+    },
+    {
+      "id": "349137af-a3ba-5b32-b971-94e2c19b134d",
+      "name": "Prescriptions",
+      "icon": "java",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c"
+    },
+    {
+      "id": "3f9f23c0-b78a-5966-ba99-69a06332b622",
+      "name": "Image archive",
+      "group": "b23a224e-1b49-5d4a-b3cf-6cbe9a170b61"
+    },
+    {
+      "id": "5207a7b9-8bc4-58a1-8490-f88918145033",
+      "name": "Access log",
+      "group": "b23a224e-1b49-5d4a-b3cf-6cbe9a170b61"
+    },
+    {
+      "id": "5ea01b71-7e90-5d26-b8eb-28f7c608f561",
+      "name": "Image viewer",
+      "group": "111fd4e0-61ed-54c4-baa8-e6db357b508c"
+    },
+    {
+      "id": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "name": "Integration hub",
+      "subtitle": "HL7 and FHIR",
+      "group": "fc352b3b-9a0d-503f-b425-5393bae44619"
+    },
+    {
+      "id": "727fd149-e280-54e4-8614-8e76ee8a04c0",
+      "name": "Blood analysers",
+      "group": "7d6a52f5-54a7-5772-abe8-41b80099f106"
+    },
+    {
+      "id": "730176f7-d910-56ff-a100-c2d10e354db5",
+      "name": "Ward tablets",
+      "icon": "flutter",
+      "group": "9f37547b-443c-5f44-a277-8666b992905d"
+    },
+    {
+      "id": "766c122c-5662-5570-9737-0ab85437ea08",
+      "name": "Backup",
+      "group": "b23a224e-1b49-5d4a-b3cf-6cbe9a170b61"
+    },
+    {
+      "id": "7aca03ef-476a-5164-879e-99f53c412ca7",
+      "name": "Admission desk",
+      "group": "9f37547b-443c-5f44-a277-8666b992905d"
+    },
+    {
+      "id": "7b922e9b-1afa-57cb-80d1-aabaf1d6f036",
+      "name": "Infusion pumps",
+      "group": "7d6a52f5-54a7-5772-abe8-41b80099f106"
+    },
+    {
+      "id": "7e758e45-666e-5cc3-acfd-c2a755d8e572",
+      "name": "Porters",
+      "group": "c1447f34-ac76-5d36-83bb-d2d5e3fb6c8e"
+    },
+    {
+      "id": "92a8275c-a7de-5b27-b8f5-e56a02d060f6",
+      "name": "Bedside monitors",
+      "group": "7d6a52f5-54a7-5772-abe8-41b80099f106"
+    },
+    {
+      "id": "94369d5e-e9c1-5835-904a-e3ed157068ce",
+      "name": "Patient record",
+      "icon": "java",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c"
+    },
+    {
+      "id": "95401703-2034-568a-bf33-862f1d57f71a",
+      "name": "Appointments",
+      "icon": "nodejs",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c"
+    },
+    {
+      "id": "9822da33-02c2-54c2-8d2b-82321166959e",
+      "name": "Billing",
+      "icon": "java",
+      "group": "2adafe37-92a9-5083-a6cf-986991db40ac"
+    },
+    {
+      "id": "a5228e0c-b12a-59d6-9603-6d65e5ecbcfd",
+      "name": "Reports",
+      "icon": "grafana",
+      "group": "2adafe37-92a9-5083-a6cf-986991db40ac"
+    },
+    {
+      "id": "a67dd024-3e50-5aa2-996f-76697fecbc79",
+      "name": "Doctors and nurses",
+      "form": "illustration"
+    },
+    {
+      "id": "b38dcad4-8dca-5ec4-9195-11fb12244018",
+      "name": "Pagers",
+      "form": "icon"
+    },
+    {
+      "id": "b90ccd1e-db25-5abc-8645-a159835e2a05",
+      "name": "Beds and rooms",
+      "icon": "java",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c"
+    },
+    {
+      "id": "ba9bb8a9-fa23-5669-ac51-fb410990e335",
+      "name": "Ministry of health"
+    },
+    {
+      "id": "bb65640d-f113-55f2-a6b9-14e1b56b7f9f",
+      "name": "Shifts",
+      "group": "2adafe37-92a9-5083-a6cf-986991db40ac"
+    },
+    {
+      "id": "bb936165-8444-5a04-af25-057a2e0878d1",
+      "name": "Records",
+      "icon": "postgresql",
+      "group": "b23a224e-1b49-5d4a-b3cf-6cbe9a170b61"
+    },
+    {
+      "id": "c73b6dd5-0512-5649-a83d-b91fd46a3173",
+      "name": "Health insurance"
+    },
+    {
+      "id": "ce6d7dcf-7736-5736-bc6f-c3990b16b871",
+      "name": "Imaging",
+      "group": "111fd4e0-61ed-54c4-baa8-e6db357b508c"
+    },
+    {
+      "id": "cfdc92be-4407-54dc-a518-47897ba2d802",
+      "name": "Supplies",
+      "group": "c1447f34-ac76-5d36-83bb-d2d5e3fb6c8e"
+    },
+    {
+      "id": "d04517ad-bc04-5d1e-a83f-32bd267dae4a",
+      "name": "Operating rooms",
+      "icon": "java",
+      "group": "6e13964c-d243-5c6e-b24b-9914c501035c"
+    },
+    {
+      "id": "d09328e1-b117-5083-aef3-a9059b12e404",
+      "name": "ترجمة فورية",
+      "subtitle": "Interpreter by video"
+    },
+    {
+      "id": "d156ae23-9151-53ef-846b-63946df026e4",
+      "name": "Warehouse",
+      "icon": "clickhouse",
+      "group": "b23a224e-1b49-5d4a-b3cf-6cbe9a170b61"
+    },
+    {
+      "id": "d2a5e355-a29a-58d1-9ba4-dcd3aa9026c6",
+      "name": "Pharmacy",
+      "group": "c1447f34-ac76-5d36-83bb-d2d5e3fb6c8e"
+    },
+    {
+      "id": "d694a5be-949f-5f88-b3f7-db4d823b0416",
+      "name": "Patient portal",
+      "icon": "react",
+      "group": "9f37547b-443c-5f44-a277-8666b992905d"
+    },
+    {
+      "id": "e26ac80a-b4cf-51bb-afcf-188f55b62140",
+      "name": "Medicine robot",
+      "group": "c1447f34-ac76-5d36-83bb-d2d5e3fb6c8e"
+    },
+    {
+      "id": "f1a2f424-8afb-5a64-a532-ba1ae003df33",
+      "name": "Family doctor"
+    },
+    {
+      "id": "fa2ce4a6-3752-512c-b754-97039bc40cbd",
+      "name": "Medical coding",
+      "group": "2adafe37-92a9-5083-a6cf-986991db40ac"
+    },
+    {
+      "id": "fda7c04e-a1b5-5be2-a324-b16a17ab184b",
+      "name": "Laboratory",
+      "group": "111fd4e0-61ed-54c4-baa8-e6db357b508c"
+    },
+    {
+      "id": "fe50fa79-6f20-51a6-9797-5bdc4af050c7",
+      "name": "Single sign-on",
+      "icon": "keycloak",
+      "group": "9f37547b-443c-5f44-a277-8666b992905d"
+    },
+    {
+      "id": "ff623e6f-4f03-5ac5-ab9f-d13787971312",
+      "name": "Scanners",
+      "group": "7d6a52f5-54a7-5772-abe8-41b80099f106"
+    }
+  ],
+  "connections": [
+    {
+      "id": "003bbf60-aa20-56b9-8875-854b12269c28",
+      "from": "2ab98209-efd0-53a8-9f8c-df2f89ad9e04",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "async",
+      "label": "Arrival"
+    },
+    {
+      "id": "0f51394c-3cb7-5e7c-8fd5-a118a9267ffa",
+      "from": "9822da33-02c2-54c2-8d2b-82321166959e",
+      "to": "c73b6dd5-0512-5649-a83d-b91fd46a3173",
+      "label": "Claim"
+    },
+    {
+      "id": "10197149-1295-5d68-ac49-5585a6910c8a",
+      "from": "730176f7-d910-56ff-a100-c2d10e354db5",
+      "to": "fe50fa79-6f20-51a6-9797-5bdc4af050c7"
+    },
+    {
+      "id": "11ea2719-f679-504b-9b68-66f46c470005",
+      "from": "e26ac80a-b4cf-51bb-afcf-188f55b62140",
+      "to": "cfdc92be-4407-54dc-a518-47897ba2d802"
+    },
+    {
+      "id": "179a708b-5a9e-5026-9ae9-beb019912f79",
+      "from": "349137af-a3ba-5b32-b971-94e2c19b134d",
+      "to": "bb936165-8444-5a04-af25-057a2e0878d1",
+      "label": "SQL"
+    },
+    {
+      "id": "1893680b-d847-59f3-af61-f38dd1fbf729",
+      "from": "bb936165-8444-5a04-af25-057a2e0878d1",
+      "to": "766c122c-5662-5570-9737-0ab85437ea08",
+      "kind": "async"
+    },
+    {
+      "id": "1cd2295a-ebb4-526e-a5ea-2ded72c2e326",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "ba9bb8a9-fa23-5669-ac51-fb410990e335",
+      "kind": "async",
+      "label": "Weekly figures"
+    },
+    {
+      "id": "20924930-70b9-5c38-a7d5-f3a1bf34cdf6",
+      "from": "92a8275c-a7de-5b27-b8f5-e56a02d060f6",
+      "to": "2ab98209-efd0-53a8-9f8c-df2f89ad9e04",
+      "kind": "async",
+      "label": "Alarm"
+    },
+    {
+      "id": "218f8c56-3827-5fc1-af56-dd6aaf7c8236",
+      "from": "d04517ad-bc04-5d1e-a83f-32bd267dae4a",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "async"
+    },
+    {
+      "id": "238a1b92-f4a0-528b-8472-15434878da1b",
+      "from": "ff623e6f-4f03-5ac5-ab9f-d13787971312",
+      "to": "ce6d7dcf-7736-5736-bc6f-c3990b16b871",
+      "label": "DICOM"
+    },
+    {
+      "id": "255602ec-6935-56a3-acb5-1c289f9d50de",
+      "from": "bb65640d-f113-55f2-a6b9-14e1b56b7f9f",
+      "to": "b90ccd1e-db25-5abc-8645-a159835e2a05"
+    },
+    {
+      "id": "2914d758-c0f7-5013-894d-b9509777d1d0",
+      "from": "1de4f69d-3873-5ebe-b0ca-2c9bbb8cb946",
+      "to": "d09328e1-b117-5083-aef3-a9059b12e404",
+      "kind": "two_way",
+      "label": "ترجمة بين المريض والطبيب عند الاستقبال"
+    },
+    {
+      "id": "306b3685-d061-568c-ba07-5560755112da",
+      "from": "0c3543d7-d544-571f-93ee-40aa65086b9e",
+      "to": "cfdc92be-4407-54dc-a518-47897ba2d802"
+    },
+    {
+      "id": "34423b78-84cc-56b0-abba-7c7f390bc7a4",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "9822da33-02c2-54c2-8d2b-82321166959e",
+      "kind": "async",
+      "label": "Every act, with its code, its time and its author"
+    },
+    {
+      "id": "36c80c40-3312-5226-a614-08724bb8e7d7",
+      "from": "94369d5e-e9c1-5835-904a-e3ed157068ce",
+      "to": "bb936165-8444-5a04-af25-057a2e0878d1",
+      "label": "SQL"
+    },
+    {
+      "id": "3c80a482-0484-573d-a710-a93fe7961424",
+      "from": "d2a5e355-a29a-58d1-9ba4-dcd3aa9026c6",
+      "to": "e26ac80a-b4cf-51bb-afcf-188f55b62140",
+      "label": "Pick"
+    },
+    {
+      "id": "469db6fe-1f6a-59de-b08e-5c102cc906f4",
+      "from": "b90ccd1e-db25-5abc-8645-a159835e2a05",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "async"
+    },
+    {
+      "id": "473e3ee2-0d5e-59b7-b8e7-a3f6a9115482",
+      "from": "a67dd024-3e50-5aa2-996f-76697fecbc79",
+      "to": "a5228e0c-b12a-59d6-9603-6d65e5ecbcfd"
+    },
+    {
+      "id": "50ad7dd9-640b-5abb-b31c-cd3767bd977d",
+      "from": "d09328e1-b117-5083-aef3-a9059b12e404",
+      "to": "a67dd024-3e50-5aa2-996f-76697fecbc79",
+      "kind": "two_way",
+      "label": "الترجمة"
+    },
+    {
+      "id": "54bd563c-1a63-5404-8940-e0c4e01ff42d",
+      "from": "fa2ce4a6-3752-512c-b754-97039bc40cbd",
+      "to": "9822da33-02c2-54c2-8d2b-82321166959e"
+    },
+    {
+      "id": "5748a4ef-f973-5a84-b92c-226e7cdd2dab",
+      "from": "1de4f69d-3873-5ebe-b0ca-2c9bbb8cb946",
+      "to": "d694a5be-949f-5f88-b3f7-db4d823b0416"
+    },
+    {
+      "id": "5c9d1349-dd92-5dbd-b13b-54909dcb7723",
+      "from": "349137af-a3ba-5b32-b971-94e2c19b134d",
+      "to": "7b922e9b-1afa-57cb-80d1-aabaf1d6f036",
+      "label": "Dose"
+    },
+    {
+      "id": "63223bc2-f6b8-5e46-bf7c-f695a6f5f8bc",
+      "from": "7aca03ef-476a-5164-879e-99f53c412ca7",
+      "to": "fe50fa79-6f20-51a6-9797-5bdc4af050c7"
+    },
+    {
+      "id": "6617be37-f803-50ee-b21e-8dc451b1eeea",
+      "from": "fda7c04e-a1b5-5be2-a324-b16a17ab184b",
+      "to": "b38dcad4-8dca-5ec4-9195-11fb12244018",
+      "kind": "async",
+      "label": "Critical value"
+    },
+    {
+      "id": "66e71bbf-c85b-54e0-b40b-abc21af6745d",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "label": "Send again after an error"
+    },
+    {
+      "id": "6a9d5824-7959-5806-8675-613ab72f405a",
+      "from": "349137af-a3ba-5b32-b971-94e2c19b134d",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "async",
+      "label": "New prescription"
+    },
+    {
+      "id": "7519d970-7348-5b6e-93fc-4615c98a1a12",
+      "from": "d04517ad-bc04-5d1e-a83f-32bd267dae4a",
+      "to": "b90ccd1e-db25-5abc-8645-a159835e2a05"
+    },
+    {
+      "id": "7598cb4c-b9ed-52bb-b1a5-4608894db864",
+      "from": "730176f7-d910-56ff-a100-c2d10e354db5",
+      "to": "94369d5e-e9c1-5835-904a-e3ed157068ce",
+      "label": "Write"
+    },
+    {
+      "id": "8547f2e6-8e77-541f-ae80-69a6bd3085ea",
+      "from": "2ab98209-efd0-53a8-9f8c-df2f89ad9e04",
+      "to": "b38dcad4-8dca-5ec4-9195-11fb12244018",
+      "kind": "async"
+    },
+    {
+      "id": "89c1c5f7-a84e-5a0a-ac11-b408cce23d0f",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "f1a2f424-8afb-5a64-a532-ba1ae003df33",
+      "kind": "two_way",
+      "label": "Letters"
+    },
+    {
+      "id": "8aa936bb-fbd7-58ec-9ab4-be026f7d919f",
+      "from": "d694a5be-949f-5f88-b3f7-db4d823b0416",
+      "to": "fe50fa79-6f20-51a6-9797-5bdc4af050c7"
+    },
+    {
+      "id": "8c427d5c-0919-5ce3-99c4-2f510be3d37c",
+      "from": "95401703-2034-568a-bf33-862f1d57f71a",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "async"
+    },
+    {
+      "id": "935c350b-1be0-5173-8039-f670d8036796",
+      "from": "a67dd024-3e50-5aa2-996f-76697fecbc79",
+      "to": "5ea01b71-7e90-5d26-b8eb-28f7c608f561"
+    },
+    {
+      "id": "93f35321-259a-526a-ac0a-df2866c7ae88",
+      "from": "f1a2f424-8afb-5a64-a532-ba1ae003df33",
+      "to": "95401703-2034-568a-bf33-862f1d57f71a",
+      "kind": "async",
+      "label": "Referral"
+    },
+    {
+      "id": "a2cf0abb-28f0-5172-b2cf-beb17bf73942",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "7e758e45-666e-5cc3-acfd-c2a755d8e572",
+      "kind": "async"
+    },
+    {
+      "id": "a4898023-9821-5696-8f88-b017c265c679",
+      "from": "92a8275c-a7de-5b27-b8f5-e56a02d060f6",
+      "to": "94369d5e-e9c1-5835-904a-e3ed157068ce",
+      "kind": "async",
+      "label": "Every minute"
+    },
+    {
+      "id": "ad8b4a12-d524-5189-88c8-71019160a6c5",
+      "from": "fda7c04e-a1b5-5be2-a324-b16a17ab184b",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "two_way",
+      "label": "Results"
+    },
+    {
+      "id": "b2c20736-44e7-57ea-9f08-b30c63e9b001",
+      "from": "1a0d4fec-ed3f-58e4-a54b-7f3e0405cab0",
+      "to": "ce6d7dcf-7736-5736-bc6f-c3990b16b871",
+      "kind": "async",
+      "label": "Zones to look at"
+    },
+    {
+      "id": "b5e04585-98cf-51fa-9c5e-a9dd26994445",
+      "from": "d694a5be-949f-5f88-b3f7-db4d823b0416",
+      "to": "95401703-2034-568a-bf33-862f1d57f71a",
+      "label": "Book"
+    },
+    {
+      "id": "b84e7eca-26fd-53f6-839e-19992d6bc67b",
+      "from": "ce6d7dcf-7736-5736-bc6f-c3990b16b871",
+      "to": "3f9f23c0-b78a-5966-ba99-69a06332b622"
+    },
+    {
+      "id": "b8cbbfdf-9f01-5e4b-9654-7cc5240fa99a",
+      "from": "2adafe37-92a9-5083-a6cf-986991db40ac",
+      "to": "5207a7b9-8bc4-58a1-8490-f88918145033",
+      "kind": "async"
+    },
+    {
+      "id": "bda3bb74-5dfa-56b7-8ec1-ba8bceaca107",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "0c3543d7-d544-571f-93ee-40aa65086b9e",
+      "kind": "async",
+      "label": "Diets"
+    },
+    {
+      "id": "bddabcb7-767a-5260-9b47-649769c79e6b",
+      "from": "5ea01b71-7e90-5d26-b8eb-28f7c608f561",
+      "to": "3f9f23c0-b78a-5966-ba99-69a06332b622"
+    },
+    {
+      "id": "c5d7f052-8eab-5dfe-9b09-3d13079bfad7",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "c73b6dd5-0512-5649-a83d-b91fd46a3173",
+      "kind": "two_way",
+      "label": "Rights"
+    },
+    {
+      "id": "c67dacb8-7b8a-5647-b47b-0e817e5a28ed",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "d156ae23-9151-53ef-846b-63946df026e4",
+      "kind": "async"
+    },
+    {
+      "id": "c8081d85-7aba-52c2-b902-4074bebec921",
+      "from": "fa2ce4a6-3752-512c-b754-97039bc40cbd",
+      "to": "94369d5e-e9c1-5835-904a-e3ed157068ce"
+    },
+    {
+      "id": "cdcb25b9-1b3c-5ab1-b252-986993b1a0ef",
+      "from": "a5228e0c-b12a-59d6-9603-6d65e5ecbcfd",
+      "to": "d156ae23-9151-53ef-846b-63946df026e4"
+    },
+    {
+      "id": "cf22cf1c-cbe2-5b8d-a499-b6583894ddbb",
+      "from": "7aca03ef-476a-5164-879e-99f53c412ca7",
+      "to": "b90ccd1e-db25-5abc-8645-a159835e2a05",
+      "label": "Admission"
+    },
+    {
+      "id": "d2a88e8e-1f55-57c4-98b3-eb41f8cb935a",
+      "from": "ce6d7dcf-7736-5736-bc6f-c3990b16b871",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "two_way",
+      "label": "Reports"
+    },
+    {
+      "id": "d784f2f9-19d2-5260-9485-074c56755383",
+      "from": "94369d5e-e9c1-5835-904a-e3ed157068ce",
+      "to": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "kind": "two_way"
+    },
+    {
+      "id": "da4de687-4ab4-5717-8dfa-c9be4896caa7",
+      "from": "a67dd024-3e50-5aa2-996f-76697fecbc79",
+      "to": "730176f7-d910-56ff-a100-c2d10e354db5"
+    },
+    {
+      "id": "e1d58dee-2d98-5600-9f4e-184d70630549",
+      "from": "730176f7-d910-56ff-a100-c2d10e354db5",
+      "to": "94369d5e-e9c1-5835-904a-e3ed157068ce",
+      "label": "Read"
+    },
+    {
+      "id": "e3c46632-1bfd-545b-9a5b-8b9e815d93b6",
+      "from": "727fd149-e280-54e4-8614-8e76ee8a04c0",
+      "to": "fda7c04e-a1b5-5be2-a324-b16a17ab184b",
+      "label": "ASTM"
+    },
+    {
+      "id": "e512bb63-8de9-5d20-9054-6420717cc291",
+      "from": "95401703-2034-568a-bf33-862f1d57f71a",
+      "to": "bb65640d-f113-55f2-a6b9-14e1b56b7f9f",
+      "label": "Who works"
+    },
+    {
+      "id": "e5af7a17-8025-5ad7-a353-f3409ba7c444",
+      "from": "6e13964c-d243-5c6e-b24b-9914c501035c",
+      "to": "5207a7b9-8bc4-58a1-8490-f88918145033",
+      "kind": "async"
+    },
+    {
+      "id": "e8af81ae-f901-5ef8-9f56-910587bb5a50",
+      "from": "1a0d4fec-ed3f-58e4-a54b-7f3e0405cab0",
+      "to": "3f9f23c0-b78a-5966-ba99-69a06332b622"
+    },
+    {
+      "id": "ecccc600-a686-5066-8915-03155cd3de0d",
+      "from": "730176f7-d910-56ff-a100-c2d10e354db5",
+      "to": "349137af-a3ba-5b32-b971-94e2c19b134d",
+      "label": "Prescribe"
+    },
+    {
+      "id": "f1b9607f-9613-54bb-a2f7-a97f03df19ba",
+      "from": "cfdc92be-4407-54dc-a518-47897ba2d802",
+      "to": "d2a5e355-a29a-58d1-9ba4-dcd3aa9026c6",
+      "kind": "async",
+      "label": "Low"
+    },
+    {
+      "id": "f23ce675-1981-5dd9-abfc-ac56df364bdb",
+      "from": "2ab98209-efd0-53a8-9f8c-df2f89ad9e04",
+      "to": "d04517ad-bc04-5d1e-a83f-32bd267dae4a"
+    },
+    {
+      "id": "fd1de2ef-450c-5c85-8b0f-43b0c28ea0ab",
+      "from": "67d23193-41a6-5112-a6ee-1a3c79e670e0",
+      "to": "d2a5e355-a29a-58d1-9ba4-dcd3aa9026c6",
+      "kind": "async"
+    }
+  ]
+}

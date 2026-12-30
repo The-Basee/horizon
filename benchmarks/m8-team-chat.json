@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "title": "Team chat",
+  "groups": [
+    {
+      "id": "7ed145dc-febe-55ec-9911-95bca8b4890f",
+      "name": "Application",
+      "color": "blue"
+    },
+    {
+      "id": "c206a5d5-730e-555d-b088-1bf6c1b2947c",
+      "name": "Realtime",
+      "color": "violet"
+    }
+  ],
+  "components": [
+    {
+      "id": "06f389ff-1941-5f43-bbbf-19a75af934c1",
+      "name": "Messages data",
+      "icon": "cassandra",
+      "group": "7ed145dc-febe-55ec-9911-95bca8b4890f"
+    },
+    {
+      "id": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "name": "Socket servers",
+      "subtitle": "6 copies",
+      "icon": "elixir",
+      "group": "c206a5d5-730e-555d-b088-1bf6c1b2947c"
+    },
+    {
+      "id": "38e59cdf-5d2c-5563-8eca-4870b5133e6d",
+      "name": "API",
+      "icon": "nodejs",
+      "group": "7ed145dc-febe-55ec-9911-95bca8b4890f"
+    },
+    {
+      "id": "3a132566-2fc9-5e88-be00-55d4f6a6c3d6",
+      "name": "Presence",
+      "icon": "redis",
+      "group": "c206a5d5-730e-555d-b088-1bf6c1b2947c"
+    },
+    {
+      "id": "4a0c5b04-69f8-5d2f-b9e7-fdeecfb20ba6",
+      "name": "Push notifications"
+    },
+    {
+      "id": "4e88681a-2fd4-56ad-aaa4-ef67b7a251c6",
+      "name": "Files",
+      "icon": "go",
+      "group": "7ed145dc-febe-55ec-9911-95bca8b4890f"
+    },
+    {
+      "id": "75f084ab-5f85-5548-a2b6-c84b595d427d",
+      "name": "Attachments",
+      "group": "7ed145dc-febe-55ec-9911-95bca8b4890f"
+    },
+    {
+      "id": "839be50e-431b-5fdc-a0da-a1fb6945a913",
+      "name": "Message bus",
+      "icon": "nats",
+      "group": "c206a5d5-730e-555d-b088-1bf6c1b2947c"
+    },
+    {
+      "id": "b5e5ab41-5b1e-5357-9290-a5d4067bb629",
+      "name": "Desktop client",
+      "icon": "tauri"
+    },
+    {
+      "id": "b69b9347-d192-575a-afd9-d1d62731fb74",
+      "name": "Messages",
+      "icon": "go",
+      "group": "7ed145dc-febe-55ec-9911-95bca8b4890f"
+    },
+    {
+      "id": "bc5e8010-5326-5bcd-abe7-b04f4319313f",
+      "name": "Search",
+      "icon": "elasticsearch"
+    },
+    {
+      "id": "d83948c7-971d-5d76-aa7b-ed9ac1e216f4",
+      "name": "Phone client",
+      "icon": "flutter"
+    },
+    {
+      "id": "e383fd82-174e-5681-8c6d-219abb5d940e",
+      "name": "Web client",
+      "icon": "react"
+    },
+    {
+      "id": "f9496ab7-e97b-5c6f-895c-ee589221b0ac",
+      "name": "Bots",
+      "subtitle": "Can answer themselves",
+      "icon": "python",
+      "group": "7ed145dc-febe-55ec-9911-95bca8b4890f"
+    }
+  ],
+  "connections": [
+    {
+      "id": "02ba86ca-df0f-568e-8748-54337ba9ca7e",
+      "from": "4e88681a-2fd4-56ad-aaa4-ef67b7a251c6",
+      "to": "75f084ab-5f85-5548-a2b6-c84b595d427d"
+    },
+    {
+      "id": "25112608-9bb9-5bf0-8a3a-19a5c87f3dbf",
+      "from": "839be50e-431b-5fdc-a0da-a1fb6945a913",
+      "to": "4a0c5b04-69f8-5d2f-b9e7-fdeecfb20ba6",
+      "kind": "async",
+      "label": "Nobody connected"
+    },
+    {
+      "id": "29d6a591-aeb4-5e4a-81a6-ea43472c775f",
+      "from": "f9496ab7-e97b-5c6f-895c-ee589221b0ac",
+      "to": "b69b9347-d192-575a-afd9-d1d62731fb74",
+      "label": "Answer"
+    },
+    {
+      "id": "3be01c5a-0a71-5296-aca3-d6117cc84013",
+      "from": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "to": "839be50e-431b-5fdc-a0da-a1fb6945a913",
+      "kind": "two_way"
+    },
+    {
+      "id": "3e7ae29a-db1b-5272-9c6d-f4d73f468872",
+      "from": "839be50e-431b-5fdc-a0da-a1fb6945a913",
+      "to": "f9496ab7-e97b-5c6f-895c-ee589221b0ac",
+      "kind": "async"
+    },
+    {
+      "id": "55bfa2c8-d398-52e0-8801-b1c697b66271",
+      "from": "d83948c7-971d-5d76-aa7b-ed9ac1e216f4",
+      "to": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "kind": "two_way",
+      "label": "WebSocket"
+    },
+    {
+      "id": "7775bcdc-97d3-5511-b98c-7c63ecdfe6d6",
+      "from": "b5e5ab41-5b1e-5357-9290-a5d4067bb629",
+      "to": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "kind": "two_way",
+      "label": "WebSocket"
+    },
+    {
+      "id": "b0181d07-ee8a-54bd-8379-ce1deef20b06",
+      "from": "b69b9347-d192-575a-afd9-d1d62731fb74",
+      "to": "839be50e-431b-5fdc-a0da-a1fb6945a913",
+      "kind": "async",
+      "label": "New message"
+    },
+    {
+      "id": "b91bf435-7cf3-5865-bfee-a4cb7a591aed",
+      "from": "b5e5ab41-5b1e-5357-9290-a5d4067bb629",
+      "to": "38e59cdf-5d2c-5563-8eca-4870b5133e6d",
+      "label": "HTTPS"
+    },
+    {
+      "id": "cd4dd9f0-5bfe-5fd9-a50d-6813b9dfd7d6",
+      "from": "38e59cdf-5d2c-5563-8eca-4870b5133e6d",
+      "to": "b69b9347-d192-575a-afd9-d1d62731fb74"
+    },
+    {
+      "id": "d2b94fa2-4cde-5a28-a26b-5ef47d248612",
+      "from": "e383fd82-174e-5681-8c6d-219abb5d940e",
+      "to": "38e59cdf-5d2c-5563-8eca-4870b5133e6d",
+      "label": "HTTPS"
+    },
+    {
+      "id": "d4294327-ffda-5c4b-a965-c0ca5697a1d8",
+      "from": "b69b9347-d192-575a-afd9-d1d62731fb74",
+      "to": "bc5e8010-5326-5bcd-abe7-b04f4319313f",
+      "kind": "async",
+      "label": "Index"
+    },
+    {
+      "id": "e20c69c1-0aac-5441-89dc-acc2b6116f77",
+      "from": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "to": "3a132566-2fc9-5e88-be00-55d4f6a6c3d6",
+      "label": "Heartbeat"
+    },
+    {
+      "id": "e50a7712-423d-557e-a8ab-7e16378de557",
+      "from": "b69b9347-d192-575a-afd9-d1d62731fb74",
+      "to": "06f389ff-1941-5f43-bbbf-19a75af934c1"
+    },
+    {
+      "id": "e9e3c671-cd2b-58cd-8083-d9bc02d56e95",
+      "from": "38e59cdf-5d2c-5563-8eca-4870b5133e6d",
+      "to": "4e88681a-2fd4-56ad-aaa4-ef67b7a251c6"
+    },
+    {
+      "id": "f090ceaf-1710-557b-b778-6ebb192f4d56",
+      "from": "f9496ab7-e97b-5c6f-895c-ee589221b0ac",
+      "to": "f9496ab7-e97b-5c6f-895c-ee589221b0ac",
+      "label": "Try again after 5 s"
+    },
+    {
+      "id": "f3c9e226-9d0d-5fd3-b9d9-79b185e249fd",
+      "from": "d83948c7-971d-5d76-aa7b-ed9ac1e216f4",
+      "to": "38e59cdf-5d2c-5563-8eca-4870b5133e6d",
+      "label": "HTTPS"
+    },
+    {
+      "id": "f8be4653-5192-529e-af1b-cf2ce3b7be5a",
+      "from": "e383fd82-174e-5681-8c6d-219abb5d940e",
+      "to": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "kind": "two_way",
+      "label": "WebSocket"
+    },
+    {
+      "id": "fbcdc0ee-ed93-5a65-b306-8c5545109387",
+      "from": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "to": "152ab663-8248-5f7e-86bc-8e36f54ee687",
+      "label": "Move a client to another copy"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+title: منصة العيادة
+subtitle: حجز المواعيد والملفات الطبية
+about: Arabic names and labels, mixed with Latin text
+covers: arabic, loop, parallel, long-label
+
+patient "المريض" form=illustration
+doctor "الطبيب" form=illustration
+app "تطبيق الهاتف" subtitle="Flutter" icon=flutter
+portal "بوابة الأطباء" icon=react
+group server "الخادم" icon=docker color=green
+  api "واجهة API" subtitle="المواعيد" icon=nodejs
+  records "الملفات الطبية" icon=java
+  reminders "التذكير بالمواعيد"
+group data "البيانات" color=blue
+  db "قاعدة البيانات" subtitle="PostgreSQL" icon=postgresql
+  images "صور الأشعة"
+sms "رسائل SMS"
+pharmacy "الصيدلية"
+
+patient > app: حجز موعد
+doctor > portal: تسجيل الدخول
+app > api: HTTPS
+app > api: إلغاء الموعد أو تغييره قبل يوم واحد على الأقل
+portal > api: جدول اليوم
+portal > records: قراءة الملف
+api > db: SQL
+records > db: SQL
+records > images: حفظ الصور
+records ~> pharmacy: وصفة طبية
+api ~> reminders: موعد جديد
+reminders ~> sms: تذكير قبل 24 ساعة
+sms ~> patient: رسالة

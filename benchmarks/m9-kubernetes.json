@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "title": "A cluster from the inside",
+  "groups": [
+    {
+      "id": "034ce01d-ba7b-5a1f-88ba-ba7f79b1ffc9",
+      "name": "Control plane",
+      "group": "76a99dbf-6a34-511f-ba45-af44d902bf97",
+      "color": "violet",
+      "direction": "TB"
+    },
+    {
+      "id": "4fc2b1a0-ba82-5ae4-b7dc-0e26c01971e6",
+      "name": "Region",
+      "border": "dashed"
+    },
+    {
+      "id": "50e4b2e6-57f5-5bea-8022-f8cac5e1a8e3",
+      "name": "Managed services",
+      "group": "4fc2b1a0-ba82-5ae4-b7dc-0e26c01971e6",
+      "color": "teal"
+    },
+    {
+      "id": "75d0dddc-e864-5788-82f1-aa02acc901e4",
+      "name": "Shop",
+      "group": "76a99dbf-6a34-511f-ba45-af44d902bf97",
+      "color": "green"
+    },
+    {
+      "id": "76a99dbf-6a34-511f-ba45-af44d902bf97",
+      "name": "Cluster",
+      "group": "4fc2b1a0-ba82-5ae4-b7dc-0e26c01971e6",
+      "icon": "kubernetes",
+      "color": "blue"
+    },
+    {
+      "id": "f5a78842-8cc0-5dad-93c1-424ed4b9cf05",
+      "name": "System",
+      "group": "76a99dbf-6a34-511f-ba45-af44d902bf97",
+      "color": "amber"
+    }
+  ],
+  "components": [
+    {
+      "id": "346181c2-efaa-5e1e-b333-18d4cf35be85",
+      "name": "Worker",
+      "icon": "go",
+      "group": "75d0dddc-e864-5788-82f1-aa02acc901e4"
+    },
+    {
+      "id": "3792b7df-0864-5dd3-b789-a30c5750df80",
+      "name": "etcd",
+      "icon": "etcd",
+      "group": "034ce01d-ba7b-5a1f-88ba-ba7f79b1ffc9"
+    },
+    {
+      "id": "3f991135-eb7a-5197-aadd-be748caf27eb",
+      "name": "DNS"
+    },
+    {
+      "id": "4113a710-f30d-55b9-8a6a-74dd9eabddb2",
+      "name": "Queue",
+      "icon": "rabbitmq",
+      "group": "50e4b2e6-57f5-5bea-8022-f8cac5e1a8e3"
+    },
+    {
+      "id": "4dc59173-ab10-53fe-ba2b-3d5972c24be3",
+      "name": "Metrics",
+      "icon": "prometheus"
+    },
+    {
+      "id": "5678791c-e001-5c05-95fd-d6ad534aa56b",
+      "name": "Cache",
+      "icon": "redis",
+      "group": "50e4b2e6-57f5-5bea-8022-f8cac5e1a8e3"
+    },
+    {
+      "id": "64c591e3-36c5-559e-a286-dcebab738cfc",
+      "name": "Image registry",
+      "icon": "docker"
+    },
+    {
+      "id": "7fd762c9-3c65-5662-a2c9-18cdebe67eb7",
+      "name": "Deployer",
+      "icon": "argo",
+      "group": "f5a78842-8cc0-5dad-93c1-424ed4b9cf05"
+    },
+    {
+      "id": "90d05a99-2701-5a8e-ab41-4cb98864d94a",
+      "name": "Ingress",
+      "icon": "nginx",
+      "group": "f5a78842-8cc0-5dad-93c1-424ed4b9cf05"
+    },
+    {
+      "id": "9469e650-9ceb-5bed-bfcb-93da779274e2",
+      "name": "Cart",
+      "icon": "go",
+      "group": "75d0dddc-e864-5788-82f1-aa02acc901e4"
+    },
+    {
+      "id": "b18a2cd7-228b-558b-9828-99e5fd7dedf2",
+      "name": "Secrets",
+      "icon": "vault",
+      "group": "f5a78842-8cc0-5dad-93c1-424ed4b9cf05"
+    },
+    {
+      "id": "cfa9639d-4c12-59d2-bd38-8cbd17dc5f41",
+      "name": "Load balancer",
+      "group": "4fc2b1a0-ba82-5ae4-b7dc-0e26c01971e6"
+    },
+    {
+      "id": "d93860ee-9f53-5bab-8377-6dea916fb011",
+      "name": "Scheduler",
+      "group": "034ce01d-ba7b-5a1f-88ba-ba7f79b1ffc9"
+    },
+    {
+      "id": "de581d9a-2557-55a8-94bf-270535d721b3",
+      "name": "Configuration",
+      "subtitle": "Git repository",
+      "icon": "git"
+    },
+    {
+      "id": "e19054a6-1f93-5ead-9e98-41435fc11880",
+      "name": "Certificates",
+      "group": "f5a78842-8cc0-5dad-93c1-424ed4b9cf05"
+    },
+    {
+      "id": "e45856c1-95c0-5d39-b714-a09e2291a5c6",
+      "name": "Database",
+      "icon": "postgresql",
+      "group": "50e4b2e6-57f5-5bea-8022-f8cac5e1a8e3"
+    },
+    {
+      "id": "f00a1983-7d6f-5571-946a-d71dbb34f3f5",
+      "name": "Engineer",
+      "form": "icon"
+    },
+    {
+      "id": "fa383d77-4321-525a-8546-7bfc30983ee2",
+      "name": "Web",
+      "icon": "nextjs",
+      "group": "75d0dddc-e864-5788-82f1-aa02acc901e4"
+    },
+    {
+      "id": "fb91e79f-1ce5-5c4a-92d4-a263cbcd5e86",
+      "name": "API server",
+      "group": "034ce01d-ba7b-5a1f-88ba-ba7f79b1ffc9"
+    }
+  ],
+  "connections": [
+    {
+      "id": "00f76659-1211-5ac5-a451-788a1ba75867",
+      "from": "fb91e79f-1ce5-5c4a-92d4-a263cbcd5e86",
+      "to": "3792b7df-0864-5dd3-b789-a30c5750df80"
+    },
+    {
+      "id": "0ffc52f1-433c-5dd5-ac07-34b5ec2c4e2c",
+      "from": "90d05a99-2701-5a8e-ab41-4cb98864d94a",
+      "to": "fa383d77-4321-525a-8546-7bfc30983ee2"
+    },
+    {
+      "id": "1319d534-c326-53c9-914e-ad69fe667a40",
+      "from": "4113a710-f30d-55b9-8a6a-74dd9eabddb2",
+      "to": "346181c2-efaa-5e1e-b333-18d4cf35be85",
+      "kind": "async"
+    },
+    {
+      "id": "25a8b440-de1f-53b0-9ba3-b1f364fa6c0d",
+      "from": "75d0dddc-e864-5788-82f1-aa02acc901e4",
+      "to": "e45856c1-95c0-5d39-b714-a09e2291a5c6",
+      "label": "SQL"
+    },
+    {
+      "id": "37b82c1f-9bb5-5012-a002-60aea0d0faec",
+      "from": "034ce01d-ba7b-5a1f-88ba-ba7f79b1ffc9",
+      "to": "75d0dddc-e864-5788-82f1-aa02acc901e4",
+      "label": "Start the pods"
+    },
+    {
+      "id": "4b580c01-763c-5775-a9b6-480d19455fdf",
+      "from": "cfa9639d-4c12-59d2-bd38-8cbd17dc5f41",
+      "to": "90d05a99-2701-5a8e-ab41-4cb98864d94a"
+    },
+    {
+      "id": "6fb88f4e-9c8c-5ca2-b0ad-378a3eb9ee27",
+      "from": "7fd762c9-3c65-5662-a2c9-18cdebe67eb7",
+      "to": "de581d9a-2557-55a8-94bf-270535d721b3",
+      "label": "Every 3 minutes"
+    },
+    {
+      "id": "7edd4cb2-7646-5979-a2ed-6f8a39eecbe4",
+      "from": "9469e650-9ceb-5bed-bfcb-93da779274e2",
+      "to": "4113a710-f30d-55b9-8a6a-74dd9eabddb2",
+      "kind": "async",
+      "label": "Order"
+    },
+    {
+      "id": "87e80b79-8203-5904-a83e-142b73a65fc4",
+      "from": "90d05a99-2701-5a8e-ab41-4cb98864d94a",
+      "to": "9469e650-9ceb-5bed-bfcb-93da779274e2",
+      "label": "/api/cart"
+    },
+    {
+      "id": "941fe76a-0957-5cf9-b2f6-3f540a02c208",
+      "from": "e19054a6-1f93-5ead-9e98-41435fc11880",
+      "to": "90d05a99-2701-5a8e-ab41-4cb98864d94a",
+      "label": "Renew"
+    },
+    {
+      "id": "9ada30f1-4526-5db1-a78d-ed06cfd76096",
+      "from": "d93860ee-9f53-5bab-8377-6dea916fb011",
+      "to": "fb91e79f-1ce5-5c4a-92d4-a263cbcd5e86",
+      "label": "Watch"
+    },
+    {
+      "id": "a286008f-fb21-54fc-9220-e0c09f3ed81f",
+      "from": "3f991135-eb7a-5197-aadd-be748caf27eb",
+      "to": "cfa9639d-4c12-59d2-bd38-8cbd17dc5f41"
+    },
+    {
+      "id": "a3c782d1-fa0d-5fce-bb49-4153c07e8256",
+      "from": "b18a2cd7-228b-558b-9828-99e5fd7dedf2",
+      "to": "75d0dddc-e864-5788-82f1-aa02acc901e4",
+      "label": "Mounted files"
+    },
+    {
+      "id": "bab7bffc-4818-5b6f-ba59-f933ab864479",
+      "from": "76a99dbf-6a34-511f-ba45-af44d902bf97",
+      "to": "4dc59173-ab10-53fe-ba2b-3d5972c24be3",
+      "kind": "async",
+      "label": "Scrape"
+    },
+    {
+      "id": "bf3ed4d5-680c-55ea-888f-5d2fe01c3629",
+      "from": "f00a1983-7d6f-5571-946a-d71dbb34f3f5",
+      "to": "de581d9a-2557-55a8-94bf-270535d721b3",
+      "label": "Merge"
+    },
+    {
+      "id": "cd614dc1-a232-5844-ada3-19a8ebfb2dd5",
+      "from": "fa383d77-4321-525a-8546-7bfc30983ee2",
+      "to": "9469e650-9ceb-5bed-bfcb-93da779274e2"
+    },
+    {
+      "id": "d24a953e-044b-5219-880c-274c655e4995",
+      "from": "9469e650-9ceb-5bed-bfcb-93da779274e2",
+      "to": "5678791c-e001-5c05-95fd-d6ad534aa56b"
+    },
+    {
+      "id": "e39ec0bb-a480-5e35-a5e2-155d167c9330",
+      "from": "7fd762c9-3c65-5662-a2c9-18cdebe67eb7",
+      "to": "fb91e79f-1ce5-5c4a-92d4-a263cbcd5e86",
+      "label": "Apply"
+    },
+    {
+      "id": "fa4e2393-920a-5742-9877-646014fe09af",
+      "from": "76a99dbf-6a34-511f-ba45-af44d902bf97",
+      "to": "64c591e3-36c5-559e-a286-dcebab738cfc",
+      "label": "Pull"
+    }
+  ]
+}

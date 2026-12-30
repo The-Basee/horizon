@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "title": "Bike rental",
+  "direction": "TB",
+  "groups": [
+    {
+      "id": "46d550ee-aa2f-53dd-bafb-d500684a151d",
+      "name": "Backend",
+      "icon": "docker",
+      "color": "blue"
+    }
+  ],
+  "components": [
+    {
+      "id": "02ab7d4a-8d6c-5b8b-a28b-d5e44d6e19bc",
+      "name": "Push notifications"
+    },
+    {
+      "id": "051d507d-7108-5fbe-bf46-321570e93b0d",
+      "name": "Rental API",
+      "icon": "nodejs",
+      "group": "46d550ee-aa2f-53dd-bafb-d500684a151d"
+    },
+    {
+      "id": "2ac1bd77-eb5f-5b68-b15e-07f1ec6c5629",
+      "name": "iPhone app",
+      "icon": "swift"
+    },
+    {
+      "id": "8e6e799b-3b21-59d3-a0d0-55024b653b97",
+      "name": "Live positions",
+      "subtitle": "WebSocket server",
+      "icon": "nodejs",
+      "group": "46d550ee-aa2f-53dd-bafb-d500684a151d"
+    },
+    {
+      "id": "ae1826ad-cef9-558c-8232-b3be215ddbaf",
+      "name": "Android app",
+      "icon": "kotlin"
+    },
+    {
+      "id": "c9f5b24c-7d4a-56c8-b943-d186a9b6a957",
+      "name": "Positions",
+      "subtitle": "Redis",
+      "icon": "redis",
+      "group": "46d550ee-aa2f-53dd-bafb-d500684a151d"
+    },
+    {
+      "id": "cd039021-96db-5a15-81e7-2615a70ed03e",
+      "name": "Rentals",
+      "subtitle": "PostgreSQL",
+      "icon": "postgresql",
+      "group": "46d550ee-aa2f-53dd-bafb-d500684a151d"
+    },
+    {
+      "id": "e257e089-5fc6-535d-a661-83de439dfc3a",
+      "name": "Map tiles"
+    }
+  ],
+  "connections": [
+    {
+      "id": "0375854c-1b45-56ff-85cd-ed19a3a32120",
+      "from": "051d507d-7108-5fbe-bf46-321570e93b0d",
+      "to": "02ab7d4a-8d6c-5b8b-a28b-d5e44d6e19bc",
+      "kind": "async",
+      "label": "Rental ended"
+    },
+    {
+      "id": "2c78fd4b-b165-5a36-abfb-7e822eeb1a84",
+      "from": "ae1826ad-cef9-558c-8232-b3be215ddbaf",
+      "to": "8e6e799b-3b21-59d3-a0d0-55024b653b97",
+      "kind": "two_way",
+      "label": "Positions"
+    },
+    {
+      "id": "2d46f4c5-4c9e-529b-a73d-e37fe09615e2",
+      "from": "051d507d-7108-5fbe-bf46-321570e93b0d",
+      "to": "cd039021-96db-5a15-81e7-2615a70ed03e",
+      "label": "SQL"
+    },
+    {
+      "id": "7290a3fe-b5a1-5633-aab6-cad3fdca3120",
+      "from": "2ac1bd77-eb5f-5b68-b15e-07f1ec6c5629",
+      "to": "051d507d-7108-5fbe-bf46-321570e93b0d",
+      "label": "HTTPS"
+    },
+    {
+      "id": "85a931f7-6928-5e7d-bb46-9574a2e40f6d",
+      "from": "8e6e799b-3b21-59d3-a0d0-55024b653b97",
+      "to": "c9f5b24c-7d4a-56c8-b943-d186a9b6a957"
+    },
+    {
+      "id": "865edf01-4db7-56dc-bc90-8c8f2ecd76ff",
+      "from": "ae1826ad-cef9-558c-8232-b3be215ddbaf",
+      "to": "e257e089-5fc6-535d-a661-83de439dfc3a"
+    },
+    {
+      "id": "a7fe1bf3-a7c0-5564-a3a5-c87ca2ab9afa",
+      "from": "2ac1bd77-eb5f-5b68-b15e-07f1ec6c5629",
+      "to": "8e6e799b-3b21-59d3-a0d0-55024b653b97",
+      "kind": "two_way",
+      "label": "Positions"
+    },
+    {
+      "id": "d9c2abcd-dee8-5c25-be1b-120ce61d1384",
+      "from": "ae1826ad-cef9-558c-8232-b3be215ddbaf",
+      "to": "051d507d-7108-5fbe-bf46-321570e93b0d",
+      "label": "HTTPS"
+    },
+    {
+      "id": "e9f38fb1-fa8d-502c-b429-1d505f8a659d",
+      "from": "2ac1bd77-eb5f-5b68-b15e-07f1ec6c5629",
+      "to": "e257e089-5fc6-535d-a661-83de439dfc3a"
+    }
+  ]
+}

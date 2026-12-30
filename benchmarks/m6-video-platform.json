@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "title": "Video courses",
+  "groups": [
+    {
+      "id": "96ab4694-d025-51e4-bdf9-aba9e0e6ccde",
+      "name": "Edge",
+      "color": "teal"
+    },
+    {
+      "id": "9f93a2f9-af5a-574a-8def-141154e6ec23",
+      "name": "Media",
+      "icon": "docker",
+      "color": "amber"
+    },
+    {
+      "id": "d6361ef3-5f95-56ad-b7eb-28c18044e371",
+      "name": "Learning",
+      "color": "green"
+    },
+    {
+      "id": "eaa296b7-a5e0-5d19-b20f-630cd2983a88",
+      "name": "Studio",
+      "color": "pink"
+    }
+  ],
+  "components": [
+    {
+      "id": "0a75d494-8c06-576f-bcb4-1d2221c1fa5f",
+      "name": "Upload API",
+      "icon": "go",
+      "group": "eaa296b7-a5e0-5d19-b20f-630cd2983a88"
+    },
+    {
+      "id": "31f9fa5d-279a-5f88-a044-13b7f02d8d7e",
+      "name": "Packager",
+      "subtitle": "HLS",
+      "group": "9f93a2f9-af5a-574a-8def-141154e6ec23"
+    },
+    {
+      "id": "48c6f6ed-f2ee-528b-8fcd-7da1eaa496eb",
+      "name": "Jobs",
+      "icon": "rabbitmq",
+      "group": "9f93a2f9-af5a-574a-8def-141154e6ec23"
+    },
+    {
+      "id": "49b16e13-783b-59f4-85cb-3212a65b1a86",
+      "name": "Student",
+      "form": "illustration"
+    },
+    {
+      "id": "5905fb9a-b775-5327-a1a9-c7d8a0eed0a5",
+      "name": "Review page",
+      "icon": "react",
+      "group": "eaa296b7-a5e0-5d19-b20f-630cd2983a88"
+    },
+    {
+      "id": "5ba79466-6665-5515-864e-db57da42f38d",
+      "name": "Ready videos",
+      "group": "9f93a2f9-af5a-574a-8def-141154e6ec23"
+    },
+    {
+      "id": "84640cd7-b057-5b92-bc7c-8fd3987b50ca",
+      "name": "Original videos",
+      "group": "9f93a2f9-af5a-574a-8def-141154e6ec23"
+    },
+    {
+      "id": "8467fa17-4088-5f0a-80f0-b06edd30b148",
+      "name": "Teacher",
+      "form": "illustration"
+    },
+    {
+      "id": "92fe349b-8c7e-5b1e-bf72-25f72d894e05",
+      "name": "Courses API",
+      "icon": "go",
+      "group": "d6361ef3-5f95-56ad-b7eb-28c18044e371"
+    },
+    {
+      "id": "a5f1d456-5bae-5db5-9a7c-be54852b7cea",
+      "name": "Video CDN",
+      "group": "96ab4694-d025-51e4-bdf9-aba9e0e6ccde"
+    },
+    {
+      "id": "ab942186-d13a-5392-b72b-03ba8fc1a0d6",
+      "name": "Transcoder",
+      "subtitle": "4 qualities",
+      "icon": "ffmpeg",
+      "group": "9f93a2f9-af5a-574a-8def-141154e6ec23"
+    },
+    {
+      "id": "b8f43285-f644-5c46-b9de-1e3f592cc7c6",
+      "name": "Course site",
+      "icon": "nextjs",
+      "group": "96ab4694-d025-51e4-bdf9-aba9e0e6ccde"
+    },
+    {
+      "id": "d3da63cf-48eb-5b18-a7b7-78526d45c68d",
+      "name": "Captions",
+      "icon": "python",
+      "group": "eaa296b7-a5e0-5d19-b20f-630cd2983a88"
+    },
+    {
+      "id": "d9ec92b3-df41-5ac5-af76-7ab432f790c3",
+      "name": "Progress",
+      "icon": "redis",
+      "group": "d6361ef3-5f95-56ad-b7eb-28c18044e371"
+    },
+    {
+      "id": "f3d12dc7-288c-5892-9e17-a604023d9b36",
+      "name": "Courses data",
+      "icon": "postgresql",
+      "group": "d6361ef3-5f95-56ad-b7eb-28c18044e371"
+    }
+  ],
+  "connections": [
+    {
+      "id": "08adfedd-d4eb-5a54-a39b-0e68322a516a",
+      "from": "b8f43285-f644-5c46-b9de-1e3f592cc7c6",
+      "to": "a5f1d456-5bae-5db5-9a7c-be54852b7cea",
+      "kind": "relation",
+      "label": "Same domain"
+    },
+    {
+      "id": "08bedbea-8c37-5657-bfae-b950965e76b1",
+      "from": "b8f43285-f644-5c46-b9de-1e3f592cc7c6",
+      "to": "92fe349b-8c7e-5b1e-bf72-25f72d894e05",
+      "label": "GraphQL"
+    },
+    {
+      "id": "08c66cdf-cece-5f14-b130-83a030349d16",
+      "from": "84640cd7-b057-5b92-bc7c-8fd3987b50ca",
+      "to": "48c6f6ed-f2ee-528b-8fcd-7da1eaa496eb",
+      "kind": "async",
+      "label": "New file"
+    },
+    {
+      "id": "26d459a4-b26f-59dc-99a9-74e6427c1fd5",
+      "from": "ab942186-d13a-5392-b72b-03ba8fc1a0d6",
+      "to": "31f9fa5d-279a-5f88-a044-13b7f02d8d7e"
+    },
+    {
+      "id": "2e589193-89ff-5727-9723-fef2f2a186de",
+      "from": "49b16e13-783b-59f4-85cb-3212a65b1a86",
+      "to": "b8f43285-f644-5c46-b9de-1e3f592cc7c6"
+    },
+    {
+      "id": "5d03bca2-b5c1-5449-9866-f3ffce4975ed",
+      "from": "d9ec92b3-df41-5ac5-af76-7ab432f790c3",
+      "to": "f3d12dc7-288c-5892-9e17-a604023d9b36",
+      "kind": "async",
+      "label": "Every minute"
+    },
+    {
+      "id": "61bc8a9e-1dd0-56f5-a4d9-fd8584e8d271",
+      "from": "92fe349b-8c7e-5b1e-bf72-25f72d894e05",
+      "to": "f3d12dc7-288c-5892-9e17-a604023d9b36",
+      "label": "SQL"
+    },
+    {
+      "id": "8d8fc7a6-fd41-5208-8ab0-018b19421362",
+      "from": "8467fa17-4088-5f0a-80f0-b06edd30b148",
+      "to": "5905fb9a-b775-5327-a1a9-c7d8a0eed0a5",
+      "label": "Approve"
+    },
+    {
+      "id": "9100ab09-a515-566a-9ac9-14875ee2b6b6",
+      "from": "48c6f6ed-f2ee-528b-8fcd-7da1eaa496eb",
+      "to": "ab942186-d13a-5392-b72b-03ba8fc1a0d6",
+      "kind": "async"
+    },
+    {
+      "id": "98a0b622-85d0-57b7-ab39-2b2f908f51ca",
+      "from": "0a75d494-8c06-576f-bcb4-1d2221c1fa5f",
+      "to": "84640cd7-b057-5b92-bc7c-8fd3987b50ca"
+    },
+    {
+      "id": "9edcda6d-5439-5c9d-bc34-924e264b50f3",
+      "from": "5905fb9a-b775-5327-a1a9-c7d8a0eed0a5",
+      "to": "92fe349b-8c7e-5b1e-bf72-25f72d894e05",
+      "label": "Publish"
+    },
+    {
+      "id": "a2815e40-51b8-5c31-b402-145f68413ffa",
+      "from": "49b16e13-783b-59f4-85cb-3212a65b1a86",
+      "to": "a5f1d456-5bae-5db5-9a7c-be54852b7cea",
+      "label": "Segments of 4 s"
+    },
+    {
+      "id": "a99ded9c-36c1-5097-aa08-919bad6cc645",
+      "from": "ab942186-d13a-5392-b72b-03ba8fc1a0d6",
+      "to": "d3da63cf-48eb-5b18-a7b7-78526d45c68d",
+      "kind": "async",
+      "label": "Sound"
+    },
+    {
+      "id": "aa2b5022-aaec-5206-9c0d-edcb6f530d7e",
+      "from": "8467fa17-4088-5f0a-80f0-b06edd30b148",
+      "to": "0a75d494-8c06-576f-bcb4-1d2221c1fa5f",
+      "label": "Resumable upload"
+    },
+    {
+      "id": "aca0c7fc-0cf6-527f-9619-dc97ab50a06b",
+      "from": "d3da63cf-48eb-5b18-a7b7-78526d45c68d",
+      "to": "5905fb9a-b775-5327-a1a9-c7d8a0eed0a5",
+      "label": "Draft text"
+    },
+    {
+      "id": "b2fa757e-b8c2-5fa3-9b98-b2d70e2c1130",
+      "from": "5905fb9a-b775-5327-a1a9-c7d8a0eed0a5",
+      "to": "48c6f6ed-f2ee-528b-8fcd-7da1eaa496eb",
+      "kind": "async",
+      "label": "Encode again"
+    },
+    {
+      "id": "b53040f6-39ab-565d-84f0-45856f1b9418",
+      "from": "5ba79466-6665-5515-864e-db57da42f38d",
+      "to": "a5f1d456-5bae-5db5-9a7c-be54852b7cea",
+      "label": "Origin"
+    },
+    {
+      "id": "c58e02e6-dd65-5895-9562-3b43258b8cd4",
+      "from": "0a75d494-8c06-576f-bcb4-1d2221c1fa5f",
+      "to": "5905fb9a-b775-5327-a1a9-c7d8a0eed0a5",
+      "kind": "async",
+      "label": "Upload finished"
+    },
+    {
+      "id": "d97cb72a-14f1-5efb-a648-cb5d558f4f47",
+      "from": "31f9fa5d-279a-5f88-a044-13b7f02d8d7e",
+      "to": "5ba79466-6665-5515-864e-db57da42f38d"
+    },
+    {
+      "id": "f56af1cc-40ab-5755-99a5-14584b0f230e",
+      "from": "92fe349b-8c7e-5b1e-bf72-25f72d894e05",
+      "to": "d9ec92b3-df41-5ac5-af76-7ab432f790c3"
+    }
+  ]
+}
