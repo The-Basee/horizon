@@ -1,4 +1,9 @@
 -- The tables of `kit.db`. The tests of the search in `horizon-core` read this file too.
+CREATE TABLE packs (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  has_trademarks INTEGER NOT NULL
+) STRICT;
 CREATE TABLE assets (
   key TEXT PRIMARY KEY,
   pack TEXT NOT NULL,
