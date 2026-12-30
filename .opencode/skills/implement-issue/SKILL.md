@@ -8,10 +8,11 @@ argument-hint: <issue id or number>
 
 ## 1. Read before planning
 
-1. Open `docs/issues/<ID>-*.md` and the GitHub issue, which wins if they differ: `gh issue view <n>`. The number of an ID is in
-   [docs/issues/README.md](../../../docs/issues/README.md).
-2. **Blocked by**: each blocker must be merged into `develop`. One that is not: stop and tell the owner.
-3. Note Scope, Out of scope, Acceptance criteria, Edge cases and the PRD references. Nothing outside Scope is built.
+1. Find the ID in "Where each part is" of [docs/issues/README.md](../../../docs/issues/README.md): it gives the issue and its GitHub number.
+   Read the issue (`gh issue view <n>`), which wins if the file differs. **Work on one part.** Given only an issue, take its first part that
+   is not ticked and can start. A page has a **Design** section: open the screen it links to.
+2. **Needs**: each part it needs must be merged into `develop`. One that is not: stop and tell the owner.
+3. Note, for this part, Scope, Out of scope, Acceptance criteria, Edge cases and the PRD references. Nothing outside Scope is built.
 4. The letter says the area. Load `engineering-guides` and read its guides.
 
    | ID | Area | Where |
@@ -22,7 +23,8 @@ argument-hint: <issue id or number>
    | `E` | interface | `src/features/`, `src/scene/` |
    | `K` | kit | `kit/`, `src/features/kit/` |
    | `A` | agents | `crates/horizon-mcp`, `src-tauri/`, `src/features/agents/` |
-   | `D` | design | `docs/design/` |
+   | `D` | shared look and components | `src/styles.css`, `src/components/`, `docs/design/` |
+   | `W` | website | `site/` |
 
 5. Something is unclear, or the issue and a guide disagree: ask before writing code.
 
@@ -33,7 +35,7 @@ In the conversation: the files, the rules, and one test for each acceptance crit
 
 ## 3. Branch
 
-`git switch develop && git pull && git switch -c feat/<ID>-<slug>`
+`git switch develop && git pull && git switch -c feat/<part>-<slug>`
 
 ## 4. Build
 

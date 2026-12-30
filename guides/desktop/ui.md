@@ -2,10 +2,12 @@
 
 - Use shadcn/ui primitives: `pnpm dlx shadcn@4.24.1 add <component>`. Never change a generated primitive for one feature: compose
   it in the feature or in `src/components/`.
-- The look is decided by D0.1 (`docs/design/`). Until it is merged, use the primitives as they come and invent no style.
+- The look is the [design in Figma](https://www.figma.com/design/CmpyoBxaZn8Xus6GHENlVR/horizon?node-id=19-849). Each page issue links to its own screen. D0.1 brings its tokens and shared components:
+  until it is merged, use the primitives as they come and invent no style. A state that is not drawn is shown in the pull request.
+- Dawn (`#C8653A`) means the person, Sky (`#8E9CCB`) means the agent. Neither is decoration.
 - Colours, radius and fonts come from the tokens of `src/styles.css`: no hex, `rgb()` or `oklch()` in components and no `dark:`
   colour overrides (**checked**). Light and dark both work because the tokens switch.
-- Fonts and pictures ship inside the app (Inter for the interface). Nothing is loaded from the internet.
+- Fonts and pictures ship inside the app (Inter for the interface, Geist Mono for commands and file names). Nothing is loaded from the internet.
 - The diagram itself is not styled with Tailwind: see [canvas-and-layout](canvas-and-layout.md).
 - It is a desktop app: it works from 960×600 upwards, and with the keyboard alone.
   Shortcuts use Cmd on macOS and Ctrl elsewhere.
