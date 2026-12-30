@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use horizon_core::db::Db;
+use horizon_core::{db::Db, projects};
 use tauri::async_runtime::spawn_blocking;
 
 use crate::error::AppError;
@@ -18,6 +18,15 @@ impl App {
         Self {
             db: Db::open(folder).map(Arc::new).map_err(AppError::from),
             notify: Box::new(notify),
+        }
+    }
+
+    /// Empties the old trash and makes the example. When this fails the app still opens: nothing depends on it.
+    pub fn start(&self) {
+        if let Ok(db) = &self.db
+            && let Err(error) = projects::start(db)
+        {
+            eprintln!("the start of the data failed: {error:?}");
         }
     }
 

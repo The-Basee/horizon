@@ -5,12 +5,12 @@ export {
   type AppError,
   type AppInfo,
   type BatchResult,
+  type Change,
   commands,
   type Diagram,
   type DiagramChanged,
   type DiagramView,
   events,
-  type OpenedProject,
   type Operation,
   type ProjectSummary,
 } from './bindings'

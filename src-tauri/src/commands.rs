@@ -6,10 +6,10 @@ use horizon_core::{
     AppInfo,
     model::ItemId,
     ops::{
-        self, Actor, ApplyError, BatchRequest, BatchResult, DiagramView, HistoryStep, IconLookup,
-        Operation,
+        self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
+        IconLookup, Operation,
     },
-    projects::{self, OpenedProject, ProjectSummary},
+    projects::{self, ProjectSummary},
 };
 use serde::Deserialize;
 use specta::Type;
@@ -78,8 +78,29 @@ pub async fn delete_project(app: State<'_, App>, id: String) -> Answer<()> {
     app.run(move |db| projects::delete(db, id)).await
 }
 
+/// The last deleted first.
 #[tauri::command]
-pub async fn open_project(app: State<'_, App>, id: String) -> Answer<OpenedProject> {
+pub async fn list_trash(app: State<'_, App>) -> Answer<Vec<ProjectSummary>> {
+    app.run(projects::list_trash).await
+}
+
+/// Takes it out of the trash.
+#[tauri::command]
+pub async fn restore_project(app: State<'_, App>, id: String) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::restore(db, id)).await
+}
+
+/// Only from the trash. It cannot be undone.
+#[tauri::command]
+pub async fn delete_project_forever(app: State<'_, App>, id: String) -> Answer<()> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::delete_forever(db, id)).await
+}
+
+/// Puts it first in the list.
+#[tauri::command]
+pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSummary> {
     let id = ItemId::try_from(id)?;
     app.run(move |db| projects::open(db, id)).await
 }
@@ -93,6 +114,18 @@ pub async fn get_diagram(app: State<'_, App>, diagram_id: String) -> Answer<Diag
             let message = "this diagram does not exist, or its project is in the trash";
             AppError::new(AppErrorCode::NotFound, message)
         })
+}
+
+/// The last changes in words, the newest first. At most 50.
+#[tauri::command]
+pub async fn recent_changes(
+    app: State<'_, App>,
+    diagram_id: String,
+    count: u32,
+) -> Answer<Vec<Change>> {
+    let id = ItemId::try_from(diagram_id)?;
+    app.run(move |db| ops::recent_changes(db, id, count.min(50)))
+        .await
 }
 
 /// All the operations or none. Refused, the error holds every problem.
@@ -205,7 +238,7 @@ mod tests {
             let project = block_on(create_project(self.state(), "A".to_owned())).unwrap();
             let id = project.id.to_string();
             let opened = block_on(open_project(self.state(), id.clone())).unwrap();
-            assert_eq!(opened.project, project);
+            assert_eq!(opened, project);
             (id, opened.diagram_id.to_string())
         }
 
@@ -247,12 +280,19 @@ mod tests {
         assert_eq!(bench.names(), ["B"]);
         let copy = block_on(duplicate_project(bench.state(), id.clone())).unwrap();
         assert_eq!(copy.name, "B (copy)");
-        block_on(delete_project(bench.state(), id)).unwrap();
+        block_on(delete_project(bench.state(), id.clone())).unwrap();
         assert_eq!(bench.names(), ["B (copy)"]);
         assert_eq!(
             bench.read(&diagram).unwrap_err().code,
             AppErrorCode::NotFound
         );
+
+        block_on(restore_project(bench.state(), id.clone())).unwrap();
+        assert!(bench.read(&diagram).is_ok());
+        block_on(delete_project(bench.state(), id.clone())).unwrap();
+        assert_eq!(block_on(list_trash(bench.state())).unwrap().len(), 1);
+        block_on(delete_project_forever(bench.state(), id)).unwrap();
+        assert_eq!(block_on(list_trash(bench.state())).unwrap(), []);
     }
 
     #[test]
@@ -267,6 +307,8 @@ mod tests {
         assert_eq!((event.revision, event.actor.as_str()), (1, "user"));
         assert_eq!(event.changed_ids, result.changed_ids);
         assert_eq!(bench.read(&diagram).unwrap().revision, 1);
+        let changes = block_on(recent_changes(bench.state(), diagram, 3)).unwrap();
+        assert_eq!(changes[0].text, "Added API");
     }
 
     #[test]
