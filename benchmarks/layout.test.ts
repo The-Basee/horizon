@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import tokens from '../docs/design/tokens.json' with { type: 'json' }
 import type { Diagram, Direction, Group, Point } from '../src/ipc/index.ts'
@@ -261,4 +263,39 @@ describe('the sizes, with the fonts of the app', () => {
     expect(labels.get('ab')?.lines.join(' ')).toBe(label)
     expect(labels.get('ab')?.lines).toHaveLength(2)
   })
+})
+
+// the templates of Home: what a person starts from. Here, because a second file would start the engine twice
+const kit = join(process.cwd(), 'kit')
+const readKit = (path: string) => JSON.parse(readFileSync(join(kit, path), 'utf8'))
+const icons = new Set(
+  readdirSync(join(kit, 'packs')).flatMap((pack) =>
+    readKit(`packs/${pack}/pack.json`).entries.map(({ key }: { key: string }) => key),
+  ),
+)
+const templates = readdirSync(join(kit, 'templates')).map((file): [string, Diagram] => [
+  file.replace('.json', ''),
+  readKit(`templates/${file}`),
+])
+
+it.each(templates)('%s has a good size, a title and only icons of the kit', (_, diagram) => {
+  const { title, components = [] } = diagram
+
+  expect(title).toBeTruthy()
+  expect(components.length).toBeGreaterThanOrEqual(6)
+  expect(components.length).toBeLessThanOrEqual(14)
+  expect(components.filter(({ icon }) => !icon || !icons.has(icon))).toEqual([])
+})
+
+it.each(
+  templates.flatMap(([name, diagram]) =>
+    (['LR', 'TB'] satisfies Direction[]).map((direction) => ({ name, direction, diagram })),
+  ),
+)('$name from $direction has no defect and no cut text', async ({ direction, diagram }) => {
+  const turned = { ...diagram, direction }
+
+  const geometry = await layoutInNode(turned)
+
+  expect(check(turned, geometry).defects).toEqual([])
+  expect(Object.values(geometry.text).filter(({ cut }) => cut)).toEqual([])
 })
