@@ -9,6 +9,7 @@ mod history;
 mod inverse;
 mod target;
 
+use schemars::{JsonSchema, Schema, SchemaGenerator};
 use serde::{Deserialize, Deserializer, Serialize};
 use specta::Type;
 
@@ -33,7 +34,7 @@ pub const MAX_OPERATIONS: usize = 500;
 /// One change. A batch is a list of them, applied completely or not at all.
 ///
 /// A `ref` names the new item for the operations that follow in the same batch. It is never saved.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Operation {
     AddComponent {
@@ -98,6 +99,7 @@ pub enum Operation {
         /// `null`: the top level. Always written, so that a forgotten group is an error.
         #[serde(deserialize_with = "Option::deserialize")]
         #[specta(type = Option<Target>)]
+        #[schemars(schema_with = "target_or_null")]
         group: Option<Target>,
     },
     Connect {
@@ -121,11 +123,13 @@ pub enum Operation {
         target: Target,
     },
     /// Keeps a component where the person put it. Not offered to agents.
+    #[schemars(skip)]
     Pin {
         target: Target,
         position: Point,
     },
     /// Gives the component back to the layout. Not offered to agents.
+    #[schemars(skip)]
     Unpin {
         target: Target,
     },
@@ -137,6 +141,7 @@ pub enum Operation {
             skip_serializing_if = "Option::is_none"
         )]
         #[specta(optional, type = String)]
+        #[schemars(with = "String")]
         title: Option<String>,
         /// `null` removes it.
         #[serde(
@@ -152,6 +157,7 @@ pub enum Operation {
             skip_serializing_if = "Option::is_none"
         )]
         #[specta(optional, type = Direction)]
+        #[schemars(with = "Direction")]
         direction: Option<Direction>,
         #[serde(
             default,
@@ -159,15 +165,17 @@ pub enum Operation {
             skip_serializing_if = "Option::is_none"
         )]
         #[specta(optional, type = bool)]
+        #[schemars(with = "bool")]
         show_legend: Option<bool>,
     },
     /// Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents.
     // with braces, because serde accepts unknown keys on a variant without them
+    #[schemars(skip)]
     Relayout {},
 }
 
 /// What becomes of the members of a removed group.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum GroupContent {
     /// They go up one level.
@@ -178,11 +186,12 @@ pub enum GroupContent {
 }
 
 /// The changes of a component. An absent field does not change, `null` removes the value.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ComponentPatch {
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = String)]
+    #[schemars(with = "String")]
     pub name: Option<String>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Option<String>)]
@@ -192,6 +201,7 @@ pub struct ComponentPatch {
     pub icon: Option<Option<AssetKey>>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Form)]
+    #[schemars(with = "Form")]
     pub form: Option<Form>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Option<String>)]
@@ -199,20 +209,23 @@ pub struct ComponentPatch {
 }
 
 /// The changes of a group. An absent field does not change, `null` removes the value.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct GroupPatch {
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = String)]
+    #[schemars(with = "String")]
     pub name: Option<String>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Option<AssetKey>)]
     pub icon: Option<Option<AssetKey>>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Color)]
+    #[schemars(with = "Color")]
     pub color: Option<Color>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Border)]
+    #[schemars(with = "Border")]
     pub border: Option<Border>,
     /// `null`: the direction of the diagram.
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
@@ -221,21 +234,29 @@ pub struct GroupPatch {
 }
 
 /// The changes of a connection. An absent field does not change, `null` removes the value.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ConnectionPatch {
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Target)]
+    #[schemars(with = "Target")]
     pub from: Option<Target>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Target)]
+    #[schemars(with = "Target")]
     pub to: Option<Target>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Kind)]
+    #[schemars(with = "Kind")]
     pub kind: Option<Kind>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Option<String>)]
     pub label: Option<Option<String>>,
+}
+
+/// Without it, the schema says that the field can be absent, as it does for every other `Option`.
+fn target_or_null(generator: &mut SchemaGenerator) -> Schema {
+    generator.subschema_for::<Option<Target>>()
 }
 
 /// Reads a field that was sent. So `null` is a value, or an error where nothing can be removed, and never "not sent".

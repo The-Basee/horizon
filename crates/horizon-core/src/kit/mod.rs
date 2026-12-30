@@ -3,7 +3,7 @@
 mod normal;
 mod picture;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet};
