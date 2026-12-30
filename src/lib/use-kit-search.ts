@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { commands, errorMessage, type KitHit } from '@/ipc'
 
 const WAIT_MS = 60
-const MOST_RESULTS = 8
 
 export type Results = {
   /** What was searched: the person can have typed more since. */
@@ -13,7 +12,7 @@ export type Results = {
 }
 
 /** Searches the kit shortly after the last key. `search` does it at once and answers for this text. */
-export function useKitSearch(text: string, projectId: string) {
+export function useKitSearch(text: string, projectId: string | null, limit: number) {
   const [results, setResults] = useState<Results | null>(null)
   const lastRequest = useRef(0)
 
@@ -22,7 +21,7 @@ export function useKitSearch(text: string, projectId: string) {
     const request = lastRequest.current
     let found: Results
     try {
-      const hits = await commands.searchKit(text, projectId, MOST_RESULTS)
+      const hits = await commands.searchKit(text, projectId, limit)
       found = { text, hits, failure: null }
     } catch (error) {
       found = { text, hits: [], failure: errorMessage(error) }
@@ -30,7 +29,7 @@ export function useKitSearch(text: string, projectId: string) {
     // an old answer never replaces a newer one
     if (request === lastRequest.current) setResults(found)
     return found
-  }, [text, projectId])
+  }, [text, projectId, limit])
 
   useEffect(() => {
     const timer = setTimeout(search, WAIT_MS)

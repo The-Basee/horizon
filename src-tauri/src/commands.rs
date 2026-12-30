@@ -8,7 +8,7 @@ use horizon_core::{
     document::{self, Document},
     export::{self, Format, Picture},
     import::{self, ImportedAsset},
-    kit::{AssetData, KitHit},
+    kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
     ops::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
@@ -310,6 +310,14 @@ pub async fn search_kit(
     let kit = app.kit()?;
     app.run(move |db| kit.search(db, &text, project, limit as usize))
         .await
+}
+
+/// Every icon of the kit and of the project, with where it comes from. Without the pictures.
+#[tauri::command]
+pub async fn list_kit(app: State<'_, App>, project_id: Option<String>) -> Answer<KitList> {
+    let project = project_id.map(ItemId::try_from).transpose()?;
+    let kit = app.kit()?;
+    app.run(move |db| kit.list(db, project)).await
 }
 
 /// The icon that has each of these names, in the same order. `null` when none has it exactly.
@@ -682,6 +690,7 @@ mod tests {
         let errors = [
             block_on(search).unwrap_err(),
             block_on(get_assets(bench.state(), Vec::new())).unwrap_err(),
+            block_on(list_kit(bench.state(), None)).unwrap_err(),
         ];
         let icon = json!([{ "op": "add_component", "name": "A", "icon": "redis" }]);
         let refused = bench.send(&diagram, icon).unwrap_err();

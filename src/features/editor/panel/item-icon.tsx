@@ -1,9 +1,9 @@
 import { Shapes } from 'lucide-react'
+import { IconPicture } from '@/components/icon-picture'
 import type { AssetKey } from '@/ipc'
 import { iconOf } from '@/scene/picture'
 import { themes } from '@/scene/theme'
 import { useAssetStore } from '@/stores/asset-store'
-import { IconPicture } from '../add/icon-picture'
 
 /** The icon of an item, as large as its parent. The generic one when it has none. */
 export function ItemIcon({ icon }: { icon: AssetKey | null | undefined }) {
