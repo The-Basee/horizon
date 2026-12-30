@@ -1,0 +1,306 @@
+import type { ElkExtendedEdge, ElkNode } from 'elkjs/lib/elk-api'
+import type { Connection, Diagram, ItemId, Point } from '@/ipc'
+import type { Elk } from './elk.ts'
+import type { MeasureText, Size, Sizes, Tokens } from './measure.ts'
+import { measureDiagram } from './measure.ts'
+import { packInRows } from './rows.ts'
+import { enters, segmentsOf, union } from './shapes.ts'
+import type { Geometry, Rect, Route } from './types.ts'
+
+/** The space between an arrow and what it passes, and between two arrows. */
+const ARROW_CLEARANCE = 16
+const ARROW_GAP = 12
+/** The least space between the ends of two arrows on one side: a box grows to have it. */
+const END_GAP = 10
+/** The space between a label and its arrow's neighbours. */
+const LABEL_GAP = 4
+const ROOT = 'root'
+
+export type EngineOptions = {
+  revision: number
+  elk: Elk
+  measure: MeasureText
+  tokens: Tokens
+}
+
+/** Places a whole diagram. The same diagram gives the same geometry, whatever its order. */
+export async function placeDiagram(
+  diagram: Diagram,
+  { revision, elk, measure, tokens }: EngineOptions,
+): Promise<Geometry> {
+  const sizes = measureDiagram(diagram, measure, tokens)
+  // From top to bottom, an arrow can enter a group through its title. The members of that group move
+  // to the right of the title. Each turn adds a group, so this ends.
+  const besideTitle = new Set<ItemId>()
+  while (true) {
+    const { graph, blocks } = graphOf(diagram, sizes, tokens, besideTitle)
+    const placed = graph.children?.length ? await elk.layout(graph) : graph
+    const geometry = geometryOf(diagram, { placed, blocks, sizes, tokens, revision })
+    const crossed = titlesCrossed(geometry).filter((id) => !besideTitle.has(id))
+    if (crossed.length === 0) return geometry
+    for (const id of crossed) besideTitle.add(id)
+  }
+}
+
+/** Items without a connection, placed in rows. ELK sees them as one node. */
+type Block = { size: Size; rects: Map<ItemId, Rect> }
+
+function graphOf(diagram: Diagram, sizes: Sizes, tokens: Tokens, besideTitle: Set<ItemId>) {
+  const { group: frame, spacing } = tokens
+  const members = membersOf(diagram)
+  const connections = [...(diagram.connections ?? [])].sort(byId)
+  const connected = new Set(connections.flatMap(({ from, to }) => [from, to]))
+  const blocks = new Map<ItemId, Block>()
+
+  const isConnected = (id: ItemId): boolean =>
+    connected.has(id) || (members.get(id) ?? []).some(isConnected)
+  const smallest = (id: ItemId): Size => ({
+    w: (sizes.titles.get(id)?.w ?? 0) + 2 * frame.labelX,
+    h: frame.header + frame.padding,
+  })
+  /** The place of a group and everything in it, from its own corner. */
+  const packGroup = (id: ItemId): Block => {
+    const { size, rects } = pack(members.get(id) ?? [])
+    const least = smallest(id)
+    const inner = new Map(
+      [...rects].map(([item, rect]) => [
+        item,
+        { ...rect, x: rect.x + frame.padding, y: rect.y + frame.header },
+      ]),
+    )
+    return {
+      size: {
+        w: Math.max(least.w, size.w + 2 * frame.padding),
+        h: size.h ? size.h + least.h : least.h,
+      },
+      rects: inner,
+    }
+  }
+  const pack = (ids: ItemId[]): Block => {
+    const items = ids.map((id) => {
+      const box = sizes.boxes.get(id)
+      return { id, ...(box ? { size: box, rects: new Map() } : packGroup(id)) }
+    })
+    const { size, corners } = packInRows(
+      items.map((item) => item.size),
+      spacing.groupsDown,
+    )
+    const rects = new Map<ItemId, Rect>()
+    items.forEach((item, index) => {
+      const { x, y } = corners[index] ?? { x: 0, y: 0 }
+      rects.set(item.id, { x, y, ...item.size })
+      for (const [id, rect] of item.rects) rects.set(id, { ...rect, x: rect.x + x, y: rect.y + y })
+    })
+    return { size, rects }
+  }
+
+  const childrenOf = (holder: ItemId): ElkNode[] => {
+    const ids = members.get(holder) ?? []
+    const nodes = ids.filter(isConnected).map((id): ElkNode => {
+      const box = sizes.boxes.get(id)
+      if (box) return { id, width: box.w, height: box.h, layoutOptions: atLeast(box) }
+      const { w, h } = smallest(id)
+      const left = besideTitle.has(id) ? w : frame.padding
+      return {
+        id,
+        width: w,
+        height: h,
+        children: childrenOf(id),
+        layoutOptions: {
+          'elk.padding': `[top=${frame.header},left=${left},bottom=${frame.padding},right=${frame.padding}]`,
+          ...atLeast({ w, h }),
+        },
+      }
+    })
+    const alone = ids.filter((id) => !isConnected(id))
+    if (alone.length === 0) return nodes
+    const block = pack(alone)
+    blocks.set(holder, block)
+    const isAlone = nodes.length === 0
+    return [
+      ...nodes,
+      {
+        id: `${holder}:rows`,
+        width: block.size.w,
+        height: block.size.h,
+        // LAST_SEPARATE would put them strictly after, but it makes ELK fail on many nested diagrams
+        layoutOptions: isAlone ? {} : { 'elk.layered.layering.layerConstraint': 'LAST' },
+      },
+    ]
+  }
+
+  const graph: ElkNode = {
+    id: ROOT,
+    children: childrenOf(ROOT),
+    edges: connections.map((connection) => edgeOf(connection, sizes)),
+    layoutOptions: {
+      'elk.algorithm': 'layered',
+      'elk.direction': diagram.direction === 'TB' ? 'DOWN' : 'RIGHT',
+      'elk.edgeRouting': 'ORTHOGONAL',
+      'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
+      'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+      'elk.randomSeed': '1',
+      'elk.json.shapeCoords': 'ROOT',
+      'elk.json.edgeCoords': 'ROOT',
+      'elk.padding': '[top=0,left=0,bottom=0,right=0]',
+      'elk.spacing.nodeNode': `${spacing.groupsDown}`,
+      // the space is there twice when a label sits between two components
+      'elk.layered.spacing.nodeNodeBetweenLayers': `${spacing.cardsInGroup / 2}`,
+      'elk.spacing.edgeNode': `${ARROW_CLEARANCE}`,
+      'elk.layered.spacing.edgeNodeBetweenLayers': `${ARROW_CLEARANCE}`,
+      'elk.spacing.edgeEdge': `${ARROW_GAP}`,
+      'elk.layered.spacing.edgeEdgeBetweenLayers': `${ARROW_GAP}`,
+      'elk.spacing.edgeLabel': `${LABEL_GAP}`,
+      'elk.spacing.portPort': `${END_GAP}`,
+    },
+  }
+  return { graph, blocks }
+}
+
+/** The size, and more when the arrows of one side need it. */
+function atLeast({ w, h }: Size) {
+  return {
+    'elk.nodeSize.constraints': '[PORTS, MINIMUM_SIZE]',
+    'elk.nodeSize.minimum': `(${w},${h})`,
+  }
+}
+
+/** What each group holds, and `root` for the top level, sorted by id. */
+function membersOf(diagram: Diagram): Map<ItemId, ItemId[]> {
+  const members = new Map<ItemId, ItemId[]>()
+  for (const item of [...(diagram.groups ?? []), ...(diagram.components ?? [])].sort(byId)) {
+    const holder = item.group ?? ROOT
+    members.set(holder, [...(members.get(holder) ?? []), item.id])
+  }
+  return members
+}
+
+function byId(a: { id: string }, b: { id: string }): number {
+  return a.id < b.id ? -1 : 1
+}
+
+function edgeOf({ id, from, to }: Connection, { labels }: Sizes): ElkExtendedEdge {
+  const label = labels.get(id)
+  return {
+    id,
+    sources: [from],
+    targets: [to],
+    labels: label
+      ? [
+          {
+            text: label.lines.join('\n'),
+            width: label.w,
+            height: label.h,
+            layoutOptions: {
+              'elk.edgeLabels.inline': 'true',
+              'elk.edgeLabels.placement': 'CENTER',
+            },
+          },
+        ]
+      : [],
+  }
+}
+
+type Placed = {
+  placed: ElkNode
+  blocks: Map<ItemId, Block>
+  sizes: Sizes
+  tokens: Tokens
+  revision: number
+}
+
+function geometryOf(
+  diagram: Diagram,
+  { placed, blocks, sizes, tokens, revision }: Placed,
+): Geometry {
+  const rects = new Map<ItemId, Rect>()
+  const collect = (node: ElkNode) => {
+    for (const child of node.children ?? []) {
+      rects.set(child.id, wholePixels(child))
+      collect(child)
+    }
+  }
+  collect(placed)
+  for (const [holder, block] of blocks) {
+    const corner = rects.get(`${holder}:rows`)
+    if (!corner) throw new Error(`no place for the items of ${holder}`)
+    for (const [id, rect] of block.rects)
+      rects.set(id, { ...rect, x: rect.x + corner.x, y: rect.y + corner.y })
+  }
+
+  const rectOf = (id: ItemId): Rect => {
+    const rect = rects.get(id)
+    if (!rect) throw new Error(`no place for ${id}`)
+    return rect
+  }
+  const boxes = Object.fromEntries((diagram.components ?? []).map(({ id }) => [id, rectOf(id)]))
+  const groups = Object.fromEntries(
+    (diagram.groups ?? []).map(({ id }) => {
+      const frame = rectOf(id)
+      const { labelX, labelY } = tokens.group
+      const title = {
+        w: 0,
+        h: 0,
+        ...sizes.titles.get(id),
+        x: frame.x + labelX,
+        y: frame.y + labelY,
+      }
+      return [id, { frame, title }]
+    }),
+  )
+  const routes = Object.fromEntries(
+    (placed.edges ?? []).map((edge) => [edge.id, routeOf(edge, sizes)]),
+  )
+  const bounds = union([
+    ...Object.values(boxes),
+    ...Object.values(groups).map(({ frame }) => frame),
+    ...Object.values(routes).flatMap(({ points, label }) => [
+      ...points.map((point) => ({ ...point, w: 0, h: 0 })),
+      ...(label ? [label.rect] : []),
+    ]),
+  ])
+  return { revision, bounds, boxes, groups, routes, text: sizes.text }
+}
+
+function routeOf(edge: ElkExtendedEdge, { labels }: Sizes): Route {
+  const section = edge.sections?.[0]
+  if (!section) throw new Error(`no path for the connection ${edge.id}`)
+  const points = straighten([section.startPoint, ...(section.bendPoints ?? []), section.endPoint])
+  const label = labels.get(edge.id)
+  const place = edge.labels?.[0]
+  if (!label || !place) return { points }
+  return { points, label: { rect: wholePixels(place), lines: label.lines } }
+}
+
+/** Both edges are rounded, so that an arrow that touches one still does. */
+function wholePixels(shape: { x?: number; y?: number; width?: number; height?: number }): Rect {
+  const { x = 0, y = 0, width = 0, height = 0 } = shape
+  return {
+    x: Math.round(x),
+    y: Math.round(y),
+    w: Math.round(x + width) - Math.round(x),
+    h: Math.round(y + height) - Math.round(y),
+  }
+}
+
+/** Whole pixels, and no segment that leans: ELK can be up to half a pixel off. */
+function straighten(points: Point[]): Point[] {
+  const result: Point[] = []
+  points.forEach((point, index) => {
+    const before = points[index - 1]
+    const last = result[index - 1]
+    const isSame = (a: number, b: number) => Math.abs(a - b) < 1
+    result.push({
+      x: before && last && isSame(before.x, point.x) ? last.x : Math.round(point.x),
+      y: before && last && isSame(before.y, point.y) ? last.y : Math.round(point.y),
+    })
+  })
+  return result
+}
+
+function titlesCrossed({ groups, routes }: Geometry): ItemId[] {
+  const segments = Object.values(routes).flatMap(({ points }) => segmentsOf(points))
+  return Object.entries(groups)
+    .filter(([, { title }]) => segments.some((segment) => enters(segment, title)))
+    .map(([id]) => id)
+}
