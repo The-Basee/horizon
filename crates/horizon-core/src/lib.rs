@@ -1,6 +1,7 @@
 //! Rules and data. This crate knows nothing about windows, so every rule can be tested alone.
 
 pub mod db;
+pub mod document;
 pub mod kit;
 pub mod model;
 pub mod ops;

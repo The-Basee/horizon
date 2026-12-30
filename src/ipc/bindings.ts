@@ -27,6 +27,12 @@ export const commands = {
 	deleteProjectForever: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project_forever", { id }, options),
 	/** Puts it first in the list. */
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
+	/** The text of `arch.md`, or `null` when the project has none. */
+	getDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document | null>("get_document", { projectId }, options),
+	/** `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now. */
+	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
+	/** Writes an outline with the name of the project. A document that is there stays as it is. */
+	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
 	getDiagram: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<DiagramView>("get_diagram", { diagramId }, options),
 	/** The last changes in words, the newest first. At most 50. */
 	recentChanges: (diagramId: string, count: number, options?: InvokeOptions) => __TAURI_INVOKE<Change[]>("recent_changes", { diagramId, count }, options),
@@ -50,6 +56,7 @@ export const commands = {
 export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
+	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
 };
 
 /** Built-in Tauri events */
@@ -114,6 +121,8 @@ export type AppError = {
 export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" | 
 /**  Nothing of the batch was applied. */
 "REFUSED" | 
+/**  The document has another text by now: read it again. Nothing was saved. */
+"DOCUMENT_CHANGED" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -248,6 +257,20 @@ export type DiagramView = {
 
 /**  Where the diagram grows: left to right, or top to bottom. */
 export type Direction = "LR" | "TB";
+
+export type Document = {
+	markdown: string,
+	/**  The SHA-256 of the exact text. A save gives back the hash of the text it started from. */
+	hash: string,
+};
+
+/**  `arch.md` has a new text. The interface reads it again when the hash is not the one it has. */
+export type DocumentChanged = {
+	project_id: ItemId,
+	hash: string,
+	/**  `user`, or `agent:<name>`. */
+	actor: string,
+};
 
 /**  The stable name of a problem. The interface and the agents test it; people read the message. */
 export type ErrorCode = "UNKNOWN_ITEM" | "UNKNOWN_ICON" | "UNKNOWN_REF" | "DUPLICATE_REF" | "GROUP_CYCLE" | "INVALID_VALUE" | "TOO_LONG" | "REVISION_CHANGED";

@@ -2,6 +2,7 @@ use std::fmt::Debug;
 
 use horizon_core::{
     db::DbError,
+    document::DocumentError,
     kit::KitError,
     model::NotAnId,
     ops::{ApplyError, OpError},
@@ -27,6 +28,8 @@ pub enum AppErrorCode {
     InvalidValue,
     /// Nothing of the batch was applied.
     Refused,
+    /// The document has another text by now: read it again. Nothing was saved.
+    DocumentChanged,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -87,6 +90,18 @@ impl From<ProjectError> for AppError {
             }
             ProjectError::Template(_) => Self::internal(&error),
             ProjectError::Db(error) => error.into(),
+        }
+    }
+}
+
+impl From<DocumentError> for AppError {
+    fn from(error: DocumentError) -> Self {
+        match error {
+            DocumentError::Changed { .. } => {
+                Self::new(AppErrorCode::DocumentChanged, error.to_string())
+            }
+            DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DocumentError::Project(error) => error.into(),
         }
     }
 }
