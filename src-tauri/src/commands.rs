@@ -14,7 +14,7 @@ use horizon_core::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
         Operation,
     },
-    projects::{self, ProjectSummary, Template},
+    projects::{self, ProjectSummary, Template, View},
     sync::{self, FolderState, Keep},
 };
 use serde::{Deserialize, Serialize};
@@ -26,7 +26,7 @@ use std::path::PathBuf;
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
-use crate::background::Background;
+use crate::background::{self, Background};
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
 use crate::folders::{self, Folders};
@@ -126,6 +126,19 @@ pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSumm
     app.run(move |db| projects::open(db, id)).await
 }
 
+/// Remembers what an open project shows. `document_width` is in percent.
+#[tauri::command]
+pub async fn save_view(
+    app: State<'_, App>,
+    id: String,
+    view: View,
+    document_width: u32,
+) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::save_view(db, id, view, document_width))
+        .await
+}
+
 /// The text of `arch.md`, or `null` when the project has none.
 #[tauri::command]
 pub async fn get_document(app: State<'_, App>, project_id: String) -> Answer<Option<Document>> {
@@ -155,6 +168,19 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     let document = app.run(move |db| document::create(db, id)).await?;
     announce_document(&app, id, &document);
     Ok(document)
+}
+
+/// Opens the address of a link in the browser or the mail app of the system.
+#[tauri::command]
+pub async fn open_link(address: String) -> Answer<()> {
+    if !document::may_open(&address) {
+        let message = "only web and mail addresses can be opened";
+        return Err(AppError::new(AppErrorCode::InvalidValue, message));
+    }
+    spawn_blocking(move || tauri_plugin_opener::open_url(address, None::<&str>))
+        .await
+        .map_err(|error| AppError::internal(&error))?
+        .map_err(|error| AppError::internal(&error))
 }
 
 fn announce_document(app: &App, project_id: ItemId, document: &Document) {
@@ -487,6 +513,18 @@ pub async fn resolve_file(
     Ok(())
 }
 
+/// Stops the app: the answer to `Quitting`.
+#[tauri::command]
+pub fn quit(handle: AppHandle) {
+    handle.exit(0);
+}
+
+/// The other answer to `Quitting`: a text could not be saved, so the person is asked in the window.
+#[tauri::command]
+pub fn keep_open(handle: AppHandle) {
+    background::keep_open(&handle);
+}
+
 #[cfg(test)]
 mod tests {
     use std::sync::{Arc, Mutex};
@@ -646,6 +684,14 @@ mod tests {
             (events[0].project_id.to_string(), events[0].actor.as_str()),
             (id.clone(), "user")
         );
+    }
+
+    #[test]
+    fn a_script_or_a_file_is_not_opened() {
+        for address in ["javascript:alert(1)", "file:///etc/passwd"] {
+            let error = block_on(open_link(address.to_owned())).unwrap_err();
+            assert_eq!(error.code, AppErrorCode::InvalidValue);
+        }
     }
 
     #[test]

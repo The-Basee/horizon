@@ -4,17 +4,11 @@ import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 import type { FileProblem, FolderState } from '@/ipc'
 import { openFolderOf } from '@/stores/folder-store'
+import { fakeProject } from '@/test/fake-projects'
 import { FolderButton } from './folder-button'
 import { FolderProblems } from './folder-problems'
 
-const PROJECT = {
-  id: 'p',
-  diagram_id: 'd',
-  name: 'Shop',
-  folder: '/home/me/shop',
-  updated_at: 0,
-  components: 0,
-}
+const PROJECT = { ...fakeProject(), folder: '/home/me/shop' }
 
 /** Shows the problems of a folder. Answering one of them clears them all. */
 function show(problems: FileProblem[], is_missing = false) {

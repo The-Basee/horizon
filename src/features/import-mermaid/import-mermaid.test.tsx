@@ -4,15 +4,10 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { Operation, ProjectSummary } from '@/ipc'
 import { fakeLayout } from '@/test/fake-layout'
+import { fakeProject } from '@/test/fake-projects'
 import { ImportMermaid } from './import-mermaid'
 
-const PROJECT: ProjectSummary = {
-  id: 'p1',
-  diagram_id: 'd1',
-  name: 'Shop',
-  updated_at: 0,
-  components: 0,
-}
+const PROJECT = fakeProject({ id: 'p1', diagram_id: 'd1' })
 
 /** The Rust side. It gives an id to each `ref`, and can refuse from one batch on. */
 let rust: { calls: string[]; batches: Operation[][]; refusesFrom: number }

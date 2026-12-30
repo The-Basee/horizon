@@ -7,30 +7,27 @@ import { Button } from '@/components/ui/button'
 import type { ItemId } from '@/ipc'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { AddComponent } from '../add/add-component'
-import { useFolder } from '../link/use-folder'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { FlowCanvas } from './flow-canvas'
 import { useDeletion } from './hooks/use-deletion'
-import { usePicture } from './hooks/use-picture'
+import type { CanvasState } from './hooks/use-picture'
 import { Middle } from './middle'
 import { Notice } from './notice'
 
 interface CanvasProps {
   projectId: string
-  diagramId: string
-  /** The linked folder, which holds a picture of the diagram too. */
-  folder?: string | null
+  state: CanvasState
+  /** Reads the diagram or lays it out again. */
+  retry: () => void
   isPanelOpen: boolean
   /** Back to the projects, when the diagram cannot be read. */
   onLeave: () => void
 }
 
 /** The diagram of a project, always the one that is saved, and the details of what is selected in it. */
-export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: CanvasProps) {
+export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: CanvasProps) {
   const pane = useRef<HTMLDivElement>(null)
-  const { state, retry } = usePicture(diagramId)
-  useFolder(projectId, folder, state.kind === 'shown' ? state.picture : null)
   const [selection, setSelection] = useState<ItemId[]>([])
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
@@ -47,7 +44,7 @@ export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: C
   }, [hasLost])
 
   return (
-    <div className="relative flex min-h-0 flex-1">
+    <div className="relative flex min-h-0 min-w-0 flex-1">
       <div
         ref={pane}
         // the focus comes back here when the box to add closes

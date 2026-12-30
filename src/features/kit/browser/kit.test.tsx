@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 import type { AppError, KitIcon, ProjectSummary } from '@/ipc'
 import { loadKit, useKitStore } from '@/stores/kit-store'
+import { fakeProject } from '@/test/fake-projects'
 import { Kit } from './kit'
 
 const icon = (key: string, name: string, category: string | null, more = {}): KitIcon => ({
@@ -24,14 +25,7 @@ const ICONS = [
   icon('nginx', 'Nginx', 'network'),
   icon('user', 'User', 'people', { pack: 'generic' }),
 ]
-const project: ProjectSummary = {
-  id: 'p',
-  diagram_id: 'd',
-  name: 'payments',
-  folder: null,
-  updated_at: 0,
-  components: 0,
-}
+const project = fakeProject({ name: 'payments' })
 
 let icons: KitIcon[]
 let recent: string[]

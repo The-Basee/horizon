@@ -11,6 +11,7 @@ const COMMANDS: &[&str] = &[
     "duplicate_project",
     "delete_project",
     "open_project",
+    "save_view",
     "list_trash",
     "restore_project",
     "delete_project_forever",
@@ -18,6 +19,7 @@ const COMMANDS: &[&str] = &[
     "get_document",
     "save_document",
     "create_document",
+    "open_link",
     "back_up",
     "list_backups",
     "restore_backup",
@@ -37,6 +39,8 @@ const COMMANDS: &[&str] = &[
     "unlink_folder",
     "sync_folder",
     "resolve_file",
+    "quit",
+    "keep_open",
 ];
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
