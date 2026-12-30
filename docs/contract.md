@@ -182,4 +182,5 @@ A refused batch returns all its problems:
 | `REVISION_CHANGED` | the diagram changed since the caller read it | an old `expected_revision` | applying |
 
 An unknown field, an unknown `op` or a colour such as `#00ff00` is an `INVALID_VALUE` too: `ops::parse` finds it when it reads each
-operation. `ops::check` comes next and needs no diagram. Applying a batch is part C1.2.
+operation. `ops::check` comes next and needs no diagram. `ops::apply_batch`
+calls it, then applies the batch.
