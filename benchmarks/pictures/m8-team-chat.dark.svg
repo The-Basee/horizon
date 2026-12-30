@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 2408 482" width="2408" height="482">
 <title>Team chat</title>
+<desc>Messages data, Socket servers, API, Presence, Push notifications, Files, Attachments, Message bus, Desktop client, Messages, Search, Phone client, Web client, Bots</desc>
 <rect x="-32" y="-86" width="2408" height="482" fill="#0a0a0d">
 </rect>
 <g>

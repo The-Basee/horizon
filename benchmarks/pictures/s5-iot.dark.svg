@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 1146 690" width="1146" height="690">
 <title>Greenhouse sensors</title>
+<desc>Measurements, Dashboard, Light, Water valve, MQTT broker, Humidity, Temperature, Soil, Camera, Rules engine</desc>
 <rect x="-32" y="-86" width="1146" height="690" fill="#0a0a0d">
 </rect>
 <g>
