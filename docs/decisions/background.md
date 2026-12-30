@@ -1,0 +1,78 @@
+# The app in the background
+
+**Status: proposed on 2026-12-30, waiting for macOS, Windows and the team** (R-V2). Only Linux is measured.
+
+**Proposal: keep the layout in the web view, in a window that is never shown.** Set `backgroundThrottling: "disabled"` for macOS. Plan B
+works, but it is slower, so it is kept for a system that fails.
+
+## The question
+
+An agent can call the app while its window is hidden or the app is closed. The layout runs in the web view, and a system may pause a
+hidden web view. An answer must arrive in 2 s or less after 10 minutes hidden.
+
+## Answer times
+
+In milliseconds, from the call to the answer. The computation in the Web Worker takes about 190 ms by itself. "First" is the first call
+in the situation, "next" the slowest of the calls after it.
+
+| Situation | Linux, X11: first / next | Linux, Wayland: first / next | macOS | Windows |
+| --- | --- | --- | --- | --- |
+| Visible | 247 / 195 | 219 / 196 | not measured | not measured |
+| Covered | 247 / 190 | 231 / 190 | not measured | not measured |
+| Minimised | 265 / 186 | not proven (1) | not measured | not measured |
+| Hidden | 194 / 196 | 194 / 193 | not measured | not measured |
+| **Hidden for 10 minutes** | **273 / 197** | **259 / 188** | not measured | not measured |
+| Never shown, for 10 minutes | 196 / 200 | 196 / 201 | not measured | not measured |
+| App closed, with its start (slowest of 3) | 455 | 460 | not measured | not measured |
+
+(1) The calls were answered in 264 / 193 ms, but Wayland did not confirm that the window was minimised.
+
+- **Where:** Debian 12 in a container, WebKitGTK 2.50.6, on a virtual screen: Xvfb with Openbox, and Weston without a display. The computer
+  was plugged in. A real desktop, a battery and a computer that sleeps were not tested.
+- **The focus:** an app started with `--background` had no visible window and no focus, on X11 and Wayland.
+- The start is the one of a small page with a warm disk. The real app also opens its database.
+
+## `backgroundThrottling: "disabled"`
+
+Tauri documents it for macOS 14 or newer only, and wry 0.58.3 reads it only there. On Linux it changes nothing, and Linux does not need it. On
+Windows it does nothing either: if Windows fails, another way is needed. On macOS 13 or older the system decides.
+
+## Plan B: the layout inside Rust
+
+`elk-worker.min.js`, not modified, run by QuickJS (`rquickjs` 0.15) in a small Rust program, on the 20 benchmarks from left to right:
+
+| | Web view engine (V8 in Node 24) | QuickJS in Rust |
+| --- | --- | --- |
+| Boxes placed by ELK | | identical on 20 / 20 |
+| Up to 15 components | 5 to 28 ms | 35 to 456 ms |
+| 18 to 40 components | 23 to 313 ms | 279 to 4103 ms |
+| Start of the engine | | 139 ms |
+| Size added to the app | | 1.4 MB |
+
+- **The slowest file is over the limit:** `l3-microservices-bus`, 4.1 s. This is one run of one pass of ELK; a diagram may need more.
+- **Work still needed:** measuring the texts in Rust with the same fonts (the worker uses a canvas), bundling our own layout code for QuickJS,
+  and tests that both ways give the same geometry.
+- `deno_core` would bring V8 and its speed, but a much larger app. It was not measured. libavoid in `wasmtime` is not needed:
+  [the layout engine](layout-engine.md) is ELK alone.
+
+## For A1.1
+
+- A client that connects and leaves early stopped the first version of the socket. One client must never stop the others.
+- The app opens its socket when the page is ready. The small binary only has to try again until then.
+- On macOS the background app uses `ActivationPolicy::Accessory`. It is written in the spike, but nobody has run it.
+
+## Measure another system
+
+From the root, with the window left alone for about 25 minutes:
+
+```bash
+cargo run --manifest-path spikes/background/Cargo.toml -- --measure
+cargo run --manifest-path spikes/background/Cargo.toml -- --measure --throttling-off   # macOS only
+```
+
+It prints CSV. Add it to the table, with the versions of the system and of the web view, and whether the computer is on battery or is a virtual machine.
+
+## To decide
+
+1. Does the team accept the proposal, once macOS and Windows are measured?
+2. If one of them fails, is plan B used there only, with its slower layouts?
