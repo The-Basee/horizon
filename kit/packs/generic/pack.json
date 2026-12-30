@@ -14,7 +14,6 @@
       ],
       "category": "people",
       "light": "user.svg",
-      "dark": "user-dark.svg",
       "source": "npm:lucide-static@1.97.0#user",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
@@ -31,7 +30,6 @@
       ],
       "category": "client",
       "light": "browser.svg",
-      "dark": "browser-dark.svg",
       "source": "npm:lucide-static@1.97.0#globe",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
@@ -47,7 +45,6 @@
       ],
       "category": "client",
       "light": "mobile-app.svg",
-      "dark": "mobile-app-dark.svg",
       "source": "npm:lucide-static@1.97.0#smartphone",
       "licence": "ISC AND MIT",
       "terms_url": "https://lucide.dev/license"
@@ -64,7 +61,6 @@
       ],
       "category": "compute",
       "light": "server.svg",
-      "dark": "server-dark.svg",
       "source": "npm:lucide-static@1.97.0#server",
       "licence": "ISC AND MIT",
       "terms_url": "https://lucide.dev/license"
@@ -79,7 +75,6 @@
       ],
       "category": "compute",
       "light": "service.svg",
-      "dark": "service-dark.svg",
       "source": "npm:lucide-static@1.97.0#box",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
@@ -95,7 +90,6 @@
       ],
       "category": "compute",
       "light": "worker.svg",
-      "dark": "worker-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -111,7 +105,6 @@
       ],
       "category": "network",
       "light": "api.svg",
-      "dark": "api-dark.svg",
       "source": "npm:lucide-static@1.97.0#workflow",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
@@ -125,7 +118,6 @@
       ],
       "category": "network",
       "light": "api-gateway.svg",
-      "dark": "api-gateway-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -141,7 +133,6 @@
       ],
       "category": "network",
       "light": "load-balancer.svg",
-      "dark": "load-balancer-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -156,7 +147,6 @@
       ],
       "category": "network",
       "light": "cdn.svg",
-      "dark": "cdn-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -171,7 +161,6 @@
       ],
       "category": "network",
       "light": "dns.svg",
-      "dark": "dns-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -185,7 +174,6 @@
       ],
       "category": "network",
       "light": "firewall.svg",
-      "dark": "firewall-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -201,7 +189,6 @@
       ],
       "category": "data",
       "light": "database.svg",
-      "dark": "database-dark.svg",
       "source": "npm:lucide-static@1.97.0#database",
       "licence": "ISC AND MIT",
       "terms_url": "https://lucide.dev/license"
@@ -215,7 +202,6 @@
       ],
       "category": "data",
       "light": "cache.svg",
-      "dark": "cache-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -231,7 +217,6 @@
       ],
       "category": "messaging",
       "light": "queue.svg",
-      "dark": "queue-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -248,7 +233,6 @@
       ],
       "category": "messaging",
       "light": "topic.svg",
-      "dark": "topic-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -263,7 +247,6 @@
       ],
       "category": "data",
       "light": "object-storage.svg",
-      "dark": "object-storage-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -278,7 +261,6 @@
       ],
       "category": "data",
       "light": "file.svg",
-      "dark": "file-dark.svg",
       "source": "npm:lucide-static@1.97.0#file-text",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
@@ -295,7 +277,6 @@
       ],
       "category": "compute",
       "light": "scheduler.svg",
-      "dark": "scheduler-dark.svg",
       "source": "npm:lucide-static@1.97.0#clock",
       "licence": "ISC AND MIT",
       "terms_url": "https://lucide.dev/license"
@@ -310,7 +291,6 @@
       ],
       "category": "messaging",
       "light": "email.svg",
-      "dark": "email-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -325,7 +305,6 @@
       ],
       "category": "messaging",
       "light": "sms.svg",
-      "dark": "sms-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -339,7 +318,6 @@
       ],
       "category": "messaging",
       "light": "webhook.svg",
-      "dark": "webhook-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -357,7 +335,6 @@
       ],
       "category": "ai",
       "light": "ai-model.svg",
-      "dark": "ai-model-dark.svg",
       "source": "npm:lucide-static@1.97.0#bot",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
@@ -372,7 +349,6 @@
       ],
       "category": "ai",
       "light": "vector-store.svg",
-      "dark": "vector-store-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
@@ -388,7 +364,6 @@
       ],
       "category": "device",
       "light": "iot-device.svg",
-      "dark": "iot-device-dark.svg",
       "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
       "licence": "MIT",
       "terms_url": null
