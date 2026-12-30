@@ -13,7 +13,7 @@ export function PictureItem({
   component,
   rect: { x, y, w, h },
   text,
-  asset,
+  icon,
   theme,
   idPrefix,
   size,
@@ -27,7 +27,7 @@ export function PictureItem({
   return (
     <g>
       <Picture
-        asset={asset}
+        icon={icon}
         name={component.name}
         rect={{ x: middle - size / 2, y: top, w: size, h: size }}
         theme={theme}

@@ -5,7 +5,7 @@ import { ComponentShape } from './component-shape.tsx'
 import { Connection } from './connection.tsx'
 import { GroupFrame } from './group-frame.tsx'
 import { Label } from './label.tsx'
-import { type Assets, assetOf } from './picture.tsx'
+import { type Assets, iconOf } from './picture.tsx'
 import { SceneDefs } from './scene-defs.tsx'
 import { type ThemeName, themes } from './theme.ts'
 import { Title } from './title.tsx'
@@ -41,9 +41,9 @@ export function Scene({ diagram, geometry, theme: name, assets, idPrefix, hasTit
       {frames.map((group) => {
         const place = groups[group.id]
         const lines = text[group.id]
-        const asset = assetOf(assets, group.icon)
+        const icon = iconOf(assets, group.icon, theme)
         return place && lines ? (
-          <GroupFrame key={group.id} {...{ group, place, text: lines, asset, theme, idPrefix }} />
+          <GroupFrame key={group.id} {...{ group, place, text: lines, icon, theme, idPrefix }} />
         ) : null
       })}
       {connections.map(({ connection, route }) => (
@@ -55,11 +55,11 @@ export function Scene({ diagram, geometry, theme: name, assets, idPrefix, hasTit
       {(diagram.components ?? []).map((component) => {
         const rect = boxes[component.id]
         const lines = text[component.id]
-        const asset = assetOf(assets, component.icon)
+        const icon = iconOf(assets, component.icon, theme)
         return rect && lines ? (
           <ComponentShape
             key={component.id}
-            {...{ component, rect, text: lines, asset, theme, idPrefix }}
+            {...{ component, rect, text: lines, icon, theme, idPrefix }}
           />
         ) : null
       })}
