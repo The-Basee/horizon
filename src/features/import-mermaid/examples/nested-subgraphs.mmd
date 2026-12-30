@@ -1,0 +1,13 @@
+---
+title: Shop
+---
+graph TD
+  subgraph cloud [Cloud]
+    direction LR
+    subgraph data [Data]
+      db[(PostgreSQL)]
+    end
+    api[REST API]
+  end
+  web[Web app] --> cloud
+  api --> db

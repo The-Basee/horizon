@@ -7,6 +7,8 @@ export type Paint = { color: string; opacity: number }
 export type GroupColor = NonNullable<Group['color']>
 
 export type Theme = {
+  /** Which picture of an icon it takes. */
+  scheme: 'light' | 'dark'
   /** What is behind the diagram, and behind the label of an arrow. */
   background: Paint
   node: Paint
@@ -15,6 +17,8 @@ export type Theme = {
   shadow: Paint
   iconWellTop: Paint
   iconWellBottom: Paint
+  /** Behind an icon that has not enough contrast with a card: the opposite of the theme. */
+  iconSquare: Paint
   name: Paint
   subtitle: Paint
   /** The name of a group, the label of an arrow and the letter of a missing icon. */
@@ -41,6 +45,7 @@ function tint(color: string) {
 const { colors, groupColors } = tokens
 
 const dark: Theme = {
+  scheme: 'dark',
   background: paint(colors.night),
   node: paint(colors.node),
   nodeSheen: paint(colors.cardSheen),
@@ -48,6 +53,7 @@ const dark: Theme = {
   shadow: paint('#00000066'),
   iconWellTop: paint(colors.iconWellTop),
   iconWellBottom: paint(colors.iconWellBottom),
+  iconSquare: paint(colors.starlight),
   name: paint(colors.starlight),
   subtitle: paint(colors.textTertiary),
   caption: paint(colors.textSecondary),

@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 1339 256" width="1339" height="256">
 <title>Task tracker</title>
+<desc>PostgreSQL 16, REST API, Web app, Redis, Reverse proxy</desc>
 <rect x="-32" y="-86" width="1339" height="256" fill="#0a0a0d">
 </rect>
 <g>

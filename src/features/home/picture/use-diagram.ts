@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useState } from 'react'
 import { commands, type Diagram, type ProjectSummary } from '@/ipc'
+import { loadIcons } from '@/stores/asset-store'
 
 /** The diagram of a project, read again after each change. With a `ref`, it is read when that element is near the screen. */
 export function useDiagram(project: ProjectSummary, ref?: RefObject<Element | null>) {
@@ -12,7 +13,9 @@ export function useDiagram(project: ProjectSummary, ref?: RefObject<Element | nu
     const read = () =>
       commands.getDiagram(diagram_id).then(
         (view) => {
-          if (!isStopped) setDiagram(view.diagram)
+          if (isStopped) return
+          setDiagram(view.diagram)
+          void loadIcons(view.diagram)
         },
         // the name and the date are enough to find the project
         () => {},

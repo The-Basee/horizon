@@ -63,9 +63,9 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
           </h1>
         )}
       </header>
-      <Canvas diagramId={diagram_id} onLeave={onLeave} />
+      <Canvas projectId={projectId} diagramId={diagram_id} onLeave={onLeave} />
       {/* over the message of the canvas, which can be there too */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-18 px-4">
+      <div className="pointer-events-none absolute inset-x-0 bottom-32 px-4">
         <ProjectMessage />
       </div>
     </div>

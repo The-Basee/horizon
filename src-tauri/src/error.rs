@@ -1,7 +1,10 @@
 use std::fmt::Debug;
 
 use horizon_core::{
-    db::DbError,
+    agent::AgentError,
+    db::{DbError, backup::BackupError},
+    document::DocumentError,
+    export::ExportError,
     kit::KitError,
     model::NotAnId,
     ops::{ApplyError, OpError},
@@ -27,6 +30,10 @@ pub enum AppErrorCode {
     InvalidValue,
     /// Nothing of the batch was applied.
     Refused,
+    /// The document has another text by now: read it again. Nothing was saved.
+    DocumentChanged,
+    /// The picture has too many pixels. The message has the largest size that works.
+    TooLarge,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -66,6 +73,35 @@ impl From<DbError> for AppError {
     }
 }
 
+impl From<BackupError> for AppError {
+    fn from(error: BackupError) -> Self {
+        let code = match error {
+            BackupError::NotFound => AppErrorCode::NotFound,
+            BackupError::NotABackup => AppErrorCode::InvalidValue,
+            BackupError::Damaged => AppErrorCode::Damaged,
+            BackupError::Db(error) => return error.into(),
+        };
+        Self::new(code, error.to_string())
+    }
+}
+
+impl From<ExportError> for AppError {
+    fn from(error: ExportError) -> Self {
+        let code = match error {
+            ExportError::Unreadable(_) | ExportError::File(_) => {
+                eprintln!("export error: {error:?}");
+                AppErrorCode::Internal
+            }
+            ExportError::Scale => AppErrorCode::InvalidValue,
+            ExportError::TooLarge { .. } => AppErrorCode::TooLarge,
+            ExportError::NoFolder => AppErrorCode::NotFound,
+            ExportError::DiskFull => AppErrorCode::DiskFull,
+            ExportError::ReadOnly => AppErrorCode::ReadOnly,
+        };
+        Self::new(code, error.to_string())
+    }
+}
+
 impl From<KitError> for AppError {
     fn from(error: KitError) -> Self {
         match error {
@@ -91,6 +127,18 @@ impl From<ProjectError> for AppError {
     }
 }
 
+impl From<DocumentError> for AppError {
+    fn from(error: DocumentError) -> Self {
+        match error {
+            DocumentError::Changed { .. } => {
+                Self::new(AppErrorCode::DocumentChanged, error.to_string())
+            }
+            DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DocumentError::Project(error) => error.into(),
+        }
+    }
+}
+
 impl From<ApplyError> for AppError {
     fn from(error: ApplyError) -> Self {
         match error {
@@ -100,6 +148,20 @@ impl From<ApplyError> for AppError {
             },
             ApplyError::Db(error) => error.into(),
         }
+    }
+}
+
+impl From<AgentError> for AppError {
+    fn from(error: AgentError) -> Self {
+        let code = match error {
+            AgentError::NoProject | AgentError::NoSuchName(_) => AppErrorCode::NotFound,
+            AgentError::Invalid(_) => AppErrorCode::InvalidValue,
+            AgentError::Refused(_) => AppErrorCode::Refused,
+            AgentError::Project(error) => return error.into(),
+            AgentError::Kit(error) => return error.into(),
+            AgentError::Db(error) => return error.into(),
+        };
+        Self::new(code, error.to_string())
     }
 }
 

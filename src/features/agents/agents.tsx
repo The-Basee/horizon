@@ -1,6 +1,7 @@
 import { Bot, MousePointer2, Terminal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { type AgentSetup, commands, errorMessage } from '@/ipc'
+import { useAgentStore } from '@/stores/agent-store'
 import { Abilities } from './abilities'
 import { ClientCard } from './client-card'
 
@@ -12,10 +13,16 @@ const WARNINGS = {
     'Horizon runs from its disk image. Move it to your Applications folder first: this path will change.',
 }
 
+const CARDS = ['Claude Code', 'Cursor']
+
 /** How to connect an AI client to Horizon. */
 export function Agents() {
   const [setup, setSetup] = useState<AgentSetup | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
+
+  const agents = useAgentStore((state) => state.agents)
+  const others = agents.filter((name) => !CARDS.includes(name))
+  const stateOf = (name: string) => (agents.includes(name) ? 'Connected' : undefined)
 
   useEffect(() => {
     commands.agentSetup().then(setSetup, (error) => setProblem(errorMessage(error)))
@@ -43,18 +50,21 @@ export function Agents() {
                 name="Claude Code"
                 hint="Run this in your terminal."
                 text={setup.claude_code}
+                state={stateOf('Claude Code')}
               />
               <ClientCard
                 icon={MousePointer2}
                 name="Cursor"
                 hint="Add this to ~/.cursor/mcp.json."
                 text={setup.cursor}
+                state={stateOf('Cursor')}
               />
               <ClientCard
                 icon={Terminal}
                 name="Another MCP client"
                 hint="Use this as the command, over stdio."
                 text={setup.command}
+                state={others.length > 0 ? `${others.join(', ')} connected` : undefined}
               />
             </>
           ) : null}

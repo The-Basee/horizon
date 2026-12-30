@@ -4,6 +4,7 @@ use tauri_build::{AppManifest, Attributes};
 const COMMANDS: &[&str] = &[
     "app_info",
     "agent_setup",
+    "connected_agents",
     "list_projects",
     "create_project",
     "rename_project",
@@ -14,13 +15,21 @@ const COMMANDS: &[&str] = &[
     "restore_project",
     "delete_project_forever",
     "recent_changes",
+    "get_document",
+    "save_document",
+    "create_document",
+    "back_up",
+    "list_backups",
+    "restore_backup",
     "get_diagram",
     "apply_batch",
     "undo",
     "redo",
     "save_layout",
     "search_kit",
+    "match_icons",
     "get_assets",
+    "export_diagram",
 ];
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

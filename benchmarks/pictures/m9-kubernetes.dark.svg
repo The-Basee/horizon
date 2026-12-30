@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 3156 653" width="3156" height="653">
 <title>A cluster from the inside</title>
+<desc>Worker, etcd, DNS, Queue, Metrics, Cache, Image registry, Deployer, Ingress, Cart, Secrets, Load balancer, Scheduler, Configuration, Certificates, Database, Engineer, Web, API server</desc>
 <rect x="-32" y="-86" width="3156" height="653" fill="#0a0a0d">
 </rect>
 <g>

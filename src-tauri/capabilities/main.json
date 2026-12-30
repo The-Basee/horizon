@@ -8,6 +8,7 @@
     "core:window:allow-start-dragging",
     "allow-app-info",
     "allow-agent-setup",
+    "allow-connected-agents",
     "allow-list-projects",
     "allow-create-project",
     "allow-rename-project",
@@ -18,12 +19,20 @@
     "allow-restore-project",
     "allow-delete-project-forever",
     "allow-recent-changes",
+    "allow-get-document",
+    "allow-save-document",
+    "allow-create-document",
+    "allow-back-up",
+    "allow-list-backups",
+    "allow-restore-backup",
     "allow-get-diagram",
     "allow-apply-batch",
     "allow-undo",
     "allow-redo",
     "allow-save-layout",
     "allow-search-kit",
-    "allow-get-assets"
+    "allow-match-icons",
+    "allow-get-assets",
+    "allow-export-diagram"
   ]
 }

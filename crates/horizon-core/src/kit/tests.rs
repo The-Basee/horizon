@@ -10,9 +10,9 @@ use crate::ops::{Actor, ApplyError, BatchRequest, apply_batch, parse, read_diagr
 use crate::projects;
 
 /// A kit file and a database, in one folder.
-struct Bench {
-    kit: Kit,
-    db: Db,
+pub(crate) struct Bench {
+    pub kit: Kit,
+    pub db: Db,
     _folder: TempDir,
 }
 
@@ -62,7 +62,7 @@ impl Bench {
     }
 
     /// The icons Horizon ships.
-    fn real() -> Self {
+    pub fn real() -> Self {
         let packs = ["generic", "tech"].map(|pack| {
             let file = format!(
                 "{}/../../kit/packs/{pack}/pack.json",
@@ -84,7 +84,7 @@ impl Bench {
     }
 
     /// An icon the person added.
-    fn import(&self, project: ItemId, name: &str, aliases: &str) -> AssetKey {
+    pub fn import(&self, project: ItemId, name: &str, aliases: &str) -> AssetKey {
         let id = ItemId::new();
         self.sql(&format!(
             "INSERT INTO assets (id, project_id, name, aliases, mime, data_light, sha256)
@@ -504,4 +504,27 @@ fn five_thousand_in_30_ms() {
         println!("{text}: {fastest:?}");
         assert!(fastest <= most, "{text}: {fastest:?}");
     }
+}
+
+#[test]
+fn a_name_finds_its_icon_only_when_it_is_exact() {
+    let bench = Bench::real();
+    let names = [
+        "PostgreSQL",
+        "postgres",
+        "K8S",
+        "Postgre",
+        "Orders",
+        "C",
+        "",
+    ];
+    let found = bench.kit.named(&names.map(str::to_owned));
+    let keys: Vec<_> = found
+        .into_iter()
+        .map(|key| key.map(String::from).unwrap_or_default())
+        .collect();
+    assert_eq!(
+        keys,
+        ["postgresql", "postgresql", "kubernetes", "", "", "", ""]
+    );
 }

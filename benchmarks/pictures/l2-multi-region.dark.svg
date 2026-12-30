@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 5740 725" width="5740" height="725">
 <title>Two regions, one service</title>
+<desc>Load balancer, Files, Worker, Failover, Users, Backups, Global DNS, Logs, Autoscaler, On-call engineer, Standby database, Keys, Cache, Search, Queue, Web, Read replica, API, Autoscaler, Metrics, Primary database, Search, Cache, Queue, API, Files, CDN, Web, Read replica, Worker, Logs, Keys, Load balancer, Health checks</desc>
 <rect x="-32" y="-86" width="5740" height="725" fill="#0a0a0d">
 </rect>
 <g>

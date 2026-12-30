@@ -1,0 +1,697 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Edit the diagram"
+    },
+    "description": "Changes the diagram with one batch of operations: all are applied, or none. The person sees the result at once and can undo the batch in one step. Send a whole system in one batch (500 operations at most).\nGive a new item a \"ref\", such as \"api\" (a-z, 0-9, _ and -), to point to it later in the same batch. For an item that exists, use its id from get_diagram. Groups are the boundaries of the system, such as a server, a network or a team. Connect everything that talks, with a short label such as \"SQL\". Never send a position or a size: Horizon chooses them. At most 80 characters in a name, 120 in a subtitle, 60 in a label, 500 in a note.\nExample: {\"project_id\": \"0193...\", \"operations\": [{\"op\": \"add_group\", \"ref\": \"srv\", \"name\": \"Server\"}, {\"op\": \"add_component\", \"ref\": \"api\", \"name\": \"REST API\", \"icon\": \"go\", \"group\": \"srv\"}, {\"op\": \"add_component\", \"ref\": \"db\", \"name\": \"PostgreSQL 16\", \"icon\": \"postgresql\"}, {\"op\": \"connect\", \"from\": \"api\", \"to\": \"db\", \"label\": \"SQL\"}]}\nAnswers the new revision, the id of each ref in \"created\", and \"warnings\" to look at. When it is refused, nothing was changed: correct what the answer says and send the whole batch again.",
+    "inputSchema": {
+      "$defs": {
+        "AssetKey": {
+          "description": "The icon of an item: `postgresql` from the kit, or `project:<uuid>` for an imported one.\n\nAny other text is kept as a kit key. The kit says if it exists, and suggests the closest ones.",
+          "type": "string"
+        },
+        "Border": {
+          "description": "The line around a group.",
+          "enum": [
+            "solid",
+            "dashed"
+          ],
+          "type": "string"
+        },
+        "Color": {
+          "description": "A name of the palette. The theme decides the real colour.",
+          "enum": [
+            "slate",
+            "blue",
+            "green",
+            "amber",
+            "red",
+            "violet",
+            "pink",
+            "teal"
+          ],
+          "type": "string"
+        },
+        "ComponentPatch": {
+          "additionalProperties": false,
+          "description": "The changes of a component. An absent field does not change, `null` removes the value.",
+          "properties": {
+            "form": {
+              "$ref": "#/$defs/Form"
+            },
+            "icon": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AssetKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "subtitle": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "ConnectionPatch": {
+          "additionalProperties": false,
+          "description": "The changes of a connection. An absent field does not change, `null` removes the value.",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/Target"
+            },
+            "kind": {
+              "$ref": "#/$defs/Kind"
+            },
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "to": {
+              "$ref": "#/$defs/Target"
+            }
+          },
+          "type": "object"
+        },
+        "Direction": {
+          "description": "Where the diagram grows: left to right, or top to bottom.",
+          "enum": [
+            "LR",
+            "TB"
+          ],
+          "type": "string"
+        },
+        "Form": {
+          "description": "How a component is drawn.",
+          "enum": [
+            "card",
+            "icon",
+            "illustration"
+          ],
+          "type": "string"
+        },
+        "GroupContent": {
+          "description": "What becomes of the members of a removed group.",
+          "oneOf": [
+            {
+              "const": "keep_members",
+              "description": "They go up one level.",
+              "type": "string"
+            },
+            {
+              "const": "with_content",
+              "description": "They are removed too.",
+              "type": "string"
+            }
+          ]
+        },
+        "GroupPatch": {
+          "additionalProperties": false,
+          "description": "The changes of a group. An absent field does not change, `null` removes the value.",
+          "properties": {
+            "border": {
+              "$ref": "#/$defs/Border"
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "direction": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Direction"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`null`: the direction of the diagram."
+            },
+            "icon": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AssetKey"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "Kind": {
+          "description": "What a connection means.",
+          "oneOf": [
+            {
+              "const": "request",
+              "description": "One side calls the other and waits.",
+              "type": "string"
+            },
+            {
+              "const": "async",
+              "description": "An event, a message or a background job.",
+              "type": "string"
+            },
+            {
+              "const": "two_way",
+              "description": "Both sides send.",
+              "type": "string"
+            },
+            {
+              "const": "relation",
+              "description": "Linked, without a flow of data.",
+              "type": "string"
+            }
+          ]
+        },
+        "Operation": {
+          "description": "One change. A batch is a list of them, applied completely or not at all.\n\nA `ref` names the new item for the operations that follow in the same batch. It is never saved.",
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "form": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Form"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "group": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Target"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Absent: the top level."
+                },
+                "icon": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/AssetKey"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Absent: the generic look."
+                },
+                "name": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "op": {
+                  "const": "add_component",
+                  "type": "string"
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "subtitle": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "name"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "const": "update_component",
+                  "type": "string"
+                },
+                "patch": {
+                  "$ref": "#/$defs/ComponentPatch"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "target",
+                "patch"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "Its connections go with it.",
+              "properties": {
+                "op": {
+                  "const": "remove_component",
+                  "type": "string"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "target"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "border": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Border"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "color": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Color"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "direction": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Direction"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Absent: the direction of the diagram."
+                },
+                "group": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Target"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The group that holds the new one. Absent: the top level."
+                },
+                "icon": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/AssetKey"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "op": {
+                  "const": "add_group",
+                  "type": "string"
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "name"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "const": "update_group",
+                  "type": "string"
+                },
+                "patch": {
+                  "$ref": "#/$defs/GroupPatch"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "target",
+                "patch"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "content": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/GroupContent"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Absent: `keep_members`."
+                },
+                "op": {
+                  "const": "remove_group",
+                  "type": "string"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "target"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Target"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "`null`: the top level. Always written, so that a forgotten group is an error."
+                },
+                "op": {
+                  "const": "move_to_group",
+                  "type": "string"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target",
+                  "description": "A component or a group."
+                }
+              },
+              "required": [
+                "op",
+                "target",
+                "group"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "$ref": "#/$defs/Target"
+                },
+                "kind": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Kind"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Absent: `request`."
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "op": {
+                  "const": "connect",
+                  "type": "string"
+                },
+                "ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "to": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "from",
+                "to"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "const": "update_connection",
+                  "type": "string"
+                },
+                "patch": {
+                  "$ref": "#/$defs/ConnectionPatch"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "target",
+                "patch"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "const": "disconnect",
+                  "type": "string"
+                },
+                "target": {
+                  "$ref": "#/$defs/Target"
+                }
+              },
+              "required": [
+                "op",
+                "target"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "description": "Changes the diagram itself. An absent field does not change.",
+              "properties": {
+                "direction": {
+                  "$ref": "#/$defs/Direction"
+                },
+                "op": {
+                  "const": "set_diagram",
+                  "type": "string"
+                },
+                "show_legend": {
+                  "type": "boolean"
+                },
+                "subtitle": {
+                  "description": "`null` removes it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "Target": {
+          "description": "The item to change: its id as `get_diagram` shows it, such as `#3f9a`, or the `ref` of an earlier operation of this batch.",
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "operations": {
+          "description": "Applied in this order: all of them, or none.",
+          "items": {
+            "$ref": "#/$defs/Operation"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "type": "array"
+        },
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "operations"
+      ],
+      "type": "object"
+    },
+    "name": "edit_diagram"
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Read the diagram"
+    },
+    "description": "Reads the diagram as text, one line for each group, component and connection. Use it before you change a diagram that is not empty, and again when an id is refused: the person can edit at the same time. Each line starts with an id, to use in edit_diagram. What has its default value is left out, and `pinned` means that the person chose the place.\nExample of a component, then of a connection from it:\n#3f9a \"REST API\" icon=go group=#a1b0\n#e05d #3f9a > #77c2 request \"SQL\"",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_diagram"
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List projects"
+    },
+    "description": "Lists the diagram projects of the person, the last opened first: one line for each, with its project_id, name, number of components, last change and linked folder. Use it when you do not know the name of the project. When you know it, call open_project directly.",
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    },
+    "name": "list_projects"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Open a project"
+    },
+    "description": "Opens a project and answers its project_id, which every other tool needs. Call it first. With \"create\": true it makes an empty project when none has this name.\nExample: {\"name\": \"Online store\", \"create\": true}",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "create": {
+          "default": false,
+          "description": "Makes an empty project when none has this name. One that exists is opened, never replaced.",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "The name of the project, for example \"Online store\". Capital letters do not matter.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "The id that `list_projects` shows, in place of the name.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "open_project"
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Search icons"
+    },
+    "description": "Finds icons for components and groups: technologies, cloud services, general shapes, and the pictures the person added. Answers the 3 best icons for each text, as `key \"Name\"`. Use it before edit_diagram, with all the texts in one call (30 at most), and write the key in \"icon\". A product can be missing: send its general word in the same call too, such as \"s3\" and \"object storage\". Never guess a key. When nothing fits, use \"icon\": null.\nExample: {\"project_id\": \"0193...\", \"texts\": [\"next.js\", \"postgres\", \"sqs\", \"message queue\"]}",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        },
+        "texts": {
+          "description": "One text for each icon to find: the name of a product or a general word, for example\n`[\"postgres\", \"kafka\", \"queue\"]`.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "texts"
+      ],
+      "type": "object"
+    },
+    "name": "search_kit"
+  }
+]

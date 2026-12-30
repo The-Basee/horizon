@@ -9,6 +9,8 @@ export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/** What to paste in an AI client. */
 	agentSetup: (options?: InvokeOptions) => __TAURI_INVOKE<AgentSetup>("agent_setup", undefined, options),
+	/** The names the connected AI clients give themselves, for example `claude-code`. A name can be there twice. */
+	connectedAgents: (options?: InvokeOptions) => __TAURI_INVOKE<string[]>("connected_agents", undefined, options),
 	/** The last opened first, without the ones in the trash. */
 	listProjects: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_projects", undefined, options),
 	/** Empty without a template. */
@@ -25,6 +27,18 @@ export const commands = {
 	deleteProjectForever: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project_forever", { id }, options),
 	/** Puts it first in the list. */
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
+	/** The text of `arch.md`, or `null` when the project has none. */
+	getDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document | null>("get_document", { projectId }, options),
+	/** `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now. */
+	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
+	/** Writes an outline with the name of the project. A document that is there stays as it is. */
+	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** Writes everything in one file of the Downloads folder. */
+	backUp: (options?: InvokeOptions) => __TAURI_INVOKE<Backup>("back_up", undefined, options),
+	/** The backups of the Downloads folder and the ones kept by a restore, the newest first. */
+	listBackups: (options?: InvokeOptions) => __TAURI_INVOKE<Backup[]>("list_backups", undefined, options),
+	/** Replaces everything. What was there is kept as another backup. Read all the data again after it. */
+	restoreBackup: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("restore_backup", { name }, options),
 	getDiagram: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<DiagramView>("get_diagram", { diagramId }, options),
 	/** The last changes in words, the newest first. At most 50. */
 	recentChanges: (diagramId: string, count: number, options?: InvokeOptions) => __TAURI_INVOKE<Change[]>("recent_changes", { diagramId, count }, options),
@@ -38,13 +52,19 @@ export const commands = {
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
+	/** The icon that has each of these names, in the same order. `null` when none has it exactly. */
+	matchIcons: (names: string[], options?: InvokeOptions) => __TAURI_INVOKE<(AssetKey | null)[]>("match_icons", { names }, options),
 	/** The pictures of these icons, each one once. A key that does not exist is left out. */
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
+	/** Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG. */
+	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
 };
 
 /** Events */
 export const events = {
+	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
+	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
 };
 
 /** Built-in Tauri events */
@@ -94,6 +114,9 @@ export type AgentSetup = {
 	place: ProgramPlace,
 };
 
+/**  An agent connected or left: the interface reads `connected_agents` again. */
+export type AgentsChanged = null;
+
 /**  The only error the interface receives. It never holds SQL or the path of a file. */
 export type AppError = {
 	code: AppErrorCode,
@@ -106,6 +129,10 @@ export type AppError = {
 export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" | 
 /**  Nothing of the batch was applied. */
 "REFUSED" | 
+/**  The document has another text by now: read it again. Nothing was saved. */
+"DOCUMENT_CHANGED" | 
+/**  The picture has too many pixels. The message has the largest size that works. */
+"TOO_LARGE" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -138,6 +165,16 @@ export type Background = "none" |
 "light" | 
 /**  A dark square, in the light theme. */
 "dark";
+
+/**  A file that is there to be restored. */
+export type Backup = {
+	name: string,
+	/**  Milliseconds since 1970. */
+	created_at: number,
+	projects: number,
+	/**  Why it cannot be restored. */
+	problem?: string | null,
+};
 
 export type BatchResult = {
 	revision: number,
@@ -241,11 +278,34 @@ export type DiagramView = {
 /**  Where the diagram grows: left to right, or top to bottom. */
 export type Direction = "LR" | "TB";
 
+export type Document = {
+	markdown: string,
+	/**  The SHA-256 of the exact text. A save gives back the hash of the text it started from. */
+	hash: string,
+};
+
+/**  `arch.md` has a new text. The interface reads it again when the hash is not the one it has. */
+export type DocumentChanged = {
+	project_id: ItemId,
+	hash: string,
+	/**  `user`, or `agent:<name>`. */
+	actor: string,
+};
+
 /**  The stable name of a problem. The interface and the agents test it; people read the message. */
 export type ErrorCode = "UNKNOWN_ITEM" | "UNKNOWN_ICON" | "UNKNOWN_REF" | "DUPLICATE_REF" | "GROUP_CYCLE" | "INVALID_VALUE" | "TOO_LONG" | "REVISION_CHANGED";
 
+export type Exported = {
+	/**  The name of the file in the Downloads folder. */
+	name: string,
+	/**  The characters that Horizon cannot draw: an empty box is in their place. */
+	missing: string[],
+};
+
 /**  How a component is drawn. */
 export type Form = "card" | "icon" | "illustration";
+
+export type Format = "svg" | "png";
 
 /**  A frame around components and other groups. */
 export type Group = {
@@ -383,7 +443,7 @@ export type ProjectSummary = {
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;
 
-/**  A diagram to start from. Its files have the form of `diagram.json`. */
+/**  A diagram and its document to start from. The files have the form of `diagram.json` and of `arch.md` without its title. */
 export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices" | "rag";
 
 /* Tauri Specta runtime */

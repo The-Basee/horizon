@@ -12,3 +12,23 @@ pub struct DiagramChanged {
     pub actor: String,
     pub changed_ids: Vec<ItemId>,
 }
+
+/// `arch.md` has a new text. The interface reads it again when the hash is not the one it has.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct DocumentChanged {
+    pub project_id: ItemId,
+    pub hash: String,
+    /// `user`, or `agent:<name>`.
+    pub actor: String,
+}
+
+/// What a command saved, for the interface.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Saved {
+    Diagram(DiagramChanged),
+    Document(DocumentChanged),
+}
+
+/// An agent connected or left: the interface reads `connected_agents` again.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct AgentsChanged;

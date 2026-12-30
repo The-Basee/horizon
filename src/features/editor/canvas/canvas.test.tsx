@@ -59,7 +59,8 @@ async function agentChanges(diagram: Diagram, revision: number) {
   })
 }
 
-const open = (onLeave = () => {}) => render(<Canvas diagramId={ID} onLeave={onLeave} />)
+const open = (onLeave = () => {}) =>
+  render(<Canvas projectId={ID} diagramId={ID} onLeave={onLeave} />)
 const component = (name: string | RegExp) => screen.findByRole('group', { name })
 const leftOf = (element: HTMLElement) =>
   Number.parseFloat(element.style.transform.split('(')[1] ?? '')
@@ -202,7 +203,7 @@ it('fits the diagram with Shift+1 and shows its real size with Shift+0, but not 
   open()
   await component('C0')
   const zoom = () => screen.getByRole('button', { name: /^Zoom/ }).textContent
-  expect(zoom()).toBe('30%')
+  await waitFor(() => expect(zoom()).toBe('30%'))
 
   await userEvent.keyboard('{Shift>}[Digit0]{/Shift}')
   await waitFor(() => expect(zoom()).toBe('100%'))
@@ -221,6 +222,8 @@ it('moves with the wheel, zooms with Ctrl and the wheel, and stops at 400% and 1
   if (!pane) throw new Error('there is no pane')
   const zoom = () => screen.getByRole('button', { name: /^Zoom/ }).textContent
 
+  // a wheel before the diagram is centered would be lost
+  await waitFor(() => expect(view()).toBe('translate(350px, 270px) scale(1)'))
   fireEvent.wheel(pane, { deltaX: 20, deltaY: 30 })
   await waitFor(() => expect(view()).toBe('translate(330px, 240px) scale(1)'))
   for (let n = 0; n < 20; n++) fireEvent.wheel(pane, { deltaY: -100, ctrlKey: true })
@@ -289,3 +292,29 @@ function framesByHand() {
     },
   }
 }
+
+it('shows the icons of the kit, and a letter for one that does not exist', async () => {
+  const href = 'data:image/svg+xml,go'
+  const asked: unknown[] = []
+  mockIPC(
+    (command, args) => {
+      if (command === 'get_diagram') return structuredClone(rust.view)
+      if (command !== 'get_assets') return null
+      asked.push((args as { keys: string[] }).keys)
+      return [{ key: 'canvas-go', light: href, dark: null, background: 'none' }]
+    },
+    { shouldMockEvents: true },
+  )
+  const api = { ...API, icon: 'canvas-go' }
+  const web = { ...WEB, icon: 'canvas-missing' }
+  holds({ components: [web, api] }, 1)
+  open()
+
+  const shown = await component('REST API, Go')
+  await waitFor(() => expect(shown.querySelector('image')).toHaveAttribute('href', href))
+  expect(await component('Web app')).toHaveTextContent(/^WWeb app$/)
+
+  await agentChanges({ components: [web, { ...api, name: 'Public API' }] }, 2)
+  expect((await component('Public API, Go')).querySelector('image')).toHaveAttribute('href', href)
+  expect(asked).toEqual([['canvas-missing', 'canvas-go']])
+})

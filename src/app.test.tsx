@@ -1,6 +1,8 @@
+import { mockIPC } from '@tauri-apps/api/mocks'
 import { render, screen, waitForElementToBeRemoved, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
+import { events } from '@/ipc'
 import { fakeLayout } from '@/test/fake-layout'
 import { fakeProjects } from '@/test/fake-projects'
 import { App } from './app'
@@ -112,4 +114,20 @@ it('opens the page of the agents from the sidebar', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Connect an AI agent' }))
 
   expect(screen.getByRole('heading', { name: 'Connect an AI agent' })).toBeInTheDocument()
+})
+
+it('shows an agent that connects, and forgets it when it leaves', async () => {
+  let clients: string[] = []
+  mockIPC((command) => (command === 'connected_agents' ? clients : []), { shouldMockEvents: true })
+  render(<App />)
+  await screen.findByRole('button', { name: 'Connect an AI agent' })
+
+  clients = ['claude-code', 'cursor-vscode', 'claude-code']
+  await events.agentsChanged.emit()
+  const row = await screen.findByRole('button', { name: /Claude Code, Cursor/ })
+  expect(row).toHaveTextContent('Connected')
+
+  clients = []
+  await events.agentsChanged.emit()
+  expect(await screen.findByRole('button', { name: 'Connect an AI agent' })).toBeInTheDocument()
 })

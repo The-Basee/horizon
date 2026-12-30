@@ -1,0 +1,8 @@
+TB "Shop"
+[cloud] Cloud LR
+[data] Data in cloud
+db PostgreSQL <database> in data
+api REST API in cloud
+web Web app
+web request cloud
+api request db

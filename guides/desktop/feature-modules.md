@@ -16,7 +16,7 @@ src/features/projects/
 
 - A feature imports from `@/scene`, `@/layout`, `@/ipc`, `@/components`, `@/lib` and `@/stores`. It never imports another feature
   (**checked**), and shared folders never import a feature (**checked**).
-- The features are `home`, `editor`, `kit`, `document`, `export` and `agents`. `src/app.tsx` puts them together, and `editor`
+- The features are `home`, `editor`, `kit`, `document`, `export`, `agents`, `import-mermaid` and `settings`. `src/app.tsx` puts them together, and `editor`
   assembles the ones shown inside it: it is the only feature that may import others (`ASSEMBLERS` in `scripts/check-architecture.mjs`).
 - Others import `@/features/<name>`, never a file inside it (**checked**).
 - One feature is one area of the product. Two features that need each other are one feature, or share a part that moves out.

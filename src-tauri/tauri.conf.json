@@ -12,6 +12,8 @@
     "windows": [
       {
         "title": "Horizon",
+        "visible": false,
+        "backgroundThrottling": "disabled",
         "width": 1280,
         "height": 800,
         "minWidth": 960,

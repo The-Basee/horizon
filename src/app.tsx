@@ -1,4 +1,4 @@
-import { Bot, LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
+import { Archive, Bot, FileUp, LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { type Place, Sidebar } from '@/components/sidebar'
@@ -6,8 +6,11 @@ import { WindowSky } from '@/components/window-sky'
 import { Agents } from '@/features/agents'
 import { EditorPage } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
+import { ImportMermaid } from '@/features/import-mermaid'
+import { Backups } from '@/features/settings'
 import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
+import { followAgents, useAgentStore } from '@/stores/agent-store'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 import { followProjects, useProjectStore } from '@/stores/project-store'
 
@@ -17,9 +20,13 @@ export function App() {
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
   const { status, projects, trash, createProject, openProject } = useProjectStore()
   const [isSplashOpen, setIsSplashOpen] = useState(true)
+  const [isImporting, setIsImporting] = useState(false)
+  const [isBackupOpen, setIsBackupOpen] = useState(false)
   const closeSplash = useCallback(() => setIsSplashOpen(false), [])
 
   useEffect(followProjects, [])
+  useEffect(followAgents, [])
+  const agents = useAgentStore((state) => state.agents)
 
   const open = useCallback(
     (projectId: string) => {
@@ -71,6 +78,20 @@ export function App() {
           icon: Plus,
           run: () => void createAndOpen(),
         },
+        {
+          id: 'import-mermaid',
+          label: 'Import a Mermaid flowchart',
+          group: 'Actions',
+          icon: FileUp,
+          run: () => setIsImporting(true),
+        },
+        {
+          id: 'backups',
+          label: 'Back up and restore',
+          group: 'Actions',
+          icon: Archive,
+          run: () => setIsBackupOpen(true),
+        },
       ],
       [createAndOpen],
     ),
@@ -101,8 +122,11 @@ export function App() {
           isLinkedToCode: folder != null,
           ...projectLook(id),
         }))}
-        // shortcut: no agent can connect yet, show its name and state when A1.1 brings the socket
-        agent={{ name: 'Connect an AI agent' }}
+        agent={
+          agents.length === 0
+            ? { name: 'Connect an AI agent' }
+            : { name: agents.join(', '), state: 'Connected' }
+        }
         counts={status === 'ready' ? { trash: trash.length } : {}}
       />
       <main className="my-2 me-2 ms-1 min-w-0 flex-1 overflow-auto rounded-xl border bg-background">
@@ -124,6 +148,20 @@ export function App() {
         )}
       </main>
       <CommandMenu />
+      {isImporting ? (
+        <ImportMermaid
+          project={
+            typeof place === 'object'
+              ? (projects.find(({ id }) => id === place.projectId) ?? null)
+              : null
+          }
+          onClose={() => setIsImporting(false)}
+          onCreated={open}
+        />
+      ) : null}
+      {isBackupOpen ? (
+        <Backups onClose={() => setIsBackupOpen(false)} onRestored={() => location.reload()} />
+      ) : null}
       {/* an answer or a refusal: either way the core has spoken, and Home shows which */}
       {isSplashOpen ? <Splash isReady={status !== 'loading'} onDone={closeSplash} /> : null}
     </WindowSky>
