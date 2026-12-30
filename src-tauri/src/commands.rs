@@ -327,6 +327,8 @@ pub struct Exported {
     name: String,
     /// The characters that Horizon cannot draw: an empty box is in their place.
     missing: Vec<char>,
+    /// Less than 1 when a PDF had to be made smaller: no page can be so long.
+    page_scale: f32,
 }
 
 /// Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG.
@@ -344,6 +346,7 @@ pub async fn export_diagram(
         Ok(Exported {
             name: export::save(&folder, picture.title(), format, &bytes)?,
             missing: picture.missing().to_vec(),
+            page_scale: picture.page_scale(format),
         })
     };
     spawn_blocking(work)

@@ -88,7 +88,7 @@ impl From<BackupError> for AppError {
 impl From<ExportError> for AppError {
     fn from(error: ExportError) -> Self {
         let code = match error {
-            ExportError::Unreadable(_) | ExportError::File(_) => {
+            ExportError::Unreadable(_) | ExportError::Pdf(_) | ExportError::File(_) => {
                 eprintln!("export error: {error:?}");
                 AppErrorCode::Internal
             }

@@ -300,12 +300,14 @@ export type Exported = {
 	name: string,
 	/**  The characters that Horizon cannot draw: an empty box is in their place. */
 	missing: string[],
+	/**  Less than 1 when a PDF had to be made smaller: no page can be so long. */
+	page_scale: number | null,
 };
 
 /**  How a component is drawn. */
 export type Form = "card" | "icon" | "illustration";
 
-export type Format = "svg" | "png";
+export type Format = "svg" | "png" | "pdf";
 
 /**  A frame around components and other groups. */
 export type Group = {
