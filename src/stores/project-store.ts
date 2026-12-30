@@ -16,6 +16,10 @@ type ProjectState = {
   /** Answers the new project, or `null` when it failed. */
   createProject: (name: string, template?: Template) => Promise<ProjectSummary | null>
   openProject: (id: string) => Promise<void>
+  /** Answers the project of a folder that the person chooses, or `null` when there is none. */
+  openFolder: () => Promise<ProjectSummary | null>
+  linkFolder: (id: string) => Promise<void>
+  unlinkFolder: (id: string) => Promise<void>
   renameProject: (id: string, name: string) => Promise<void>
   duplicateProject: (id: string) => Promise<void>
   deleteProject: (project: ProjectSummary) => Promise<void>
@@ -56,6 +60,13 @@ export const useProjectStore = create<ProjectState>()((set, get) => {
     createProject: (name, template) => act(() => commands.createProject(name, template ?? null)),
     openProject: async (id) => {
       await act(() => commands.openProject(id))
+    },
+    openFolder: () => act(() => commands.openFolder()),
+    linkFolder: async (id) => {
+      await act(() => commands.linkFolder(id))
+    },
+    unlinkFolder: async (id) => {
+      await act(() => commands.unlinkFolder(id))
     },
     renameProject: async (id, name) => {
       await act(() => commands.renameProject(id, name))

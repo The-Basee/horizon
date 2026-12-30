@@ -5,6 +5,8 @@ import { ProjectTile } from '@/components/project-tile'
 import { projectLook } from '@/lib/project-look'
 import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from './canvas/canvas'
+import { FolderButton } from './link/folder-button'
+import { FolderProblems } from './link/folder-problems'
 
 interface EditorPageProps {
   projectId: string
@@ -62,8 +64,17 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
             </button>
           </h1>
         )}
+        <div className="ms-auto shrink-0">
+          <FolderButton project={project} />
+        </div>
       </header>
-      <Canvas projectId={projectId} diagramId={diagram_id} onLeave={onLeave} />
+      <FolderProblems projectId={projectId} />
+      <Canvas
+        folder={project.folder}
+        projectId={projectId}
+        diagramId={diagram_id}
+        onLeave={onLeave}
+      />
       {/* over the message of the canvas, which can be there too */}
       <div className="pointer-events-none absolute inset-x-0 bottom-32 px-4">
         <ProjectMessage />

@@ -5,6 +5,7 @@ import { CanvasGrid } from '@/components/canvas-grid'
 import { Button } from '@/components/ui/button'
 import type { ItemId } from '@/ipc'
 import { AddComponent } from '../add/add-component'
+import { useFolder } from '../link/use-folder'
 import { FlowCanvas } from './flow-canvas'
 import { usePicture } from './hooks/use-picture'
 import { Middle } from './middle'
@@ -12,14 +13,17 @@ import { Middle } from './middle'
 interface CanvasProps {
   projectId: string
   diagramId: string
+  /** The linked folder, which holds a picture of the diagram too. */
+  folder?: string | null
   /** Back to the projects, when the diagram cannot be read. */
   onLeave: () => void
 }
 
 /** The diagram of a project, always the one that is saved. */
-export function Canvas({ projectId, diagramId, onLeave }: CanvasProps) {
+export function Canvas({ projectId, diagramId, folder, onLeave }: CanvasProps) {
   const pane = useRef<HTMLDivElement>(null)
   const { state, retry } = usePicture(diagramId)
+  useFolder(projectId, folder, state.kind === 'shown' ? state.picture : null)
   const [selection, setSelection] = useState<ItemId[]>([])
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
