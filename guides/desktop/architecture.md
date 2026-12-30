@@ -14,6 +14,7 @@ src/                    the interface               React
 | A rule, a calculation, a validation | `crates/horizon-core` |
 | SQL, files, migrations | `crates/horizon-core` |
 | Something Tauri offers (window, menu, dialog, tray) | `src-tauri/` |
+| Watching the linked folders | `src-tauri/src/folders.rs`; what to read, write or ask is in `horizon-core/src/sync/` |
 | Passing a call from the interface to the core | `src-tauri/src/commands.rs` |
 | What the person sees | `src/features/<name>/` |
 | A piece two features need | `src/components/`, `src/lib/` or its own folder in `src/` |

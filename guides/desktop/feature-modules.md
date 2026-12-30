@@ -29,6 +29,7 @@ src/features/projects/
 | Used by one component | `useState` |
 | Used across a feature | a Zustand store in its `stores/` |
 | The open diagram | `src/stores/diagram-store.ts`, read again when `diagram-changed` arrives |
+| The linked folder of the open project | `src/stores/folder-store.ts`, read again when `folder-changed` arrives |
 | Can be computed | computed while rendering |
 
 Related: [react](react.md), [commands-and-ipc](commands-and-ipc.md).

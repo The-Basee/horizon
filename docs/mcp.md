@@ -24,7 +24,7 @@ For a new diagram: `open_project`, `search_kit`, `edit_diagram`. For a change: `
   sends the `project_id` of one.
 - `"create": true` makes an empty project. When one already has the name, it is opened and the answer says so.
 - A tool called without a project that exists answers "call open_project first".
-- No tool deletes a project. Linking one to a folder is not possible yet: it comes with C4.2.
+- No tool deletes a project. Only the person links one to a folder, in the app.
 
 ## Icons
 

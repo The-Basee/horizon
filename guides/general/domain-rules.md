@@ -73,10 +73,18 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 
 - `arch.md` is standard Markdown. The app never rewrites it without an action of the person; the generated Components table changes only
   its marked section (FR-DOC-005, FR-DOC-007).
-- A linked folder receives `arch.md`, `horizon/diagram.svg` and `horizon/diagram.json`. The same diagram always gives the same file, so git
-  shows small changes.
+- A linked folder receives `arch.md`, `horizon/diagram.svg`, `horizon/diagram.json`, and the imported images in use in `horizon/assets/`.
+  Nothing else is written. The same diagram always gives the same file, so git shows small changes.
+- `diagram.svg` is only written, while the project is open: the interface draws it. The other files follow in the background too.
 - A file changed outside is loaded. If both sides changed, the app asks which to keep and saves a copy of the other (FR-DAT-005).
-- A damaged file is never overwritten (E-10).
+- A damaged file, or one with the conflict marks of git, is never overwritten (E-10).
+- A folder belongs to one project, and one computer writes in it. **Two computers on one shared disk are not supported in V0**: each
+  would answer the other's writes. Share the project with git, and open the folder on the other computer.
+- Horizon never changes `.gitattributes`. To hide the picture in the diff of a pull request, the person adds this line to it:
+
+  ```text
+  horizon/diagram.svg linguist-generated=true
+  ```
 
 ## Export
 
