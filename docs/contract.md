@@ -150,6 +150,7 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
 
 - **Pointing to an item:** `target`, `group`, `from` and `to` are one text. A UUID is an id. Anything else is a `ref` created by an earlier
   operation of the same batch.
+- **Agents** read short ids, such as `#3f9a`, and can send them in place of a UUID ([the tools](mcp.md#ids)).
 - **`ref`:** `^[a-z][a-z0-9_-]{0,39}$`, not a UUID, used once in a batch, and never saved.
 - **Changing:** in a `patch` and in `set_diagram`, an absent field does not change and `null` removes the value. `null` is refused where a
   value is always needed, such as a name.

@@ -1444,6 +1444,7 @@ dependencies = [
 name = "horizon-mcp"
 version = "0.1.0"
 dependencies = [
+ "horizon-core",
  "interprocess",
  "rmcp",
  "serde",

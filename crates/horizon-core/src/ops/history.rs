@@ -272,7 +272,8 @@ fn check_offered(operations: &[Operation]) -> Result<(), ApplyError> {
         .zip(operations)
         .filter(|(_, operation)| !operation.offered_to_agents())
         .map(|(index, _)| {
-            let message = "only the person can pin, unpin or tidy up";
+            let message =
+                "positions are chosen by Horizon: only the person can pin, unpin or tidy up";
             OpError::new(Some(index), Problem::new(ErrorCode::InvalidValue, message))
         })
         .collect();
