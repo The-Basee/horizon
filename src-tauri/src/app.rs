@@ -1,7 +1,7 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use horizon_core::{db::Db, kit::Kit, projects};
+use horizon_core::{db::Db, kit::Kit, ops::IconLookup, projects};
 use tauri::async_runtime::spawn_blocking;
 
 use crate::error::AppError;
@@ -12,6 +12,19 @@ pub struct App {
     db: Result<Arc<Db>, AppError>,
     kit: Result<Arc<Kit>, AppError>,
     notify: Box<dyn Fn(DiagramChanged) + Send + Sync>,
+}
+
+/// When `kit.db` cannot be read, a diagram can still be changed, without a new icon.
+struct NoKit;
+
+impl IconLookup for NoKit {
+    fn exists(&self, _: &str) -> bool {
+        false
+    }
+
+    fn suggest(&self, _: &str) -> Vec<String> {
+        Vec::new()
+    }
 }
 
 impl App {
@@ -50,6 +63,19 @@ impl App {
             .await
             .map_err(|error| AppError::internal(&error))?
             .map_err(Into::into)
+    }
+
+    /// The same, for a change of a diagram.
+    pub async fn run_with_icons<T: Send + 'static, E: Into<AppError> + Send + 'static>(
+        &self,
+        work: impl FnOnce(&Db, &dyn IconLookup) -> Result<T, E> + Send + 'static,
+    ) -> Result<T, AppError> {
+        let kit = self.kit();
+        self.run(move |db| match kit {
+            Ok(kit) => work(db, &*kit),
+            Err(_) => work(db, &NoKit),
+        })
+        .await
     }
 
     /// Tells the interface. Call it after the change is saved.

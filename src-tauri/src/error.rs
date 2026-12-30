@@ -1,6 +1,7 @@
 use std::fmt::Debug;
 
 use horizon_core::{
+    agent::AgentError,
     db::DbError,
     kit::KitError,
     model::NotAnId,
@@ -100,6 +101,20 @@ impl From<ApplyError> for AppError {
             },
             ApplyError::Db(error) => error.into(),
         }
+    }
+}
+
+impl From<AgentError> for AppError {
+    fn from(error: AgentError) -> Self {
+        let code = match error {
+            AgentError::NoProject | AgentError::NoSuchName(_) => AppErrorCode::NotFound,
+            AgentError::Invalid(_) => AppErrorCode::InvalidValue,
+            AgentError::Refused(_) => AppErrorCode::Refused,
+            AgentError::Project(error) => return error.into(),
+            AgentError::Kit(error) => return error.into(),
+            AgentError::Db(error) => return error.into(),
+        };
+        Self::new(code, error.to_string())
     }
 }
 
