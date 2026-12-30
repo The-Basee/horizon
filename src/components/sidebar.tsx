@@ -28,7 +28,8 @@ interface SidebarProps {
   projects?: SidebarProject[]
   /** A count that is not known yet is not shown. */
   counts?: { home?: number; kit?: number; trash?: number }
-  agent?: { name: string; state: string; icon?: ReactNode }
+  /** The last row. Without a state, no agent is connected. */
+  agent?: { name: string; state?: string; icon?: ReactNode }
 }
 
 /** Below this width the sidebar starts folded, so the page keeps its room. */
@@ -145,7 +146,7 @@ export function Sidebar({
           <SidebarRow
             icon={agent.icon ?? <Bot />}
             label={agent.name}
-            meta={<span className="text-sky">{agent.state}</span>}
+            meta={agent.state ? <span className="text-sky">{agent.state}</span> : undefined}
             isSelected={place === 'agents'}
             onClick={() => onOpen('agents')}
             className="text-foreground"

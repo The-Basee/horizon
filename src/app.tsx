@@ -1,9 +1,10 @@
-import { LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
+import { Bot, LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { ProjectNameField } from '@/components/project-name-field'
 import { type Place, Sidebar } from '@/components/sidebar'
 import { WindowSky } from '@/components/window-sky'
+import { Agents } from '@/features/agents'
 import { Home, Splash, Trash } from '@/features/home'
 import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
@@ -53,6 +54,13 @@ export function App() {
           run: () => setPlace('trash'),
         },
         {
+          id: 'go-agents',
+          label: 'Connect an AI agent',
+          group: 'Go to',
+          icon: Bot,
+          run: () => setPlace('agents'),
+        },
+        {
           id: 'new-project',
           label: 'New project',
           group: 'Actions',
@@ -89,6 +97,8 @@ export function App() {
           isLinkedToCode: folder != null,
           ...projectLook(id),
         }))}
+        // shortcut: no agent can connect yet, show its name and state when A1.1 brings the socket
+        agent={{ name: 'Connect an AI agent' }}
         counts={status === 'ready' ? { trash: trash.length } : {}}
       />
       <main className="my-2 me-2 ms-1 min-w-0 flex-1 overflow-auto rounded-xl border bg-background">
@@ -96,6 +106,8 @@ export function App() {
           <KitPlaceholder />
         ) : place === 'trash' ? (
           <Trash />
+        ) : place === 'agents' ? (
+          <Agents />
         ) : typeof place === 'object' ? (
           <ProjectPlaceholder key={place.projectId} id={place.projectId} />
         ) : (
