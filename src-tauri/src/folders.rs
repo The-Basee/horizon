@@ -234,6 +234,7 @@ mod tests {
     fn a_folder_that_leaves_or_comes_back_is_seen() {
         let folder = tempfile::tempdir().unwrap();
         let there = folder.path().to_str().unwrap().to_owned();
+        let id = ItemId::try_from("01931b9e-7c1a-7000-8000-000000000000".to_owned()).unwrap();
         for (folder, is_missing, moved) in [
             (there.clone(), false, false),
             (there.clone(), true, true),
@@ -245,7 +246,7 @@ mod tests {
                 is_missing,
                 problems: Vec::new(),
             };
-            assert_eq!(has_moved(&HashMap::from([(ItemId::new(), state)])), moved);
+            assert_eq!(has_moved(&HashMap::from([(id, state)])), moved);
         }
     }
 
