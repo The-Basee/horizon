@@ -548,6 +548,20 @@ it('changes the name, icon, colour and direction of a group', async () => {
   )
 })
 
+it('gives a group a ready style in one step', async () => {
+  await open({ components: [DB], groups: [SERVER] }, 'Server')
+
+  await choose('Style', 'Trust boundary')
+
+  const patch = { icon: 'lucide:shield', color: 'red', border: 'dashed' }
+  await waitFor(() =>
+    expect(rust.batches).toEqual([[{ op: 'update_group', target: 'server', patch }]]),
+  )
+  await waitFor(() =>
+    expect(details().getByRole('combobox', { name: 'Style' })).toHaveTextContent('Trust boundary'),
+  )
+})
+
 it('changes the diagram when nothing is selected', async () => {
   await open({ components: [DB] })
   await node('Main store')
