@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
+import { QuitQuestion } from '@/components/quit-question'
 import { type Place, Sidebar } from '@/components/sidebar'
 import { WindowSky } from '@/components/window-sky'
 import { Agents } from '@/features/agents'
@@ -25,6 +26,7 @@ import { followAgents, useAgentStore } from '@/stores/agent-store'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 import { loadKit, useKitStore } from '@/stores/kit-store'
 import { followProjects, useProjectStore } from '@/stores/project-store'
+import { followQuit } from '@/stores/quit-store'
 
 export function App() {
   const [place, setPlace] = useState<Place>('home')
@@ -40,6 +42,7 @@ export function App() {
 
   useEffect(followProjects, [])
   useEffect(followAgents, [])
+  useEffect(followQuit, [])
   const agents = useAgentStore((state) => state.agents)
   const kitCount = useKitStore((state) => state.list?.icons.length)
   const lastProject = projects.find(({ id }) => id === lastProjectId) ?? null
@@ -192,6 +195,7 @@ export function App() {
         )}
       </main>
       <CommandMenu />
+      <QuitQuestion />
       {isImporting ? (
         <ImportMermaid
           project={

@@ -4,9 +4,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { type Diagram, type DiagramView, events } from '@/ipc'
 import { fakeLayout, lineUp } from '@/test/fake-layout'
-import { Canvas } from './canvas'
+import { fakeProject } from '@/test/fake-projects'
+import { Views } from '../views/views'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
+const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const WEB = { id: 'web', name: 'Web app' }
 const API = { id: 'api', name: 'REST API', subtitle: 'Go' }
 const HTTPS = { id: 'https', from: 'web', to: 'api', label: 'HTTPS' }
@@ -60,7 +62,7 @@ async function agentChanges(diagram: Diagram, revision: number) {
 }
 
 const open = (onLeave = () => {}) =>
-  render(<Canvas projectId={ID} diagramId={ID} isPanelOpen={false} onLeave={onLeave} />)
+  render(<Views project={PROJECT} isPanelOpen={false} onLeave={onLeave} />)
 const component = (name: string | RegExp) => screen.findByRole('group', { name })
 const leftOf = (element: HTMLElement) =>
   Number.parseFloat(element.style.transform.split('(')[1] ?? '')
