@@ -59,5 +59,7 @@ icon.
 - `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from
   [Lucide](https://lucide.dev), with the line of 1.75 of the design ([licence](packs/generic/LICENSE-lucide.txt)). The 15 others are drawn
   for Horizon in the same style: a page of 24, a line of 1.75, round ends.
-- `tech`: the shapes and colours of [Simple Icons](https://simpleicons.org). Each name and logo belongs to its owner. The white versions are
+- `tech`: made by `pnpm kit:import` from `coverage.json` and two npm packages with a fixed version: [Simple Icons](https://simpleicons.org),
+  then [gilbarbara/logos](https://github.com/gilbarbara/logos) for the few it does not have. What is written by hand in `pack.json` is kept:
+  `dark`, `background`, `terms_url`, `renamed_from`. Each name and logo belongs to its owner. The white versions are
   those of [GitHub](https://brand.github.com/foundations/logo) and [Next.js](https://vercel.com/geist/brands).

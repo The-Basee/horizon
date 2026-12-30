@@ -3,6 +3,542 @@
   "name": "Technologies",
   "entries": [
     {
+      "key": "javascript",
+      "name": "JavaScript",
+      "aliases": [
+        "js",
+        "ecmascript"
+      ],
+      "category": "language",
+      "light": "javascript.svg",
+      "source": "npm:simple-icons@16.42.0#javascript",
+      "licence": "MIT"
+    },
+    {
+      "key": "typescript",
+      "name": "TypeScript",
+      "aliases": [
+        "ts"
+      ],
+      "category": "language",
+      "light": "typescript.svg",
+      "source": "npm:simple-icons@16.42.0#typescript",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.typescriptlang.org/branding"
+    },
+    {
+      "key": "python",
+      "name": "Python",
+      "aliases": [
+        "py"
+      ],
+      "category": "language",
+      "light": "python.svg",
+      "source": "npm:simple-icons@16.42.0#python",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.python.org/community/logos/"
+    },
+    {
+      "key": "java",
+      "name": "Java",
+      "aliases": [
+        "jdk",
+        "jvm",
+        "openjdk"
+      ],
+      "category": "language",
+      "light": "java.svg",
+      "source": "npm:simple-icons@16.42.0#openjdk",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "key": "kotlin",
+      "name": "Kotlin",
+      "aliases": [
+        "kt"
+      ],
+      "category": "language",
+      "light": "kotlin.svg",
+      "source": "npm:simple-icons@16.42.0#kotlin",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.jetbrains.com/company/brand/"
+    },
+    {
+      "key": "swift",
+      "name": "Swift",
+      "aliases": [],
+      "category": "language",
+      "light": "swift.svg",
+      "source": "npm:simple-icons@16.42.0#swift",
+      "licence": "CC0-1.0",
+      "terms_url": "https://developer.apple.com/swift/resources/"
+    },
+    {
+      "key": "c",
+      "name": "C",
+      "aliases": [
+        "c language"
+      ],
+      "category": "language",
+      "light": "c.svg",
+      "source": "npm:simple-icons@16.42.0#c",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "cpp",
+      "name": "C++",
+      "aliases": [
+        "cpp",
+        "cplusplus"
+      ],
+      "category": "language",
+      "light": "cpp.svg",
+      "source": "npm:simple-icons@16.42.0#cplusplus",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "go",
+      "name": "Go",
+      "aliases": [
+        "golang"
+      ],
+      "category": "language",
+      "light": "go.svg",
+      "source": "npm:simple-icons@16.42.0#go",
+      "licence": "CC0-1.0",
+      "terms_url": "https://blog.golang.org/go-brand"
+    },
+    {
+      "key": "rust",
+      "name": "Rust",
+      "aliases": [
+        "rustlang"
+      ],
+      "category": "language",
+      "light": "rust.svg",
+      "source": "npm:simple-icons@16.42.0#rust",
+      "licence": "CC-BY-SA-4.0",
+      "terms_url": "https://www.rust-lang.org/policies/media-guide"
+    },
+    {
+      "key": "php",
+      "name": "PHP",
+      "aliases": [],
+      "category": "language",
+      "light": "php.svg",
+      "source": "npm:simple-icons@16.42.0#php",
+      "licence": "CC-BY-SA-4.0"
+    },
+    {
+      "key": "ruby",
+      "name": "Ruby",
+      "aliases": [
+        "rb"
+      ],
+      "category": "language",
+      "light": "ruby.svg",
+      "source": "npm:simple-icons@16.42.0#ruby",
+      "licence": "CC-BY-SA-2.5"
+    },
+    {
+      "key": "dart",
+      "name": "Dart",
+      "aliases": [],
+      "category": "language",
+      "light": "dart.svg",
+      "source": "npm:simple-icons@16.42.0#dart",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "scala",
+      "name": "Scala",
+      "aliases": [],
+      "category": "language",
+      "light": "scala.svg",
+      "source": "npm:simple-icons@16.42.0#scala",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "elixir",
+      "name": "Elixir",
+      "aliases": [],
+      "category": "language",
+      "light": "elixir.svg",
+      "source": "npm:simple-icons@16.42.0#elixir",
+      "licence": "CC0-1.0",
+      "terms_url": "https://elixir-lang.org/trademarks/"
+    },
+    {
+      "key": "r",
+      "name": "R",
+      "aliases": [
+        "r language",
+        "rstats"
+      ],
+      "category": "language",
+      "light": "r.svg",
+      "source": "npm:simple-icons@16.42.0#r",
+      "licence": "CC-BY-SA-4.0"
+    },
+    {
+      "key": "nodejs",
+      "name": "Node.js",
+      "aliases": [
+        "node"
+      ],
+      "category": "language",
+      "light": "nodejs.svg",
+      "source": "npm:simple-icons@16.42.0#nodedotjs",
+      "licence": "CC0-1.0",
+      "terms_url": "https://nodejs.org/en/about/branding"
+    },
+    {
+      "key": "deno",
+      "name": "Deno",
+      "aliases": [],
+      "category": "language",
+      "light": "deno.svg",
+      "source": "npm:simple-icons@16.42.0#deno",
+      "licence": "MIT",
+      "terms_url": "https://deno.com/brand"
+    },
+    {
+      "key": "bun",
+      "name": "Bun",
+      "aliases": [
+        "bunjs"
+      ],
+      "category": "language",
+      "light": "bun.svg",
+      "source": "npm:simple-icons@16.42.0#bun",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "react",
+      "name": "React",
+      "aliases": [
+        "reactjs",
+        "react native"
+      ],
+      "category": "framework",
+      "light": "react.svg",
+      "source": "npm:simple-icons@16.42.0#react",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "nextjs",
+      "name": "Next.js",
+      "aliases": [
+        "next"
+      ],
+      "category": "framework",
+      "light": "nextjs.svg",
+      "dark": "nextjs-dark.svg",
+      "source": "npm:simple-icons@16.42.0#nextdotjs",
+      "licence": "CC0-1.0",
+      "terms_url": "https://vercel.com/design/brands#next-js"
+    },
+    {
+      "key": "vuejs",
+      "name": "Vue.js",
+      "aliases": [
+        "vue"
+      ],
+      "category": "framework",
+      "light": "vuejs.svg",
+      "source": "npm:simple-icons@16.42.0#vuedotjs",
+      "licence": "CC-BY-NC-SA-4.0",
+      "terms_url": "https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/README.md"
+    },
+    {
+      "key": "nuxt",
+      "name": "Nuxt",
+      "aliases": [
+        "nuxtjs"
+      ],
+      "category": "framework",
+      "light": "nuxt.svg",
+      "source": "npm:simple-icons@16.42.0#nuxt",
+      "licence": "CC0-1.0",
+      "terms_url": "https://nuxt.com/design-kit"
+    },
+    {
+      "key": "angular",
+      "name": "Angular",
+      "aliases": [
+        "angularjs"
+      ],
+      "category": "framework",
+      "light": "angular.svg",
+      "source": "npm:simple-icons@16.42.0#angular",
+      "licence": "CC-BY-4.0",
+      "terms_url": "https://angular.dev/press-kit"
+    },
+    {
+      "key": "svelte",
+      "name": "Svelte",
+      "aliases": [
+        "sveltekit"
+      ],
+      "category": "framework",
+      "light": "svelte.svg",
+      "source": "npm:simple-icons@16.42.0#svelte",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "solidjs",
+      "name": "SolidJS",
+      "aliases": [
+        "solid"
+      ],
+      "category": "framework",
+      "light": "solidjs.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#solidjs-icon",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "astro",
+      "name": "Astro",
+      "aliases": [],
+      "category": "framework",
+      "light": "astro.svg",
+      "source": "npm:simple-icons@16.42.0#astro",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "remix",
+      "name": "Remix",
+      "aliases": [],
+      "category": "framework",
+      "light": "remix.svg",
+      "source": "npm:simple-icons@16.42.0#remix",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "vite",
+      "name": "Vite",
+      "aliases": [
+        "vitejs"
+      ],
+      "category": "framework",
+      "light": "vite.svg",
+      "source": "npm:simple-icons@16.42.0#vite",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "tailwindcss",
+      "name": "Tailwind CSS",
+      "aliases": [
+        "tailwind"
+      ],
+      "category": "framework",
+      "light": "tailwindcss.svg",
+      "source": "npm:simple-icons@16.42.0#tailwindcss",
+      "licence": "CC0-1.0",
+      "terms_url": "https://tailwindcss.com/brand"
+    },
+    {
+      "key": "express",
+      "name": "Express",
+      "aliases": [
+        "expressjs"
+      ],
+      "category": "framework",
+      "light": "express.svg",
+      "source": "npm:simple-icons@16.42.0#express",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "nestjs",
+      "name": "NestJS",
+      "aliases": [
+        "nest"
+      ],
+      "category": "framework",
+      "light": "nestjs.svg",
+      "source": "npm:simple-icons@16.42.0#nestjs",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "fastify",
+      "name": "Fastify",
+      "aliases": [],
+      "category": "framework",
+      "light": "fastify.svg",
+      "source": "npm:simple-icons@16.42.0#fastify",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "django",
+      "name": "Django",
+      "aliases": [],
+      "category": "framework",
+      "light": "django.svg",
+      "source": "npm:simple-icons@16.42.0#django",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "flask",
+      "name": "Flask",
+      "aliases": [],
+      "category": "framework",
+      "light": "flask.svg",
+      "source": "npm:simple-icons@16.42.0#flask",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "fastapi",
+      "name": "FastAPI",
+      "aliases": [],
+      "category": "framework",
+      "light": "fastapi.svg",
+      "source": "npm:simple-icons@16.42.0#fastapi",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "spring",
+      "name": "Spring Boot",
+      "aliases": [
+        "spring",
+        "springboot"
+      ],
+      "category": "framework",
+      "light": "spring.svg",
+      "source": "npm:simple-icons@16.42.0#springboot",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "laravel",
+      "name": "Laravel",
+      "aliases": [],
+      "category": "framework",
+      "light": "laravel.svg",
+      "source": "npm:simple-icons@16.42.0#laravel",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "symfony",
+      "name": "Symfony",
+      "aliases": [],
+      "category": "framework",
+      "light": "symfony.svg",
+      "source": "npm:simple-icons@16.42.0#symfony",
+      "licence": "CC0-1.0",
+      "terms_url": "https://symfony.com/trademark"
+    },
+    {
+      "key": "rails",
+      "name": "Ruby on Rails",
+      "aliases": [
+        "rails",
+        "ror"
+      ],
+      "category": "framework",
+      "light": "rails.svg",
+      "source": "npm:simple-icons@16.42.0#rubyonrails",
+      "licence": "CC0-1.0",
+      "terms_url": "https://rubyonrails.org/trademarks/"
+    },
+    {
+      "key": "dotnet",
+      "name": ".NET",
+      "aliases": [
+        "dotnet",
+        "asp.net",
+        "aspnet"
+      ],
+      "category": "framework",
+      "light": "dotnet.svg",
+      "source": "npm:simple-icons@16.42.0#dotnet",
+      "licence": "CC0-1.0",
+      "terms_url": "https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/dotnet-styleGuide-2024.pdf"
+    },
+    {
+      "key": "phoenix",
+      "name": "Phoenix",
+      "aliases": [
+        "phoenix framework"
+      ],
+      "category": "framework",
+      "light": "phoenix.svg",
+      "source": "npm:simple-icons@16.42.0#phoenixframework",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "gin",
+      "name": "Gin",
+      "aliases": [
+        "gin gonic"
+      ],
+      "category": "framework",
+      "light": "gin.svg",
+      "source": "npm:simple-icons@16.42.0#gin",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "key": "flutter",
+      "name": "Flutter",
+      "aliases": [],
+      "category": "framework",
+      "light": "flutter.svg",
+      "source": "npm:simple-icons@16.42.0#flutter",
+      "licence": "CC0-1.0",
+      "terms_url": "https://flutter.dev/brand"
+    },
+    {
+      "key": "expo",
+      "name": "Expo",
+      "aliases": [],
+      "category": "framework",
+      "light": "expo.svg",
+      "source": "npm:simple-icons@16.42.0#expo",
+      "licence": "CC0-1.0",
+      "terms_url": "https://expo.dev/brand/"
+    },
+    {
+      "key": "electron",
+      "name": "Electron",
+      "aliases": [
+        "electronjs"
+      ],
+      "category": "framework",
+      "light": "electron.svg",
+      "source": "npm:simple-icons@16.42.0#electron",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "tauri",
+      "name": "Tauri",
+      "aliases": [],
+      "category": "framework",
+      "light": "tauri.svg",
+      "source": "npm:simple-icons@16.42.0#tauri",
+      "licence": "CC-BY-NC-ND-4.0",
+      "terms_url": "https://github.com/tauri-apps/tauri-docs/blob/b1cdfa9d7c6d0b17dae60a90266ddced40a7b384/static/img/Brand_Guidelines.pdf"
+    },
+    {
+      "key": "android",
+      "name": "Android",
+      "aliases": [],
+      "category": "framework",
+      "light": "android.svg",
+      "source": "npm:simple-icons@16.42.0#android",
+      "licence": "CC-BY-3.0",
+      "terms_url": "https://developer.android.com/distribute/marketing-tools/brand-guidelines#brand-android"
+    },
+    {
+      "key": "ios",
+      "name": "iOS",
+      "aliases": [
+        "iphone",
+        "ipad"
+      ],
+      "category": "framework",
+      "light": "ios.svg",
+      "source": "npm:simple-icons@16.42.0#ios",
+      "licence": "CC0-1.0"
+    },
+    {
       "key": "postgresql",
       "name": "PostgreSQL",
       "aliases": [
@@ -17,26 +553,26 @@
       "terms_url": "https://www.postgresql.org/about/policies/trademarks/"
     },
     {
-      "key": "redis",
-      "name": "Redis",
+      "key": "mysql",
+      "name": "MySQL",
       "aliases": [],
       "category": "database",
-      "light": "redis.svg",
-      "source": "npm:simple-icons@16.42.0#redis",
+      "light": "mysql.svg",
+      "source": "npm:simple-icons@16.42.0#mysql",
       "licence": "CC0-1.0",
-      "terms_url": "https://redis.io/brand-guidelines"
+      "terms_url": "https://www.mysql.com/about/legal/logos.html"
     },
     {
-      "key": "mongodb",
-      "name": "MongoDB",
+      "key": "mariadb",
+      "name": "MariaDB",
       "aliases": [
-        "mongo"
+        "maria"
       ],
       "category": "database",
-      "light": "mongodb.svg",
-      "source": "npm:simple-icons@16.42.0#mongodb",
+      "light": "mariadb.svg",
+      "source": "npm:simple-icons@16.42.0#mariadb",
       "licence": "CC0-1.0",
-      "terms_url": null
+      "terms_url": "https://mariadb.com/about-us/logos/"
     },
     {
       "key": "sqlite",
@@ -47,8 +583,107 @@
       "category": "database",
       "light": "sqlite.svg",
       "source": "npm:simple-icons@16.42.0#sqlite",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "mongodb",
+      "name": "MongoDB",
+      "aliases": [
+        "mongo"
+      ],
+      "category": "database",
+      "light": "mongodb.svg",
+      "source": "npm:simple-icons@16.42.0#mongodb",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "redis",
+      "name": "Redis",
+      "aliases": [],
+      "category": "database",
+      "light": "redis.svg",
+      "source": "npm:simple-icons@16.42.0#redis",
       "licence": "CC0-1.0",
-      "terms_url": null
+      "terms_url": "https://redis.io/brand-guidelines"
+    },
+    {
+      "key": "valkey",
+      "name": "Valkey",
+      "aliases": [],
+      "category": "database",
+      "light": "valkey.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#valkey-icon",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "memcached",
+      "name": "Memcached",
+      "aliases": [
+        "memcache"
+      ],
+      "category": "database",
+      "light": "memcached.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#memcached",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "cassandra",
+      "name": "Cassandra",
+      "aliases": [
+        "apache cassandra"
+      ],
+      "category": "database",
+      "light": "cassandra.svg",
+      "source": "npm:simple-icons@16.42.0#apachecassandra",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "scylladb",
+      "name": "ScyllaDB",
+      "aliases": [
+        "scylla"
+      ],
+      "category": "database",
+      "light": "scylladb.svg",
+      "source": "npm:simple-icons@16.42.0#scylladb",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.scylladb.com/media-kit"
+    },
+    {
+      "key": "couchbase",
+      "name": "Couchbase",
+      "aliases": [
+        "couchdb"
+      ],
+      "category": "database",
+      "light": "couchbase.svg",
+      "source": "npm:simple-icons@16.42.0#couchbase",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "neo4j",
+      "name": "Neo4j",
+      "aliases": [
+        "graph database"
+      ],
+      "category": "database",
+      "light": "neo4j.svg",
+      "source": "npm:simple-icons@16.42.0#neo4j",
+      "licence": "CC0-1.0",
+      "terms_url": "https://neo4j.com/brand/#logo"
+    },
+    {
+      "key": "cockroachdb",
+      "name": "CockroachDB",
+      "aliases": [
+        "cockroach",
+        "crdb"
+      ],
+      "category": "database",
+      "light": "cockroachdb.svg",
+      "source": "npm:simple-icons@16.42.0#cockroachlabs",
+      "licence": "CC0-1.0"
     },
     {
       "key": "elasticsearch",
@@ -61,8 +696,38 @@
       "category": "database",
       "light": "elasticsearch.svg",
       "source": "npm:simple-icons@16.42.0#elasticsearch",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "opensearch",
+      "name": "OpenSearch",
+      "aliases": [],
+      "category": "database",
+      "light": "opensearch.svg",
+      "source": "npm:simple-icons@16.42.0#opensearch",
       "licence": "CC0-1.0",
-      "terms_url": null
+      "terms_url": "https://opensearch.org/trademark-brand-policy.html"
+    },
+    {
+      "key": "meilisearch",
+      "name": "Meilisearch",
+      "aliases": [
+        "meili"
+      ],
+      "category": "database",
+      "light": "meilisearch.svg",
+      "source": "npm:simple-icons@16.42.0#meilisearch",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "algolia",
+      "name": "Algolia",
+      "aliases": [],
+      "category": "database",
+      "light": "algolia.svg",
+      "source": "npm:simple-icons@16.42.0#algolia",
+      "licence": "CC0-1.0",
+      "terms_url": "https://algolia.frontify.com/d/1AZwVNcFZiu7/style-guide"
     },
     {
       "key": "clickhouse",
@@ -71,8 +736,52 @@
       "category": "database",
       "light": "clickhouse.svg",
       "source": "npm:simple-icons@16.42.0#clickhouse",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "duckdb",
+      "name": "DuckDB",
+      "aliases": [
+        "duck"
+      ],
+      "category": "database",
+      "light": "duckdb.svg",
+      "source": "npm:simple-icons@16.42.0#duckdb",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "influxdb",
+      "name": "InfluxDB",
+      "aliases": [
+        "influx",
+        "time series"
+      ],
+      "category": "database",
+      "light": "influxdb.svg",
+      "source": "npm:simple-icons@16.42.0#influxdb",
       "licence": "CC0-1.0",
-      "terms_url": null
+      "terms_url": "https://influxdata.github.io/branding/logo/usage/"
+    },
+    {
+      "key": "snowflake",
+      "name": "Snowflake",
+      "aliases": [],
+      "category": "database",
+      "light": "snowflake.svg",
+      "source": "npm:simple-icons@16.42.0#snowflake",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.snowflake.com/brand-guidelines/"
+    },
+    {
+      "key": "prisma",
+      "name": "Prisma",
+      "aliases": [
+        "orm"
+      ],
+      "category": "database",
+      "light": "prisma.svg",
+      "source": "npm:simple-icons@16.42.0#prisma",
+      "licence": "CC0-1.0"
     },
     {
       "key": "kafka",
@@ -100,164 +809,200 @@
       "terms_url": "https://www.rabbitmq.com/trademark-guidelines.html"
     },
     {
-      "key": "graphql",
-      "name": "GraphQL",
+      "key": "nats",
+      "name": "NATS",
       "aliases": [
-        "gql"
+        "nats.io"
       ],
-      "category": "network",
-      "light": "graphql.svg",
-      "source": "npm:simple-icons@16.42.0#graphql",
-      "licence": "CC0-1.0",
-      "terms_url": "https://graphql.org/brand"
+      "category": "messaging",
+      "light": "nats.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#nats-icon",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "nginx",
-      "name": "Nginx",
+      "key": "pulsar",
+      "name": "Pulsar",
+      "aliases": [
+        "apache pulsar"
+      ],
+      "category": "messaging",
+      "light": "pulsar.svg",
+      "source": "npm:simple-icons@16.42.0#apachepulsar",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "mqtt",
+      "name": "MQTT",
+      "aliases": [
+        "mosquitto"
+      ],
+      "category": "messaging",
+      "light": "mqtt.svg",
+      "source": "npm:simple-icons@16.42.0#mqtt",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "celery",
+      "name": "Celery",
       "aliases": [],
-      "category": "network",
-      "light": "nginx.svg",
-      "source": "npm:simple-icons@16.42.0#nginx",
-      "licence": "CC0-1.0",
-      "terms_url": "https://www.nginx.com/press/"
+      "category": "messaging",
+      "light": "celery.svg",
+      "source": "npm:simple-icons@16.42.0#celery",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "cloudflare",
-      "name": "Cloudflare",
+      "key": "temporal",
+      "name": "Temporal",
       "aliases": [
-        "cf"
+        "workflow engine"
       ],
-      "category": "network",
-      "light": "cloudflare.svg",
-      "source": "npm:simple-icons@16.42.0#cloudflare",
-      "licence": "CC0-1.0",
-      "terms_url": "https://www.cloudflare.com/trademark/"
+      "category": "messaging",
+      "light": "temporal.svg",
+      "source": "npm:simple-icons@16.42.0#temporal",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "stripe",
-      "name": "Stripe",
+      "key": "airflow",
+      "name": "Airflow",
+      "aliases": [
+        "apache airflow"
+      ],
+      "category": "messaging",
+      "light": "airflow.svg",
+      "source": "npm:simple-icons@16.42.0#apacheairflow",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "spark",
+      "name": "Spark",
+      "aliases": [
+        "apache spark"
+      ],
+      "category": "messaging",
+      "light": "spark.svg",
+      "source": "npm:simple-icons@16.42.0#apachespark",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "flink",
+      "name": "Flink",
+      "aliases": [
+        "apache flink"
+      ],
+      "category": "messaging",
+      "light": "flink.svg",
+      "source": "npm:simple-icons@16.42.0#apacheflink",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "anthropic",
+      "name": "Anthropic",
       "aliases": [],
-      "category": "payments",
-      "light": "stripe.svg",
-      "source": "npm:simple-icons@16.42.0#stripe",
-      "licence": "CC0-1.0",
-      "terms_url": null
+      "category": "ai",
+      "light": "anthropic.svg",
+      "source": "npm:simple-icons@16.42.0#anthropic",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "nextjs",
-      "name": "Next.js",
+      "key": "claude",
+      "name": "Claude",
       "aliases": [
-        "next"
+        "claude code"
       ],
-      "category": "framework",
-      "light": "nextjs.svg",
-      "dark": "nextjs-dark.svg",
-      "source": "npm:simple-icons@16.42.0#nextdotjs",
-      "licence": "CC0-1.0",
-      "terms_url": "https://vercel.com/design/brands#next-js"
+      "category": "ai",
+      "light": "claude.svg",
+      "source": "npm:simple-icons@16.42.0#claude",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "react",
-      "name": "React",
+      "key": "gemini",
+      "name": "Gemini",
       "aliases": [
-        "reactjs",
-        "react native"
+        "google gemini"
       ],
-      "category": "framework",
-      "light": "react.svg",
-      "source": "npm:simple-icons@16.42.0#react",
-      "licence": "CC0-1.0",
-      "terms_url": null
+      "category": "ai",
+      "light": "gemini.svg",
+      "source": "npm:simple-icons@16.42.0#googlegemini",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "nodejs",
-      "name": "Node.js",
+      "key": "mistral",
+      "name": "Mistral AI",
       "aliases": [
-        "node"
+        "mistral"
       ],
-      "category": "language",
-      "light": "nodejs.svg",
-      "source": "npm:simple-icons@16.42.0#nodedotjs",
-      "licence": "CC0-1.0",
-      "terms_url": "https://nodejs.org/en/about/branding"
+      "category": "ai",
+      "light": "mistral.svg",
+      "source": "npm:simple-icons@16.42.0#mistralai",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "typescript",
-      "name": "TypeScript",
+      "key": "meta",
+      "name": "Meta",
       "aliases": [
-        "ts"
+        "llama",
+        "facebook"
       ],
-      "category": "language",
-      "light": "typescript.svg",
-      "source": "npm:simple-icons@16.42.0#typescript",
+      "category": "ai",
+      "light": "meta.svg",
+      "source": "npm:simple-icons@16.42.0#meta",
       "licence": "CC0-1.0",
-      "terms_url": "https://www.typescriptlang.org/branding"
+      "terms_url": "https://www.facebook.com/brand/resources/meta/company-brand"
     },
     {
-      "key": "python",
-      "name": "Python",
-      "aliases": [
-        "py"
-      ],
-      "category": "language",
-      "light": "python.svg",
-      "source": "npm:simple-icons@16.42.0#python",
-      "licence": "CC0-1.0",
-      "terms_url": "https://www.python.org/community/logos/"
-    },
-    {
-      "key": "go",
-      "name": "Go",
-      "aliases": [
-        "golang"
-      ],
-      "category": "language",
-      "light": "go.svg",
-      "source": "npm:simple-icons@16.42.0#go",
-      "licence": "CC0-1.0",
-      "terms_url": "https://blog.golang.org/go-brand"
-    },
-    {
-      "key": "rust",
-      "name": "Rust",
-      "aliases": [
-        "rustlang"
-      ],
-      "category": "language",
-      "light": "rust.svg",
-      "source": "npm:simple-icons@16.42.0#rust",
-      "licence": "CC-BY-SA-4.0",
-      "terms_url": "https://www.rust-lang.org/policies/media-guide"
-    },
-    {
-      "key": "elixir",
-      "name": "Elixir",
+      "key": "deepseek",
+      "name": "DeepSeek",
       "aliases": [],
-      "category": "language",
-      "light": "elixir.svg",
-      "source": "npm:simple-icons@16.42.0#elixir",
-      "licence": "CC0-1.0",
-      "terms_url": "https://elixir-lang.org/trademarks/"
+      "category": "ai",
+      "light": "deepseek.svg",
+      "source": "npm:simple-icons@16.42.0#deepseek",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "fastapi",
-      "name": "FastAPI",
+      "key": "ollama",
+      "name": "Ollama",
       "aliases": [],
-      "category": "framework",
-      "light": "fastapi.svg",
-      "source": "npm:simple-icons@16.42.0#fastapi",
-      "licence": "CC0-1.0",
-      "terms_url": null
+      "category": "ai",
+      "light": "ollama.svg",
+      "source": "npm:simple-icons@16.42.0#ollama",
+      "licence": "CC0-1.0"
     },
     {
-      "key": "flutter",
-      "name": "Flutter",
-      "aliases": [],
-      "category": "framework",
-      "light": "flutter.svg",
-      "source": "npm:simple-icons@16.42.0#flutter",
+      "key": "huggingface",
+      "name": "Hugging Face",
+      "aliases": [
+        "hf",
+        "transformers"
+      ],
+      "category": "ai",
+      "light": "huggingface.svg",
+      "source": "npm:simple-icons@16.42.0#huggingface",
       "licence": "CC0-1.0",
-      "terms_url": "https://flutter.dev/brand"
+      "terms_url": "https://huggingface.co/brand"
+    },
+    {
+      "key": "langchain",
+      "name": "LangChain",
+      "aliases": [
+        "langgraph"
+      ],
+      "category": "ai",
+      "light": "langchain.svg",
+      "source": "npm:simple-icons@16.42.0#langchain",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "llamaindex",
+      "name": "LlamaIndex",
+      "aliases": [],
+      "category": "ai",
+      "light": "llamaindex.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#llama-index-icon",
+      "licence": "CC0-1.0"
     },
     {
       "key": "pytorch",
@@ -270,6 +1015,527 @@
       "source": "npm:simple-icons@16.42.0#pytorch",
       "licence": "CC0-1.0",
       "terms_url": "https://github.com/pytorch/pytorch.github.io/blob/381117ec296f002b2de475402ef29cca6c55e209/assets/brand-guidelines/PyTorch-Brand-Guidelines.pdf"
+    },
+    {
+      "key": "tensorflow",
+      "name": "TensorFlow",
+      "aliases": [
+        "tf",
+        "keras"
+      ],
+      "category": "ai",
+      "light": "tensorflow.svg",
+      "source": "npm:simple-icons@16.42.0#tensorflow",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "scikitlearn",
+      "name": "scikit-learn",
+      "aliases": [
+        "sklearn"
+      ],
+      "category": "ai",
+      "light": "scikitlearn.svg",
+      "source": "npm:simple-icons@16.42.0#scikitlearn",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "jupyter",
+      "name": "Jupyter",
+      "aliases": [
+        "notebook"
+      ],
+      "category": "ai",
+      "light": "jupyter.svg",
+      "source": "npm:simple-icons@16.42.0#jupyter",
+      "licence": "CC0-1.0",
+      "terms_url": "https://github.com/jupyter/design"
+    },
+    {
+      "key": "mlflow",
+      "name": "MLflow",
+      "aliases": [],
+      "category": "ai",
+      "light": "mlflow.svg",
+      "source": "npm:simple-icons@16.42.0#mlflow",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "nvidia",
+      "name": "NVIDIA",
+      "aliases": [
+        "cuda",
+        "gpu"
+      ],
+      "category": "ai",
+      "light": "nvidia.svg",
+      "source": "npm:simple-icons@16.42.0#nvidia",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "pinecone",
+      "name": "Pinecone",
+      "aliases": [],
+      "category": "ai",
+      "light": "pinecone.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#pinecone-icon",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "qdrant",
+      "name": "Qdrant",
+      "aliases": [],
+      "category": "ai",
+      "light": "qdrant.svg",
+      "source": "npm:simple-icons@16.42.0#qdrant",
+      "licence": "CC0-1.0",
+      "terms_url": "https://qdrant.tech/brand-resources/"
+    },
+    {
+      "key": "weaviate",
+      "name": "Weaviate",
+      "aliases": [],
+      "category": "ai",
+      "light": "weaviate.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#weaviate-icon",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "milvus",
+      "name": "Milvus",
+      "aliases": [],
+      "category": "ai",
+      "light": "milvus.svg",
+      "source": "npm:simple-icons@16.42.0#milvus",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "mcp",
+      "name": "Model Context Protocol",
+      "aliases": [
+        "mcp"
+      ],
+      "category": "ai",
+      "light": "mcp.svg",
+      "source": "npm:simple-icons@16.42.0#modelcontextprotocol",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "auth0",
+      "name": "Auth0",
+      "aliases": [],
+      "category": "authentication",
+      "light": "auth0.svg",
+      "source": "npm:simple-icons@16.42.0#auth0",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "okta",
+      "name": "Okta",
+      "aliases": [],
+      "category": "authentication",
+      "light": "okta.svg",
+      "source": "npm:simple-icons@16.42.0#okta",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.okta.com/terms-of-use-for-okta-content/"
+    },
+    {
+      "key": "keycloak",
+      "name": "Keycloak",
+      "aliases": [],
+      "category": "authentication",
+      "light": "keycloak.svg",
+      "source": "npm:simple-icons@16.42.0#keycloak",
+      "licence": "custom"
+    },
+    {
+      "key": "clerk",
+      "name": "Clerk",
+      "aliases": [],
+      "category": "authentication",
+      "light": "clerk.svg",
+      "source": "npm:simple-icons@16.42.0#clerk",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "authentik",
+      "name": "authentik",
+      "aliases": [],
+      "category": "authentication",
+      "light": "authentik.svg",
+      "source": "npm:simple-icons@16.42.0#authentik",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "authelia",
+      "name": "Authelia",
+      "aliases": [],
+      "category": "authentication",
+      "light": "authelia.svg",
+      "source": "npm:simple-icons@16.42.0#authelia",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.authelia.com/reference/guides/branding"
+    },
+    {
+      "key": "openid",
+      "name": "OpenID Connect",
+      "aliases": [
+        "oidc",
+        "openid"
+      ],
+      "category": "authentication",
+      "light": "openid.svg",
+      "source": "npm:simple-icons@16.42.0#openid",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "jwt",
+      "name": "JSON Web Tokens",
+      "aliases": [
+        "jwt",
+        "json web token"
+      ],
+      "category": "authentication",
+      "light": "jwt.svg",
+      "source": "npm:simple-icons@16.42.0#jsonwebtokens",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "letsencrypt",
+      "name": "Let's Encrypt",
+      "aliases": [
+        "lets encrypt",
+        "ssl",
+        "tls"
+      ],
+      "category": "authentication",
+      "light": "letsencrypt.svg",
+      "source": "npm:simple-icons@16.42.0#letsencrypt",
+      "licence": "CC-BY-NC-4.0",
+      "terms_url": "https://letsencrypt.org/trademarks/"
+    },
+    {
+      "key": "bitwarden",
+      "name": "Bitwarden",
+      "aliases": [],
+      "category": "authentication",
+      "light": "bitwarden.svg",
+      "source": "npm:simple-icons@16.42.0#bitwarden",
+      "licence": "CC0-1.0",
+      "terms_url": "https://bitwarden.com/brand"
+    },
+    {
+      "key": "stripe",
+      "name": "Stripe",
+      "aliases": [],
+      "category": "payments",
+      "light": "stripe.svg",
+      "source": "npm:simple-icons@16.42.0#stripe",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "paypal",
+      "name": "PayPal",
+      "aliases": [],
+      "category": "payments",
+      "light": "paypal.svg",
+      "source": "npm:simple-icons@16.42.0#paypal",
+      "licence": "CC0-1.0",
+      "terms_url": "https://newsroom.paypal-corp.com/media-resources"
+    },
+    {
+      "key": "adyen",
+      "name": "Adyen",
+      "aliases": [],
+      "category": "payments",
+      "light": "adyen.svg",
+      "source": "npm:simple-icons@16.42.0#adyen",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.adyen.com/press-and-media/presskit"
+    },
+    {
+      "key": "square",
+      "name": "Square",
+      "aliases": [],
+      "category": "payments",
+      "light": "square.svg",
+      "source": "npm:simple-icons@16.42.0#square",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "klarna",
+      "name": "Klarna",
+      "aliases": [],
+      "category": "payments",
+      "light": "klarna.svg",
+      "source": "npm:simple-icons@16.42.0#klarna",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "paddle",
+      "name": "Paddle",
+      "aliases": [],
+      "category": "payments",
+      "light": "paddle.svg",
+      "source": "npm:simple-icons@16.42.0#paddle",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "prometheus",
+      "name": "Prometheus",
+      "aliases": [
+        "prom"
+      ],
+      "category": "monitoring",
+      "light": "prometheus.svg",
+      "source": "npm:simple-icons@16.42.0#prometheus",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "grafana",
+      "name": "Grafana",
+      "aliases": [
+        "loki",
+        "tempo"
+      ],
+      "category": "monitoring",
+      "light": "grafana.svg",
+      "source": "npm:simple-icons@16.42.0#grafana",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "datadog",
+      "name": "Datadog",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "datadog.svg",
+      "source": "npm:simple-icons@16.42.0#datadog",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.datadoghq.com/about/resources/"
+    },
+    {
+      "key": "newrelic",
+      "name": "New Relic",
+      "aliases": [
+        "newrelic"
+      ],
+      "category": "monitoring",
+      "light": "newrelic.svg",
+      "source": "npm:simple-icons@16.42.0#newrelic",
+      "licence": "CC0-1.0",
+      "terms_url": "https://newrelic.com/about/media-assets#guidelines"
+    },
+    {
+      "key": "sentry",
+      "name": "Sentry",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "sentry.svg",
+      "source": "npm:simple-icons@16.42.0#sentry",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "opentelemetry",
+      "name": "OpenTelemetry",
+      "aliases": [
+        "otel"
+      ],
+      "category": "monitoring",
+      "light": "opentelemetry.svg",
+      "source": "npm:simple-icons@16.42.0#opentelemetry",
+      "licence": "CC-BY-4.0",
+      "terms_url": "https://cncf-branding.netlify.app/projects/opentelemetry/"
+    },
+    {
+      "key": "jaeger",
+      "name": "Jaeger",
+      "aliases": [
+        "tracing"
+      ],
+      "category": "monitoring",
+      "light": "jaeger.svg",
+      "source": "npm:simple-icons@16.42.0#jaeger",
+      "licence": "CC0-1.0",
+      "terms_url": "https://github.com/cncf/artwork/blob/e7e09686c20db6ddac06e482cf3338b0c8b2e22d/projects/jaeger/jaeger-logo-guide.pdf"
+    },
+    {
+      "key": "kibana",
+      "name": "Kibana",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "kibana.svg",
+      "source": "npm:simple-icons@16.42.0#kibana",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "logstash",
+      "name": "Logstash",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "logstash.svg",
+      "source": "npm:simple-icons@16.42.0#logstash",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.elastic.co/brand"
+    },
+    {
+      "key": "splunk",
+      "name": "Splunk",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "splunk.svg",
+      "source": "npm:simple-icons@16.42.0#splunk",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "pagerduty",
+      "name": "PagerDuty",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "pagerduty.svg",
+      "source": "npm:simple-icons@16.42.0#pagerduty",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.pagerduty.com/brand/"
+    },
+    {
+      "key": "uptimekuma",
+      "name": "Uptime Kuma",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "uptimekuma.svg",
+      "source": "npm:simple-icons@16.42.0#uptimekuma",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "git",
+      "name": "Git",
+      "aliases": [],
+      "category": "code",
+      "light": "git.svg",
+      "source": "npm:simple-icons@16.42.0#git",
+      "licence": "CC-BY-3.0"
+    },
+    {
+      "key": "github",
+      "name": "GitHub",
+      "aliases": [
+        "gh"
+      ],
+      "category": "code",
+      "light": "github.svg",
+      "dark": "github-dark.svg",
+      "source": "npm:simple-icons@16.42.0#github",
+      "licence": "CC0-1.0",
+      "terms_url": "https://github.com/logos"
+    },
+    {
+      "key": "githubactions",
+      "name": "GitHub Actions",
+      "aliases": [
+        "gha"
+      ],
+      "category": "code",
+      "light": "githubactions.svg",
+      "source": "npm:simple-icons@16.42.0#githubactions",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "gitlab",
+      "name": "GitLab",
+      "aliases": [
+        "gitlab ci"
+      ],
+      "category": "code",
+      "light": "gitlab.svg",
+      "source": "npm:simple-icons@16.42.0#gitlab",
+      "licence": "CC0-1.0",
+      "terms_url": "https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/"
+    },
+    {
+      "key": "bitbucket",
+      "name": "Bitbucket",
+      "aliases": [],
+      "category": "code",
+      "light": "bitbucket.svg",
+      "source": "npm:simple-icons@16.42.0#bitbucket",
+      "licence": "CC0-1.0",
+      "terms_url": "https://atlassian.design/foundations/logos"
+    },
+    {
+      "key": "jenkins",
+      "name": "Jenkins",
+      "aliases": [],
+      "category": "code",
+      "light": "jenkins.svg",
+      "source": "npm:simple-icons@16.42.0#jenkins",
+      "licence": "CC-BY-SA-3.0",
+      "terms_url": "https://www.jenkins.io/press/"
+    },
+    {
+      "key": "circleci",
+      "name": "CircleCI",
+      "aliases": [
+        "circle"
+      ],
+      "category": "code",
+      "light": "circleci.svg",
+      "source": "npm:simple-icons@16.42.0#circleci",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "argocd",
+      "name": "Argo CD",
+      "aliases": [
+        "argo",
+        "argocd"
+      ],
+      "category": "code",
+      "light": "argocd.svg",
+      "source": "npm:simple-icons@16.42.0#argo",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "fluxcd",
+      "name": "Flux CD",
+      "aliases": [
+        "flux",
+        "gitops"
+      ],
+      "category": "code",
+      "light": "fluxcd.svg",
+      "source": "npm:simple-icons@16.42.0#flux",
+      "licence": "custom",
+      "terms_url": "https://www.cncf.io/brand-guidelines/"
+    },
+    {
+      "key": "sonarqube",
+      "name": "SonarQube",
+      "aliases": [
+        "sonar"
+      ],
+      "category": "code",
+      "light": "sonarqube.svg",
+      "source": "npm:simple-icons@16.42.0#sonarqubeserver",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "npm",
+      "name": "npm",
+      "aliases": [],
+      "category": "code",
+      "light": "npm.svg",
+      "source": "npm:simple-icons@16.42.0#npm",
+      "licence": "CC0-1.0",
+      "terms_url": "https://docs.npmjs.com/policies/logos-and-usage"
+    },
+    {
+      "key": "gradle",
+      "name": "Gradle",
+      "aliases": [],
+      "category": "code",
+      "light": "gradle.svg",
+      "source": "npm:simple-icons@16.42.0#gradle",
+      "licence": "CC0-1.0",
+      "terms_url": "https://gradle.com/brand"
     },
     {
       "key": "docker",
@@ -294,8 +1560,59 @@
       "category": "infrastructure",
       "light": "kubernetes.svg",
       "source": "npm:simple-icons@16.42.0#kubernetes",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "helm",
+      "name": "Helm",
+      "aliases": [
+        "helm chart"
+      ],
+      "category": "infrastructure",
+      "light": "helm.svg",
+      "source": "npm:simple-icons@16.42.0#helm",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "podman",
+      "name": "Podman",
+      "aliases": [],
+      "category": "infrastructure",
+      "light": "podman.svg",
+      "source": "npm:simple-icons@16.42.0#podman",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "terraform",
+      "name": "Terraform",
+      "aliases": [
+        "tf",
+        "infrastructure as code"
+      ],
+      "category": "infrastructure",
+      "light": "terraform.svg",
+      "source": "npm:simple-icons@16.42.0#terraform",
       "licence": "CC0-1.0",
-      "terms_url": null
+      "terms_url": "https://www.hashicorp.com/brand"
+    },
+    {
+      "key": "ansible",
+      "name": "Ansible",
+      "aliases": [],
+      "category": "infrastructure",
+      "light": "ansible.svg",
+      "source": "npm:simple-icons@16.42.0#ansible",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "pulumi",
+      "name": "Pulumi",
+      "aliases": [],
+      "category": "infrastructure",
+      "light": "pulumi.svg",
+      "source": "npm:simple-icons@16.42.0#pulumi",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.pulumi.com/brand/"
     },
     {
       "key": "vault",
@@ -311,49 +1628,437 @@
       "terms_url": "https://www.hashicorp.com/brand"
     },
     {
-      "key": "prometheus",
-      "name": "Prometheus",
+      "key": "consul",
+      "name": "Consul",
       "aliases": [
-        "prom"
+        "hashicorp consul"
       ],
-      "category": "monitoring",
-      "light": "prometheus.svg",
-      "source": "npm:simple-icons@16.42.0#prometheus",
+      "category": "infrastructure",
+      "light": "consul.svg",
+      "source": "npm:simple-icons@16.42.0#consul",
       "licence": "CC0-1.0",
-      "terms_url": null
+      "terms_url": "https://www.hashicorp.com/brand"
     },
     {
-      "key": "grafana",
-      "name": "Grafana",
-      "aliases": [],
-      "category": "monitoring",
-      "light": "grafana.svg",
-      "source": "npm:simple-icons@16.42.0#grafana",
-      "licence": "CC0-1.0",
-      "terms_url": null
-    },
-    {
-      "key": "git",
-      "name": "Git",
-      "aliases": [],
-      "category": "code",
-      "light": "git.svg",
-      "source": "npm:simple-icons@16.42.0#git",
-      "licence": "CC-BY-3.0",
-      "terms_url": null
-    },
-    {
-      "key": "github",
-      "name": "GitHub",
+      "key": "istio",
+      "name": "Istio",
       "aliases": [
-        "gh"
+        "service mesh"
       ],
-      "category": "code",
-      "light": "github.svg",
-      "dark": "github-dark.svg",
-      "source": "npm:simple-icons@16.42.0#github",
+      "category": "infrastructure",
+      "light": "istio.svg",
+      "source": "npm:simple-icons@16.42.0#istio",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "linux",
+      "name": "Linux",
+      "aliases": [
+        "tux"
+      ],
+      "category": "infrastructure",
+      "light": "linux.svg",
+      "source": "npm:simple-icons@16.42.0#linux",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "ubuntu",
+      "name": "Ubuntu",
+      "aliases": [],
+      "category": "infrastructure",
+      "light": "ubuntu.svg",
+      "source": "npm:simple-icons@16.42.0#ubuntu",
       "licence": "CC0-1.0",
-      "terms_url": "https://github.com/logos"
+      "terms_url": "https://design.ubuntu.com/brand"
+    },
+    {
+      "key": "proxmox",
+      "name": "Proxmox",
+      "aliases": [],
+      "category": "infrastructure",
+      "light": "proxmox.svg",
+      "source": "npm:simple-icons@16.42.0#proxmox",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.proxmox.com/en/news/media-kit"
+    },
+    {
+      "key": "rancher",
+      "name": "Rancher",
+      "aliases": [
+        "k3s"
+      ],
+      "category": "infrastructure",
+      "light": "rancher.svg",
+      "source": "npm:simple-icons@16.42.0#rancher",
+      "licence": "CC0-1.0",
+      "terms_url": "https://rancher.com/brand-guidelines/"
+    },
+    {
+      "key": "googlecloud",
+      "name": "Google Cloud",
+      "aliases": [
+        "gcp",
+        "google cloud platform"
+      ],
+      "category": "platform",
+      "light": "googlecloud.svg",
+      "source": "npm:simple-icons@16.42.0#googlecloud",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "vercel",
+      "name": "Vercel",
+      "aliases": [
+        "zeit"
+      ],
+      "category": "platform",
+      "light": "vercel.svg",
+      "source": "npm:simple-icons@16.42.0#vercel",
+      "licence": "CC0-1.0",
+      "terms_url": "https://vercel.com/geist/brands"
+    },
+    {
+      "key": "netlify",
+      "name": "Netlify",
+      "aliases": [],
+      "category": "platform",
+      "light": "netlify.svg",
+      "source": "npm:simple-icons@16.42.0#netlify",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.netlify.com/about/#brand-assets"
+    },
+    {
+      "key": "render",
+      "name": "Render",
+      "aliases": [],
+      "category": "platform",
+      "light": "render.svg",
+      "source": "npm:simple-icons@16.42.0#render",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "flydotio",
+      "name": "Fly.io",
+      "aliases": [
+        "fly"
+      ],
+      "category": "platform",
+      "light": "flydotio.svg",
+      "source": "npm:simple-icons@16.42.0#flydotio",
+      "licence": "CC0-1.0",
+      "terms_url": "https://fly.io/docs/about/brand"
+    },
+    {
+      "key": "railway",
+      "name": "Railway",
+      "aliases": [],
+      "category": "platform",
+      "light": "railway.svg",
+      "source": "npm:simple-icons@16.42.0#railway",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "digitalocean",
+      "name": "DigitalOcean",
+      "aliases": [
+        "do"
+      ],
+      "category": "platform",
+      "light": "digitalocean.svg",
+      "source": "npm:simple-icons@16.42.0#digitalocean",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.digitalocean.com/press/"
+    },
+    {
+      "key": "hetzner",
+      "name": "Hetzner",
+      "aliases": [],
+      "category": "platform",
+      "light": "hetzner.svg",
+      "source": "npm:simple-icons@16.42.0#hetzner",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "ovh",
+      "name": "OVHcloud",
+      "aliases": [
+        "ovh"
+      ],
+      "category": "platform",
+      "light": "ovh.svg",
+      "source": "npm:simple-icons@16.42.0#ovh",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "firebase",
+      "name": "Firebase",
+      "aliases": [
+        "firestore"
+      ],
+      "category": "platform",
+      "light": "firebase.svg",
+      "source": "npm:simple-icons@16.42.0#firebase",
+      "licence": "CC0-1.0",
+      "terms_url": "https://firebase.google.com/brand-guidelines"
+    },
+    {
+      "key": "supabase",
+      "name": "Supabase",
+      "aliases": [],
+      "category": "platform",
+      "light": "supabase.svg",
+      "source": "npm:simple-icons@16.42.0#supabase",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "nginx",
+      "name": "Nginx",
+      "aliases": [],
+      "category": "network",
+      "light": "nginx.svg",
+      "source": "npm:simple-icons@16.42.0#nginx",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.nginx.com/press/"
+    },
+    {
+      "key": "apache",
+      "name": "Apache HTTP Server",
+      "aliases": [
+        "apache",
+        "httpd"
+      ],
+      "category": "network",
+      "light": "apache.svg",
+      "source": "npm:simple-icons@16.42.0#apache",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "caddy",
+      "name": "Caddy",
+      "aliases": [],
+      "category": "network",
+      "light": "caddy.svg",
+      "source": "npm:simple-icons@16.42.0#caddy",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "traefik",
+      "name": "Traefik",
+      "aliases": [
+        "traefik proxy"
+      ],
+      "category": "network",
+      "light": "traefik.svg",
+      "source": "npm:simple-icons@16.42.0#traefikproxy",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "haproxy",
+      "name": "HAProxy",
+      "aliases": [],
+      "category": "network",
+      "light": "haproxy.svg",
+      "source": "npm:simple-icons@16.42.0#haproxy",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "envoy",
+      "name": "Envoy",
+      "aliases": [
+        "envoy proxy"
+      ],
+      "category": "network",
+      "light": "envoy.svg",
+      "source": "npm:simple-icons@16.42.0#envoyproxy",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "kong",
+      "name": "Kong",
+      "aliases": [
+        "kong gateway"
+      ],
+      "category": "network",
+      "light": "kong.svg",
+      "source": "npm:simple-icons@16.42.0#kong",
+      "licence": "CC0-1.0",
+      "terms_url": "https://konghq.com/brand/"
+    },
+    {
+      "key": "cloudflare",
+      "name": "Cloudflare",
+      "aliases": [
+        "cf",
+        "cloudflare workers"
+      ],
+      "category": "network",
+      "light": "cloudflare.svg",
+      "source": "npm:simple-icons@16.42.0#cloudflare",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.cloudflare.com/trademark/"
+    },
+    {
+      "key": "graphql",
+      "name": "GraphQL",
+      "aliases": [
+        "gql"
+      ],
+      "category": "network",
+      "light": "graphql.svg",
+      "source": "npm:simple-icons@16.42.0#graphql",
+      "licence": "CC0-1.0",
+      "terms_url": "https://graphql.org/brand"
+    },
+    {
+      "key": "grpc",
+      "name": "gRPC",
+      "aliases": [
+        "protobuf",
+        "protocol buffers"
+      ],
+      "category": "network",
+      "light": "grpc.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#grpc",
+      "licence": "CC0-1.0",
+      "background": "light"
+    },
+    {
+      "key": "socketio",
+      "name": "Socket.IO",
+      "aliases": [
+        "socket.io",
+        "websocket"
+      ],
+      "category": "network",
+      "light": "socketio.svg",
+      "source": "npm:simple-icons@16.42.0#socketdotio",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "resend",
+      "name": "Resend",
+      "aliases": [],
+      "category": "service",
+      "light": "resend.svg",
+      "source": "npm:simple-icons@16.42.0#resend",
+      "licence": "CC0-1.0",
+      "terms_url": "https://resend.com/brand"
+    },
+    {
+      "key": "mailgun",
+      "name": "Mailgun",
+      "aliases": [],
+      "category": "service",
+      "light": "mailgun.svg",
+      "source": "npm:simple-icons@16.42.0#mailgun",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "discord",
+      "name": "Discord",
+      "aliases": [],
+      "category": "service",
+      "light": "discord.svg",
+      "source": "npm:simple-icons@16.42.0#discord",
+      "licence": "CC0-1.0",
+      "terms_url": "https://discord.com/branding"
+    },
+    {
+      "key": "telegram",
+      "name": "Telegram",
+      "aliases": [],
+      "category": "service",
+      "light": "telegram.svg",
+      "source": "npm:simple-icons@16.42.0#telegram",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "whatsapp",
+      "name": "WhatsApp",
+      "aliases": [],
+      "category": "service",
+      "light": "whatsapp.svg",
+      "source": "npm:simple-icons@16.42.0#whatsapp",
+      "licence": "CC0-1.0",
+      "terms_url": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand"
+    },
+    {
+      "key": "googlemaps",
+      "name": "Google Maps",
+      "aliases": [
+        "maps"
+      ],
+      "category": "service",
+      "light": "googlemaps.svg",
+      "source": "npm:simple-icons@16.42.0#googlemaps",
+      "licence": "CC0-1.0"
+    },
+    {
+      "key": "mapbox",
+      "name": "Mapbox",
+      "aliases": [],
+      "category": "service",
+      "light": "mapbox.svg",
+      "source": "npm:simple-icons@16.42.0#mapbox",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.mapbox.com/about/press/brand-guidelines"
+    },
+    {
+      "key": "openstreetmap",
+      "name": "OpenStreetMap",
+      "aliases": [
+        "osm"
+      ],
+      "category": "service",
+      "light": "openstreetmap.svg",
+      "source": "npm:simple-icons@16.42.0#openstreetmap",
+      "licence": "CC0-1.0",
+      "terms_url": "https://wiki.osmfoundation.org/wiki/Trademark_Policy"
+    },
+    {
+      "key": "wordpress",
+      "name": "WordPress",
+      "aliases": [
+        "wp"
+      ],
+      "category": "service",
+      "light": "wordpress.svg",
+      "source": "npm:simple-icons@16.42.0#wordpress",
+      "licence": "CC0-1.0",
+      "terms_url": "https://wordpressfoundation.org/trademark-policy"
+    },
+    {
+      "key": "shopify",
+      "name": "Shopify",
+      "aliases": [],
+      "category": "service",
+      "light": "shopify.svg",
+      "source": "npm:simple-icons@16.42.0#shopify",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.shopify.com/brand-assets"
+    },
+    {
+      "key": "figma",
+      "name": "Figma",
+      "aliases": [],
+      "category": "service",
+      "light": "figma.svg",
+      "source": "npm:simple-icons@16.42.0#figma",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.figma.com/using-the-figma-brand/"
+    },
+    {
+      "key": "minio",
+      "name": "MinIO",
+      "aliases": [
+        "s3 compatible"
+      ],
+      "category": "database",
+      "light": "minio.svg",
+      "source": "npm:simple-icons@16.42.0#minio",
+      "licence": "CC0-1.0",
+      "terms_url": "https://min.io/logo"
     }
   ]
 }
