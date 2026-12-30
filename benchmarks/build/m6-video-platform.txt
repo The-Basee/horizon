@@ -1,0 +1,44 @@
+title: Video courses
+about: Two long flows in opposite directions through the same groups
+covers: loop
+
+teacher "Teacher" form=illustration
+student "Student" form=illustration
+group edge "Edge" color=teal
+  cdn "Video CDN"
+  site "Course site" icon=nextjs
+group studio "Studio" color=pink
+  upload "Upload API" icon=go
+  review "Review page" icon=react
+  captions "Captions" icon=python
+group media "Media" icon=docker color=amber
+  raw "Original videos"
+  queue "Jobs" icon=rabbitmq
+  transcode "Transcoder" subtitle="4 qualities" icon=ffmpeg
+  package "Packager" subtitle="HLS"
+  ready "Ready videos"
+group learning "Learning" color=green
+  courses "Courses API" icon=go
+  progress "Progress" icon=redis
+  db "Courses data" icon=postgresql
+
+teacher > upload: Resumable upload
+teacher > review: Approve
+upload > raw
+raw ~> queue: New file
+queue ~> transcode
+transcode > package
+transcode ~> captions: Sound
+captions > review: Draft text
+review > courses: Publish
+package > ready
+ready > cdn: Origin
+student > site
+student > cdn: Segments of 4 s
+site > courses: GraphQL
+courses > db: SQL
+courses > progress
+progress ~> db: Every minute
+site - cdn: Same domain
+upload ~> review: Upload finished
+review ~> queue: Encode again

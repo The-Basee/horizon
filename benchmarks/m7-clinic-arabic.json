@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "title": "منصة العيادة",
+  "subtitle": "حجز المواعيد والملفات الطبية",
+  "groups": [
+    {
+      "id": "3578c6f5-80f3-5184-acbf-d67369ff3c44",
+      "name": "البيانات",
+      "color": "blue"
+    },
+    {
+      "id": "cef31bde-f39d-5c90-8b46-8664aaff8767",
+      "name": "الخادم",
+      "icon": "docker",
+      "color": "green"
+    }
+  ],
+  "components": [
+    {
+      "id": "0ef3ecb5-4e35-54ab-9af9-a233c70ef7bd",
+      "name": "الطبيب",
+      "form": "illustration"
+    },
+    {
+      "id": "129099b4-a1e9-536a-a532-ec5d780aca83",
+      "name": "واجهة API",
+      "subtitle": "المواعيد",
+      "icon": "nodejs",
+      "group": "cef31bde-f39d-5c90-8b46-8664aaff8767"
+    },
+    {
+      "id": "16b0fc50-1a55-5e65-87fd-c5d22795fedf",
+      "name": "المريض",
+      "form": "illustration"
+    },
+    {
+      "id": "2224bc59-30f0-5aeb-8990-4c642f81d015",
+      "name": "الصيدلية"
+    },
+    {
+      "id": "5bf0459a-d503-5dbe-b5ca-f20bc2d17847",
+      "name": "تطبيق الهاتف",
+      "subtitle": "Flutter",
+      "icon": "flutter"
+    },
+    {
+      "id": "8a3c5d60-2199-51f3-aa43-9f05c70834e2",
+      "name": "قاعدة البيانات",
+      "subtitle": "PostgreSQL",
+      "icon": "postgresql",
+      "group": "3578c6f5-80f3-5184-acbf-d67369ff3c44"
+    },
+    {
+      "id": "9ac4ab49-7235-5a32-87db-ceca1ae8e4bc",
+      "name": "رسائل SMS"
+    },
+    {
+      "id": "ae925a0b-6f64-5338-82c0-bf7fef75b6b1",
+      "name": "التذكير بالمواعيد",
+      "group": "cef31bde-f39d-5c90-8b46-8664aaff8767"
+    },
+    {
+      "id": "b272b9c7-2857-5a14-b645-a22887628ee6",
+      "name": "بوابة الأطباء",
+      "icon": "react"
+    },
+    {
+      "id": "d25d4414-1493-5cf9-a44a-d13d1e9eaa80",
+      "name": "الملفات الطبية",
+      "icon": "java",
+      "group": "cef31bde-f39d-5c90-8b46-8664aaff8767"
+    },
+    {
+      "id": "f7b1bd17-35a1-5587-b054-93761c54b2ed",
+      "name": "صور الأشعة",
+      "group": "3578c6f5-80f3-5184-acbf-d67369ff3c44"
+    }
+  ],
+  "connections": [
+    {
+      "id": "3f16b530-f3ce-5bc8-a7b9-f09890a2808a",
+      "from": "129099b4-a1e9-536a-a532-ec5d780aca83",
+      "to": "8a3c5d60-2199-51f3-aa43-9f05c70834e2",
+      "label": "SQL"
+    },
+    {
+      "id": "4269da69-de4b-5e9f-a8c0-221299280655",
+      "from": "0ef3ecb5-4e35-54ab-9af9-a233c70ef7bd",
+      "to": "b272b9c7-2857-5a14-b645-a22887628ee6",
+      "label": "تسجيل الدخول"
+    },
+    {
+      "id": "518fb9eb-ea72-5397-bd44-470f3706f4f0",
+      "from": "5bf0459a-d503-5dbe-b5ca-f20bc2d17847",
+      "to": "129099b4-a1e9-536a-a532-ec5d780aca83",
+      "label": "HTTPS"
+    },
+    {
+      "id": "52ec16e7-c886-52ad-8679-24a96edc9662",
+      "from": "129099b4-a1e9-536a-a532-ec5d780aca83",
+      "to": "ae925a0b-6f64-5338-82c0-bf7fef75b6b1",
+      "kind": "async",
+      "label": "موعد جديد"
+    },
+    {
+      "id": "6dc55f11-7e72-56d5-9e7e-2494821ba3b7",
+      "from": "16b0fc50-1a55-5e65-87fd-c5d22795fedf",
+      "to": "5bf0459a-d503-5dbe-b5ca-f20bc2d17847",
+      "label": "حجز موعد"
+    },
+    {
+      "id": "72d97d00-d931-51cf-aeec-1b1e14312de4",
+      "from": "5bf0459a-d503-5dbe-b5ca-f20bc2d17847",
+      "to": "129099b4-a1e9-536a-a532-ec5d780aca83",
+      "label": "إلغاء الموعد أو تغييره قبل يوم واحد على الأقل"
+    },
+    {
+      "id": "8645298a-04c7-552a-bbd4-d17b47701ff0",
+      "from": "b272b9c7-2857-5a14-b645-a22887628ee6",
+      "to": "129099b4-a1e9-536a-a532-ec5d780aca83",
+      "label": "جدول اليوم"
+    },
+    {
+      "id": "9538250f-661f-5d53-98a7-73afa6c3632d",
+      "from": "d25d4414-1493-5cf9-a44a-d13d1e9eaa80",
+      "to": "2224bc59-30f0-5aeb-8990-4c642f81d015",
+      "kind": "async",
+      "label": "وصفة طبية"
+    },
+    {
+      "id": "bf2410ed-c406-59ac-8f29-8169760b882e",
+      "from": "ae925a0b-6f64-5338-82c0-bf7fef75b6b1",
+      "to": "9ac4ab49-7235-5a32-87db-ceca1ae8e4bc",
+      "kind": "async",
+      "label": "تذكير قبل 24 ساعة"
+    },
+    {
+      "id": "d2ad942d-65f0-58e2-889c-2852b2ad81e5",
+      "from": "b272b9c7-2857-5a14-b645-a22887628ee6",
+      "to": "d25d4414-1493-5cf9-a44a-d13d1e9eaa80",
+      "label": "قراءة الملف"
+    },
+    {
+      "id": "e62fdb08-3126-5a77-b81b-8355adcd88f9",
+      "from": "9ac4ab49-7235-5a32-87db-ceca1ae8e4bc",
+      "to": "16b0fc50-1a55-5e65-87fd-c5d22795fedf",
+      "kind": "async",
+      "label": "رسالة"
+    },
+    {
+      "id": "ed129b02-b308-5f6f-99ad-f8c5f84b20dd",
+      "from": "d25d4414-1493-5cf9-a44a-d13d1e9eaa80",
+      "to": "8a3c5d60-2199-51f3-aa43-9f05c70834e2",
+      "label": "SQL"
+    },
+    {
+      "id": "f418b337-3283-5913-8955-65888fd9194b",
+      "from": "d25d4414-1493-5cf9-a44a-d13d1e9eaa80",
+      "to": "f7b1bd17-35a1-5587-b054-93761c54b2ed",
+      "label": "حفظ الصور"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+title: Hospital information system
+direction: TB
+about: The worst case: 40 components, 60 connections, all the difficulties at once
+covers: nested-3, group-connection, loop, parallel, self, fan-15, long-label, arabic
+
+patient "Patient" form=illustration
+staff "Doctors and nurses" form=illustration
+group hospital "Hospital" color=slate border=dashed
+  group access "Access" color=teal
+    portal "Patient portal" icon=react
+    desk "Admission desk"
+    ward "Ward tablets" icon=flutter
+    sso "Single sign-on" icon=keycloak
+  hub "Integration hub" subtitle="HL7 and FHIR"
+  group care "Care" color=blue
+    record "Patient record" icon=java
+    orders "Prescriptions" icon=java
+    planning "Beds and rooms" icon=java
+    agenda "Appointments" icon=nodejs
+    surgery "Operating rooms" icon=java
+    emergency "Emergency" icon=java
+    group diagnosis "Diagnosis" color=violet
+      lab "Laboratory"
+      imaging "Imaging"
+      viewer "Image viewer"
+      assistant "Reading assistant" icon=pytorch
+  group support "Support" color=amber
+    pharmacy "Pharmacy"
+    robot "Medicine robot"
+    kitchen "Kitchen"
+    stock "Supplies"
+    transport "Porters"
+  group machines "Machines" color=pink
+    monitors "Bedside monitors"
+    pumps "Infusion pumps"
+    scanners "Scanners"
+    analysers "Blood analysers"
+  group office "Office" color=red
+    billing "Billing" icon=java
+    coding "Medical coding"
+    hr "Shifts"
+    reports "Reports" icon=grafana
+  group data "Data" color=green
+    recorddb "Records" icon=postgresql
+    images "Image archive"
+    warehouse "Warehouse" icon=clickhouse
+    audit "Access log"
+    backup "Backup"
+insurer "Health insurance"
+ministry "Ministry of health"
+gp "Family doctor"
+pager "Pagers" form=icon
+translator "ترجمة فورية" subtitle="Interpreter by video"
+
+patient > portal
+staff > ward
+staff > viewer
+portal > sso
+desk > sso
+ward > sso
+portal > agenda: Book
+desk > planning: Admission
+ward > record: Read
+ward > record: Write
+ward > orders: Prescribe
+record <> hub
+orders ~> hub: New prescription
+planning ~> hub
+agenda ~> hub
+surgery ~> hub
+emergency ~> hub: Arrival
+lab <> hub: Results
+imaging <> hub: Reports
+hub ~> pharmacy
+hub ~> kitchen: Diets
+hub ~> billing: Every act, with its code, its time and its author
+hub ~> transport
+hub <> insurer: Rights
+hub ~> ministry: Weekly figures
+hub <> gp: Letters
+hub ~> warehouse
+hub > hub: Send again after an error
+record > recorddb: SQL
+orders > recorddb: SQL
+imaging > images
+viewer > images
+assistant > images
+assistant ~> imaging: Zones to look at
+pharmacy > robot: Pick
+robot > stock
+kitchen > stock
+stock ~> pharmacy: Low
+monitors ~> emergency: Alarm
+monitors ~> record: Every minute
+orders > pumps: Dose
+scanners > imaging: DICOM
+analysers > lab: ASTM
+emergency > surgery
+surgery > planning
+emergency ~> pager
+lab ~> pager: Critical value
+coding > record
+coding > billing
+billing > insurer: Claim
+hr > planning
+reports > warehouse
+staff > reports
+care ~> audit
+office ~> audit
+recorddb ~> backup
+patient <> translator: ترجمة بين المريض والطبيب عند الاستقبال
+translator <> staff: الترجمة
+gp ~> agenda: Referral
+agenda > hr: Who works

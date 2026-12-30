@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "title": "Task tracker",
+  "components": [
+    {
+      "id": "0a4717c4-2172-5885-9904-407bf03bc6d8",
+      "name": "PostgreSQL 16",
+      "icon": "postgresql"
+    },
+    {
+      "id": "5cef2a78-a63d-5bdb-bf1c-111f1b9ac9f3",
+      "name": "REST API",
+      "subtitle": "Tasks and users",
+      "icon": "go"
+    },
+    {
+      "id": "7a56ea76-ab05-5924-8b09-07c85ff655ea",
+      "name": "Web app",
+      "icon": "react"
+    },
+    {
+      "id": "9784a4cd-33f0-5835-8e57-5d029ae43377",
+      "name": "Redis",
+      "subtitle": "Sessions",
+      "icon": "redis"
+    },
+    {
+      "id": "ab98d778-0463-5a52-bc9e-12dd729315c5",
+      "name": "Reverse proxy",
+      "icon": "nginx"
+    }
+  ],
+  "connections": [
+    {
+      "id": "0aa44e59-ba2d-50ad-9789-5cf9c1eb5ddd",
+      "from": "5cef2a78-a63d-5bdb-bf1c-111f1b9ac9f3",
+      "to": "9784a4cd-33f0-5835-8e57-5d029ae43377"
+    },
+    {
+      "id": "61602d99-005e-56c5-98d3-3be4b92abacd",
+      "from": "ab98d778-0463-5a52-bc9e-12dd729315c5",
+      "to": "5cef2a78-a63d-5bdb-bf1c-111f1b9ac9f3",
+      "label": "HTTP"
+    },
+    {
+      "id": "6fbe7697-e430-51f7-bef6-dbfedf8e601b",
+      "from": "5cef2a78-a63d-5bdb-bf1c-111f1b9ac9f3",
+      "to": "0a4717c4-2172-5885-9904-407bf03bc6d8",
+      "label": "SQL"
+    },
+    {
+      "id": "bbe463fe-04f1-57f9-8392-aa70d7a145cb",
+      "from": "7a56ea76-ab05-5924-8b09-07c85ff655ea",
+      "to": "ab98d778-0463-5a52-bc9e-12dd729315c5",
+      "label": "HTTPS"
+    }
+  ]
+}

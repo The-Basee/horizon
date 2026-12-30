@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "title": "Invoices for small companies",
+  "groups": [
+    {
+      "id": "46ef3fb5-7510-5b9e-b0d3-20f0d87a6214",
+      "name": "Cluster",
+      "group": "b4ba57a1-befe-50c6-bd13-62bf3c24f7c4",
+      "icon": "kubernetes",
+      "color": "blue"
+    },
+    {
+      "id": "7e6ddd70-f637-5f90-b747-85a43f24e2ed",
+      "name": "Back",
+      "group": "46ef3fb5-7510-5b9e-b0d3-20f0d87a6214",
+      "color": "violet"
+    },
+    {
+      "id": "b4ba57a1-befe-50c6-bd13-62bf3c24f7c4",
+      "name": "Cloud",
+      "border": "dashed"
+    },
+    {
+      "id": "d24fe5a9-b31b-5270-a54a-7b749ebcb412",
+      "name": "Storage",
+      "group": "b4ba57a1-befe-50c6-bd13-62bf3c24f7c4",
+      "color": "green"
+    },
+    {
+      "id": "f44ec9a8-1cce-504a-a702-f0fba9d9be27",
+      "name": "Front",
+      "group": "46ef3fb5-7510-5b9e-b0d3-20f0d87a6214",
+      "color": "teal"
+    }
+  ],
+  "components": [
+    {
+      "id": "016d9fa1-a9de-5cc8-a413-5cb2c56137a2",
+      "name": "PDF files",
+      "group": "d24fe5a9-b31b-5270-a54a-7b749ebcb412"
+    },
+    {
+      "id": "017caf7e-fa36-5190-a74b-a0dab359ecb1",
+      "name": "Customers",
+      "icon": "java",
+      "group": "7e6ddd70-f637-5f90-b747-85a43f24e2ed"
+    },
+    {
+      "id": "17c2ae27-07c6-51e8-8e31-87ad6388e650",
+      "name": "PDF renderer",
+      "group": "f44ec9a8-1cce-504a-a702-f0fba9d9be27"
+    },
+    {
+      "id": "25b0cec0-e521-5fc3-a397-c34707e01c1c",
+      "name": "Identity provider",
+      "icon": "keycloak"
+    },
+    {
+      "id": "47db0c63-9c26-5798-a6c2-b05cb5dc4d73",
+      "name": "Web app",
+      "icon": "nextjs",
+      "group": "f44ec9a8-1cce-504a-a702-f0fba9d9be27"
+    },
+    {
+      "id": "4d3a2fba-1445-5dd2-97ed-1311966f8923",
+      "name": "Invoices",
+      "icon": "java",
+      "group": "7e6ddd70-f637-5f90-b747-85a43f24e2ed"
+    },
+    {
+      "id": "50b244ed-910c-5536-b0ea-520c3d18a6a6",
+      "name": "Load balancer",
+      "group": "b4ba57a1-befe-50c6-bd13-62bf3c24f7c4"
+    },
+    {
+      "id": "63f7980e-89a2-5c9d-adfa-af487a545b19",
+      "name": "E-mail provider"
+    },
+    {
+      "id": "96cb2fbb-2cf1-5c0c-9cd5-78520fa4d404",
+      "name": "Scheduled jobs",
+      "group": "7e6ddd70-f637-5f90-b747-85a43f24e2ed"
+    },
+    {
+      "id": "9baf323c-be95-50da-b696-b4a1557e7d8e",
+      "name": "Billing",
+      "icon": "java",
+      "group": "7e6ddd70-f637-5f90-b747-85a43f24e2ed"
+    },
+    {
+      "id": "e84b766e-3688-5c5c-bfb0-d1a42d0a63ca",
+      "name": "Tenant data",
+      "subtitle": "One schema for each company",
+      "icon": "postgresql",
+      "group": "d24fe5a9-b31b-5270-a54a-7b749ebcb412"
+    },
+    {
+      "id": "ee93da8e-09a6-53fd-8d3d-a81edf7129fa",
+      "name": "Log search",
+      "icon": "elasticsearch"
+    },
+    {
+      "id": "ef48046e-6d88-576d-880b-5f2b532ad950",
+      "name": "Company owner",
+      "form": "illustration"
+    }
+  ],
+  "connections": [
+    {
+      "id": "1eb02702-b48f-5cfe-a02c-5dd73903a84b",
+      "from": "46ef3fb5-7510-5b9e-b0d3-20f0d87a6214",
+      "to": "ee93da8e-09a6-53fd-8d3d-a81edf7129fa",
+      "kind": "async",
+      "label": "Logs"
+    },
+    {
+      "id": "2c3694d8-7979-5387-a2bc-9f2fbeac74bf",
+      "from": "47db0c63-9c26-5798-a6c2-b05cb5dc4d73",
+      "to": "17c2ae27-07c6-51e8-8e31-87ad6388e650",
+      "label": "Preview"
+    },
+    {
+      "id": "371af1b2-4b81-5980-b73e-8edfbffed067",
+      "from": "96cb2fbb-2cf1-5c0c-9cd5-78520fa4d404",
+      "to": "4d3a2fba-1445-5dd2-97ed-1311966f8923",
+      "label": "Every night"
+    },
+    {
+      "id": "5ca2e941-4a3a-56dc-aaee-344ecb0e3d80",
+      "from": "50b244ed-910c-5536-b0ea-520c3d18a6a6",
+      "to": "f44ec9a8-1cce-504a-a702-f0fba9d9be27"
+    },
+    {
+      "id": "72a7cb89-6afa-54d6-95fb-913e48b9ac70",
+      "from": "17c2ae27-07c6-51e8-8e31-87ad6388e650",
+      "to": "016d9fa1-a9de-5cc8-a413-5cb2c56137a2",
+      "label": "Save"
+    },
+    {
+      "id": "e2f13c11-cebb-5c52-b30e-673d1bb76f6f",
+      "from": "7e6ddd70-f637-5f90-b747-85a43f24e2ed",
+      "to": "e84b766e-3688-5c5c-bfb0-d1a42d0a63ca",
+      "label": "SQL"
+    },
+    {
+      "id": "e4bf32fc-66ce-5860-bea7-c580bef7a433",
+      "from": "4d3a2fba-1445-5dd2-97ed-1311966f8923",
+      "to": "63f7980e-89a2-5c9d-adfa-af487a545b19",
+      "kind": "async",
+      "label": "Invoice sent"
+    },
+    {
+      "id": "e846512e-6da9-5792-b2fe-ad3bb907c556",
+      "from": "ef48046e-6d88-576d-880b-5f2b532ad950",
+      "to": "50b244ed-910c-5536-b0ea-520c3d18a6a6",
+      "label": "HTTPS"
+    },
+    {
+      "id": "e9925519-8b77-52c7-b902-5c40bf2f671e",
+      "from": "4d3a2fba-1445-5dd2-97ed-1311966f8923",
+      "to": "017caf7e-fa36-5190-a74b-a0dab359ecb1",
+      "label": "Address"
+    },
+    {
+      "id": "eb7e6532-3d8d-59f4-aefc-c6f9b9f1d038",
+      "from": "96cb2fbb-2cf1-5c0c-9cd5-78520fa4d404",
+      "to": "9baf323c-be95-50da-b696-b4a1557e7d8e",
+      "label": "First day of the month"
+    },
+    {
+      "id": "f3dc57bd-f05a-5201-a3d6-dd19d2551168",
+      "from": "47db0c63-9c26-5798-a6c2-b05cb5dc4d73",
+      "to": "7e6ddd70-f637-5f90-b747-85a43f24e2ed",
+      "label": "gRPC"
+    },
+    {
+      "id": "fb93e8ed-64d0-57d7-8ef1-e83e2ea08dce",
+      "from": "47db0c63-9c26-5798-a6c2-b05cb5dc4d73",
+      "to": "25b0cec0-e521-5fc3-a397-c34707e01c1c",
+      "label": "Sign in"
+    }
+  ]
+}

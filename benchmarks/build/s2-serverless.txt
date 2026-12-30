@@ -1,0 +1,18 @@
+title: Photo contest
+about: Serverless: a chain with branches
+
+site "Static site" icon=vue
+gateway "API gateway"
+submit "Submit photo" subtitle="Function"
+vote "Vote" subtitle="Function"
+bucket "Photo bucket" form=icon
+resize "Resize" subtitle="Function"
+table "Votes and photos" subtitle="Key-value table"
+
+site > gateway: HTTPS
+gateway > submit: POST /photos
+gateway > vote: POST /votes
+submit > bucket: Upload
+bucket ~> resize: Object created
+resize > table: Save the sizes
+vote > table: Add one

@@ -1,0 +1,35 @@
+title: Invoices for small companies
+about: Groups 3 levels deep and connections that end on a group
+covers: nested-3, group-connection
+
+owner "Company owner" form=illustration
+idp "Identity provider" icon=keycloak
+group cloud "Cloud" color=slate border=dashed
+  balancer "Load balancer"
+  group cluster "Cluster" icon=kubernetes color=blue
+    group front "Front" color=teal
+      web "Web app" icon=nextjs
+      pdf "PDF renderer"
+    group back "Back" color=violet
+      invoices "Invoices" icon=java
+      customers "Customers" icon=java
+      billing "Billing" icon=java
+      jobs "Scheduled jobs"
+  group storage "Storage" color=green
+    db "Tenant data" subtitle="One schema for each company" icon=postgresql
+    objects "PDF files"
+logs "Log search" icon=elasticsearch
+mail "E-mail provider"
+
+owner > balancer: HTTPS
+balancer > front
+web > idp: Sign in
+web > back: gRPC
+web > pdf: Preview
+back > db: SQL
+pdf > objects: Save
+invoices > customers: Address
+jobs > invoices: Every night
+jobs > billing: First day of the month
+invoices ~> mail: Invoice sent
+cluster ~> logs: Logs

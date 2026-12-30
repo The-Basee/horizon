@@ -1,0 +1,332 @@
+{
+  "format": 1,
+  "title": "Predicting deliveries",
+  "groups": [
+    {
+      "id": "39506a5e-70ac-52ba-a166-0e018aafffd5",
+      "name": "Training",
+      "group": "66680aeb-11de-5afe-82be-b116c22fbd28",
+      "color": "violet"
+    },
+    {
+      "id": "47b921ee-a11f-5c22-8942-cd718fb3415c",
+      "name": "Sources",
+      "color": "amber"
+    },
+    {
+      "id": "66680aeb-11de-5afe-82be-b116c22fbd28",
+      "name": "ML platform",
+      "icon": "kubernetes",
+      "border": "dashed"
+    },
+    {
+      "id": "8d350e33-0604-5809-9d15-e4db239d93e3",
+      "name": "Features",
+      "group": "39506a5e-70ac-52ba-a166-0e018aafffd5",
+      "color": "pink"
+    },
+    {
+      "id": "ea7d9cec-ec93-54ff-84a8-6e787156cbc5",
+      "name": "Used by",
+      "color": "green"
+    },
+    {
+      "id": "f5151590-e2af-517b-a8d4-affe0748a3c1",
+      "name": "Serving",
+      "group": "66680aeb-11de-5afe-82be-b116c22fbd28",
+      "color": "blue"
+    }
+  ],
+  "components": [
+    {
+      "id": "040fced3-08f0-5685-a794-29e87f2cbe43",
+      "name": "Training jobs",
+      "subtitle": "On 4 GPUs",
+      "icon": "pytorch",
+      "group": "39506a5e-70ac-52ba-a166-0e018aafffd5"
+    },
+    {
+      "id": "0c201b8e-7691-59f6-8121-ceb24bc864c9",
+      "name": "Dispatch",
+      "group": "ea7d9cec-ec93-54ff-84a8-6e787156cbc5"
+    },
+    {
+      "id": "10759ccf-08fa-5f6b-baca-89f4ec2f1115",
+      "name": "Drift monitor",
+      "group": "f5151590-e2af-517b-a8d4-affe0748a3c1"
+    },
+    {
+      "id": "124cc618-b4c2-5799-8755-ab5d397f46ae",
+      "name": "Weather",
+      "subtitle": "Outside API",
+      "group": "47b921ee-a11f-5c22-8942-cd718fb3415c"
+    },
+    {
+      "id": "235a22e7-ec52-5809-9e99-855efb8dfa54",
+      "name": "Analyst",
+      "form": "illustration"
+    },
+    {
+      "id": "465011dc-72ea-5e04-af57-9db16f469db2",
+      "name": "Notebooks",
+      "icon": "jupyter",
+      "group": "39506a5e-70ac-52ba-a166-0e018aafffd5"
+    },
+    {
+      "id": "4c520b74-e7d6-5b5d-b3cd-6094ba04d7f5",
+      "name": "Couriers' phones",
+      "icon": "flutter"
+    },
+    {
+      "id": "4cdce7e9-a288-5e03-9090-e75ccc47a210",
+      "name": "Daily features",
+      "icon": "spark",
+      "group": "8d350e33-0604-5809-9d15-e4db239d93e3"
+    },
+    {
+      "id": "50906a4e-1b5c-59c5-8d57-7699ae481dea",
+      "name": "Orders",
+      "icon": "postgresql",
+      "group": "47b921ee-a11f-5c22-8942-cd718fb3415c"
+    },
+    {
+      "id": "595444fb-adf6-588c-ac46-c4a8df354bd5",
+      "name": "Customer page",
+      "icon": "react",
+      "group": "ea7d9cec-ec93-54ff-84a8-6e787156cbc5"
+    },
+    {
+      "id": "653b4700-6493-51a1-a6eb-5969a7f8986a",
+      "name": "Live features",
+      "icon": "flink",
+      "group": "8d350e33-0604-5809-9d15-e4db239d93e3"
+    },
+    {
+      "id": "6ab4c820-18f8-5f85-806f-e9460a76a355",
+      "name": "Comparison with the model that is in production today",
+      "group": "39506a5e-70ac-52ba-a166-0e018aafffd5"
+    },
+    {
+      "id": "73f328d7-25ba-57eb-97d8-054276bdbe5d",
+      "name": "GPS positions",
+      "icon": "kafka",
+      "group": "47b921ee-a11f-5c22-8942-cd718fb3415c"
+    },
+    {
+      "id": "7e076abb-6b42-5428-9671-1afb3a7819ef",
+      "name": "Data warehouse",
+      "icon": "clickhouse"
+    },
+    {
+      "id": "adf98680-5dee-5bde-9b05-21bea523952b",
+      "name": "Search of the best parameters",
+      "group": "39506a5e-70ac-52ba-a166-0e018aafffd5"
+    },
+    {
+      "id": "b52618e5-1110-509f-9e5e-f3db61336456",
+      "name": "Models",
+      "subtitle": "With their version",
+      "icon": "mlflow",
+      "group": "39506a5e-70ac-52ba-a166-0e018aafffd5"
+    },
+    {
+      "id": "bbef927c-fa1d-5eb3-ad72-3359b625e54a",
+      "name": "Recent answers",
+      "icon": "redis",
+      "group": "f5151590-e2af-517b-a8d4-affe0748a3c1"
+    },
+    {
+      "id": "cc5359ad-fa74-5519-abc6-5474856c00c9",
+      "name": "Feature store",
+      "icon": "redis",
+      "group": "8d350e33-0604-5809-9d15-e4db239d93e3"
+    },
+    {
+      "id": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "name": "Prediction API",
+      "icon": "fastapi",
+      "group": "f5151590-e2af-517b-a8d4-affe0748a3c1"
+    },
+    {
+      "id": "cf281313-151b-5fdd-8d5b-9a46f06b4f79",
+      "name": "Traffic",
+      "subtitle": "Outside API",
+      "group": "47b921ee-a11f-5c22-8942-cd718fb3415c"
+    },
+    {
+      "id": "d4c59c53-7790-53f0-81f0-87c3c5571085",
+      "name": "Shadow copy",
+      "subtitle": "Answers are not used",
+      "group": "f5151590-e2af-517b-a8d4-affe0748a3c1"
+    },
+    {
+      "id": "d6b912bf-40bf-5420-9a17-2cf06981c2f1",
+      "name": "Support desk",
+      "group": "ea7d9cec-ec93-54ff-84a8-6e787156cbc5"
+    },
+    {
+      "id": "f421b458-6771-5c8a-aed2-c207e8a34985",
+      "name": "Alerts"
+    }
+  ],
+  "connections": [
+    {
+      "id": "083f2eeb-4a29-5eb0-bada-970d751c0d05",
+      "from": "040fced3-08f0-5685-a794-29e87f2cbe43",
+      "to": "b52618e5-1110-509f-9e5e-f3db61336456",
+      "label": "New version"
+    },
+    {
+      "id": "0a33f599-e591-596f-bdd1-96e12ebd4e3f",
+      "from": "040fced3-08f0-5685-a794-29e87f2cbe43",
+      "to": "cc5359ad-fa74-5519-abc6-5474856c00c9",
+      "label": "The last 90 days, as they were at that time"
+    },
+    {
+      "id": "0f058bc5-5381-5b2d-9621-ea0c17e65c5b",
+      "from": "b52618e5-1110-509f-9e5e-f3db61336456",
+      "to": "d4c59c53-7790-53f0-81f0-87c3c5571085"
+    },
+    {
+      "id": "1b3b7e57-7724-586b-9208-35615a1e2c22",
+      "from": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "to": "bbef927c-fa1d-5eb3-ad72-3359b625e54a"
+    },
+    {
+      "id": "1da15fe6-3c9d-5cb2-bd07-0c2e7bb46cbb",
+      "from": "465011dc-72ea-5e04-af57-9db16f469db2",
+      "to": "040fced3-08f0-5685-a794-29e87f2cbe43",
+      "label": "Start"
+    },
+    {
+      "id": "2f8b9548-fb48-502f-91eb-c047aa918105",
+      "from": "595444fb-adf6-588c-ac46-c4a8df354bd5",
+      "to": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "label": "HTTPS"
+    },
+    {
+      "id": "3073adc2-9536-5da1-973d-314b04987c28",
+      "from": "d4c59c53-7790-53f0-81f0-87c3c5571085",
+      "to": "7e076abb-6b42-5428-9671-1afb3a7819ef",
+      "kind": "async",
+      "label": "Answers"
+    },
+    {
+      "id": "4bcfd442-91a9-5d19-a4b7-fde4e1729790",
+      "from": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "to": "7e076abb-6b42-5428-9671-1afb3a7819ef",
+      "kind": "async",
+      "label": "Answers"
+    },
+    {
+      "id": "53845d9e-fec7-5b5d-86f8-6c2b0d9e820f",
+      "from": "10759ccf-08fa-5f6b-baca-89f4ec2f1115",
+      "to": "040fced3-08f0-5685-a794-29e87f2cbe43",
+      "kind": "async",
+      "label": "Train again"
+    },
+    {
+      "id": "55fa0664-052d-5cd8-9f74-1bc45c93eb0e",
+      "from": "10759ccf-08fa-5f6b-baca-89f4ec2f1115",
+      "to": "f421b458-6771-5c8a-aed2-c207e8a34985",
+      "kind": "async"
+    },
+    {
+      "id": "608628bb-2977-5b9b-8709-b403b6b2b16e",
+      "from": "465011dc-72ea-5e04-af57-9db16f469db2",
+      "to": "7e076abb-6b42-5428-9671-1afb3a7819ef",
+      "label": "SQL"
+    },
+    {
+      "id": "63945722-e128-5980-8022-937d5b75f926",
+      "from": "124cc618-b4c2-5799-8755-ab5d397f46ae",
+      "to": "4cdce7e9-a288-5e03-9090-e75ccc47a210"
+    },
+    {
+      "id": "64dad20a-c59e-51c9-8516-4bbdd48eef72",
+      "from": "653b4700-6493-51a1-a6eb-5969a7f8986a",
+      "to": "cc5359ad-fa74-5519-abc6-5474856c00c9"
+    },
+    {
+      "id": "6fcfe747-36d3-516a-b69a-64bc4c97c764",
+      "from": "0c201b8e-7691-59f6-8121-ceb24bc864c9",
+      "to": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "label": "gRPC"
+    },
+    {
+      "id": "78e808bf-337b-542b-b8c6-19931ab7d278",
+      "from": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "to": "d4c59c53-7790-53f0-81f0-87c3c5571085",
+      "kind": "async",
+      "label": "Copy of each request"
+    },
+    {
+      "id": "86583c82-65fd-58d2-a0a6-5a3669d622c5",
+      "from": "6ab4c820-18f8-5f85-806f-e9460a76a355",
+      "to": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "label": "Deploy when it is better"
+    },
+    {
+      "id": "96ac5670-d49e-5649-9658-c541e05c87b3",
+      "from": "50906a4e-1b5c-59c5-8d57-7699ae481dea",
+      "to": "4cdce7e9-a288-5e03-9090-e75ccc47a210",
+      "label": "Every night"
+    },
+    {
+      "id": "b180b301-9ffa-5978-af98-d9d79f85bda7",
+      "from": "b52618e5-1110-509f-9e5e-f3db61336456",
+      "to": "6ab4c820-18f8-5f85-806f-e9460a76a355"
+    },
+    {
+      "id": "c60348a9-1f94-5464-a9c3-edc7636634dc",
+      "from": "73f328d7-25ba-57eb-97d8-054276bdbe5d",
+      "to": "653b4700-6493-51a1-a6eb-5969a7f8986a",
+      "kind": "async"
+    },
+    {
+      "id": "c8c48861-8741-5462-ad79-9356de6222cd",
+      "from": "d6b912bf-40bf-5420-9a17-2cf06981c2f1",
+      "to": "595444fb-adf6-588c-ac46-c4a8df354bd5",
+      "label": "Same page as the customer"
+    },
+    {
+      "id": "cc86027c-779b-524f-809e-10a74e9e2304",
+      "from": "ce8eaae6-0998-50df-ab8e-a24638fbc5c3",
+      "to": "cc5359ad-fa74-5519-abc6-5474856c00c9",
+      "label": "Live features"
+    },
+    {
+      "id": "d74c7f27-9f02-5be9-9424-94d6490d9572",
+      "from": "4cdce7e9-a288-5e03-9090-e75ccc47a210",
+      "to": "cc5359ad-fa74-5519-abc6-5474856c00c9"
+    },
+    {
+      "id": "db134f42-42a7-548a-90dd-6e4788ec88a1",
+      "from": "235a22e7-ec52-5809-9e99-855efb8dfa54",
+      "to": "465011dc-72ea-5e04-af57-9db16f469db2"
+    },
+    {
+      "id": "dc7b986a-1dc6-5781-b953-f6ac0af052ca",
+      "from": "7e076abb-6b42-5428-9671-1afb3a7819ef",
+      "to": "10759ccf-08fa-5f6b-baca-89f4ec2f1115"
+    },
+    {
+      "id": "e62d5d3f-c945-5d54-9fe6-7eeba9a1f5d5",
+      "from": "4c520b74-e7d6-5b5d-b3cd-6094ba04d7f5",
+      "to": "73f328d7-25ba-57eb-97d8-054276bdbe5d",
+      "kind": "async"
+    },
+    {
+      "id": "f4993905-4909-5f7d-be23-350a288db624",
+      "from": "cf281313-151b-5fdd-8d5b-9a46f06b4f79",
+      "to": "653b4700-6493-51a1-a6eb-5969a7f8986a"
+    },
+    {
+      "id": "fe2b8372-507b-5547-8e11-5f00d8a3ee32",
+      "from": "040fced3-08f0-5685-a794-29e87f2cbe43",
+      "to": "adf98680-5dee-5bde-9b05-21bea523952b",
+      "kind": "two_way",
+      "label": "Parameters and score"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "title": "Questions on company documents",
+  "groups": [
+    {
+      "id": "4c852e57-694a-58a7-8cae-8227555f4482",
+      "name": "Stores",
+      "color": "green"
+    },
+    {
+      "id": "765b64c3-3797-5e47-942f-5e2112de502e",
+      "name": "Ingestion",
+      "color": "amber"
+    },
+    {
+      "id": "7ee9b125-5591-55f4-88e2-3a20e193d317",
+      "name": "Application",
+      "icon": "docker",
+      "color": "blue"
+    }
+  ],
+  "components": [
+    {
+      "id": "03068533-b6f9-5211-a725-5515021c2ff0",
+      "name": "Vector index",
+      "subtitle": "pgvector",
+      "icon": "postgresql",
+      "group": "4c852e57-694a-58a7-8cae-8227555f4482"
+    },
+    {
+      "id": "1b569ac3-b5d0-589a-99a5-e79ea1cb4f44",
+      "name": "Queue",
+      "icon": "rabbitmq",
+      "group": "765b64c3-3797-5e47-942f-5e2112de502e"
+    },
+    {
+      "id": "3b2209a5-10bb-561c-bda8-c4d45597e9e6",
+      "name": "Embedding worker",
+      "icon": "python",
+      "group": "765b64c3-3797-5e47-942f-5e2112de502e"
+    },
+    {
+      "id": "5a8ec363-c3ad-5724-b83c-3f62e23268af",
+      "name": "Reranker",
+      "group": "7ee9b125-5591-55f4-88e2-3a20e193d317"
+    },
+    {
+      "id": "66b63e69-ee60-5942-8c80-904266d09f2c",
+      "name": "Conversations",
+      "icon": "postgresql",
+      "group": "4c852e57-694a-58a7-8cae-8227555f4482"
+    },
+    {
+      "id": "9543bbb7-f528-56a4-bcdf-d322025a217b",
+      "name": "Text splitter",
+      "group": "765b64c3-3797-5e47-942f-5e2112de502e"
+    },
+    {
+      "id": "971062d4-5d6b-5ba7-8c24-a4d073a85fbb",
+      "name": "Original files",
+      "group": "4c852e57-694a-58a7-8cae-8227555f4482"
+    },
+    {
+      "id": "98bb72f9-7ad5-59d0-969e-c5d43845c3fc",
+      "name": "Chat page",
+      "icon": "nextjs",
+      "group": "7ee9b125-5591-55f4-88e2-3a20e193d317"
+    },
+    {
+      "id": "d273dca4-a574-50b0-9c1d-273ccbde129a",
+      "name": "Folder watcher",
+      "group": "765b64c3-3797-5e47-942f-5e2112de502e"
+    },
+    {
+      "id": "d8adb7d3-d646-5b9c-a8ac-36002af0cc0d",
+      "name": "Answer API",
+      "subtitle": "Python",
+      "icon": "fastapi",
+      "group": "7ee9b125-5591-55f4-88e2-3a20e193d317"
+    },
+    {
+      "id": "e4b7de1c-1871-5e88-abff-d687cb897aec",
+      "name": "Language model",
+      "subtitle": "Outside provider"
+    },
+    {
+      "id": "f6a757e4-11b0-5929-81cd-1b7e79d147ee",
+      "name": "Employee",
+      "form": "illustration"
+    }
+  ],
+  "connections": [
+    {
+      "id": "2330fc53-9b10-5e53-bb2e-13bceaf8f255",
+      "from": "d8adb7d3-d646-5b9c-a8ac-36002af0cc0d",
+      "to": "e4b7de1c-1871-5e88-abff-d687cb897aec",
+      "label": "Question and the 5 passages, with their sources"
+    },
+    {
+      "id": "26bbad60-78f7-5a54-8cc8-f4d75ff165db",
+      "from": "d8adb7d3-d646-5b9c-a8ac-36002af0cc0d",
+      "to": "03068533-b6f9-5211-a725-5515021c2ff0",
+      "label": "20 closest passages"
+    },
+    {
+      "id": "473bcc31-f419-553f-bb2f-53203ac996a1",
+      "from": "d273dca4-a574-50b0-9c1d-273ccbde129a",
+      "to": "971062d4-5d6b-5ba7-8c24-a4d073a85fbb",
+      "label": "New and changed files"
+    },
+    {
+      "id": "7cc322d6-2b75-5e2d-a4fb-871c32ab3616",
+      "from": "d8adb7d3-d646-5b9c-a8ac-36002af0cc0d",
+      "to": "5a8ec363-c3ad-5724-b83c-3f62e23268af",
+      "label": "Keep the 5 best"
+    },
+    {
+      "id": "97529104-03e7-5942-86c9-63e366911a4d",
+      "from": "9543bbb7-f528-56a4-bcdf-d322025a217b",
+      "to": "3b2209a5-10bb-561c-bda8-c4d45597e9e6",
+      "label": "Passages of 500 tokens, 50 in common"
+    },
+    {
+      "id": "aad15862-ddae-5046-89d0-884a26bd7a6e",
+      "from": "1b569ac3-b5d0-589a-99a5-e79ea1cb4f44",
+      "to": "9543bbb7-f528-56a4-bcdf-d322025a217b",
+      "kind": "async"
+    },
+    {
+      "id": "c1e6dde6-2fa8-5718-b68e-aac3a13d3fc3",
+      "from": "3b2209a5-10bb-561c-bda8-c4d45597e9e6",
+      "to": "03068533-b6f9-5211-a725-5515021c2ff0",
+      "label": "Vector, text, page and file name"
+    },
+    {
+      "id": "cc34ea47-d1ba-5dfe-9ff0-7618a56f2a63",
+      "from": "f6a757e4-11b0-5929-81cd-1b7e79d147ee",
+      "to": "98bb72f9-7ad5-59d0-969e-c5d43845c3fc",
+      "label": "Question"
+    },
+    {
+      "id": "da7e9c07-f696-5852-ae6f-0deef1481b23",
+      "from": "d8adb7d3-d646-5b9c-a8ac-36002af0cc0d",
+      "to": "66b63e69-ee60-5942-8c80-904266d09f2c",
+      "label": "Save"
+    },
+    {
+      "id": "db9bd8a6-b447-5157-85e4-084791324779",
+      "from": "d273dca4-a574-50b0-9c1d-273ccbde129a",
+      "to": "1b569ac3-b5d0-589a-99a5-e79ea1cb4f44",
+      "kind": "async"
+    },
+    {
+      "id": "dd63430f-a5d4-5df2-a1f2-dc39c4458d8c",
+      "from": "98bb72f9-7ad5-59d0-969e-c5d43845c3fc",
+      "to": "d8adb7d3-d646-5b9c-a8ac-36002af0cc0d",
+      "label": "HTTPS, streamed answer"
+    }
+  ]
+}
