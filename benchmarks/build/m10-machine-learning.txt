@@ -1,0 +1,61 @@
+title: Predicting deliveries
+about: The largest medium one: live and nightly flows through the same groups, and a very long name
+covers: loop, nested-3, long-label
+
+analyst "Analyst" form=illustration
+couriers "Couriers' phones" icon=flutter
+group sources "Sources" color=amber
+  orders "Orders" icon=postgresql
+  weather "Weather" subtitle="Outside API"
+  traffic "Traffic" subtitle="Outside API"
+  gps "GPS positions" icon=kafka
+group platform "ML platform" icon=kubernetes color=slate border=dashed
+  group training "Training" color=violet
+    group features "Features" color=pink
+      batch "Daily features" icon=spark
+      stream "Live features" icon=flink
+      store "Feature store" icon=redis
+    notebook "Notebooks" icon=jupyter
+    train "Training jobs" subtitle="On 4 GPUs" icon=pytorch
+    tune "Search of the best parameters"
+    registry "Models" subtitle="With their version" icon=mlflow
+    evaluate "Comparison with the model that is in production today"
+  group serving "Serving" color=blue
+    predict "Prediction API" icon=fastapi
+    shadow "Shadow copy" subtitle="Answers are not used"
+    cache "Recent answers" icon=redis
+    monitor "Drift monitor"
+group users "Used by" color=green
+  dispatch "Dispatch"
+  site "Customer page" icon=react
+  support "Support desk"
+warehouse "Data warehouse" icon=clickhouse
+alerts "Alerts"
+
+couriers ~> gps
+orders > batch: Every night
+weather > batch
+traffic > stream
+gps ~> stream
+batch > store
+stream > store
+analyst > notebook
+notebook > warehouse: SQL
+notebook > train: Start
+train > store: The last 90 days, as they were at that time
+train <> tune: Parameters and score
+train > registry: New version
+registry > evaluate
+evaluate > predict: Deploy when it is better
+registry > shadow
+predict > store: Live features
+predict > cache
+predict ~> shadow: Copy of each request
+predict ~> warehouse: Answers
+shadow ~> warehouse: Answers
+warehouse > monitor
+monitor ~> alerts
+monitor ~> train: Train again
+dispatch > predict: gRPC
+site > predict: HTTPS
+support > site: Same page as the customer

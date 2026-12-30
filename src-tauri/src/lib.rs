@@ -1,0 +1,142 @@
+//! The desktop shell: one window, and typed commands over `horizon-core`. Rules do not live here.
+
+mod agents;
+mod app;
+mod commands;
+mod error;
+mod events;
+
+use std::path::{Path, PathBuf};
+
+use specta_typescript::{Error, Typescript};
+use tauri::{Manager, path::BaseDirectory};
+use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
+
+use app::App;
+use events::DiagramChanged;
+
+/// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
+/// A new one is also added to `build.rs` and to `capabilities/main.json`.
+fn registered() -> Builder<tauri::Wry> {
+    Builder::new()
+        // one TypeScript type for each Rust type: what is read and what is written have the same shape
+        .disable_serde_phases()
+        .error_handling(ErrorHandlingMode::Throw)
+        .commands(collect_commands![
+            commands::app_info,
+            commands::agent_setup,
+            commands::list_projects,
+            commands::create_project,
+            commands::rename_project,
+            commands::duplicate_project,
+            commands::delete_project,
+            commands::list_trash,
+            commands::restore_project,
+            commands::delete_project_forever,
+            commands::open_project,
+            commands::get_diagram,
+            commands::recent_changes,
+            commands::apply_batch,
+            commands::undo,
+            commands::redo,
+            commands::save_layout,
+            commands::search_kit,
+            commands::get_assets,
+        ])
+        .events(collect_events![DiagramChanged])
+        .typ::<error::AppError>()
+}
+
+/// Writes the TypeScript side of the commands. Run it with `pnpm generate:bindings`.
+///
+/// # Errors
+/// When a type has no TypeScript form, or the file cannot be written.
+pub fn export_bindings(path: &Path) -> Result<(), Error> {
+    registered().export(Typescript::default(), path)
+}
+
+/// `kit.db`: a debug build, even an installed one, reads the one `pnpm dev` left in the source folder. A release build
+/// reads the one beside the app.
+/// shortcut: the installers do not hold it yet, add it to the resources of the bundle in O5.1
+fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
+    if cfg!(debug_assertions) {
+        Ok(Path::new(env!("CARGO_MANIFEST_DIR")).join("../kit/kit.db"))
+    } else {
+        app.path().resolve("kit.db", BaseDirectory::Resource)
+    }
+}
+
+/// Opens the app and returns when it is closed.
+///
+/// # Errors
+/// When the window cannot be created, or the system gives no folder for the data.
+pub fn run() -> tauri::Result<()> {
+    let registered = registered();
+    tauri::Builder::default()
+        .invoke_handler(registered.invoke_handler())
+        .setup(move |app| {
+            registered.mount_events(app)?;
+            let handle = app.handle().clone();
+            let folder = app.path().app_data_dir()?;
+            let state = App::open(&folder, &kit_file(app)?, move |change| {
+                if let Err(error) = change.emit(&handle) {
+                    eprintln!("the interface was not told about a change: {error}");
+                }
+            });
+            state.start();
+            if let Err(error) = agents::keep_program(&folder) {
+                eprintln!("the program for agents was not copied: {error}");
+            }
+            app.manage(state);
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bindings_match_the_commands() {
+        let folder = tempfile::tempdir().unwrap();
+        let fresh = folder.path().join("bindings.ts");
+        export_bindings(&fresh).unwrap();
+
+        let read = |path: &Path| std::fs::read_to_string(path).unwrap().replace("\r\n", "\n");
+        let committed = Path::new(env!("CARGO_MANIFEST_DIR")).join("../src/ipc/bindings.ts");
+        assert!(
+            read(&committed) == read(&fresh),
+            "src/ipc/bindings.ts is out of date: run pnpm generate:bindings"
+        );
+    }
+
+    #[test]
+    fn the_window_is_allowed_exactly_the_commands() {
+        let capability: serde_json::Value =
+            serde_json::from_str(include_str!("../capabilities/main.json")).unwrap();
+        assert_eq!(capability["windows"], serde_json::json!(["main"]));
+        let mut allowed: Vec<_> = capability["permissions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|permission| permission.as_str()?.strip_prefix("allow-"))
+            .map(|name| name.replace('-', "_"))
+            .collect();
+        allowed.sort();
+
+        let folder = tempfile::tempdir().unwrap();
+        let bindings = folder.path().join("bindings.ts");
+        export_bindings(&bindings).unwrap();
+        let bindings = std::fs::read_to_string(bindings).unwrap();
+        // each command is written as __TAURI_INVOKE<Answer>("name", ...
+        let mut registered: Vec<_> = bindings
+            .lines()
+            .filter(|line| line.contains("__TAURI_INVOKE<"))
+            .map(|line| line.split('"').nth(1).unwrap().to_owned())
+            .collect();
+        registered.sort();
+
+        assert_eq!(allowed, registered);
+    }
+}

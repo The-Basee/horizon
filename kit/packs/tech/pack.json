@@ -1,0 +1,359 @@
+{
+  "pack": "tech",
+  "name": "Technologies",
+  "entries": [
+    {
+      "key": "postgresql",
+      "name": "PostgreSQL",
+      "aliases": [
+        "postgres",
+        "pg",
+        "psql"
+      ],
+      "category": "database",
+      "light": "postgresql.svg",
+      "source": "npm:simple-icons@16.42.0#postgresql",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.postgresql.org/about/policies/trademarks/"
+    },
+    {
+      "key": "redis",
+      "name": "Redis",
+      "aliases": [],
+      "category": "database",
+      "light": "redis.svg",
+      "source": "npm:simple-icons@16.42.0#redis",
+      "licence": "CC0-1.0",
+      "terms_url": "https://redis.io/brand-guidelines"
+    },
+    {
+      "key": "mongodb",
+      "name": "MongoDB",
+      "aliases": [
+        "mongo"
+      ],
+      "category": "database",
+      "light": "mongodb.svg",
+      "source": "npm:simple-icons@16.42.0#mongodb",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "sqlite",
+      "name": "SQLite",
+      "aliases": [
+        "sqlite3"
+      ],
+      "category": "database",
+      "light": "sqlite.svg",
+      "source": "npm:simple-icons@16.42.0#sqlite",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "elasticsearch",
+      "name": "Elasticsearch",
+      "aliases": [
+        "elastic",
+        "es",
+        "elk"
+      ],
+      "category": "database",
+      "light": "elasticsearch.svg",
+      "source": "npm:simple-icons@16.42.0#elasticsearch",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "clickhouse",
+      "name": "ClickHouse",
+      "aliases": [],
+      "category": "database",
+      "light": "clickhouse.svg",
+      "source": "npm:simple-icons@16.42.0#clickhouse",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "kafka",
+      "name": "Kafka",
+      "aliases": [
+        "apache kafka"
+      ],
+      "category": "messaging",
+      "light": "kafka.svg",
+      "source": "npm:simple-icons@16.42.0#apachekafka",
+      "licence": "Apache-2.0",
+      "terms_url": "https://www.apache.org/foundation/marks"
+    },
+    {
+      "key": "rabbitmq",
+      "name": "RabbitMQ",
+      "aliases": [
+        "rabbit",
+        "amqp"
+      ],
+      "category": "messaging",
+      "light": "rabbitmq.svg",
+      "source": "npm:simple-icons@16.42.0#rabbitmq",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.rabbitmq.com/trademark-guidelines.html"
+    },
+    {
+      "key": "graphql",
+      "name": "GraphQL",
+      "aliases": [
+        "gql"
+      ],
+      "category": "network",
+      "light": "graphql.svg",
+      "source": "npm:simple-icons@16.42.0#graphql",
+      "licence": "CC0-1.0",
+      "terms_url": "https://graphql.org/brand"
+    },
+    {
+      "key": "nginx",
+      "name": "Nginx",
+      "aliases": [],
+      "category": "network",
+      "light": "nginx.svg",
+      "source": "npm:simple-icons@16.42.0#nginx",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.nginx.com/press/"
+    },
+    {
+      "key": "cloudflare",
+      "name": "Cloudflare",
+      "aliases": [
+        "cf"
+      ],
+      "category": "network",
+      "light": "cloudflare.svg",
+      "source": "npm:simple-icons@16.42.0#cloudflare",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.cloudflare.com/trademark/"
+    },
+    {
+      "key": "stripe",
+      "name": "Stripe",
+      "aliases": [],
+      "category": "payments",
+      "light": "stripe.svg",
+      "source": "npm:simple-icons@16.42.0#stripe",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "nextjs",
+      "name": "Next.js",
+      "aliases": [
+        "next"
+      ],
+      "category": "framework",
+      "light": "nextjs.svg",
+      "dark": "nextjs-dark.svg",
+      "source": "npm:simple-icons@16.42.0#nextdotjs",
+      "licence": "CC0-1.0",
+      "terms_url": "https://vercel.com/design/brands#next-js"
+    },
+    {
+      "key": "react",
+      "name": "React",
+      "aliases": [
+        "reactjs",
+        "react native"
+      ],
+      "category": "framework",
+      "light": "react.svg",
+      "source": "npm:simple-icons@16.42.0#react",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "nodejs",
+      "name": "Node.js",
+      "aliases": [
+        "node"
+      ],
+      "category": "language",
+      "light": "nodejs.svg",
+      "source": "npm:simple-icons@16.42.0#nodedotjs",
+      "licence": "CC0-1.0",
+      "terms_url": "https://nodejs.org/en/about/branding"
+    },
+    {
+      "key": "typescript",
+      "name": "TypeScript",
+      "aliases": [
+        "ts"
+      ],
+      "category": "language",
+      "light": "typescript.svg",
+      "source": "npm:simple-icons@16.42.0#typescript",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.typescriptlang.org/branding"
+    },
+    {
+      "key": "python",
+      "name": "Python",
+      "aliases": [
+        "py"
+      ],
+      "category": "language",
+      "light": "python.svg",
+      "source": "npm:simple-icons@16.42.0#python",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.python.org/community/logos/"
+    },
+    {
+      "key": "go",
+      "name": "Go",
+      "aliases": [
+        "golang"
+      ],
+      "category": "language",
+      "light": "go.svg",
+      "source": "npm:simple-icons@16.42.0#go",
+      "licence": "CC0-1.0",
+      "terms_url": "https://blog.golang.org/go-brand"
+    },
+    {
+      "key": "rust",
+      "name": "Rust",
+      "aliases": [
+        "rustlang"
+      ],
+      "category": "language",
+      "light": "rust.svg",
+      "source": "npm:simple-icons@16.42.0#rust",
+      "licence": "CC-BY-SA-4.0",
+      "terms_url": "https://www.rust-lang.org/policies/media-guide"
+    },
+    {
+      "key": "elixir",
+      "name": "Elixir",
+      "aliases": [],
+      "category": "language",
+      "light": "elixir.svg",
+      "source": "npm:simple-icons@16.42.0#elixir",
+      "licence": "CC0-1.0",
+      "terms_url": "https://elixir-lang.org/trademarks/"
+    },
+    {
+      "key": "fastapi",
+      "name": "FastAPI",
+      "aliases": [],
+      "category": "framework",
+      "light": "fastapi.svg",
+      "source": "npm:simple-icons@16.42.0#fastapi",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "flutter",
+      "name": "Flutter",
+      "aliases": [],
+      "category": "framework",
+      "light": "flutter.svg",
+      "source": "npm:simple-icons@16.42.0#flutter",
+      "licence": "CC0-1.0",
+      "terms_url": "https://flutter.dev/brand"
+    },
+    {
+      "key": "pytorch",
+      "name": "PyTorch",
+      "aliases": [
+        "torch"
+      ],
+      "category": "ai",
+      "light": "pytorch.svg",
+      "source": "npm:simple-icons@16.42.0#pytorch",
+      "licence": "CC0-1.0",
+      "terms_url": "https://github.com/pytorch/pytorch.github.io/blob/381117ec296f002b2de475402ef29cca6c55e209/assets/brand-guidelines/PyTorch-Brand-Guidelines.pdf"
+    },
+    {
+      "key": "docker",
+      "name": "Docker",
+      "aliases": [
+        "container",
+        "dockerfile"
+      ],
+      "category": "infrastructure",
+      "light": "docker.svg",
+      "source": "npm:simple-icons@16.42.0#docker",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.docker.com/company/newsroom/media-resources/"
+    },
+    {
+      "key": "kubernetes",
+      "name": "Kubernetes",
+      "aliases": [
+        "k8s",
+        "kube"
+      ],
+      "category": "infrastructure",
+      "light": "kubernetes.svg",
+      "source": "npm:simple-icons@16.42.0#kubernetes",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "vault",
+      "name": "Vault",
+      "aliases": [
+        "hashicorp vault",
+        "secrets"
+      ],
+      "category": "infrastructure",
+      "light": "vault.svg",
+      "source": "npm:simple-icons@16.42.0#vault",
+      "licence": "CC0-1.0",
+      "terms_url": "https://www.hashicorp.com/brand"
+    },
+    {
+      "key": "prometheus",
+      "name": "Prometheus",
+      "aliases": [
+        "prom"
+      ],
+      "category": "monitoring",
+      "light": "prometheus.svg",
+      "source": "npm:simple-icons@16.42.0#prometheus",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "grafana",
+      "name": "Grafana",
+      "aliases": [],
+      "category": "monitoring",
+      "light": "grafana.svg",
+      "source": "npm:simple-icons@16.42.0#grafana",
+      "licence": "CC0-1.0",
+      "terms_url": null
+    },
+    {
+      "key": "git",
+      "name": "Git",
+      "aliases": [],
+      "category": "code",
+      "light": "git.svg",
+      "source": "npm:simple-icons@16.42.0#git",
+      "licence": "CC-BY-3.0",
+      "terms_url": null
+    },
+    {
+      "key": "github",
+      "name": "GitHub",
+      "aliases": [
+        "gh"
+      ],
+      "category": "code",
+      "light": "github.svg",
+      "dark": "github-dark.svg",
+      "source": "npm:simple-icons@16.42.0#github",
+      "licence": "CC0-1.0",
+      "terms_url": "https://github.com/logos"
+    }
+  ]
+}

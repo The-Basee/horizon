@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 1339 256" width="1339" height="256">
+<title>Task tracker</title>
+<rect x="-32" y="-86" width="1339" height="256" fill="#0a0a0d">
+</rect>
+<g>
+<defs>
+<linearGradient id="p-sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.07">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="p-well" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.13">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0.05">
+</stop>
+</linearGradient>
+<filter id="p-shadow" x="-0.2" y="-0.8" width="1.4" height="2.6">
+<feGaussianBlur stdDeviation="8">
+</feGaussianBlur>
+</filter>
+</defs>
+<g fill="none">
+<path d="M819 88L827 88Q835 88 835 80L835 40Q835 30 845 30L860 30" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M855 34L860 30L855 26" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M505 98L632 98" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M627 102L632 98L627 94" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M819 108L1088 108" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1083 112L1088 108L1083 104" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M184 98L318 98" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M313 102L318 98L313 94" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="549" y="88" width="42" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="570" y="101" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTP</text>
+</g>
+<g>
+<rect x="938" y="98" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="955" y="111" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="228" y="88" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="252.5" y="101" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="1095" y="88" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1091" y="78" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1091.5" y="78.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1104" y="90" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1122" y="113.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="1152" y="112.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">PostgreSQL 16</text>
+</g>
+<g>
+<rect x="639" y="78" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="635" y="68" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="635.5" y="68.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="648" y="80" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="666" y="103.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="696" y="94.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">REST API</text>
+<text x="696" y="112" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Tasks and users</text>
+</g>
+<g>
+<rect x="4" y="78" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="0" y="68" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="0.5" y="68.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="13" y="80" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="31" y="103.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">W</text>
+<text x="61" y="102.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Web app</text>
+</g>
+<g>
+<rect x="867" y="10" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="863" y="0" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="863.5" y="0.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="876" y="12" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="894" y="35.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="924" y="26.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Redis</text>
+<text x="924" y="44" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Sessions</text>
+</g>
+<g>
+<rect x="325" y="78" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="321" y="68" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="321.5" y="68.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="334" y="80" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="352" y="103.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="382" y="102.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Reverse proxy</text>
+</g>
+<g>
+<text x="0" y="-30.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#eeeeef" fill-opacity="1">Task tracker</text>
+</g>
+</g>
+</svg>

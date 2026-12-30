@@ -1,0 +1,59 @@
+import { Box } from 'lucide-react'
+import type { Diagram } from '@/ipc'
+import { place } from './place'
+import { pathOf, route, type Sizes } from './route'
+
+const TILE = 34
+const SIZES: Sizes = {
+  width: TILE,
+  height: TILE,
+  columnStep: 86.4,
+  rowStep: 42.8,
+  turn: 26.2,
+  radius: 4.4,
+}
+/** The card, and the room it keeps around the diagram. */
+const CARD = { width: 260, height: 150, margin: 15.5 }
+
+/** The diagram in the card of a project: an icon for each component, and the lines. */
+export function SmallPicture({ diagram }: { diagram: Diagram }) {
+  const { cells, columns, rows } = place(diagram)
+  if (cells.size === 0) return null
+  const width = (columns - 1) * SIZES.columnStep + TILE
+  const height = (rows - 1) * SIZES.rowStep + TILE
+  const scale = Math.min(
+    1,
+    (CARD.width - 2 * CARD.margin) / width,
+    (CARD.height - 2 * CARD.margin) / height,
+  )
+  const x = (CARD.width - width * scale) / 2
+  const y = (CARD.height - height * scale) / 2
+
+  return (
+    <svg aria-hidden viewBox={`0 0 ${CARD.width} ${CARD.height}`} className="size-full">
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        {(diagram.connections ?? []).map(({ id, from, to }) => {
+          const [source, target] = [cells.get(from), cells.get(to)]
+          return source && target && source !== target ? (
+            <path
+              key={id}
+              d={pathOf(route(source, target, SIZES), SIZES.radius)}
+              className="fill-none stroke-[0.92] stroke-tertiary-foreground"
+            />
+          ) : null
+        })}
+        {[...cells].map(([id, { column, row }]) => (
+          <g key={id} transform={`translate(${column * SIZES.columnStep} ${row * SIZES.rowStep})`}>
+            <rect
+              width={TILE}
+              height={TILE}
+              rx={8}
+              className="fill-card stroke-[0.74] stroke-input"
+            />
+            <Box x={8.9} y={8.9} width={16.2} height={16.2} className="text-muted-foreground" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}

@@ -1,0 +1,11 @@
+allowBuilds:
+  '@parcel/watcher': false
+  '@scarf/scarf': false
+  '@swc/core': true
+  core-js: false
+  esbuild: true
+  lightningcss: true
+  msw: false
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.97.0

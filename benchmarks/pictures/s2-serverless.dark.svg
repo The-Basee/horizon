@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 1898 280" width="1898" height="280">
+<title>Photo contest</title>
+<rect x="-32" y="-86" width="1898" height="280" fill="#0a0a0d">
+</rect>
+<g>
+<defs>
+<linearGradient id="p-sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.07">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="p-well" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.13">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0.05">
+</stop>
+</linearGradient>
+<filter id="p-shadow" x="-0.2" y="-0.8" width="1.4" height="2.6">
+<feGaussianBlur stdDeviation="8">
+</feGaussianBlur>
+</filter>
+</defs>
+<g fill="none">
+<path d="M505 34L675 34" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M670 38L675 34L670 30" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M505 54L515.5 54Q521 54 521 59.5L521 59.5Q521 65 526.5 65L640 65Q650 65 650 75L650 122Q650 132 660 132L675 132" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M670 136L675 132L670 128" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M862 132L870 132Q878 132 878 124L878 94Q878 84 888 84L1612 84Q1622 84 1622 74L1622 64Q1622 54 1632 54L1647 54" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1642 58L1647 54L1642 50" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1287 34L1112 34" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1282 38L1287 34L1282 30" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1474 34L1647 34" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1642 38L1647 34L1642 30" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M862 34L997 34" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M992 38L997 34L992 30" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M184 44L318 44" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M313 48L318 44L313 40" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="549" y="24" width="85" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="591.5" y="37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">POST /photos</text>
+</g>
+<g>
+<rect x="553" y="55" width="78" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="592" y="68" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">POST /votes</text>
+</g>
+<g>
+<rect x="1173" y="74" width="56" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1201" y="87" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Add one</text>
+</g>
+<g>
+<rect x="1156" y="24" width="90" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1201" y="37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Object created</text>
+</g>
+<g>
+<rect x="1518" y="24" width="88" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1562" y="37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Save the sizes</text>
+</g>
+<g>
+<rect x="906" y="24" width="50" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="931" y="37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Upload</text>
+</g>
+<g>
+<rect x="228" y="34" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="252.5" y="47" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="682" y="14" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="678" y="4" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="678.5" y="4.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="691" y="16" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="709" y="39.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="739" y="30.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Submit photo</text>
+<text x="739" y="48" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Function</text>
+</g>
+<g>
+<rect x="1294" y="14" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1290" y="4" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1290.5" y="4.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1303" y="16" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1321" y="39.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="1351" y="30.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Resize</text>
+<text x="1351" y="48" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Function</text>
+</g>
+<g>
+<rect x="1038" y="0" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1056" y="23.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="1056" y="62.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Photo bucket</text>
+</g>
+<g>
+<rect x="1654" y="24" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1650" y="14" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1650.5" y="14.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1663" y="26" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1681" y="49.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">V</text>
+<text x="1711" y="40.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Votes and photos</text>
+<text x="1711" y="58" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Key-value table</text>
+</g>
+<g>
+<rect x="325" y="24" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="321" y="14" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="321.5" y="14.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="334" y="26" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="352" y="49.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="382" y="48.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">API gateway</text>
+</g>
+<g>
+<rect x="682" y="112" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="678" y="102" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="678.5" y="102.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="691" y="114" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="709" y="137.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">V</text>
+<text x="739" y="128.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Vote</text>
+<text x="739" y="146" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Function</text>
+</g>
+<g>
+<rect x="4" y="24" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="0" y="14" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="0.5" y="14.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="13" y="26" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="31" y="49.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="61" y="48.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Static site</text>
+</g>
+<g>
+<text x="0" y="-30.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#eeeeef" fill-opacity="1">Photo contest</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,388 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 2408 482" width="2408" height="482">
+<title>Team chat</title>
+<rect x="-32" y="-86" width="2408" height="482" fill="#0a0a0d">
+</rect>
+<g>
+<defs>
+<linearGradient id="p-sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.07">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="p-well" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.13">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0.05">
+</stop>
+</linearGradient>
+<filter id="p-shadow" x="-0.2" y="-0.8" width="1.4" height="2.6">
+<feGaussianBlur stdDeviation="8">
+</feGaussianBlur>
+</filter>
+</defs>
+<g>
+<rect x="1192.5" y="0.5" width="833" height="206" rx="21.5" fill="#60a5fa" fill-opacity="0.06" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1">
+</rect>
+<text x="1208" y="23" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Application</text>
+</g>
+<g>
+<rect x="361.5" y="134.5" width="619" height="205" rx="21.5" fill="#a78bfa" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1">
+</rect>
+<text x="377" y="157" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Realtime</text>
+</g>
+<g fill="none">
+<path d="M1798 66L1825 66" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1820 70L1825 66L1820 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1189 306L996 306Q986 306 976 306L763 306" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1184 310L1189 306L1184 302" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1390 158L1611 158" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1606 162L1611 158L1606 154" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M562 256L565.5 256Q569 256 569 259.5L569 282.5Q569 286 572.5 286L576 286" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M567 252L562 256L567 260M571 290L576 286L571 282" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1203 158L1012 158Q1002 158 1002 168L1002 278Q1002 286 994 286L994 286Q986 286 978 286L763 286" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1198 162L1203 158L1198 154" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M187 143L193.5 143Q200 143 200 149.5L200 220Q200 230 210 230L320 230Q328 230 328 238L328 238Q328 246 336 246L372 246" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M192 139L187 143L192 147M367 250L372 246L367 242" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M187 241L193.5 241Q200 241 200 247.5L200 251Q200 261 210 261L372 261" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M192 237L187 241L192 245M367 265L372 261L367 257" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M576 306L364 306Q356 306 348 306L348 306Q340 306 340 314L340 346Q340 356 350 356L2037 356Q2047 356 2047 346L2047 132Q2047 122 2037 122L1828 122Q1818 122 1818 132L1818 138Q1818 148 1808 148L1798 148" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M571 310L576 306L571 302" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M184 221L202 221Q212 221 212 211L212 97Q212 87 222 87L1398 87Q1400 87 1400 89L1400 89Q1400 91 1402 91L1407 91" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1402 95L1407 91L1402 87" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1594 86L1599 86Q1604 86 1604 91L1604 134.5Q1604 138 1607.5 138L1611 138" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1606 142L1611 138L1606 134" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M184 25L1161 25Q1171 25 1171 35L1171 51Q1171 61 1181 61L1407 61" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1402 65L1407 61L1402 57" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2157 111L1818 111Q1808 111 1808 121L1808 128Q1808 133 1803 133L1798 133" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M2152 115L2157 111L2152 107" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M559 236L780 236" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M775 240L780 236L775 232" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1798 163L1825 163" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1820 167L1825 163L1820 159" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1594 66L1611 66" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1606 70L1611 66L1606 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1267 128L1267 123Q1267 118 1272 118L1325.5 118Q1329 118 1329 121.5L1329 125" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1325 120L1329 125L1333 120" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M184 123L192 123Q200 123 200 115L200 66Q200 56 210 56L1149 56Q1159 56 1159 66L1159 66Q1159 76 1169 76L1407 76" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1402 80L1407 76L1402 72" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M187 45L214 45Q224 45 224 55L224 189Q224 199 234 199L330 199Q340 199 340 209L340 221Q340 231 350 231L372 231" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M192 41L187 45L192 49M367 235L372 231L367 227" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M436 216L436 211Q436 206 441 206L494.5 206Q498 206 498 209.5L498 213" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M494 208L498 213L502 208" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="1030" y="296" width="113" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1086.5" y="309" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Nobody connected</text>
+</g>
+<g>
+<rect x="1476" y="149" width="52" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1502" y="162" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Answer</text>
+</g>
+<g>
+<rect x="240" y="220" width="72" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="276" y="233" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">WebSocket</text>
+</g>
+<g>
+<rect x="240" y="251" width="72" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="276" y="264" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">WebSocket</text>
+</g>
+<g>
+<rect x="1043" y="346" width="87" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1086.5" y="359" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">New message</text>
+</g>
+<g>
+<rect x="647" y="77" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="671.5" y="90" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="647" y="15" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="671.5" y="28" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="2075" y="101" width="41" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="2095.5" y="114" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Index</text>
+</g>
+<g>
+<rect x="639" y="227" width="65" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="671.5" y="240" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Heartbeat</text>
+</g>
+<g>
+<rect x="1245" y="98" width="107" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1298.5" y="111" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Try again after 5 s</text>
+</g>
+<g>
+<rect x="647" y="46" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="671.5" y="59" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="240" y="189" width="72" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="276" y="202" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">WebSocket</text>
+</g>
+<g>
+<rect x="420" y="170" width="95" height="34" rx="6" fill="#0a0a0d">
+</rect>
+<text x="467.5" y="183" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Move a client</text>
+<text x="467.5" y="199" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">to another copy</text>
+</g>
+<g>
+<rect x="1832" y="143" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1828" y="133" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1828.5" y="133.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1841" y="145" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1859" y="168.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="1889" y="167.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Messages data</text>
+</g>
+<g>
+<rect x="379" y="226" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="375" y="216" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="375.5" y="216.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="388" y="228" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="406" y="251.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="436" y="242.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Socket servers</text>
+<text x="436" y="260" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">6 copies</text>
+</g>
+<g>
+<rect x="1414" y="56" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1410" y="46" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1410.5" y="46.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1423" y="58" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1441" y="81.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="1471" y="80.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">API</text>
+</g>
+<g>
+<rect x="787" y="216" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="783" y="206" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="783.5" y="206.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="796" y="218" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="814" y="241.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="844" y="240.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Presence</text>
+</g>
+<g>
+<rect x="1196" y="286" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1192" y="276" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1192.5" y="276.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1205" y="288" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1223" y="311.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="1253" y="310.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Push notifications</text>
+</g>
+<g>
+<rect x="1618" y="46" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1614" y="36" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1614.5" y="36.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1627" y="48" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1645" y="71.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">F</text>
+<text x="1675" y="70.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Files</text>
+</g>
+<g>
+<rect x="1832" y="46" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1828" y="36" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1828.5" y="36.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1841" y="48" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1859" y="71.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="1889" y="70.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Attachments</text>
+</g>
+<g>
+<rect x="583" y="276" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="579" y="266" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="579.5" y="266.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="592" y="278" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="610" y="301.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="640" y="300.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Message bus</text>
+</g>
+<g>
+<rect x="4" y="211" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="0" y="201" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="0.5" y="201.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="13" y="213" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="31" y="236.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">D</text>
+<text x="61" y="235.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Desktop client</text>
+</g>
+<g>
+<rect x="1618" y="128" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1614" y="118" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1614.5" y="118.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1627" y="130" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1645" y="153.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="1675" y="152.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Messages</text>
+</g>
+<g>
+<rect x="2164" y="91" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="2160" y="81" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="2160.5" y="81.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="2173" y="93" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="2191" y="116.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="2221" y="115.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Search</text>
+</g>
+<g>
+<rect x="4" y="113" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="0" y="103" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="0.5" y="103.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="13" y="115" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="31" y="138.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="61" y="137.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Phone client</text>
+</g>
+<g>
+<rect x="4" y="15" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="0" y="5" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="0.5" y="5.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="13" y="17" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="31" y="40.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">W</text>
+<text x="61" y="39.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Web client</text>
+</g>
+<g>
+<rect x="1210" y="138" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1206" y="128" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1206.5" y="128.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1219" y="140" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1237" y="163.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
+<text x="1267" y="154.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Bots</text>
+<text x="1267" y="172" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Can answer thems…</text>
+</g>
+<g>
+<text x="0" y="-30.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#eeeeef" fill-opacity="1">Team chat</text>
+</g>
+</g>
+</svg>

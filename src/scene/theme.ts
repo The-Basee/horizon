@@ -1,0 +1,71 @@
+import type { Group } from '@/ipc'
+import tokens from '../../docs/design/tokens.json'
+
+/** An opacity of its own: not every reader of an exported SVG knows `#rrggbbaa`. */
+export type Paint = { color: string; opacity: number }
+
+export type GroupColor = NonNullable<Group['color']>
+
+export type Theme = {
+  /** What is behind the diagram, and behind the label of an arrow. */
+  background: Paint
+  node: Paint
+  nodeSheen: Paint
+  nodeBorder: Paint
+  shadow: Paint
+  iconWellTop: Paint
+  iconWellBottom: Paint
+  name: Paint
+  subtitle: Paint
+  /** The name of a group, the label of an arrow and the letter of a missing icon. */
+  caption: Paint
+  line: Paint
+  arrow: Paint
+  groups: Record<GroupColor, { fill: Paint; border: Paint }>
+}
+
+/** Final values: `resvg` does not read CSS variables. */
+function paint(hex: string): Paint {
+  const alpha = hex.slice(7)
+  return {
+    color: hex.slice(0, 7),
+    opacity: alpha ? Math.round((Number.parseInt(alpha, 16) / 255) * 100) / 100 : 1,
+  }
+}
+
+/** The design draws the neutral group only. The others keep its strength, with a line that shows the colour. */
+function tint(color: string) {
+  return { fill: { color, opacity: 0.06 }, border: { color, opacity: 0.32 } }
+}
+
+const { colors, groupColors } = tokens
+
+const dark: Theme = {
+  background: paint(colors.night),
+  node: paint(colors.node),
+  nodeSheen: paint(colors.cardSheen),
+  nodeBorder: paint(colors.borderGlass),
+  shadow: paint('#00000066'),
+  iconWellTop: paint(colors.iconWellTop),
+  iconWellBottom: paint(colors.iconWellBottom),
+  name: paint(colors.starlight),
+  subtitle: paint(colors.textTertiary),
+  caption: paint(colors.textSecondary),
+  line: paint(colors.line),
+  arrow: paint(colors.arrow),
+  groups: {
+    slate: { fill: paint(colors.glassPanel), border: paint(colors.borderSubtle) },
+    blue: tint(groupColors.blue),
+    green: tint(groupColors.green),
+    amber: tint(groupColors.amber),
+    red: tint(groupColors.red),
+    violet: tint(groupColors.violet),
+    pink: tint(groupColors.pink),
+    teal: tint(groupColors.teal),
+  },
+}
+
+/** The design is night only: the light theme waits for its colours (D0.1). */
+export const themes = { dark }
+
+export type ThemeName = keyof typeof themes

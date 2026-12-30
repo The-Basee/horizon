@@ -1,0 +1,144 @@
+{
+  "diagram": {
+    "groups": [
+      { "id": "client", "name": "Client" },
+      { "id": "server", "name": "Server" },
+      { "id": "data", "name": "Data" },
+      { "id": "external", "name": "External" }
+    ],
+    "components": [
+      {
+        "id": "web",
+        "name": "Web app",
+        "subtitle": "Next.js 16",
+        "icon": "web",
+        "group": "client"
+      },
+      {
+        "id": "mobile",
+        "name": "Mobile app",
+        "subtitle": "React Native",
+        "icon": "mobile",
+        "group": "client"
+      },
+      { "id": "api", "name": "REST API", "subtitle": "Go", "icon": "api", "group": "server" },
+      {
+        "id": "queue",
+        "name": "Job queue",
+        "subtitle": "RabbitMQ",
+        "icon": "queue",
+        "group": "server"
+      },
+      {
+        "id": "worker",
+        "name": "Worker",
+        "subtitle": "Python",
+        "icon": "worker",
+        "group": "server"
+      },
+      {
+        "id": "db",
+        "name": "PostgreSQL",
+        "subtitle": "Main database",
+        "icon": "db",
+        "group": "data"
+      },
+      { "id": "redis", "name": "Redis", "subtitle": "Cache", "icon": "redis", "group": "data" },
+      {
+        "id": "stripe",
+        "name": "Stripe",
+        "subtitle": "Payments",
+        "icon": "stripe",
+        "group": "external"
+      }
+    ],
+    "connections": [
+      { "id": "web-api", "from": "web", "to": "api", "label": "HTTPS" },
+      { "id": "mobile-api", "from": "mobile", "to": "api" },
+      { "id": "api-db", "from": "api", "to": "db", "label": "SQL" },
+      { "id": "api-redis", "from": "api", "to": "redis", "label": "Cache" },
+      { "id": "api-queue", "from": "api", "to": "queue" },
+      { "id": "queue-worker", "from": "queue", "to": "worker" },
+      { "id": "worker-stripe", "from": "worker", "to": "stripe", "label": "Charges" }
+    ]
+  },
+  "geometry": {
+    "revision": 1,
+    "bounds": { "x": 0, "y": 0, "w": 788, "h": 406 },
+    "boxes": {
+      "web": { "x": 14, "y": 36, "w": 184, "h": 60 },
+      "mobile": { "x": 14, "y": 184, "w": 184, "h": 60 },
+      "api": { "x": 302, "y": 36, "w": 184, "h": 60 },
+      "queue": { "x": 302, "y": 184, "w": 184, "h": 60 },
+      "worker": { "x": 302, "y": 332, "w": 184, "h": 60 },
+      "db": { "x": 590, "y": 36, "w": 184, "h": 60 },
+      "redis": { "x": 590, "y": 184, "w": 184, "h": 60 },
+      "stripe": { "x": 590, "y": 332, "w": 184, "h": 60 }
+    },
+    "groups": {
+      "client": {
+        "frame": { "x": 0, "y": 0, "w": 212, "h": 258 },
+        "title": { "x": 16, "y": 11, "w": 60, "h": 16 }
+      },
+      "server": {
+        "frame": { "x": 288, "y": 0, "w": 212, "h": 406 },
+        "title": { "x": 304, "y": 11, "w": 60, "h": 16 }
+      },
+      "data": {
+        "frame": { "x": 576, "y": 0, "w": 212, "h": 258 },
+        "title": { "x": 592, "y": 11, "w": 60, "h": 16 }
+      },
+      "external": {
+        "frame": { "x": 576, "y": 296, "w": 212, "h": 110 },
+        "title": { "x": 592, "y": 307, "w": 60, "h": 16 }
+      }
+    },
+    "routes": {
+      "web-api": {
+        "points": [{ "x": 198, "y": 66 }, { "x": 302, "y": 66 }],
+        "label": { "rect": { "x": 231.5, "y": 57, "w": 47, "h": 18 }, "lines": ["HTTPS"] }
+      },
+      "mobile-api": {
+        "points": [
+          { "x": 198, "y": 214 },
+          { "x": 223, "y": 214 },
+          { "x": 223, "y": 66 },
+          { "x": 302, "y": 66 }
+        ]
+      },
+      "api-db": {
+        "points": [{ "x": 486, "y": 66 }, { "x": 590, "y": 66 }],
+        "label": { "rect": { "x": 527, "y": 57, "w": 34, "h": 18 }, "lines": ["SQL"] }
+      },
+      "api-redis": {
+        "points": [
+          { "x": 486, "y": 66 },
+          { "x": 511, "y": 66 },
+          { "x": 511, "y": 214 },
+          { "x": 590, "y": 214 }
+        ],
+        "label": { "rect": { "x": 521, "y": 205, "w": 46, "h": 18 }, "lines": ["Cache"] }
+      },
+      "api-queue": { "points": [{ "x": 394, "y": 96 }, { "x": 394, "y": 184 }] },
+      "queue-worker": { "points": [{ "x": 394, "y": 244 }, { "x": 394, "y": 332 }] },
+      "worker-stripe": {
+        "points": [{ "x": 486, "y": 362 }, { "x": 590, "y": 362 }],
+        "label": { "rect": { "x": 515.5, "y": 353, "w": 57, "h": 18 }, "lines": ["Charges"] }
+      }
+    },
+    "text": {
+      "web": { "name": ["Web app"], "subtitle": ["Next.js 16"], "cut": false },
+      "mobile": { "name": ["Mobile app"], "subtitle": ["React Native"], "cut": false },
+      "api": { "name": ["REST API"], "subtitle": ["Go"], "cut": false },
+      "queue": { "name": ["Job queue"], "subtitle": ["RabbitMQ"], "cut": false },
+      "worker": { "name": ["Worker"], "subtitle": ["Python"], "cut": false },
+      "db": { "name": ["PostgreSQL"], "subtitle": ["Main database"], "cut": false },
+      "redis": { "name": ["Redis"], "subtitle": ["Cache"], "cut": false },
+      "stripe": { "name": ["Stripe"], "subtitle": ["Payments"], "cut": false },
+      "client": { "name": ["Client"], "subtitle": [], "cut": false },
+      "server": { "name": ["Server"], "subtitle": [], "cut": false },
+      "data": { "name": ["Data"], "subtitle": [], "cut": false },
+      "external": { "name": ["External"], "subtitle": [], "cut": false }
+    }
+  }
+}

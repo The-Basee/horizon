@@ -1,0 +1,49 @@
+title: A cluster from the inside
+about: Groups 3 levels deep, groups connected to groups, and one group with its own direction
+covers: nested-3, group-connection
+
+engineer "Engineer" form=icon
+git "Configuration" subtitle="Git repository" icon=git
+dns "DNS"
+group region "Region" color=slate border=dashed
+  balancer "Load balancer"
+  group cluster "Cluster" icon=kubernetes color=blue
+    group control "Control plane" color=violet direction=TB
+      apiserver "API server"
+      scheduler "Scheduler"
+      etcd "etcd" icon=etcd
+    group system "System" color=amber
+      ingress "Ingress" icon=nginx
+      deployer "Deployer" icon=argo
+      certs "Certificates"
+      secrets "Secrets" icon=vault
+    group shop "Shop" color=green
+      web "Web" icon=nextjs
+      cart "Cart" icon=go
+      worker "Worker" icon=go
+  group managed "Managed services" color=teal
+    db "Database" icon=postgresql
+    queue "Queue" icon=rabbitmq
+    cache "Cache" icon=redis
+registry "Image registry" icon=docker
+metrics "Metrics" icon=prometheus
+
+engineer > git: Merge
+deployer > git: Every 3 minutes
+deployer > apiserver: Apply
+apiserver > etcd
+scheduler > apiserver: Watch
+control > shop: Start the pods
+dns > balancer
+balancer > ingress
+ingress > web
+ingress > cart: /api/cart
+certs > ingress: Renew
+web > cart
+cart ~> queue: Order
+queue ~> worker
+secrets > shop: Mounted files
+shop > db: SQL
+cart > cache
+cluster > registry: Pull
+cluster ~> metrics: Scrape

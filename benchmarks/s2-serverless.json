@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "title": "Photo contest",
+  "components": [
+    {
+      "id": "32d5b78a-af54-53c5-87c5-fef9eb698467",
+      "name": "Submit photo",
+      "subtitle": "Function"
+    },
+    {
+      "id": "4424814d-ca4f-5d30-bfa4-f785dec78ede",
+      "name": "Resize",
+      "subtitle": "Function"
+    },
+    {
+      "id": "627075bd-c65a-5cd7-a385-9dc64253da48",
+      "name": "Photo bucket",
+      "form": "icon"
+    },
+    {
+      "id": "9e0b0400-4abf-5635-8f05-14cd590e592f",
+      "name": "Votes and photos",
+      "subtitle": "Key-value table"
+    },
+    {
+      "id": "a43deedd-0cae-5530-85b6-d9db5bd4d7b5",
+      "name": "API gateway"
+    },
+    {
+      "id": "b7c2f5d0-a4f1-5093-9487-46596e6c0f10",
+      "name": "Vote",
+      "subtitle": "Function"
+    },
+    {
+      "id": "c79cbc40-600e-5657-8317-00d79fc27d64",
+      "name": "Static site",
+      "icon": "vue"
+    }
+  ],
+  "connections": [
+    {
+      "id": "0ee20a9d-1be4-53d7-ae05-c06d7a0993be",
+      "from": "a43deedd-0cae-5530-85b6-d9db5bd4d7b5",
+      "to": "32d5b78a-af54-53c5-87c5-fef9eb698467",
+      "label": "POST /photos"
+    },
+    {
+      "id": "0ff372d3-d6ea-5528-9c06-6c1bd9efac18",
+      "from": "a43deedd-0cae-5530-85b6-d9db5bd4d7b5",
+      "to": "b7c2f5d0-a4f1-5093-9487-46596e6c0f10",
+      "label": "POST /votes"
+    },
+    {
+      "id": "3476679b-414c-591c-b91c-e25984d9b758",
+      "from": "b7c2f5d0-a4f1-5093-9487-46596e6c0f10",
+      "to": "9e0b0400-4abf-5635-8f05-14cd590e592f",
+      "label": "Add one"
+    },
+    {
+      "id": "52ebbfc1-8b3d-5035-8765-07a7a85e72ed",
+      "from": "627075bd-c65a-5cd7-a385-9dc64253da48",
+      "to": "4424814d-ca4f-5d30-bfa4-f785dec78ede",
+      "kind": "async",
+      "label": "Object created"
+    },
+    {
+      "id": "5dd9ef78-11a1-5345-bdb5-90078ecfe90a",
+      "from": "4424814d-ca4f-5d30-bfa4-f785dec78ede",
+      "to": "9e0b0400-4abf-5635-8f05-14cd590e592f",
+      "label": "Save the sizes"
+    },
+    {
+      "id": "9e7bbcaf-6ff9-5ee7-ab37-39b351b24b07",
+      "from": "32d5b78a-af54-53c5-87c5-fef9eb698467",
+      "to": "627075bd-c65a-5cd7-a385-9dc64253da48",
+      "label": "Upload"
+    },
+    {
+      "id": "db73305e-b191-56e0-a0c3-a83fafa66fd9",
+      "from": "c79cbc40-600e-5657-8317-00d79fc27d64",
+      "to": "a43deedd-0cae-5530-85b6-d9db5bd4d7b5",
+      "label": "HTTPS"
+    }
+  ]
+}

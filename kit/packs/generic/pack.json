@@ -1,0 +1,397 @@
+{
+  "pack": "generic",
+  "name": "Generic components",
+  "entries": [
+    {
+      "key": "user",
+      "name": "User",
+      "aliases": [
+        "person",
+        "customer",
+        "client",
+        "actor",
+        "people"
+      ],
+      "category": "people",
+      "light": "user.svg",
+      "dark": "user-dark.svg",
+      "source": "npm:lucide-static@1.97.0#user",
+      "licence": "ISC",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "browser",
+      "name": "Browser",
+      "aliases": [
+        "web",
+        "website",
+        "web app",
+        "web browser",
+        "internet"
+      ],
+      "category": "client",
+      "light": "browser.svg",
+      "dark": "browser-dark.svg",
+      "source": "npm:lucide-static@1.97.0#globe",
+      "licence": "ISC",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "mobile-app",
+      "name": "Mobile app",
+      "aliases": [
+        "mobile",
+        "phone",
+        "smartphone",
+        "app"
+      ],
+      "category": "client",
+      "light": "mobile-app.svg",
+      "dark": "mobile-app-dark.svg",
+      "source": "npm:lucide-static@1.97.0#smartphone",
+      "licence": "ISC AND MIT",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "server",
+      "name": "Server",
+      "aliases": [
+        "host",
+        "machine",
+        "vm",
+        "virtual machine",
+        "backend"
+      ],
+      "category": "compute",
+      "light": "server.svg",
+      "dark": "server-dark.svg",
+      "source": "npm:lucide-static@1.97.0#server",
+      "licence": "ISC AND MIT",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "service",
+      "name": "Service",
+      "aliases": [
+        "microservice",
+        "module",
+        "component"
+      ],
+      "category": "compute",
+      "light": "service.svg",
+      "dark": "service-dark.svg",
+      "source": "npm:lucide-static@1.97.0#box",
+      "licence": "ISC",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "worker",
+      "name": "Worker",
+      "aliases": [
+        "background job",
+        "job",
+        "consumer",
+        "processor"
+      ],
+      "category": "compute",
+      "light": "worker.svg",
+      "dark": "worker-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "api",
+      "name": "API",
+      "aliases": [
+        "rest",
+        "rest api",
+        "endpoint",
+        "http api"
+      ],
+      "category": "network",
+      "light": "api.svg",
+      "dark": "api-dark.svg",
+      "source": "npm:lucide-static@1.97.0#workflow",
+      "licence": "ISC",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "api-gateway",
+      "name": "API gateway",
+      "aliases": [
+        "gateway",
+        "entry point"
+      ],
+      "category": "network",
+      "light": "api-gateway.svg",
+      "dark": "api-gateway-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "load-balancer",
+      "name": "Load balancer",
+      "aliases": [
+        "lb",
+        "balancer",
+        "reverse proxy",
+        "proxy"
+      ],
+      "category": "network",
+      "light": "load-balancer.svg",
+      "dark": "load-balancer-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "cdn",
+      "name": "CDN",
+      "aliases": [
+        "content delivery network",
+        "edge",
+        "edge cache"
+      ],
+      "category": "network",
+      "light": "cdn.svg",
+      "dark": "cdn-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "dns",
+      "name": "DNS",
+      "aliases": [
+        "domain",
+        "domain name",
+        "name server"
+      ],
+      "category": "network",
+      "light": "dns.svg",
+      "dark": "dns-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "firewall",
+      "name": "Firewall",
+      "aliases": [
+        "waf",
+        "web application firewall"
+      ],
+      "category": "network",
+      "light": "firewall.svg",
+      "dark": "firewall-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "database",
+      "name": "Database",
+      "aliases": [
+        "db",
+        "sql",
+        "data store",
+        "relational database"
+      ],
+      "category": "data",
+      "light": "database.svg",
+      "dark": "database-dark.svg",
+      "source": "npm:lucide-static@1.97.0#database",
+      "licence": "ISC AND MIT",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "cache",
+      "name": "Cache",
+      "aliases": [
+        "in-memory cache",
+        "key-value store"
+      ],
+      "category": "data",
+      "light": "cache.svg",
+      "dark": "cache-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "queue",
+      "name": "Queue",
+      "aliases": [
+        "message queue",
+        "job queue",
+        "task queue",
+        "mq"
+      ],
+      "category": "messaging",
+      "light": "queue.svg",
+      "dark": "queue-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "topic",
+      "name": "Topic",
+      "aliases": [
+        "pub/sub",
+        "pubsub",
+        "event bus",
+        "stream",
+        "broadcast"
+      ],
+      "category": "messaging",
+      "light": "topic.svg",
+      "dark": "topic-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "object-storage",
+      "name": "Object storage",
+      "aliases": [
+        "bucket",
+        "blob storage",
+        "file storage"
+      ],
+      "category": "data",
+      "light": "object-storage.svg",
+      "dark": "object-storage-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "file",
+      "name": "File",
+      "aliases": [
+        "document",
+        "log",
+        "report"
+      ],
+      "category": "data",
+      "light": "file.svg",
+      "dark": "file-dark.svg",
+      "source": "npm:lucide-static@1.97.0#file-text",
+      "licence": "ISC",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "scheduler",
+      "name": "Scheduler",
+      "aliases": [
+        "cron",
+        "cron job",
+        "timer",
+        "clock",
+        "schedule"
+      ],
+      "category": "compute",
+      "light": "scheduler.svg",
+      "dark": "scheduler-dark.svg",
+      "source": "npm:lucide-static@1.97.0#clock",
+      "licence": "ISC AND MIT",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "email",
+      "name": "Email",
+      "aliases": [
+        "mail",
+        "e-mail",
+        "smtp"
+      ],
+      "category": "messaging",
+      "light": "email.svg",
+      "dark": "email-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "sms",
+      "name": "SMS",
+      "aliases": [
+        "text message",
+        "message",
+        "chat"
+      ],
+      "category": "messaging",
+      "light": "sms.svg",
+      "dark": "sms-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "webhook",
+      "name": "Webhook",
+      "aliases": [
+        "callback",
+        "http callback"
+      ],
+      "category": "messaging",
+      "light": "webhook.svg",
+      "dark": "webhook-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "ai-model",
+      "name": "AI model",
+      "aliases": [
+        "ai",
+        "llm",
+        "model",
+        "bot",
+        "agent",
+        "machine learning"
+      ],
+      "category": "ai",
+      "light": "ai-model.svg",
+      "dark": "ai-model-dark.svg",
+      "source": "npm:lucide-static@1.97.0#bot",
+      "licence": "ISC",
+      "terms_url": "https://lucide.dev/license"
+    },
+    {
+      "key": "vector-store",
+      "name": "Vector store",
+      "aliases": [
+        "vector database",
+        "vector db",
+        "embeddings"
+      ],
+      "category": "ai",
+      "light": "vector-store.svg",
+      "dark": "vector-store-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    },
+    {
+      "key": "iot-device",
+      "name": "IoT device",
+      "aliases": [
+        "iot",
+        "sensor",
+        "device",
+        "router"
+      ],
+      "category": "device",
+      "light": "iot-device.svg",
+      "dark": "iot-device-dark.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null
+    }
+  ]
+}

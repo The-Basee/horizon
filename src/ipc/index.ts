@@ -1,0 +1,34 @@
+// The only way to reach the Rust side. bindings.ts is generated: run `pnpm generate:bindings` after a command changes.
+import type { AppError } from './bindings'
+
+export {
+  type AgentSetup,
+  type AppError,
+  type AppInfo,
+  type BatchResult,
+  type Change,
+  type Component,
+  type Connection,
+  commands,
+  type Diagram,
+  type DiagramChanged,
+  type DiagramView,
+  type Direction,
+  events,
+  type Group,
+  type ItemId,
+  type Operation,
+  type Point,
+  type ProjectSummary,
+  type Template,
+} from './bindings'
+
+/** Whether a command refused, with a `code` to test and a `message` to show. */
+export function isAppError(error: unknown): error is AppError {
+  return typeof error === 'object' && error !== null && 'code' in error && 'message' in error
+}
+
+/** What to show a person about any error. */
+export function errorMessage(error: unknown): string {
+  return isAppError(error) ? error.message : 'something went wrong: try again'
+}

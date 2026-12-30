@@ -1,0 +1,29 @@
+use tauri_build::{AppManifest, Attributes};
+
+/// Listed here, a command is refused until `capabilities/main.json` allows it.
+const COMMANDS: &[&str] = &[
+    "app_info",
+    "agent_setup",
+    "list_projects",
+    "create_project",
+    "rename_project",
+    "duplicate_project",
+    "delete_project",
+    "open_project",
+    "list_trash",
+    "restore_project",
+    "delete_project_forever",
+    "recent_changes",
+    "get_diagram",
+    "apply_batch",
+    "undo",
+    "redo",
+    "save_layout",
+    "search_kit",
+    "get_assets",
+];
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tauri_build::try_build(Attributes::new().app_manifest(AppManifest::new().commands(COMMANDS)))?;
+    Ok(())
+}

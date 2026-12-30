@@ -1,0 +1,66 @@
+# what is typed | the name of the first result
+k8s | Kubernetes
+K8S | Kubernetes
+kube | Kubernetes
+kubernets | Kubernetes
+kuberentes | Kubernetes
+pg | PostgreSQL
+postgres | PostgreSQL
+Postgre SQL | PostgreSQL
+psql | PostgreSQL
+postg | PostgreSQL
+postgrse | PostgreSQL
+postgress | PostgreSQL
+nextjs | Next.js
+Next.js | Next.js
+next js | Next.js
+NEXT-JS | Next.js
+nxetjs | Next.js
+mongo | MongoDB
+mongo db | MongoDB
+mnogodb | MongoDB
+redis | Redis
+Rédis | Redis
+rediss | Redis
+rabbit | RabbitMQ
+rabbit-mq | RabbitMQ
+amqp | RabbitMQ
+kafka | Kafka
+apache kafka | Kafka
+kafak | Kafka
+elastic | Elasticsearch
+es | Elasticsearch
+elk | Elasticsearch
+node | Node.js
+node.js | Node.js
+ts | TypeScript
+typscript | TypeScript
+py | Python
+pyhton | Python
+torch | PyTorch
+golang | Go
+react native | React
+reactjs | React
+gh | GitHub
+git | Git
+dokcer | Docker
+container | Docker
+hashicorp | Vault
+secrets | Vault
+prom | Prometheus
+grafna | Grafana
+gql | GraphQL
+cf | Cloudflare
+lb | Load balancer
+balancer | Load balancer
+reverse proxy | Load balancer
+cron | Scheduler
+db | Database
+llm | AI model
+vector db | Vector store
+bucket | Object storage
+mq | Queue
+event bus | Topic
+waf | Firewall
+storage | Object storage
+s | Scheduler

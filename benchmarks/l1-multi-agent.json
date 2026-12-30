@@ -1,0 +1,381 @@
+{
+  "format": 1,
+  "title": "Agents that repair a code base",
+  "groups": [
+    {
+      "id": "00179273-9d23-5876-9d87-ce66d26082ec",
+      "name": "Agents",
+      "color": "amber"
+    },
+    {
+      "id": "445827b9-63db-5f62-ad2c-a5403b278e4a",
+      "name": "Data",
+      "color": "green"
+    },
+    {
+      "id": "4726212c-0341-5ff7-9510-48980a9f2bcb",
+      "name": "apps/web",
+      "icon": "nextjs",
+      "color": "blue"
+    },
+    {
+      "id": "761ddcbe-1346-5501-b29c-9333ec0abde9",
+      "name": "Orchestrator",
+      "color": "violet"
+    },
+    {
+      "id": "a703f3eb-5d44-5a59-b9a5-722814d16a71",
+      "name": "Tools",
+      "icon": "docker",
+      "color": "teal"
+    }
+  ],
+  "components": [
+    {
+      "id": "04cfa492-0c5c-5381-b9b4-768cead33304",
+      "name": "Sign in",
+      "icon": "github",
+      "group": "4726212c-0341-5ff7-9510-48980a9f2bcb"
+    },
+    {
+      "id": "05abdd9e-e9a9-5bae-9a0c-47c36139ccb8",
+      "name": "Long-term memory",
+      "subtitle": "pgvector",
+      "icon": "postgresql",
+      "group": "445827b9-63db-5f62-ad2c-a5403b278e4a"
+    },
+    {
+      "id": "1296957f-20c4-53ce-8d32-affb0ca1d39e",
+      "name": "Run state",
+      "icon": "redis",
+      "group": "761ddcbe-1346-5501-b29c-9333ec0abde9"
+    },
+    {
+      "id": "1c376aad-7797-5d70-b751-63671aa263e7",
+      "name": "Code writer",
+      "group": "00179273-9d23-5876-9d87-ce66d26082ec"
+    },
+    {
+      "id": "21112581-01ac-51ea-9604-2525b47f3aff",
+      "name": "Diffs and reports",
+      "group": "445827b9-63db-5f62-ad2c-a5403b278e4a"
+    },
+    {
+      "id": "3e01aac8-be59-5bbc-95bb-2cf03f5d48e2",
+      "name": "Code reader",
+      "group": "00179273-9d23-5876-9d87-ce66d26082ec"
+    },
+    {
+      "id": "4e4f29df-3a2b-5372-a952-18408fc6a573",
+      "name": "Supervisor",
+      "subtitle": "Can restart itself",
+      "group": "761ddcbe-1346-5501-b29c-9333ec0abde9"
+    },
+    {
+      "id": "5f1ac5c6-33a1-5604-90cc-ba5fa8a2e52b",
+      "name": "Security check",
+      "group": "00179273-9d23-5876-9d87-ce66d26082ec"
+    },
+    {
+      "id": "688518e3-d34d-5649-9db1-4a0e16f7a88b",
+      "name": "Code search",
+      "icon": "elasticsearch",
+      "group": "a703f3eb-5d44-5a59-b9a5-722814d16a71"
+    },
+    {
+      "id": "6ccd1ffa-d3e2-57e7-a476-15b3065ec208",
+      "name": "Developer",
+      "form": "illustration"
+    },
+    {
+      "id": "73017b37-5a01-56d3-9e29-271ea51caa01",
+      "name": "Test writer",
+      "group": "00179273-9d23-5876-9d87-ce66d26082ec"
+    },
+    {
+      "id": "7f13d649-5d70-50f7-8dd0-49ad29ab7fd0",
+      "name": "Token budget",
+      "group": "761ddcbe-1346-5501-b29c-9333ec0abde9"
+    },
+    {
+      "id": "9c9d6ff9-f5a2-5178-9013-073dd35d27e6",
+      "name": "Live log",
+      "subtitle": "Server-sent events",
+      "group": "4726212c-0341-5ff7-9510-48980a9f2bcb"
+    },
+    {
+      "id": "a8798498-4ece-5897-9835-a6e088570b04",
+      "name": "Git",
+      "icon": "git",
+      "group": "a703f3eb-5d44-5a59-b9a5-722814d16a71"
+    },
+    {
+      "id": "aa4a6041-f9ea-5f54-bcf8-326f4af83c77",
+      "name": "Language models"
+    },
+    {
+      "id": "ace157d6-2b80-5909-8563-0b075b4157b7",
+      "name": "Headless browser",
+      "group": "a703f3eb-5d44-5a59-b9a5-722814d16a71"
+    },
+    {
+      "id": "b8b0973e-31b7-50ef-8d39-2b416d3562cb",
+      "name": "Trigger API",
+      "subtitle": "Route handlers",
+      "group": "4726212c-0341-5ff7-9510-48980a9f2bcb"
+    },
+    {
+      "id": "b9493697-45be-58f8-826b-c7a674f5b3d7",
+      "name": "Pull requests",
+      "icon": "github"
+    },
+    {
+      "id": "b94d890d-9cef-511e-9d5f-8594527065f3",
+      "name": "Planner",
+      "group": "761ddcbe-1346-5501-b29c-9333ec0abde9"
+    },
+    {
+      "id": "c5fd44b1-321f-598b-bc1c-922ce178aacc",
+      "name": "Sandbox",
+      "subtitle": "One container for each run",
+      "group": "a703f3eb-5d44-5a59-b9a5-722814d16a71"
+    },
+    {
+      "id": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "name": "Router",
+      "group": "761ddcbe-1346-5501-b29c-9333ec0abde9"
+    },
+    {
+      "id": "e407b68b-b591-52d9-94b9-3b929ecfcbbd",
+      "name": "Team chat",
+      "icon": "slack"
+    },
+    {
+      "id": "f0b039e0-2b42-51da-8d07-8fcb613de22a",
+      "name": "Dashboard",
+      "group": "4726212c-0341-5ff7-9510-48980a9f2bcb"
+    },
+    {
+      "id": "f1b51d78-f4de-5f8a-a85f-78c4e7534f37",
+      "name": "Reviewer",
+      "group": "00179273-9d23-5876-9d87-ce66d26082ec"
+    },
+    {
+      "id": "f703fb31-321e-52f1-ba0f-70aa57d6f5a4",
+      "name": "Runs",
+      "icon": "postgresql",
+      "group": "445827b9-63db-5f62-ad2c-a5403b278e4a"
+    },
+    {
+      "id": "f9ffe3e4-d9f2-5a64-99ea-43b096606e48",
+      "name": "Documentation",
+      "group": "00179273-9d23-5876-9d87-ce66d26082ec"
+    }
+  ],
+  "connections": [
+    {
+      "id": "00403676-8679-5d51-a582-6fd8cab5927d",
+      "from": "73017b37-5a01-56d3-9e29-271ea51caa01",
+      "to": "c5fd44b1-321f-598b-bc1c-922ce178aacc",
+      "label": "Run the tests"
+    },
+    {
+      "id": "01ec50bf-68b4-599f-bae8-127b1b6879ee",
+      "from": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "to": "1296957f-20c4-53ce-8d32-affb0ca1d39e"
+    },
+    {
+      "id": "044c0865-7007-5743-9319-f92c48ce433d",
+      "from": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "to": "3e01aac8-be59-5bbc-95bb-2cf03f5d48e2"
+    },
+    {
+      "id": "075fdf9b-a563-5002-a1c4-cb21837c5d5c",
+      "from": "1296957f-20c4-53ce-8d32-affb0ca1d39e",
+      "to": "9c9d6ff9-f5a2-5178-9013-073dd35d27e6",
+      "kind": "async",
+      "label": "Progress"
+    },
+    {
+      "id": "10a1f265-815d-58a4-ab21-a5feff8b83cc",
+      "from": "f1b51d78-f4de-5f8a-a85f-78c4e7534f37",
+      "to": "b9493697-45be-58f8-826b-c7a674f5b3d7",
+      "label": "Open"
+    },
+    {
+      "id": "183c50f7-54b1-5a18-a7af-694926535468",
+      "from": "f9ffe3e4-d9f2-5a64-99ea-43b096606e48",
+      "to": "a8798498-4ece-5897-9835-a6e088570b04",
+      "label": "Commit"
+    },
+    {
+      "id": "1fe208da-d06c-547e-a9de-284c97e09f0c",
+      "from": "b8b0973e-31b7-50ef-8d39-2b416d3562cb",
+      "to": "b94d890d-9cef-511e-9d5f-8594527065f3",
+      "label": "Start a run"
+    },
+    {
+      "id": "2817d140-2eaf-5a8e-a4a4-39f2920bd019",
+      "from": "3e01aac8-be59-5bbc-95bb-2cf03f5d48e2",
+      "to": "688518e3-d34d-5649-9db1-4a0e16f7a88b"
+    },
+    {
+      "id": "2924b2fc-b423-5c1b-a913-280e31bf6256",
+      "from": "1c376aad-7797-5d70-b751-63671aa263e7",
+      "to": "c5fd44b1-321f-598b-bc1c-922ce178aacc",
+      "label": "Build"
+    },
+    {
+      "id": "29648c59-af3e-5848-856b-3ef779bd5664",
+      "from": "3e01aac8-be59-5bbc-95bb-2cf03f5d48e2",
+      "to": "05abdd9e-e9a9-5bae-9a0c-47c36139ccb8",
+      "label": "What earlier runs learned about this folder"
+    },
+    {
+      "id": "2a212587-63ac-501e-a12c-58d2dc7e8c46",
+      "from": "7f13d649-5d70-50f7-8dd0-49ad29ab7fd0",
+      "to": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "label": "Stop"
+    },
+    {
+      "id": "2e1f8b8c-b10b-5191-94fd-500f2259d178",
+      "from": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "to": "5f1ac5c6-33a1-5604-90cc-ba5fa8a2e52b"
+    },
+    {
+      "id": "33950bf5-a9e9-57ed-aba3-96412d122b74",
+      "from": "1c376aad-7797-5d70-b751-63671aa263e7",
+      "to": "a8798498-4ece-5897-9835-a6e088570b04",
+      "label": "Branch"
+    },
+    {
+      "id": "50f7409e-981c-59f4-9c78-41f6a23c1e11",
+      "from": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "to": "1c376aad-7797-5d70-b751-63671aa263e7"
+    },
+    {
+      "id": "535e086d-5d24-5f95-813c-18da5c984a43",
+      "from": "f1b51d78-f4de-5f8a-a85f-78c4e7534f37",
+      "to": "05abdd9e-e9a9-5bae-9a0c-47c36139ccb8",
+      "kind": "async",
+      "label": "What to remember"
+    },
+    {
+      "id": "58617c60-3446-53eb-950e-d481151b0911",
+      "from": "b94d890d-9cef-511e-9d5f-8594527065f3",
+      "to": "aa4a6041-f9ea-5f54-bcf8-326f4af83c77",
+      "label": "Plan"
+    },
+    {
+      "id": "5d643367-df27-586a-83cf-1584c4c73802",
+      "from": "1c376aad-7797-5d70-b751-63671aa263e7",
+      "to": "f1b51d78-f4de-5f8a-a85f-78c4e7534f37",
+      "label": "Diff"
+    },
+    {
+      "id": "6b1c6e76-a9d0-597c-9585-cf97b7659d06",
+      "from": "4e4f29df-3a2b-5372-a952-18408fc6a573",
+      "to": "1296957f-20c4-53ce-8d32-affb0ca1d39e",
+      "label": "Every 5 s"
+    },
+    {
+      "id": "6c597895-36a9-5333-b25b-2fea0a35cf11",
+      "from": "b8b0973e-31b7-50ef-8d39-2b416d3562cb",
+      "to": "f703fb31-321e-52f1-ba0f-70aa57d6f5a4",
+      "label": "Save"
+    },
+    {
+      "id": "6edde0e0-3ba2-5175-bae6-a02636130d6d",
+      "from": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "to": "73017b37-5a01-56d3-9e29-271ea51caa01"
+    },
+    {
+      "id": "709b4175-fdb8-5699-a3bd-f71d3e5704f2",
+      "from": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "to": "f9ffe3e4-d9f2-5a64-99ea-43b096606e48"
+    },
+    {
+      "id": "72cca4d9-388e-5b48-b0c9-9f5030d15458",
+      "from": "00179273-9d23-5876-9d87-ce66d26082ec",
+      "to": "aa4a6041-f9ea-5f54-bcf8-326f4af83c77",
+      "label": "Prompts"
+    },
+    {
+      "id": "81d96946-74a2-5be7-9791-aaf580a2b0be",
+      "from": "f1b51d78-f4de-5f8a-a85f-78c4e7534f37",
+      "to": "1c376aad-7797-5d70-b751-63671aa263e7",
+      "label": "Changes requested"
+    },
+    {
+      "id": "86973d8b-716d-5d15-b518-289a80cff89a",
+      "from": "f1b51d78-f4de-5f8a-a85f-78c4e7534f37",
+      "to": "21112581-01ac-51ea-9604-2525b47f3aff"
+    },
+    {
+      "id": "8a0ea7da-6353-5aeb-83ed-f26207252ae2",
+      "from": "b9493697-45be-58f8-826b-c7a674f5b3d7",
+      "to": "b8b0973e-31b7-50ef-8d39-2b416d3562cb",
+      "kind": "async",
+      "label": "A comment on the pull request starts another run"
+    },
+    {
+      "id": "942e53c6-db6e-52ce-9b5d-cd47017e2da1",
+      "from": "f0b039e0-2b42-51da-8d07-8fcb613de22a",
+      "to": "04cfa492-0c5c-5381-b9b4-768cead33304"
+    },
+    {
+      "id": "97f532e6-d9fa-5df9-8cdb-5f068cd8c7cc",
+      "from": "9c9d6ff9-f5a2-5178-9013-073dd35d27e6",
+      "to": "f0b039e0-2b42-51da-8d07-8fcb613de22a",
+      "kind": "async",
+      "label": "Events"
+    },
+    {
+      "id": "b4f24b8d-99c5-515e-b118-9cd77533fe74",
+      "from": "6ccd1ffa-d3e2-57e7-a476-15b3065ec208",
+      "to": "f0b039e0-2b42-51da-8d07-8fcb613de22a",
+      "label": "Describe the bug"
+    },
+    {
+      "id": "d19f5325-7853-5219-bda7-9c5e15e9b3ef",
+      "from": "73017b37-5a01-56d3-9e29-271ea51caa01",
+      "to": "ace157d6-2b80-5909-8563-0b075b4157b7"
+    },
+    {
+      "id": "d4d42275-5a23-54ac-a98b-5104a445020a",
+      "from": "5f1ac5c6-33a1-5604-90cc-ba5fa8a2e52b",
+      "to": "c5fd44b1-321f-598b-bc1c-922ce178aacc"
+    },
+    {
+      "id": "d9254e49-496f-5f27-883b-b6a018b11e5a",
+      "from": "f0b039e0-2b42-51da-8d07-8fcb613de22a",
+      "to": "b8b0973e-31b7-50ef-8d39-2b416d3562cb",
+      "label": "POST /trigger/repository/issue"
+    },
+    {
+      "id": "dd7fde8d-3209-5955-9e87-bbb194e81ada",
+      "from": "4e4f29df-3a2b-5372-a952-18408fc6a573",
+      "to": "4e4f29df-3a2b-5372-a952-18408fc6a573",
+      "label": "Restart after an error"
+    },
+    {
+      "id": "e2985bb0-0099-5849-8c7b-8c745d84535d",
+      "from": "b94d890d-9cef-511e-9d5f-8594527065f3",
+      "to": "d1cd4f08-b975-5307-a568-b93a8247711b",
+      "label": "Steps"
+    },
+    {
+      "id": "ee82858f-a267-5685-abe7-07bd7d9de77e",
+      "from": "04cfa492-0c5c-5381-b9b4-768cead33304",
+      "to": "b9493697-45be-58f8-826b-c7a674f5b3d7",
+      "label": "OAuth"
+    },
+    {
+      "id": "f16a8123-abae-56c0-8051-d678b703d0ad",
+      "from": "4e4f29df-3a2b-5372-a952-18408fc6a573",
+      "to": "e407b68b-b591-52d9-94b9-3b929ecfcbbd",
+      "kind": "async",
+      "label": "Run finished"
+    }
+  ]
+}

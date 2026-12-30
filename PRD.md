@@ -605,7 +605,7 @@ Rules:
 |---|---|---|---|---|
 | Q-01 | Final product name, repository and domain? | Keep "Horizon" as the working name; check that it is available before launch | Team | Before launch |
 | Q-02 | ~~Team size, roles and target date?~~ → **withdrawn**: not needed in this PRD | — | — | — |
-| Q-03 | Which open-source licence? | MIT or Apache-2.0, to make adoption easy | Team | Before first public commit |
+| Q-03 | ~~Which open-source licence?~~ Answered: MIT | — | Team | Done |
 | Q-04 | ~~On the user's computer or hosted?~~ → **resolved: both**, self-hosted, including on a local network (D-11) | — | — | — |
 | Q-05 | Which 200 technologies are on the coverage checklist, and may we bundle the AWS and Google Cloud icons? | Start from the stacks used in the team's last hackathons; ask the owners or read the full terms | Kit owner | Before P2 |
 | Q-06 | Which AI clients must work on day one? | The three the team uses most | Team | Before P1 |

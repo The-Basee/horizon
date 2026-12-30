@@ -1,0 +1,23 @@
+title: Greenhouse sensors
+about: IoT: many to one
+
+temperature "Temperature" subtitle="Sensor" form=icon
+humidity "Humidity" subtitle="Sensor" form=icon
+light "Light" subtitle="Sensor" form=icon
+soil "Soil" subtitle="Sensor" form=icon
+camera "Camera" subtitle="One picture an hour" form=icon
+broker "MQTT broker" icon=mqtt
+rules "Rules engine"
+series "Measurements" subtitle="Time series database"
+valve "Water valve" form=icon
+dashboard "Dashboard" icon=grafana
+
+temperature ~> broker: Every 10 s
+humidity ~> broker: Every 10 s
+light ~> broker: Every minute
+soil ~> broker: Every minute
+camera ~> broker: JPEG
+broker ~> rules
+broker ~> series
+rules ~> valve: Open or close
+dashboard > series: Query

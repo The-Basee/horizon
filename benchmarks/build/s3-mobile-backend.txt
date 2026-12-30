@@ -1,0 +1,23 @@
+title: Bike rental
+direction: TB
+about: Mobile and backend, with a two-way connection
+
+ios "iPhone app" icon=swift
+android "Android app" icon=kotlin
+group backend "Backend" icon=docker color=blue
+  api "Rental API" icon=nodejs
+  live "Live positions" subtitle="WebSocket server" icon=nodejs
+  db "Rentals" subtitle="PostgreSQL" icon=postgresql
+  cache "Positions" subtitle="Redis" icon=redis
+push "Push notifications"
+maps "Map tiles"
+
+ios > api: HTTPS
+android > api: HTTPS
+ios <> live: Positions
+android <> live: Positions
+api > db: SQL
+live > cache
+api ~> push: Rental ended
+ios > maps
+android > maps

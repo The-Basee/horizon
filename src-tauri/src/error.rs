@@ -1,0 +1,110 @@
+use std::fmt::Debug;
+
+use horizon_core::{
+    db::DbError,
+    kit::KitError,
+    model::NotAnId,
+    ops::{ApplyError, OpError},
+    projects::ProjectError,
+};
+use serde::Serialize;
+use specta::Type;
+
+/// The only error the interface receives. It never holds SQL or the path of a file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct AppError {
+    pub code: AppErrorCode,
+    /// Written for a person.
+    pub message: String,
+    /// The problems of a refused batch. Empty for every other error.
+    pub problems: Vec<OpError>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Type)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum AppErrorCode {
+    NotFound,
+    InvalidValue,
+    /// Nothing of the batch was applied.
+    Refused,
+    /// The data was made by a newer version of the app.
+    TooNew,
+    Damaged,
+    DiskFull,
+    ReadOnly,
+    Internal,
+}
+
+impl AppError {
+    pub fn new(code: AppErrorCode, message: impl Into<String>) -> Self {
+        Self {
+            code,
+            message: message.into(),
+            problems: Vec::new(),
+        }
+    }
+
+    pub fn internal(error: &impl Debug) -> Self {
+        eprintln!("internal error: {error:?}");
+        Self::new(AppErrorCode::Internal, "something went wrong: try again")
+    }
+}
+
+impl From<DbError> for AppError {
+    fn from(error: DbError) -> Self {
+        eprintln!("database error: {error:?}");
+        let code = match error {
+            DbError::TooNew { .. } => AppErrorCode::TooNew,
+            DbError::Damaged => AppErrorCode::Damaged,
+            DbError::DiskFull => AppErrorCode::DiskFull,
+            DbError::ReadOnly => AppErrorCode::ReadOnly,
+            DbError::UpgradeFailed { .. } | DbError::Folder(_) | DbError::Other(_) => {
+                AppErrorCode::Internal
+            }
+        };
+        Self::new(code, error.to_string())
+    }
+}
+
+impl From<KitError> for AppError {
+    fn from(error: KitError) -> Self {
+        match error {
+            KitError::Unreadable(ref source) => {
+                eprintln!("kit error: {source:?}");
+                Self::new(AppErrorCode::Internal, error.to_string())
+            }
+            KitError::Db(error) => error.into(),
+        }
+    }
+}
+
+impl From<ProjectError> for AppError {
+    fn from(error: ProjectError) -> Self {
+        match error {
+            ProjectError::NotFound => Self::new(AppErrorCode::NotFound, error.to_string()),
+            ProjectError::Name(problem) => {
+                Self::new(AppErrorCode::InvalidValue, problem.to_string())
+            }
+            ProjectError::Template(_) => Self::internal(&error),
+            ProjectError::Db(error) => error.into(),
+        }
+    }
+}
+
+impl From<ApplyError> for AppError {
+    fn from(error: ApplyError) -> Self {
+        match error {
+            ApplyError::Refused(problems) => Self {
+                problems,
+                ..Self::new(AppErrorCode::Refused, "nothing was changed")
+            },
+            ApplyError::Db(error) => error.into(),
+        }
+    }
+}
+
+impl From<NotAnId> for AppError {
+    fn from(error: NotAnId) -> Self {
+        Self::new(AppErrorCode::InvalidValue, error.to_string())
+    }
+}

@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -106 1880 590" width="1880" height="590">
+<title>منصة العيادة</title>
+<rect x="-32" y="-106" width="1880" height="590" fill="#0a0a0d">
+</rect>
+<g>
+<defs>
+<linearGradient id="p-sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.07">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="p-well" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.13">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0.05">
+</stop>
+</linearGradient>
+<filter id="p-shadow" x="-0.2" y="-0.8" width="1.4" height="2.6">
+<feGaussianBlur stdDeviation="8">
+</feGaussianBlur>
+</filter>
+</defs>
+<g>
+<rect x="1367.5" y="98.5" width="211" height="189" rx="21.5" fill="#60a5fa" fill-opacity="0.06" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1">
+</rect>
+<text x="1383" y="121" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">⁧البيانات⁩</text>
+</g>
+<g>
+<rect x="673.5" y="153.5" width="496" height="199" rx="21.5" fill="#4ade80" fill-opacity="0.06" stroke="#4ade80" stroke-opacity="0.32" stroke-width="1">
+</rect>
+<rect x="689" y="164" width="16" height="16" rx="4" fill="url(#p-well)">
+</rect>
+<text x="697" y="175.64" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ا⁩</text>
+<text x="711" y="176" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">⁧الخادم⁩</text>
+</g>
+<g fill="none">
+<path d="M871 289L876 289Q881 289 881 284L881 278Q881 268 891 268L1327 268Q1334 268 1334 261L1334 261Q1334 254 1341 254L1378 254" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1373 258L1378 254L1373 250" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M112 229L277 229" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M272 233L277 229L272 225" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M464 338L630 338Q640 338 640 328L640 324Q640 314 650 314L684 314" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M679 318L684 314L679 310" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M969 309L871 309" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M964 313L969 309L964 305" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1704 404L490 404Q480 404 480 394L480 359.5Q480 353 473.5 353L467 353" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M472 349L467 353L472 357" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M464 323L472 323Q480 323 480 315L480 309Q480 299 490 299L684 299" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M679 303L684 299L679 295" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M464 239L472 239Q480 239 480 247L480 250Q480 260 490 260L630 260Q640 260 640 270L640 274Q640 284 650 284L684 284" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M679 288L684 284L679 280" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1364 30L1201 30Q1191 30 1191 40L1191 194Q1191 204 1181 204L871 204" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1359 34L1364 30L1359 26" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1376 356L1201 356Q1191 356 1191 346L1191 319Q1191 309 1181 309L1156 309" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1371 360L1376 356L1371 352" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M464 219L684 219" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M679 223L684 219L679 215" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1701 356L1563 356" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1696 360L1701 356L1696 352" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M871 234L1378 234" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1373 238L1378 234L1373 230" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M871 219L1193 219Q1203 219 1203 209L1203 174Q1203 164 1213 164L1378 164" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1373 168L1378 164L1373 160" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="1252" y="258" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1269" y="271" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="156" y="219" width="80" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="196" y="232" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧تسجيل الدخول⁩</text>
+</g>
+<g>
+<rect x="542" y="328" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="566.5" y="341" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="891" y="300" width="61" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="921.5" y="313" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧موعد جديد⁩</text>
+</g>
+<g>
+<rect x="1240" y="394" width="57" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1268.5" y="407" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧حجز موعد⁩</text>
+</g>
+<g>
+<rect x="508" y="281" width="116" height="34" rx="6" fill="#0a0a0d">
+</rect>
+<text x="566" y="294" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧إلغاء الموعد أو تغييره⁩</text>
+<text x="566" y="310" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧قبل يوم واحد على الأقل⁩</text>
+</g>
+<g>
+<rect x="535" y="250" width="62" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="566" y="263" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧جدول اليوم⁩</text>
+</g>
+<g>
+<rect x="1237" y="20" width="63" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1268.5" y="33" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧وصفة طبية⁩</text>
+</g>
+<g>
+<rect x="1219" y="346" width="99" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1268.5" y="359" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧تذكير قبل 24 ساعة⁩</text>
+</g>
+<g>
+<rect x="534" y="209" width="65" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="566.5" y="222" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧قراءة الملف⁩</text>
+</g>
+<g>
+<rect x="1623" y="346" width="37" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1641.5" y="359" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧رسالة⁩</text>
+</g>
+<g>
+<rect x="1252" y="224" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1269" y="237" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="1237" y="154" width="63" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1268.5" y="167" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧حفظ الصور⁩</text>
+</g>
+<g>
+<rect x="0" y="157" width="112" height="112" rx="14" fill="url(#p-well)">
+</rect>
+<text x="56" y="229.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ا⁩</text>
+<text x="56" y="295.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">⁧الطبيب⁩</text>
+</g>
+<g>
+<rect x="691" y="279" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="687" y="269" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="687.5" y="269.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="700" y="281" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="718" y="304.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧و⁩</text>
+<text x="748" y="295.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧واجهة API⁩</text>
+<text x="748" y="313" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">⁧المواعيد⁩</text>
+</g>
+<g>
+<rect x="1704" y="308" width="112" height="112" rx="14" fill="url(#p-well)">
+</rect>
+<text x="1760" y="380.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ا⁩</text>
+<text x="1760" y="446.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">⁧المريض⁩</text>
+</g>
+<g>
+<rect x="1371" y="10" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1367" y="0" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1367.5" y="0.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1380" y="12" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1398" y="35.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ا⁩</text>
+<text x="1428" y="34.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧الصيدلية⁩</text>
+</g>
+<g>
+<rect x="284" y="318" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="280" y="308" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="280.5" y="308.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="293" y="320" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="311" y="343.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ت⁩</text>
+<text x="341" y="334.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧تطبيق الهاتف⁩</text>
+<text x="341" y="352" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Flutter</text>
+</g>
+<g>
+<rect x="1385" y="224" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1381" y="214" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1381.5" y="214.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1394" y="226" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1412" y="249.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ق⁩</text>
+<text x="1442" y="240.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧قاعدة البيانات⁩</text>
+<text x="1442" y="258" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">PostgreSQL</text>
+</g>
+<g>
+<rect x="1383" y="336" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1379" y="326" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1379.5" y="326.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1392" y="338" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1410" y="361.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ر⁩</text>
+<text x="1440" y="360.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧رسائل SMS⁩</text>
+</g>
+<g>
+<rect x="976" y="289" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="972" y="279" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="972.5" y="279.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="985" y="291" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1003" y="314.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ا⁩</text>
+<text x="1033" y="313.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧التذكير بالمواعيد⁩</text>
+</g>
+<g>
+<rect x="284" y="209" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="280" y="199" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="280.5" y="199.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="293" y="211" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="311" y="234.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ب⁩</text>
+<text x="341" y="233.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧بوابة الأطباء⁩</text>
+</g>
+<g>
+<rect x="691" y="199" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="687" y="189" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="687.5" y="189.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="700" y="201" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="718" y="224.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ا⁩</text>
+<text x="748" y="223.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧الملفات الطبية⁩</text>
+</g>
+<g>
+<rect x="1385" y="144" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1381" y="134" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1381.5" y="134.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1394" y="146" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1412" y="169.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">⁧ص⁩</text>
+<text x="1442" y="168.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">⁧صور الأشعة⁩</text>
+</g>
+<g>
+<text x="0" y="-50.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="24" font-weight="600" fill="#eeeeef" fill-opacity="1">⁧منصة العيادة⁩</text>
+<text x="0" y="-29.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="400" fill="#a2a5b7" fill-opacity="1">⁧حجز المواعيد والملفات الطبية⁩</text>
+</g>
+</g>
+</svg>

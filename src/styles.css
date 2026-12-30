@@ -1,0 +1,288 @@
+/* The canvas library comes first, so that our own styles win over it. */
+@layer xyflow;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
+
+/* The Arabic letters of a diagram, from the file that the layout measures with. */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("./assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Inter Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", monospace;
+
+  /* 11/16, 13/20, 15/20 and 24/30: the text sizes of the design */
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.25rem;
+  --text-base--letter-spacing: -0.01em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-2xl--letter-spacing: -0.02em;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-dusk: var(--dusk);
+  --color-glass-panel: var(--glass-panel);
+  --color-line: var(--line);
+  --color-tertiary-foreground: var(--text-tertiary);
+  /* the person, and the agent: never decoration */
+  --color-dawn: var(--dawn);
+  --color-sky: var(--sky);
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-control: 8px;
+  --radius-lg: var(--radius);
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 22px;
+  --radius-4xl: 26px;
+}
+
+/* The palette has the names and the values of docs/design/tokens.json. The design is night only. */
+:root {
+  color-scheme: dark;
+
+  --night: #0a0a0d;
+  --dusk: #111728;
+  --node: #1a1c27;
+  --raised: #1b1b1e;
+  --starlight: #eeeeef;
+  --text-secondary: #a2a5b7;
+  --text-tertiary: #808396;
+  --text-on-light: #0a0b11;
+  --dawn: #c8653a;
+  --sky: #8e9ccb;
+  --line: #6b7086;
+  --arrow: #a2a5b7;
+  --glass-fill: #ffffff12;
+  --glass-selected: #ffffff21;
+  --glass-panel: #8f9ccc0d;
+  --border-subtle: #ffffff14;
+  --border-glass: #ffffff29;
+  --grid-dot: #8e9ccb40;
+  --card-sheen: #ccd6ff12;
+  --icon-well-top: #ccd6ff21;
+  --icon-well-bottom: #ccd6ff0d;
+  --sky-blue: #202c50;
+  --sky-violet: #3a375a;
+  --window-sky-start: #26365f;
+  --window-sky-middle: #443f6c;
+
+  --background: var(--night);
+  --foreground: var(--starlight);
+  --card: var(--node);
+  --card-foreground: var(--starlight);
+  --popover: var(--raised);
+  --popover-foreground: var(--starlight);
+  --primary: var(--starlight);
+  --primary-foreground: var(--text-on-light);
+  --secondary: var(--glass-fill);
+  --secondary-foreground: var(--starlight);
+  --muted: var(--glass-fill);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--glass-selected);
+  --accent-foreground: var(--starlight);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--border-subtle);
+  --input: var(--border-glass);
+  --ring: var(--starlight);
+  --radius: 9px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-sm;
+  }
+  /* the icons of the design are thinner than Lucide's own 2 */
+  .lucide {
+    stroke-width: 1.75;
+  }
+}
+
+/* The canvas: React Flow with our colours. It asks to keep its name on it. */
+@layer components {
+  .react-flow {
+    background: transparent;
+  }
+  .react-flow__attribution {
+    margin: 12px;
+    background: transparent;
+  }
+  .react-flow__attribution a {
+    color: var(--text-tertiary);
+  }
+  .react-flow__node:focus-visible {
+    @apply rounded-xl;
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Outside the layers, so it wins over every animation class. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s;
+    animation-duration: 0s;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Sky/Window: a fixed size, so the text of the sidebar always lies on the part of the sky it was checked against. */
+@utility bg-window-sky {
+  background-image:
+    url("./assets/stars.svg"),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--night) 8%, transparent) 10%,
+      color-mix(in srgb, var(--night) 32%, transparent) 19%,
+      color-mix(in srgb, var(--night) 62%, transparent) 27%,
+      color-mix(in srgb, var(--night) 87%, transparent) 35%,
+      var(--night) 44%
+    ),
+    linear-gradient(
+      90deg,
+      var(--window-sky-start) 0%,
+      var(--window-sky-middle) 18%,
+      var(--sky-violet) 100%
+    );
+  background-size:
+    1440px 900px,
+    100% 900px,
+    max(100%, 1440px) 900px;
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-color: var(--night);
+}
+
+/* Canvas grid: a dot of 1.2 in the middle of each square of 28. */
+@utility bg-canvas-grid {
+  background-image: radial-gradient(circle, var(--grid-dot) 0.6px, transparent 0.9px);
+  background-size: 28px 28px;
+}
+
+@utility bg-diagram-card {
+  background-image: linear-gradient(180deg, var(--card-sheen), transparent);
+  background-color: var(--node);
+  filter: drop-shadow(0 6px 8px #00000066);
+}
+
+@utility bg-icon-well {
+  background-image: linear-gradient(180deg, var(--icon-well-top), var(--icon-well-bottom));
+}
+
+/* Project tiles: the colour only tells one project from another. */
+@utility bg-tile-orange {
+  background-image: linear-gradient(180deg, #e08654, #c8653a);
+}
+@utility bg-tile-blue {
+  background-image: linear-gradient(180deg, #6e86dc, #4559a8);
+}
+@utility bg-tile-violet {
+  background-image: linear-gradient(180deg, #8a74d6, #5e4ba6);
+}
+@utility bg-tile-teal {
+  background-image: linear-gradient(180deg, #4fa69b, #2f756c);
+}
+@utility bg-tile-gold {
+  background-image: linear-gradient(180deg, #c9a24a, #95732a);
+}
+
+/* Logo/App icon, drawn at 512: the sizes follow the width of the icon. */
+@utility bg-app-icon {
+  background-image:
+    linear-gradient(180deg, #0a0b1100 0%, #0a0b1140 35%, #0a0b11cc 62%, #0a0b11 85%),
+    linear-gradient(90deg, #2a3c70, #4e4880);
+}
+
+/* The night sky of the splash and of the website, then for the splash the glow behind the sun and the line of the horizon. */
+@utility bg-night-sky {
+  background-image:
+    url("./assets/stars.svg"),
+    linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--night) 30%, transparent) 30%,
+      color-mix(in srgb, var(--night) 73%, transparent) 54%,
+      var(--night) 80%
+    ),
+    linear-gradient(90deg, var(--sky-blue), var(--sky-violet));
+  background-size:
+    1440px 900px,
+    auto,
+    auto;
+  background-position: center;
+}
+@utility bg-splash-glow {
+  background-image: radial-gradient(
+    closest-side,
+    var(--sky),
+    color-mix(in srgb, var(--sky) 62%, transparent) 25%,
+    color-mix(in srgb, var(--sky) 28%, transparent) 50%,
+    color-mix(in srgb, var(--sky) 7%, transparent) 75%,
+    transparent
+  );
+}
+@utility bg-splash-line {
+  background-image: linear-gradient(90deg, transparent, var(--starlight), transparent);
+}
+/* The edge of the planet at the bottom of the latest project, and the light behind it. */
+@utility bg-horizon-glow {
+  border-radius: 50%;
+  background-color: var(--sky-violet);
+  opacity: 0.75;
+  filter: blur(30px);
+}
+@utility bg-horizon {
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--night), var(--night)) padding-box,
+    linear-gradient(
+      90deg,
+      transparent 20%,
+      color-mix(in srgb, var(--sky) 60%, transparent) 50%,
+      transparent 80%
+    )
+    border-box,
+    var(--night) border-box;
+}
