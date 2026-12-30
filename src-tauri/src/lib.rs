@@ -6,10 +6,10 @@ mod commands;
 mod error;
 mod events;
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use specta_typescript::{Error, Typescript};
-use tauri::Manager;
+use tauri::{Manager, path::BaseDirectory};
 use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
 
 use app::App;
@@ -40,6 +40,8 @@ fn registered() -> Builder<tauri::Wry> {
             commands::undo,
             commands::redo,
             commands::save_layout,
+            commands::search_kit,
+            commands::get_assets,
         ])
         .events(collect_events![DiagramChanged])
         .typ::<error::AppError>()
@@ -51,6 +53,17 @@ fn registered() -> Builder<tauri::Wry> {
 /// When a type has no TypeScript form, or the file cannot be written.
 pub fn export_bindings(path: &Path) -> Result<(), Error> {
     registered().export(Typescript::default(), path)
+}
+
+/// `kit.db`: a debug build, even an installed one, reads the one `pnpm dev` left in the source folder. A release build
+/// reads the one beside the app.
+/// shortcut: the installers do not hold it yet, add it to the resources of the bundle in O5.1
+fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
+    if cfg!(debug_assertions) {
+        Ok(Path::new(env!("CARGO_MANIFEST_DIR")).join("../kit/kit.db"))
+    } else {
+        app.path().resolve("kit.db", BaseDirectory::Resource)
+    }
 }
 
 /// Opens the app and returns when it is closed.
@@ -65,7 +78,7 @@ pub fn run() -> tauri::Result<()> {
             registered.mount_events(app)?;
             let handle = app.handle().clone();
             let folder = app.path().app_data_dir()?;
-            let state = App::open(&folder, move |change| {
+            let state = App::open(&folder, &kit_file(app)?, move |change| {
                 if let Err(error) = change.emit(&handle) {
                     eprintln!("the interface was not told about a change: {error}");
                 }

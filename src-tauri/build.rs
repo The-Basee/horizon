@@ -19,6 +19,8 @@ const COMMANDS: &[&str] = &[
     "undo",
     "redo",
     "save_layout",
+    "search_kit",
+    "get_assets",
 ];
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

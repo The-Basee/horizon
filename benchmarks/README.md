@@ -59,7 +59,7 @@ Node for both.
 
 [`pictures/`](pictures/) holds, for each file, the places the layout gave (`.geometry.json`) and the drawing of `src/scene/` on them, one SVG
 for each theme. `reference` is "Example diagram/Plain" of the design. The places are saved, so a picture only changes when the drawing does.
-Icons show a letter until the app reads the kit (K1.2).
+Icons show a letter: these pictures do not read the kit. On the canvas, the icons come with E2.9 (#87).
 
 - `pnpm vitest run src/scene` compares the drawing with the pictures.
 - After a wanted change of the drawing, `pnpm vitest run src/scene -u` writes them again. Look at them in a browser before keeping them.

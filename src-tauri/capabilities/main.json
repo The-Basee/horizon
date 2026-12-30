@@ -22,6 +22,8 @@
     "allow-apply-batch",
     "allow-undo",
     "allow-redo",
-    "allow-save-layout"
+    "allow-save-layout",
+    "allow-search-kit",
+    "allow-get-assets"
   ]
 }

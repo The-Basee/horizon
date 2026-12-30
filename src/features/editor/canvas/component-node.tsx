@@ -15,7 +15,7 @@ export const ComponentNode = memo(
             component={component}
             rect={size}
             text={text}
-            // the pictures come with the kit (K1.2): until then, the first letter of the name
+            // the pictures of the kit come with E2.9 (#87): until then, the first letter of the name
             asset={undefined}
             theme={themes.dark}
             idPrefix={SCENE_IDS}

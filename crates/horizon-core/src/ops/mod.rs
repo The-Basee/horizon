@@ -17,6 +17,7 @@ use crate::model::{
 };
 
 pub use apply::IconLookup;
+pub(crate) use apply::MAX_SUGGESTIONS;
 pub use changes::{Change, recent_changes};
 pub use check::{check, parse};
 pub use history::{

@@ -36,6 +36,10 @@ export const commands = {
 	redo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("redo", { diagramId }, options),
 	/** Ignored when the diagram has another revision by now. */
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
+	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
+	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
+	/** The pictures of these icons, each one once. A key that does not exist is left out. */
+	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
 };
 
 /** Events */
@@ -110,12 +114,30 @@ export type AppInfo = {
 	version: string,
 };
 
+/**  The pictures of one icon. The interface keeps them: they are big and never change. */
+export type AssetData = {
+	/**  As it was asked for, even when the icon has another key by now. */
+	key: AssetKey,
+	/**  A `data:` address, for the light theme. */
+	light: string,
+	/**  `null`: `light` is for both themes. */
+	dark?: string | null,
+	background: Background,
+};
+
 /**
  *  The icon of an item: `postgresql` from the kit, or `project:<uuid>` for an imported one.
  * 
  *  Any other text is kept as a kit key. The kit says if it exists, and suggests the closest ones.
  */
 export type AssetKey = string;
+
+/**  The neutral square an icon needs behind it to be readable. */
+export type Background = "none" | 
+/**  A light square, in the dark theme. */
+"light" | 
+/**  A dark square, in the light theme. */
+"dark";
 
 export type BatchResult = {
 	revision: number,
@@ -275,6 +297,16 @@ export type Kind =
 "two_way" | 
 /**  Linked, without a flow of data. */
 "relation";
+
+/**  An icon that was found. Its pictures are read apart, with `get_assets`. */
+export type KitHit = {
+	key: AssetKey,
+	name: string,
+	/**  `null` for an icon the person added. */
+	category?: string | null,
+	/**  `null` for an icon the person added. */
+	pack?: string | null,
+};
 
 /**  One problem of a batch, written for a person and for an agent. */
 export type OpError = {

@@ -4,7 +4,8 @@
 
 use horizon_core::{
     AppInfo,
-    model::ItemId,
+    kit::{AssetData, KitHit},
+    model::{AssetKey, ItemId},
     ops::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
         IconLookup, Operation,
@@ -27,7 +28,7 @@ type Answer<T> = Result<T, AppError>;
 #[serde(transparent)]
 pub struct Operations(#[specta(type = Vec<Operation>)] Vec<serde_json::Value>);
 
-/// shortcut: no icon exists yet, replace it with the search of the kit in K1.2
+/// When `kit.db` cannot be read, a diagram can still be changed, without a new icon.
 struct NoKit;
 
 impl IconLookup for NoKit {
@@ -161,8 +162,12 @@ pub async fn apply_batch(
         expected_revision,
     };
     let is_empty = request.operations.is_empty();
+    let kit = app.kit();
     let result = app
-        .run(move |db| ops::apply_batch(db, &NoKit, request))
+        .run(move |db| match kit {
+            Ok(kit) => ops::apply_batch(db, &*kit, request),
+            Err(_) => ops::apply_batch(db, &NoKit, request),
+        })
         .await?;
     if !is_empty {
         app.notify(DiagramChanged {
@@ -215,6 +220,27 @@ pub async fn save_layout(
         .await
 }
 
+/// The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used.
+#[tauri::command]
+pub async fn search_kit(
+    app: State<'_, App>,
+    text: String,
+    project_id: Option<String>,
+    limit: u32,
+) -> Answer<Vec<KitHit>> {
+    let project = project_id.map(ItemId::try_from).transpose()?;
+    let kit = app.kit()?;
+    app.run(move |db| kit.search(db, &text, project, limit as usize))
+        .await
+}
+
+/// The pictures of these icons, each one once. A key that does not exist is left out.
+#[tauri::command]
+pub async fn get_assets(app: State<'_, App>, keys: Vec<AssetKey>) -> Answer<Vec<AssetData>> {
+    let kit = app.kit()?;
+    app.run(move |db| kit.assets(db, &keys)).await
+}
+
 #[cfg(test)]
 mod tests {
     use std::sync::{Arc, Mutex};
@@ -236,7 +262,8 @@ mod tests {
             let events = Arc::new(Mutex::new(Vec::new()));
             let app = tauri::test::mock_app();
             let sent = events.clone();
-            app.manage(App::open(folder.path(), move |change| {
+            let kit = folder.path().join("kit.db");
+            app.manage(App::open(folder.path(), &kit, move |change| {
                 sent.lock().unwrap().push(change);
             }));
             Self {
@@ -379,12 +406,41 @@ mod tests {
     }
 
     #[test]
+    fn without_the_kit_only_the_icons_are_refused() {
+        let bench = Bench::new();
+        let (_, diagram) = bench.project();
+
+        let search = search_kit(bench.state(), "redis".to_owned(), None, 5);
+        let errors = [
+            block_on(search).unwrap_err(),
+            block_on(get_assets(bench.state(), Vec::new())).unwrap_err(),
+        ];
+        let icon = json!([{ "op": "add_component", "name": "A", "icon": "redis" }]);
+        let refused = bench.send(&diagram, icon).unwrap_err();
+
+        for error in errors {
+            assert_eq!(error.code, AppErrorCode::Internal);
+            assert_eq!(
+                error.message,
+                "the icons cannot be read: install Horizon again"
+            );
+        }
+        assert_eq!(refused.code, AppErrorCode::Refused);
+        assert!(bench.send(&diagram, add("API")).is_ok());
+    }
+
+    #[test]
     fn a_wrong_id_is_an_invalid_value() {
         let bench = Bench::new();
 
         let error = block_on(open_project(bench.state(), "nope".to_owned())).unwrap_err();
-
         assert_eq!(error.code, AppErrorCode::InvalidValue);
+
+        let search = search_kit(bench.state(), String::new(), Some("nope".to_owned()), 5);
+        assert_eq!(
+            block_on(search).unwrap_err().code,
+            AppErrorCode::InvalidValue
+        );
     }
 
     #[test]
@@ -394,7 +450,7 @@ mod tests {
         let path = folder.path().join("data");
         std::fs::write(&path, "").unwrap();
         let app = tauri::test::mock_app();
-        app.manage(App::open(&path, |_| {}));
+        app.manage(App::open(&path, &path, |_| {}));
 
         let error = block_on(list_projects(app.state())).unwrap_err();
 
