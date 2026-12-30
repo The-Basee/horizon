@@ -4,12 +4,23 @@ mod commands;
 
 use std::path::Path;
 
+use horizon_core::{
+    model::Diagram,
+    ops::{OpError, Operation},
+};
 use specta_typescript::{Error, Typescript};
 use tauri_specta::{Builder, collect_commands};
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
+/// The types are those of `docs/contract.md`, which no command uses yet.
 fn registered() -> Builder<tauri::Wry> {
-    Builder::new().commands(collect_commands![commands::app_info])
+    Builder::new()
+        // one TypeScript type for each Rust type: what is read and what is written have the same shape
+        .disable_serde_phases()
+        .commands(collect_commands![commands::app_info])
+        .typ::<Diagram>()
+        .typ::<Operation>()
+        .typ::<OpError>()
 }
 
 /// Writes the TypeScript side of the commands. Run it with `pnpm generate:bindings`.

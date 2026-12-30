@@ -26,7 +26,7 @@ fixed. A rule that is not here or in the issue is a question for the owner.
 
 - Kinds are never told apart by colour alone. Colours are palette names in the data, never hex values.
 - Two components may have the same name (E-08). Identifiers are UUIDv7 text and never change.
-- Limits: name **80** characters, subtitle **120**, label **60**, note **500**; **500** operations in a batch; **500** components.
+- Limits: title and name **80** characters, subtitle **120**, label **60**, note **500**; **500** operations in a batch; **500** components.
 - Deleting a group keeps its members and removes the frame. "Delete with content" is a separate action (E-14).
 
 ## Changing it
@@ -85,7 +85,8 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 
 ## Agents
 
-- An agent describes; Horizon draws. No position, size, colour or arrow path (FR-MCP-003).
+- An agent describes; Horizon draws. No position, size or arrow path. It may choose the palette colour of a group, and never has to
+  (FR-MCP-003).
 - An agent can write only in the folder linked to the project, and cannot delete a project.
 - Its changes appear in the open app within **2 s** (FR-MCP-006). A closed app starts by itself and answers within **10 s** (NFR-APP-002).
 

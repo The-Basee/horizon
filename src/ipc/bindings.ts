@@ -51,6 +51,185 @@ export type AppInfo = {
 	version: string,
 };
 
+/**
+ *  The icon of an item: `postgresql` from the kit, or `project:<uuid>` for an imported one.
+ * 
+ *  Any other text is kept as a kit key. The kit says if it exists, and suggests the closest ones.
+ */
+export type AssetKey = string;
+
+/**  The line around a group. */
+export type Border = "solid" | "dashed";
+
+/**  A name of the palette. The theme decides the real colour. */
+export type Color = "slate" | "blue" | "green" | "amber" | "red" | "violet" | "pink" | "teal";
+
+/**  One part of the system: a service, a database, a person. */
+export type Component = {
+	id: ItemId,
+	/**  At most 80 visible characters, and not only spaces. */
+	name: string,
+	/**  At most 120 visible characters. */
+	subtitle?: string | null,
+	/**  Absent: the generic look. */
+	icon?: AssetKey | null,
+	/**  The group that holds this component. Absent: the top level. */
+	group?: ItemId | null,
+	form?: Form,
+	/**  At most 500 visible characters. */
+	note?: string | null,
+	/**  Where the person put it by hand. Absent: the layout decides. */
+	pin?: Point | null,
+};
+
+/**  The changes of a component. An absent field does not change, `null` removes the value. */
+export type ComponentPatch = {
+	name?: string,
+	subtitle?: string | null,
+	icon?: AssetKey | null,
+	form?: Form,
+	note?: string | null,
+};
+
+/**  An arrow between two items, each a component or a group. */
+export type Connection = {
+	id: ItemId,
+	from: ItemId,
+	to: ItemId,
+	kind?: Kind,
+	/**  At most 60 visible characters. */
+	label?: string | null,
+};
+
+/**  The changes of a connection. An absent field does not change, `null` removes the value. */
+export type ConnectionPatch = {
+	from?: Target,
+	to?: Target,
+	kind?: Kind,
+	label?: string | null,
+};
+
+/**  What a diagram contains. Its id and its revision belong to the database, not to its content. */
+export type Diagram = {
+	/**  At most 80 visible characters. Can be empty. */
+	title?: string,
+	/**  At most 120 visible characters. */
+	subtitle?: string | null,
+	direction?: Direction,
+	show_legend?: boolean,
+	groups?: Group[],
+	components?: Component[],
+	connections?: Connection[],
+};
+
+/**  Where the diagram grows: left to right, or top to bottom. */
+export type Direction = "LR" | "TB";
+
+/**  The stable name of a problem. The interface and the agents test it; people read the message. */
+export type ErrorCode = "UNKNOWN_ITEM" | "UNKNOWN_ICON" | "UNKNOWN_REF" | "DUPLICATE_REF" | "GROUP_CYCLE" | "INVALID_VALUE" | "TOO_LONG" | "REVISION_CHANGED";
+
+/**  How a component is drawn. */
+export type Form = "card" | "icon" | "illustration";
+
+/**  A frame around components and other groups. */
+export type Group = {
+	id: ItemId,
+	/**  At most 80 visible characters, and not only spaces. */
+	name: string,
+	/**  The group that holds this one. Absent: the top level. */
+	group?: ItemId | null,
+	icon?: AssetKey | null,
+	color?: Color,
+	border?: Border,
+	/**  Absent: the direction of the diagram. */
+	direction?: Direction | null,
+};
+
+/**  What becomes of the members of a removed group. */
+export type GroupContent = 
+/**  They go up one level. */
+"keep_members" | 
+/**  They are removed too. */
+"with_content";
+
+/**  The changes of a group. An absent field does not change, `null` removes the value. */
+export type GroupPatch = {
+	name?: string,
+	icon?: AssetKey | null,
+	color?: Color,
+	border?: Border,
+	/**  `null`: the direction of the diagram. */
+	direction?: Direction | null,
+};
+
+/**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */
+export type ItemId = string;
+
+/**  What a connection means. */
+export type Kind = 
+/**  One side calls the other and waits. */
+"request" | 
+/**  An event, a message or a background job. */
+"async" | 
+/**  Both sides send. */
+"two_way" | 
+/**  Linked, without a flow of data. */
+"relation";
+
+/**  One problem of a batch, written for a person and for an agent. */
+export type OpError = {
+	/**  The operation, counted from 0. `null` when the whole batch is refused. */
+	index?: number | null,
+	code: ErrorCode,
+	message: string,
+	/**  What to write instead, the closest first. Often empty. */
+	suggestions: string[],
+};
+
+/**
+ *  One change. A batch is a list of them, applied completely or not at all.
+ * 
+ *  A `ref` names the new item for the operations that follow in the same batch. It is never saved.
+ */
+export type Operation = { op: "add_component"; ref?: string | null; name: string; subtitle?: string | null; 
+/**  Absent: the generic look. */
+icon?: AssetKey | null; 
+/**  Absent: the top level. */
+group?: Target | null; form?: Form | null; note?: string | null } | { op: "update_component"; target: Target; patch: ComponentPatch } | 
+/**  Its connections go with it. */
+{ op: "remove_component"; target: Target } | { op: "add_group"; ref?: string | null; name: string; icon?: AssetKey | null; 
+/**  The group that holds the new one. Absent: the top level. */
+group?: Target | null; color?: Color | null; border?: Border | null; 
+/**  Absent: the direction of the diagram. */
+direction?: Direction | null } | { op: "update_group"; target: Target; patch: GroupPatch } | { op: "remove_group"; target: Target; 
+/**  Absent: `keep_members`. */
+content?: GroupContent | null } | { op: "move_to_group"; 
+/**  A component or a group. */
+target: Target; 
+/**  `null`: the top level. Always written, so that a forgotten group is an error. */
+group: Target | null } | { op: "connect"; ref?: string | null; from: Target; to: Target; 
+/**  Absent: `request`. */
+kind?: Kind | null; label?: string | null } | { op: "update_connection"; target: Target; patch: ConnectionPatch } | { op: "disconnect"; target: Target } | 
+/**  Keeps a component where the person put it. Not offered to agents. */
+{ op: "pin"; target: Target; position: Point } | 
+/**  Gives the component back to the layout. Not offered to agents. */
+{ op: "unpin"; target: Target } | 
+/**  Changes the diagram itself. An absent field does not change. */
+{ op: "set_diagram"; title?: string; 
+/**  `null` removes it. */
+subtitle?: string | null; direction?: Direction; show_legend?: boolean } | 
+/**  Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents. */
+{ op: "relayout" };
+
+/**  A place on the canvas in whole pixels, so that a file never changes by a rounding. */
+export type Point = {
+	x: number,
+	y: number,
+};
+
+/**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
+export type Target = string;
+
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;
 
