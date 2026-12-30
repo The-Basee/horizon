@@ -16,12 +16,15 @@ tauri-build.workspace = true
 
 [dependencies]
 horizon-core.workspace = true
+horizon-mcp.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 specta.workspace = true
 specta-typescript.workspace = true
 tauri.workspace = true
+tauri-plugin-single-instance.workspace = true
 tauri-specta.workspace = true
+tokio = { workspace = true, features = ["time"] }
 
 [dev-dependencies]
 tauri = { workspace = true, features = ["test"] }
