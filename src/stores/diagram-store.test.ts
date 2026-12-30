@@ -87,6 +87,22 @@ it('does not lose an event that arrives before the first read is answered', asyn
   await vi.waitFor(() => expect(revision()).toBe(2))
 })
 
+it('forgets the diagram when it is closed, and reads it again when it is opened again', async () => {
+  const { reads } = rust()
+  stop = openDiagram(ID)
+  await vi.waitFor(() => expect(reads).toHaveLength(1))
+  reads[0]?.(3)
+  await vi.waitFor(() => expect(revision()).toBe(3))
+
+  stop()
+  expect(useDiagramStore.getState()).toMatchObject({ diagramId: null, diagram: null })
+
+  stop = openDiagram(ID)
+  await vi.waitFor(() => expect(reads).toHaveLength(2))
+  reads[1]?.(4)
+  await vi.waitFor(() => expect(revision()).toBe(4))
+})
+
 it('reads once for several close events', async () => {
   const { reads } = rust()
   stop = openDiagram(ID)

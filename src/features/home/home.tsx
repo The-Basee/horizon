@@ -1,10 +1,10 @@
 import { FolderOpen, Plus } from 'lucide-react'
+import { ProjectMessage } from '@/components/project-message'
 import { Button } from '@/components/ui/button'
 import type { Template } from '@/ipc'
 import { useProjectStore } from '@/stores/project-store'
 import { LatestProject } from './latest-project'
 import { ProjectCard } from './project-card'
-import { ProjectMessage } from './project-message'
 
 /** The order and the names of the design. */
 const TEMPLATES: { id: Template; name: string }[] = [

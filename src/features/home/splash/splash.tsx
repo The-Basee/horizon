@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { type CSSProperties, useEffect, useState } from 'react'
 import { LogoMark } from '@/components/logo-mark'
+import { prefersReducedMotion } from '@/lib/reduced-motion'
 
 type Moment = 1 | 2 | 3 | 4
 
@@ -58,7 +59,7 @@ interface SplashProps {
 
 /** From night to dawn, over the app while it opens. A key or a click ends it. */
 export function Splash({ isReady, onDone }: SplashProps) {
-  const [isStill] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [isStill] = useState(prefersReducedMotion)
   const [moment, setMoment] = useState<Moment>(isStill ? 3 : 1)
   const lengthMs = (isReady ? READY_MS : LOADING_MS)[moment]
   const look = LOOK[moment]

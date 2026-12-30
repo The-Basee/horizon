@@ -1,11 +1,9 @@
 import type { Diagram } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { parentsOf } from '../layout/tree.ts'
-import { Card } from './card.tsx'
+import { ComponentShape } from './component-shape.tsx'
 import { Connection } from './connection.tsx'
 import { GroupFrame } from './group-frame.tsx'
-import { IconItem } from './icon-item.tsx'
-import { IllustrationItem } from './illustration-item.tsx'
 import { Label } from './label.tsx'
 import { type Assets, assetOf } from './picture.tsx'
 import { SceneDefs } from './scene-defs.tsx'
@@ -21,8 +19,6 @@ interface SceneProps {
   idPrefix: string
   hasTitle?: boolean
 }
-
-const SHAPES = { card: Card, icon: IconItem, illustration: IllustrationItem }
 
 /**
  * A whole diagram as SVG elements, for the canvas and for the export: attributes only, no class and
@@ -60,9 +56,11 @@ export function Scene({ diagram, geometry, theme: name, assets, idPrefix, hasTit
         const rect = boxes[component.id]
         const lines = text[component.id]
         const asset = assetOf(assets, component.icon)
-        const Shape = SHAPES[component.form ?? 'card']
         return rect && lines ? (
-          <Shape key={component.id} {...{ component, rect, text: lines, asset, theme, idPrefix }} />
+          <ComponentShape
+            key={component.id}
+            {...{ component, rect, text: lines, asset, theme, idPrefix }}
+          />
         ) : null
       })}
       {hasTitle ? <Title diagram={diagram} bounds={geometry.bounds} theme={theme} /> : null}

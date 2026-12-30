@@ -1,11 +1,11 @@
 import { useState } from 'react'
+import { ProjectMessage } from '@/components/project-message'
 import { ProjectTile } from '@/components/project-tile'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { ProjectSummary } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
 import { useProjectStore } from '@/stores/project-store'
-import { ProjectMessage } from './project-message'
 
 /** The deleted projects. Each one can come back for 30 days. */
 export function Trash() {
