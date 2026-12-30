@@ -1,16 +1,15 @@
 import type { Component } from '@/ipc'
 import type { Rect, TextLines } from '@/layout'
 import tokens from '../../docs/design/tokens.json'
-import { Picture } from './picture.tsx'
+import { type Icon, Picture } from './picture.tsx'
 import { SceneText } from './scene-text.tsx'
 import type { Theme } from './theme.ts'
-import { Well } from './well.tsx'
 
 export interface ComponentShapeProps {
   component: Component
   rect: Rect
   text: TextLines
-  asset: string | undefined
+  icon: Icon | undefined
   theme: Theme
   idPrefix: string
 }
@@ -19,7 +18,7 @@ export interface ComponentShapeProps {
 const SHADOW = { inset: 4, y: 6 }
 
 /** The icon beside the text, in a box. */
-export function Card({ component, rect, text, asset, theme, idPrefix }: ComponentShapeProps) {
+export function Card({ component, rect, text, icon, theme, idPrefix }: ComponentShapeProps) {
   const { card, text: styles } = tokens
   const { x, y, w, h } = rect
   const { inset } = SHADOW
@@ -34,12 +33,6 @@ export function Card({ component, rect, text, asset, theme, idPrefix }: Componen
     y: y + (h - card.iconWell) / 2,
     w: card.iconWell,
     h: card.iconWell,
-  }
-  const icon = {
-    x: well.x + (well.w - card.icon) / 2,
-    y: well.y + (well.h - card.icon) / 2,
-    w: card.icon,
-    h: card.icon,
   }
   return (
     <g>
@@ -65,11 +58,11 @@ export function Card({ component, rect, text, asset, theme, idPrefix }: Componen
         strokeOpacity={theme.nodeBorder.opacity}
         strokeWidth={card.border}
       />
-      {asset ? <Well rect={well} idPrefix={idPrefix} /> : null}
       <Picture
-        asset={asset}
+        icon={icon}
         name={component.name}
-        rect={asset ? icon : well}
+        rect={well}
+        iconSize={card.icon}
         theme={theme}
         idPrefix={idPrefix}
       />

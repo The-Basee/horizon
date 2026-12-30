@@ -290,3 +290,29 @@ function framesByHand() {
     },
   }
 }
+
+it('shows the icons of the kit, and a letter for one that does not exist', async () => {
+  const href = 'data:image/svg+xml,go'
+  const asked: unknown[] = []
+  mockIPC(
+    (command, args) => {
+      if (command === 'get_diagram') return structuredClone(rust.view)
+      if (command !== 'get_assets') return null
+      asked.push((args as { keys: string[] }).keys)
+      return [{ key: 'canvas-go', light: href, dark: null, background: 'none' }]
+    },
+    { shouldMockEvents: true },
+  )
+  const api = { ...API, icon: 'canvas-go' }
+  const web = { ...WEB, icon: 'canvas-missing' }
+  holds({ components: [web, api] }, 1)
+  open()
+
+  const shown = await component('REST API, Go')
+  await waitFor(() => expect(shown.querySelector('image')).toHaveAttribute('href', href))
+  expect(await component('Web app')).toHaveTextContent(/^WWeb app$/)
+
+  await agentChanges({ components: [web, { ...api, name: 'Public API' }] }, 2)
+  expect((await component('Public API, Go')).querySelector('image')).toHaveAttribute('href', href)
+  expect(asked).toEqual([['canvas-missing', 'canvas-go']])
+})

@@ -66,6 +66,7 @@ pub enum Template {
     MobileBackend,
     DataPipeline,
     Microservices,
+    Rag,
 }
 
 impl Template {
@@ -77,6 +78,7 @@ impl Template {
             Self::MobileBackend => include_str!("../../../kit/templates/mobile-backend.json"),
             Self::DataPipeline => include_str!("../../../kit/templates/data-pipeline.json"),
             Self::Microservices => include_str!("../../../kit/templates/microservices.json"),
+            Self::Rag => include_str!("../../../kit/templates/rag.json"),
         };
         Ok(with_new_ids(read_file(file)?, &HashMap::new()))
     }
@@ -645,6 +647,7 @@ mod tests {
             Template::MobileBackend,
             Template::DataPipeline,
             Template::Microservices,
+            Template::Rag,
         ] {
             create(&db, "A", Some(template)).unwrap();
             let project = create(&db, "A", Some(template)).unwrap();

@@ -6,6 +6,8 @@ interface DiagramComponentProps {
   subtitle?: string
   /** 20 by 20. */
   icon: ReactNode
+  /** For an icon that cannot be read on a dark card. */
+  hasLightSquare?: boolean
   /** Dawn: the person selected it. Sky: an agent is editing it. */
   state?: 'default' | 'selected' | 'agent'
   className?: string
@@ -16,6 +18,7 @@ export function DiagramComponent({
   name,
   subtitle,
   icon,
+  hasLightSquare = false,
   state = 'default',
   className,
 }: DiagramComponentProps) {
@@ -27,7 +30,12 @@ export function DiagramComponent({
         className,
       )}
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-icon-well [&>*]:size-5">
+      <span
+        className={cn(
+          'flex size-9 shrink-0 items-center justify-center rounded-lg [&>*]:size-5',
+          hasLightSquare ? 'bg-foreground' : 'bg-icon-well',
+        )}
+      >
         {icon}
       </span>
       <span className="flex min-w-0 flex-col">

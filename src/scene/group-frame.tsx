@@ -2,7 +2,7 @@ import type { Group } from '@/ipc'
 import type { Geometry, TextLines } from '@/layout'
 import tokens from '../../docs/design/tokens.json'
 import { GROUP_ICON, GROUP_ICON_GAP } from '../layout/measure.ts'
-import { Picture } from './picture.tsx'
+import { type Icon, Picture } from './picture.tsx'
 import { SceneText } from './scene-text.tsx'
 import type { Theme } from './theme.ts'
 
@@ -10,16 +10,16 @@ interface GroupFrameProps {
   group: Group
   place: Geometry['groups'][string]
   text: TextLines
-  asset: string | undefined
+  icon: Icon | undefined
   theme: Theme
   idPrefix: string
 }
 
-export function GroupFrame({ group, place, text, asset, theme, idPrefix }: GroupFrameProps) {
+export function GroupFrame({ group, place, text, icon, theme, idPrefix }: GroupFrameProps) {
   const { border, radius } = tokens.group
   const { frame, title } = place
   const { fill, border: line } = theme.groups[group.color ?? 'slate']
-  const icon = { x: title.x, y: title.y, w: GROUP_ICON, h: GROUP_ICON }
+  const iconRect = { x: title.x, y: title.y, w: GROUP_ICON, h: GROUP_ICON }
   return (
     <g>
       <rect
@@ -36,7 +36,7 @@ export function GroupFrame({ group, place, text, asset, theme, idPrefix }: Group
         strokeDasharray={group.border === 'dashed' ? '6 4' : undefined}
       />
       {group.icon ? (
-        <Picture asset={asset} name={group.name} rect={icon} theme={theme} idPrefix={idPrefix} />
+        <Picture icon={icon} name={group.name} rect={iconRect} theme={theme} idPrefix={idPrefix} />
       ) : null}
       <SceneText
         lines={text.name}

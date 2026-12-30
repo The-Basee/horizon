@@ -2,6 +2,9 @@ import { Box } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { DiagramComponent } from '@/components/diagram-component'
 import type { Diagram } from '@/ipc'
+import { iconOf } from '@/scene/picture'
+import { themes } from '@/scene/theme'
+import { useAssetStore } from '@/stores/asset-store'
 import { place } from './place'
 import { pathOf, route, type Sizes } from './route'
 
@@ -25,6 +28,7 @@ const HEAD = 5
 /** The diagram of the latest project, with its groups and labels. Fills its parent. */
 export function LivePicture({ diagram }: { diagram: Diagram }) {
   const { cells, groups, columns, rows } = place(diagram)
+  const assets = useAssetStore((state) => state.assets)
   const connections = diagram.connections ?? []
   const width = (columns - 1) * SIZES.columnStep + SIZES.width + 2 * GROUP.padding
   const height = (rows - 1) * SIZES.rowStep + SIZES.height + GROUP.header + GROUP.padding
@@ -88,8 +92,9 @@ export function LivePicture({ diagram }: { diagram: Diagram }) {
               {text}
             </span>
           ))}
-          {(diagram.components ?? []).map(({ id, name, subtitle }) => {
+          {(diagram.components ?? []).map(({ id, name, subtitle, icon: key }) => {
             const cell = cells.get(id)
+            const icon = iconOf(assets, key, themes.dark)
             return cell ? (
               <div
                 key={id}
@@ -99,7 +104,14 @@ export function LivePicture({ diagram }: { diagram: Diagram }) {
                 <DiagramComponent
                   name={name}
                   subtitle={subtitle ?? undefined}
-                  icon={<Box className="text-muted-foreground" />}
+                  icon={
+                    icon ? (
+                      <img src={icon.href} alt="" />
+                    ) : (
+                      <Box className="text-muted-foreground" />
+                    )
+                  }
+                  hasLightSquare={icon?.hasSquare}
                 />
               </div>
             ) : null
