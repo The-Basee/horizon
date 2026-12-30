@@ -100,7 +100,7 @@ fn summary(row: &Row) -> rusqlite::Result<ProjectSummary> {
     })
 }
 
-fn find(db: &Connection, id: ItemId) -> Result<ProjectSummary, ProjectError> {
+pub(crate) fn find(db: &Connection, id: ItemId) -> Result<ProjectSummary, ProjectError> {
     db.prepare_cached(&format!("{SUMMARY} deleted_at IS NULL AND id = ?1"))?
         .query_row([id.to_string()], summary)
         .optional()?
