@@ -352,7 +352,7 @@ export type ProjectSummary = {
 export type Target = string;
 
 /**  A diagram to start from. Its files have the form of `diagram.json`. */
-export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices";
+export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices" | "rag";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;
