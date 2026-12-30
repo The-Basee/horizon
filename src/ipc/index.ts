@@ -16,6 +16,8 @@ export {
   type DiagramChanged,
   type DiagramView,
   type Direction,
+  type Document,
+  type DocumentChanged,
   events,
   type Group,
   type ItemId,
