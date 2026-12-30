@@ -1,7 +1,10 @@
 import { Import, Shapes } from 'lucide-react'
+import { useEffect } from 'react'
 import { CommandList } from '@/components/ui/command'
 import type { KitHit } from '@/ipc'
-import { usePictures } from './hooks/use-pictures'
+import { iconOf } from '@/scene/picture'
+import { themes } from '@/scene/theme'
+import { loadAssets, useAssetStore } from '@/stores/asset-store'
 import { IconPicture } from './icon-picture'
 import { GENERIC, lineOf } from './lines'
 import { ResultRow } from './result-row'
@@ -19,7 +22,10 @@ interface ResultListProps {
 
 /** The icons that were found, then the generic component, which is always there. */
 export function ResultList({ name, searched, hits, isNothingFound, onChoose }: ResultListProps) {
-  const pictures = usePictures(hits)
+  const assets = useAssetStore((state) => state.assets)
+  useEffect(() => {
+    void loadAssets(hits.map(({ key }) => key))
+  }, [hits])
   const generic = lineOf(GENERIC, searched)
   return (
     <CommandList label="Icons" className="max-h-none *:flex *:flex-col *:gap-1.5">
@@ -29,7 +35,7 @@ export function ResultList({ name, searched, hits, isNothingFound, onChoose }: R
           <ResultRow
             key={line}
             value={line}
-            icon={<IconPicture asset={pictures[hit.key]} />}
+            icon={<IconPicture icon={iconOf(assets, hit.key, themes.dark)} />}
             name={hit.name}
             detail={categoryName(hit.category)}
             onChoose={() => onChoose(hit)}

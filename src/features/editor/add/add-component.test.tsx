@@ -70,7 +70,12 @@ async function answer(command: string, args: unknown) {
   }
   if (command === 'get_assets') {
     const { keys } = args as { keys: string[] }
-    return keys.map((key) => ({ key, light: `data:${key}`, dark: null, background: 'none' }))
+    return keys.map((key) => ({
+      key,
+      light: `data:image/svg+xml,${key}`,
+      dark: null,
+      background: 'none',
+    }))
   }
   if (command !== 'apply_batch') return null
   if (rust.batchError) throw rust.batchError
@@ -245,6 +250,16 @@ it('forgets a selected item that was removed', async () => {
 
   expect(await isSelected('Web')).toBe(false)
   expect(await isSelected('API')).toBe(true)
+})
+
+it('shows the picture of each result', async () => {
+  await open()
+  await userEvent.keyboard('aredis')
+
+  const redis = await option(/Redis/)
+  await waitFor(() =>
+    expect(redis.querySelector('img')).toHaveAttribute('src', 'data:image/svg+xml,redis'),
+  )
 })
 
 it('tells a screen reader how many results there are, and the chosen one', async () => {

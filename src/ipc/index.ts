@@ -6,6 +6,7 @@ export {
   type AppError,
   type AppInfo,
   type AssetData,
+  type AssetKey,
   type BatchResult,
   type Change,
   type Component,

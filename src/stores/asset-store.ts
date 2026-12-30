@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { commands, type Diagram } from '@/ipc'
+import { type AssetKey, commands, type Diagram } from '@/ipc'
 import type { Assets } from '@/scene/picture'
 
 /** The icons already read. They never change, so they stay until the app closes. */
@@ -9,8 +9,12 @@ export const useAssetStore = create<{ assets: Assets }>(() => ({ assets: {} }))
 const asked = new Set<string>()
 
 /** Reads the icons of a diagram that were never asked for. Until then, and without them, a letter is shown. */
-export async function loadIcons({ components, groups }: Diagram): Promise<void> {
-  const icons = [...(components ?? []), ...(groups ?? [])].flatMap(({ icon }) => icon ?? [])
+export function loadIcons({ components, groups }: Diagram): Promise<void> {
+  return loadAssets([...(components ?? []), ...(groups ?? [])].flatMap(({ icon }) => icon ?? []))
+}
+
+/** Reads the icons with these keys that were never asked for. */
+export async function loadAssets(icons: AssetKey[]): Promise<void> {
   const keys = [...new Set(icons)].filter((key) => !asked.has(key))
   if (keys.length === 0) return
   for (const key of keys) asked.add(key)
@@ -20,7 +24,7 @@ export async function loadIcons({ components, groups }: Diagram): Promise<void> 
       assets: { ...assets, ...Object.fromEntries(found.map((asset) => [asset.key, asset])) },
     }))
   } catch {
-    // the diagram works without its icons: they are asked for again with its next change
+    // the diagram works without its icons: they are asked for again the next time
     for (const key of keys) asked.delete(key)
   }
 }
