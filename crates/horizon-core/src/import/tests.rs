@@ -6,6 +6,7 @@ use ::image::{DynamicImage, ImageFormat, Rgba, RgbaImage, load_from_memory};
 
 use super::*;
 use crate::kit::tests::Bench;
+use crate::ops::{Actor, BatchRequest, apply_batch, parse, read_diagram};
 
 const SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="9" height="9" fill="#f00"/></svg>"##;
 
@@ -20,7 +21,7 @@ fn answer(data: &[u8]) -> Result<String, &'static str> {
         Err(ImportError::Damaged(_)) => Err("damaged"),
         Err(ImportError::Unsafe(_)) => Err("unsafe"),
         Err(ImportError::Timeout) => Err("timeout"),
-        Err(ImportError::Project(_)) => Err("project"),
+        Err(_) => Err("other"),
     }
 }
 
@@ -279,7 +280,8 @@ fn dedupes_by_hash_in_each_project() {
     assert_eq!(first.name, "Logo");
     // the same drawing with another text around it
     let again = add(one, "other.svg", format!("{SVG}\n<!-- 2 -->").as_bytes());
-    assert_eq!(again, first);
+    assert!(!first.was_there && again.was_there);
+    assert_eq!((again.key, again.name), (first.key.clone(), first.name));
     assert_ne!(add(two, "logo.svg", SVG.as_bytes()).key, first.key);
 
     let found = kit.search(db, "logo", Some(one), 9).unwrap();
@@ -291,4 +293,112 @@ fn dedupes_by_hash_in_each_project() {
     ));
     let large = import_asset(db, one, "a.svg", vec![0; MAX_BYTES + 1]);
     assert!(matches!(large, Err(ImportError::TooLarge)));
+}
+
+/// A project with one image, and its id.
+fn with_image(db: &Db) -> (crate::projects::ProjectSummary, ItemId, AssetKey) {
+    let project = crate::projects::create(db, "A", None).unwrap();
+    let image = import_asset(db, project.id, "logo.svg", SVG.into()).unwrap();
+    let AssetKey::Project(id) = image.key else {
+        panic!("not an image of the project")
+    };
+    (project, id, image.key)
+}
+
+#[test]
+fn an_image_is_found_by_its_new_names() {
+    let Bench { kit, db, .. } = &Bench::real();
+    let (project, id, key) = with_image(db);
+
+    rename_image(
+        db,
+        id,
+        " Acme  ",
+        &["the shop".to_owned(), "magasin".to_owned()],
+    )
+    .unwrap();
+
+    let image = &list_images(db, project.id).unwrap()[0];
+    assert_eq!((image.name.as_str(), image.aliases.len()), ("Acme", 2));
+    for text in ["acme", "magasin"] {
+        assert_eq!(
+            kit.search(db, text, Some(project.id), 9).unwrap()[0].key,
+            key
+        );
+        let texts = [text.to_owned()];
+        let answer = crate::agent::search_kit(db, kit, &project.id.to_string(), &texts).unwrap();
+        assert!(answer.contains(&String::from(key.clone())), "{answer}");
+    }
+    for (name, aliases) in [
+        ("", vec![]),
+        ("A", vec![" ".to_owned()]),
+        ("A", vec!["b".to_owned(); 21]),
+    ] {
+        let refused = rename_image(db, id, name, &aliases);
+        assert!(matches!(refused, Err(ImportError::Name(_))));
+    }
+    let gone = rename_image(db, ItemId::new(), "A", &[]);
+    assert!(matches!(gone, Err(ImportError::NoImage)));
+}
+
+#[test]
+fn a_dark_version_is_cleaned_and_has_the_same_type() {
+    let Bench { kit, db, .. } = &Bench::real();
+    let (project, id, key) = with_image(db);
+    let dark = || {
+        kit.assets(db, std::slice::from_ref(&key)).unwrap()[0]
+            .dark
+            .clone()
+    };
+
+    let white = SVG
+        .replace("#f00", "#fff")
+        .replace("<rect", "<script/><rect");
+    set_dark_version(db, id, Some(white.into())).unwrap();
+    assert!(dark().unwrap().starts_with("data:image/svg+xml"));
+    assert!(list_images(db, project.id).unwrap()[0].has_dark);
+
+    let png = picture(4, 4, ImageFormat::Png, 100);
+    let refused = set_dark_version(db, id, Some(png));
+    assert!(matches!(refused, Err(ImportError::OtherType)));
+    set_dark_version(db, id, None).unwrap();
+    assert_eq!(dark(), None);
+}
+
+#[test]
+fn delete_in_use_gives_the_generic_look() {
+    let Bench { kit, db, .. } = &Bench::real();
+    let (project, id, key) = with_image(db);
+    let icon = String::from(key);
+    let operations = serde_json::json!([
+        { "op": "add_component", "name": "Shop", "icon": icon },
+        { "op": "add_component", "name": "Go", "icon": "go" },
+        { "op": "add_group", "name": "Server", "icon": icon },
+    ]);
+    let request = BatchRequest {
+        diagram_id: project.diagram_id,
+        actor: Actor::User,
+        operations: parse(operations.as_array().unwrap().clone()).unwrap(),
+        expected_revision: None,
+    };
+    apply_batch(db, kit, request).unwrap();
+    assert_eq!(
+        list_images(db, project.id).unwrap()[0].used_by,
+        ["Shop", "Server"]
+    );
+
+    let (diagram, result) = delete_image(db, kit, id).unwrap().unwrap();
+
+    assert_eq!((diagram, result.changed_ids.len()), (project.diagram_id, 2));
+    assert!(list_images(db, project.id).unwrap().is_empty());
+    let view = read_diagram(db, project.diagram_id).unwrap().unwrap();
+    let icons: Vec<bool> = view
+        .diagram
+        .components
+        .iter()
+        .map(|c| c.asset.is_some())
+        .collect();
+    assert_eq!(icons, [false, true]);
+    assert_eq!(view.diagram.groups[0].asset, None);
+    assert_eq!(delete_image(db, kit, id).unwrap(), None);
 }
