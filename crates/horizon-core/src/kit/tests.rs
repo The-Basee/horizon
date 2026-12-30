@@ -63,7 +63,7 @@ impl Bench {
 
     /// The icons Horizon ships.
     pub fn real() -> Self {
-        let packs = ["generic", "tech"].map(|pack| {
+        let packs = ["generic", "interface", "tech"].map(|pack| {
             let file = format!(
                 "{}/../../kit/packs/{pack}/pack.json",
                 env!("CARGO_MANIFEST_DIR")
@@ -172,6 +172,37 @@ fn table_of_searches() {
         .collect();
 
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+#[test]
+fn generic_first() {
+    let bench = Bench::real();
+    let project = bench.project();
+    for (text, key) in [
+        ("database", "database"),
+        ("queue", "queue"),
+        ("user", "user"),
+        ("load balancer", "load-balancer"),
+    ] {
+        let hits = bench.kit.search(&bench.db, text, Some(project), 5).unwrap();
+        assert_eq!(hits[0].key, AssetKey::Kit(key.to_owned()), "{hits:?}");
+        assert_eq!(hits[0].pack.as_deref(), Some("generic"));
+    }
+}
+
+#[test]
+fn an_interface_icon_is_found_by_its_tags_after_the_names() {
+    let bench = Bench::new(&[
+        (
+            "interface",
+            vec![icon("lucide:cylinder", "Cylinder", &["storage"])],
+        ),
+        ("tech", vec![icon("bucket", "Object storage", &[])]),
+    ]);
+
+    assert_eq!(bench.names("storage", None), ["Object storage", "Cylinder"]);
+    // a tag is not a name: an agent that writes it did not ask for this icon
+    assert_eq!(bench.kit.named(&["storage".to_owned()]), [None]);
 }
 
 #[test]
@@ -356,7 +387,7 @@ fn spaces_do_not_count_from_any_word_of_the_name() {
 
 #[test]
 fn a_project_icon_is_found_in_every_way() {
-    let bench = Bench::real();
+    let bench = Bench::new(&[("tech", vec![icon("redis", "Redis", &["cache"])])]);
     let project = bench.project();
     bench.import(project, "Billing Zebra", "ledger\nmoney box");
 
