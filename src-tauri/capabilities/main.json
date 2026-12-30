@@ -31,6 +31,7 @@
     "allow-redo",
     "allow-save-layout",
     "allow-search-kit",
+    "allow-list-kit",
     "allow-match-icons",
     "allow-get-assets",
     "allow-export-diagram",

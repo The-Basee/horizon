@@ -52,6 +52,8 @@ export const commands = {
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
+	/** Every icon of the kit and of the project, with where it comes from. Without the pictures. */
+	listKit: (projectId: string | null, options?: InvokeOptions) => __TAURI_INVOKE<KitList>("list_kit", { projectId }, options),
 	/** The icon that has each of these names, in the same order. `null` when none has it exactly. */
 	matchIcons: (names: string[], options?: InvokeOptions) => __TAURI_INVOKE<(AssetKey | null)[]>("match_icons", { names }, options),
 	/** The pictures of these icons, each one once. A key that does not exist is left out. */
@@ -422,6 +424,35 @@ export type KitHit = {
 	category?: string | null,
 	/**  `null` for an icon the person added. */
 	pack?: string | null,
+};
+
+export type KitIcon = {
+	key: AssetKey,
+	name: string,
+	/**  `null` for an icon the person added. */
+	category?: string | null,
+	/**  The id of its pack. `null` for an icon the person added. */
+	pack?: string | null,
+	/**  Never `null` for an icon of the kit, like `licence`. */
+	source?: string | null,
+	licence?: string | null,
+	/**  The rules of its owner. */
+	terms_url?: string | null,
+};
+
+/**  The whole kit, without its pictures: they are read apart, with `get_assets`. */
+export type KitList = {
+	/**  The one with the most icons first. */
+	packs: KitPack[],
+	/**  In the order of the packs, then those the person added to the project. */
+	icons: KitIcon[],
+};
+
+export type KitPack = {
+	id: string,
+	name: string,
+	/**  Each icon is the logo of its owner. */
+	has_trademarks: boolean,
 };
 
 /**  One problem of a batch, written for a person and for an agent. */
