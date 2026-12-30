@@ -1,5 +1,6 @@
 //! `horizon.db`: opening it, upgrading it and running SQL in it. Only the app opens it.
 
+pub(crate) mod diagram;
 mod migrate;
 #[cfg(test)]
 mod tests;
@@ -83,14 +84,16 @@ impl Db {
     ///
     /// # Errors
     /// The error of `work`, or `DiskFull`, `ReadOnly` and the others when SQLite refuses.
-    pub fn write<T>(
+    pub fn write<T, E: From<DbError>>(
         &self,
-        work: impl FnOnce(&Transaction) -> Result<T, DbError>,
-    ) -> Result<T, DbError> {
+        work: impl FnOnce(&Transaction) -> Result<T, E>,
+    ) -> Result<T, E> {
         let mut connection = self.lock();
-        let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let transaction = connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(DbError::from)?;
         let answer = work(&transaction)?;
-        transaction.commit()?;
+        transaction.commit().map_err(DbError::from)?;
         Ok(answer)
     }
 

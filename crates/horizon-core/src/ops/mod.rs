@@ -1,6 +1,9 @@
 //! The operations: the only way to change a diagram, for the person and the agents. Explained in `docs/contract.md`.
 
+mod apply;
 mod check;
+mod history;
+mod inverse;
 mod target;
 
 use serde::{Deserialize, Deserializer, Serialize};
@@ -10,7 +13,13 @@ use crate::model::{
     AssetKey, Border, Color, Direction, ErrorCode, Form, Kind, Point, Problem, object,
 };
 
+pub use apply::IconLookup;
 pub use check::{check, parse};
+pub use history::{
+    Actor, ApplyError, BatchRequest, BatchResult, HistoryStep, apply_batch, read_diagram, redo,
+    undo,
+};
+pub(crate) use inverse::Patch;
 pub use target::Target;
 
 /// The most operations one batch can hold.

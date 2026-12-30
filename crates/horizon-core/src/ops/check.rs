@@ -8,13 +8,21 @@ use crate::model::{ErrorCode, Field, Problem};
 
 /// What a `ref` stands for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum ItemType {
+pub(super) enum ItemType {
     Component,
     Group,
     Connection,
 }
 
 impl ItemType {
+    pub(super) const fn name(self) -> &'static str {
+        match self {
+            Self::Component => "component",
+            Self::Group => "group",
+            Self::Connection => "connection",
+        }
+    }
+
     const fn with_article(self) -> &'static str {
         match self {
             Self::Component => "a component",
@@ -24,10 +32,10 @@ impl ItemType {
     }
 }
 
-const COMPONENT: &[ItemType] = &[ItemType::Component];
-const GROUP: &[ItemType] = &[ItemType::Group];
-const CONNECTION: &[ItemType] = &[ItemType::Connection];
-const ITEM: &[ItemType] = &[ItemType::Component, ItemType::Group];
+pub(super) const COMPONENT: &[ItemType] = &[ItemType::Component];
+pub(super) const GROUP: &[ItemType] = &[ItemType::Group];
+pub(super) const CONNECTION: &[ItemType] = &[ItemType::Connection];
+pub(super) const ITEM: &[ItemType] = &[ItemType::Component, ItemType::Group];
 
 /// Reads each operation of a batch alone, so that a wrong field or value is reported with its index, like any other
 /// problem. Call [`check`] next.
@@ -145,7 +153,7 @@ fn check_target(
 
 impl Operation {
     /// The `ref` this operation gives to its new item.
-    fn creates(&self) -> Option<(&str, ItemType)> {
+    pub(super) fn creates(&self) -> Option<(&str, ItemType)> {
         let (name, item) = match self {
             Self::AddComponent { r#ref, .. } => (r#ref, ItemType::Component),
             Self::AddGroup { r#ref, .. } => (r#ref, ItemType::Group),
@@ -166,7 +174,7 @@ impl Operation {
     }
 
     /// The items this operation points to, and what each one must be.
-    fn targets(&self) -> Vec<(&Target, &'static [ItemType])> {
+    pub(super) fn targets(&self) -> Vec<(&Target, &'static [ItemType])> {
         match self {
             Self::AddComponent { group, .. } | Self::AddGroup { group, .. } => {
                 group.iter().map(|group| (group, GROUP)).collect()
