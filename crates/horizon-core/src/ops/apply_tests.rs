@@ -39,7 +39,10 @@ impl Bench {
     }
 
     fn read(&self) -> (Diagram, u32) {
-        read_diagram(&self.db, self.id).unwrap().unwrap()
+        {
+            let view = read_diagram(&self.db, self.id).unwrap().unwrap();
+            (view.diagram, view.revision)
+        }
     }
 
     fn send(&self, operations: Value) -> Result<BatchResult, Vec<OpError>> {
@@ -453,6 +456,36 @@ fn five_hundred_operations_are_quick() {
     assert!(best < Duration::from_millis(200), "{best:?}");
 }
 
+#[test]
+fn a_layout_is_kept_for_its_revision_only() {
+    let bench = Bench::new();
+    let geometry = || read_diagram(&bench.db, bench.id).unwrap().unwrap().geometry;
+    bench.send(sample()).unwrap();
+
+    save_layout(&bench.db, bench.id, 0, "{\"old\":1}").unwrap();
+    assert_eq!(geometry(), None);
+    save_layout(&bench.db, bench.id, 1, "{}").unwrap();
+    save_layout(&bench.db, bench.id, 1, "{\"new\":1}").unwrap();
+    assert_eq!(geometry().as_deref(), Some("{\"new\":1}"));
+
+    bench.send(json!([{ "op": "relayout" }])).unwrap();
+    assert_eq!(geometry(), None);
+}
+
+#[test]
+fn a_layout_has_a_limit_and_is_json() {
+    let bench = Bench::new();
+    let longest = format!("\"{}\"", "a".repeat(MAX_GEOMETRY_BYTES - 2));
+
+    save_layout(&bench.db, bench.id, 0, &longest).unwrap();
+    for refused in [format!("{longest} "), "{".to_owned()] {
+        assert!(matches!(
+            save_layout(&bench.db, bench.id, 0, &refused),
+            Err(ApplyError::Refused(_))
+        ));
+    }
+}
+
 /// Turns numbers into an operation on items that exist, or on the ones this batch creates.
 fn operation(index: usize, [op, a, b, c]: [usize; 4], diagram: &Diagram) -> Value {
     let pick = |ids: Vec<ItemId>, n: usize| ids.get(n % ids.len().max(1)).copied();
@@ -518,7 +551,7 @@ fn undo_restores_exactly() {
     })
     .run(&(batches.clone(), batches), |(first, second)| {
         let id = new_diagram(&bench.db);
-        let read = || read_diagram(&bench.db, id).unwrap().unwrap().0;
+        let read = || read_diagram(&bench.db, id).unwrap().unwrap().diagram;
         send(&bench.db, id, serde_json::from_value(sample()).unwrap()).unwrap();
         for numbers in [first, second] {
             let before = read();

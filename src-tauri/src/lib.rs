@@ -1,26 +1,42 @@
 //! The desktop shell: one window, and typed commands over `horizon-core`. Rules do not live here.
 
+mod app;
 mod commands;
+mod error;
+mod events;
 
 use std::path::Path;
 
-use horizon_core::{
-    model::Diagram,
-    ops::{OpError, Operation},
-};
 use specta_typescript::{Error, Typescript};
-use tauri_specta::{Builder, collect_commands};
+use tauri::Manager;
+use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
+
+use app::App;
+use events::DiagramChanged;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
-/// The types are those of `docs/contract.md`, which no command uses yet.
+/// A new one is also added to `build.rs` and to `capabilities/main.json`.
 fn registered() -> Builder<tauri::Wry> {
     Builder::new()
         // one TypeScript type for each Rust type: what is read and what is written have the same shape
         .disable_serde_phases()
-        .commands(collect_commands![commands::app_info])
-        .typ::<Diagram>()
-        .typ::<Operation>()
-        .typ::<OpError>()
+        .error_handling(ErrorHandlingMode::Throw)
+        .commands(collect_commands![
+            commands::app_info,
+            commands::list_projects,
+            commands::create_project,
+            commands::rename_project,
+            commands::duplicate_project,
+            commands::delete_project,
+            commands::open_project,
+            commands::get_diagram,
+            commands::apply_batch,
+            commands::undo,
+            commands::redo,
+            commands::save_layout,
+        ])
+        .events(collect_events![DiagramChanged])
+        .typ::<error::AppError>()
 }
 
 /// Writes the TypeScript side of the commands. Run it with `pnpm generate:bindings`.
@@ -34,10 +50,22 @@ pub fn export_bindings(path: &Path) -> Result<(), Error> {
 /// Opens the app and returns when it is closed.
 ///
 /// # Errors
-/// When the window cannot be created.
+/// When the window cannot be created, or the system gives no folder for the data.
 pub fn run() -> tauri::Result<()> {
+    let registered = registered();
     tauri::Builder::default()
-        .invoke_handler(registered().invoke_handler())
+        .invoke_handler(registered.invoke_handler())
+        .setup(move |app| {
+            registered.mount_events(app)?;
+            let handle = app.handle().clone();
+            let folder = app.path().app_data_dir()?;
+            app.manage(App::open(&folder, move |change| {
+                if let Err(error) = change.emit(&handle) {
+                    eprintln!("the interface was not told about a change: {error}");
+                }
+            }));
+            Ok(())
+        })
         .run(tauri::generate_context!())
 }
 
@@ -57,5 +85,34 @@ mod tests {
             read(&committed) == read(&fresh),
             "src/ipc/bindings.ts is out of date: run pnpm generate:bindings"
         );
+    }
+
+    #[test]
+    fn the_window_is_allowed_exactly_the_commands() {
+        let capability: serde_json::Value =
+            serde_json::from_str(include_str!("../capabilities/main.json")).unwrap();
+        assert_eq!(capability["windows"], serde_json::json!(["main"]));
+        let mut allowed: Vec<_> = capability["permissions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|permission| permission.as_str()?.strip_prefix("allow-"))
+            .map(|name| name.replace('-', "_"))
+            .collect();
+        allowed.sort();
+
+        let folder = tempfile::tempdir().unwrap();
+        let bindings = folder.path().join("bindings.ts");
+        export_bindings(&bindings).unwrap();
+        let bindings = std::fs::read_to_string(bindings).unwrap();
+        // each command is written as __TAURI_INVOKE<Answer>("name", ...
+        let mut registered: Vec<_> = bindings
+            .lines()
+            .filter(|line| line.contains("__TAURI_INVOKE<"))
+            .map(|line| line.split('"').nth(1).unwrap().to_owned())
+            .collect();
+        registered.sort();
+
+        assert_eq!(allowed, registered);
     }
 }

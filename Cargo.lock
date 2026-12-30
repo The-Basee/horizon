@@ -1130,6 +1130,8 @@ name = "horizon"
 version = "0.1.0"
 dependencies = [
  "horizon-core",
+ "serde",
+ "serde_json",
  "specta",
  "specta-typescript",
  "tauri",

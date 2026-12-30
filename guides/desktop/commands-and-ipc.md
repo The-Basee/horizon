@@ -20,8 +20,9 @@ const project = await commands.renameProject(id, name)
 ## Rules
 
 - A command reads its input, calls the core and returns. The rule is in the core ([architecture](architecture.md)).
-- Add it to `collect_commands!` in `src-tauri/src/lib.rs`, run `pnpm generate:bindings`, and commit the file. A test fails when it
-  is out of date (**checked**). Never edit `src/ipc/bindings.ts`.
+- Add it to `collect_commands!` in `src-tauri/src/lib.rs`, to `COMMANDS` in `src-tauri/build.rs` and to
+  `src-tauri/capabilities/main.json` (**checked**: the window may call nothing else). Then run
+  `pnpm generate:bindings`, and commit the file. A test fails when it is out of date (**checked**). Never edit `src/ipc/bindings.ts`.
 - The same command writes `docs/diagram.schema.json` from the types of `horizon_core::model`, also with its test (**checked**).
   What these types and the operations mean is in [the contract](../../docs/contract.md).
 - Types that cross derive `Serialize` or `Deserialize`, and `specta::Type`. `src/ipc/index.ts` exports the ones the interface uses.
