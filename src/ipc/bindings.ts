@@ -40,6 +40,8 @@ export const commands = {
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
+	/** The icon that has each of these names, in the same order. `null` when none has it exactly. */
+	matchIcons: (names: string[], options?: InvokeOptions) => __TAURI_INVOKE<(AssetKey | null)[]>("match_icons", { names }, options),
 	/** The pictures of these icons, each one once. A key that does not exist is left out. */
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
 };

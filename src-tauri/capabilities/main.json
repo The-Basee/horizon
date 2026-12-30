@@ -25,6 +25,7 @@
     "allow-redo",
     "allow-save-layout",
     "allow-search-kit",
+    "allow-match-icons",
     "allow-get-assets"
   ]
 }

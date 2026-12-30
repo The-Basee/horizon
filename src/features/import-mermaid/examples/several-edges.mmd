@@ -1,0 +1,12 @@
+flowchart LR
+  a[Web app] -->|HTTPS| b[API]
+  a -.->|Events| b
+  a <--> b
+  a --- b
+  a ==> b
+  b --> b
+  a ~~~ b
+  subgraph g [Group]
+    b
+  end
+  b --> g

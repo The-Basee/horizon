@@ -29,6 +29,7 @@
   "dependencies": {
     "@fontsource-variable/geist-mono": "6.0.1",
     "@fontsource-variable/inter": "6.0.1",
+    "@mermaid-js/diagram-flowchart": "13.0.0",
     "@tauri-apps/api": "2.13.0",
     "@xyflow/react": "13.1.0",
     "class-variance-authority": "0.7.1",

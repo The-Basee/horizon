@@ -1,0 +1,18 @@
+LR
+a Square
+b Round
+c Stadium
+d Subroutine
+e Orders <database>
+f Circle
+g Decision
+h Hexagon
+i New form
+a request b
+b request c
+c request d
+d request e
+e request f
+f request g
+g request h
+h request i

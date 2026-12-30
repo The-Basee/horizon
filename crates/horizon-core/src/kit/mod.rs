@@ -247,6 +247,25 @@ impl Kit {
         Ok(found)
     }
 
+    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed.
+    #[must_use]
+    pub fn named(&self, names: &[String]) -> Vec<Option<AssetKey>> {
+        names
+            .iter()
+            .map(|name| {
+                let text = normal(name);
+                // one letter is more often the id of something than the name of a language
+                if name.len() > MAX_TEXT || text.is_empty() || is_one_letter(&text) {
+                    return None;
+                }
+                self.entries
+                    .iter()
+                    .find(|entry| entry.points(&text) == Some(EXACT))
+                    .map(|entry| entry.hit.key.clone())
+            })
+            .collect()
+    }
+
     fn picture(&self, key: &AssetKey, name: &str) -> rusqlite::Result<Option<AssetData>> {
         let Some(&at) = self.by_key.get(name) else {
             return Ok(None);

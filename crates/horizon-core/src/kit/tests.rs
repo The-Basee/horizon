@@ -505,3 +505,26 @@ fn five_thousand_in_30_ms() {
         assert!(fastest <= most, "{text}: {fastest:?}");
     }
 }
+
+#[test]
+fn a_name_finds_its_icon_only_when_it_is_exact() {
+    let bench = Bench::real();
+    let names = [
+        "PostgreSQL",
+        "postgres",
+        "K8S",
+        "Postgre",
+        "Orders",
+        "C",
+        "",
+    ];
+    let found = bench.kit.named(&names.map(str::to_owned));
+    let keys: Vec<_> = found
+        .into_iter()
+        .map(|key| key.map(String::from).unwrap_or_default())
+        .collect();
+    assert_eq!(
+        keys,
+        ["postgresql", "postgresql", "kubernetes", "", "", "", ""]
+    );
+}

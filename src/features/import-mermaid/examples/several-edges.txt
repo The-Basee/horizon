@@ -1,0 +1,11 @@
+LR
+[g] Group
+a Web app
+b API in g
+a request b: HTTPS
+a async b: Events
+a two_way b
+a relation b
+a request b
+b request b
+ignored connections 2
