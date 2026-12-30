@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button'
 import type { Rect } from '@/layout'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { type Command, useCommands } from '@/stores/command-store'
-import { fitTo } from './viewport'
+import { takesKeys } from '../takes-keys'
+import { DURATION_MS, fitTo } from './viewport'
 
-const DURATION_MS = 200
 const ZOOM_STEP = 1.25
 /** With Shift: the arrows alone are for the selection (E2.6). How far the view goes, on the screen. */
 const PAN: Record<string, { x: number; y: number }> = {
@@ -52,8 +52,7 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { target, code, key, shiftKey, metaKey, ctrlKey, altKey } = event
       // an open menu has already used its arrows
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey) return
-      if (target instanceof Element && target.closest('input, textarea, [contenteditable]')) return
+      if (event.defaultPrevented || metaKey || ctrlKey || altKey || takesKeys(target)) return
       const step = shiftKey ? PAN[key] : undefined
       // the key and not its character, which changes from one keyboard to another
       if (shiftKey && code === 'Digit1') actions.fit()
