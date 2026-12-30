@@ -233,3 +233,11 @@
 @utility bg-splash-line {
   background-image: linear-gradient(90deg, transparent, var(--starlight), transparent);
 }
+/* The edge of the planet at the bottom of the latest project, with the light behind it. */
+@utility bg-horizon {
+  aspect-ratio: 22 / 9;
+  border-radius: 50%;
+  border-top: 1px solid color-mix(in srgb, var(--sky) 60%, transparent);
+  background-color: var(--night);
+  box-shadow: 0 -10px 50px color-mix(in srgb, var(--sky) 45%, transparent);
+}
