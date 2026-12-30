@@ -23,6 +23,7 @@ export {
   events,
   type Format,
   type Group,
+  type ImportedAsset,
   type ItemId,
   type KitHit,
   type Operation,
