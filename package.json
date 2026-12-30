@@ -17,6 +17,7 @@
     "new:feature": "node scripts/new-feature.mjs",
     "new:crate": "node scripts/new-crate.mjs",
     "generate:bindings": "cargo run --quiet --package horizon --example bindings",
+    "kit:import": "node kit/import/tech.mjs",
     "kit:coverage": "node kit/import/coverage.mjs",
     "kit:build": "cargo run --quiet --package kit-build",
     "test": "vitest run && cargo test --workspace",
@@ -50,6 +51,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@iconify-json/logos": "1.2.21",
     "@napi-rs/canvas": "1.2.1",
     "@tailwindcss/vite": "4.3.5",
     "@tauri-apps/cli": "2.13.1",
@@ -62,6 +64,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "jsdom": "31.3.0",
+    "simple-icons": "16.42.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
