@@ -58,6 +58,7 @@ A folder appears with its first file: the issue that needs it creates it.
 | `pnpm bench` | lay out the 20 benchmarks in both directions; fails on a layout defect |
 | `pnpm new:feature <name>` | create an interface feature |
 | `pnpm new:crate lib <name>` | create a Rust library, or a program with `bin` |
+| `pnpm kit:build` | build `kit/kit.db` and `kit/preview.html` from `kit/packs/` ([kit](kit/README.md)) |
 | `pnpm generate:bindings` | write `src/ipc/bindings.ts` and `docs/diagram.schema.json` after a command or a shared type changes |
 | `pnpm dlx shadcn@4.24.1 add <component>` | add a UI primitive |
 | `pnpm tauri build --debug` | build the installable app; the content policy only applies there |

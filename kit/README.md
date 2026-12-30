@@ -1,0 +1,55 @@
+# Kit
+
+The icons Horizon ships, each with its source and its licence. `pnpm kit:build` checks them and writes two files, which are not in git:
+
+- `kit.db`: the icons and their search index, read by the app. Same sources, same file.
+- `preview.html`: every icon at 48 and 20 pixels, in both themes. Open it after a change, and put its picture in the pull request.
+
+| Path | What |
+| --- | --- |
+| `packs/<pack>/` | `pack.json` and its SVG files |
+| `build/` | the program behind `pnpm kit:build` |
+| `templates/` | the diagrams a new project can start from |
+
+## An entry of `pack.json`
+
+```json
+{
+  "key": "postgresql",
+  "name": "PostgreSQL",
+  "aliases": ["postgres", "pg", "psql"],
+  "category": "database",
+  "light": "postgresql.svg",
+  "source": "npm:simple-icons@16.42.0#postgresql",
+  "licence": "CC0-1.0",
+  "terms_url": "https://www.postgresql.org/about/policies/trademarks/"
+}
+```
+
+| Field | |
+| --- | --- |
+| `key` | small letters, numbers and dashes, with an optional source before it: `aws:amazon-s3` |
+| `aliases` | the other names people type. Two entries may share one: the build only warns |
+| `light`, `dark` | the SVG for each theme. Without `dark`, `light` is used in both |
+| `source`, `licence` | required: the build fails without them |
+| `terms_url` | the rules of the owner of the logo, if there are any |
+| `renamed_from` | the keys the entry had before |
+| `background` | only when the calculated one is wrong: `none`, `light` or `dark` |
+
+## Rules
+
+- **A key is never removed or used again**: old diagrams have it. To rename an entry, change `key` and add the old one to `renamed_from`.
+- **A logo is never changed**: its own shape and its own colour. `dark` is for a version its owner publishes.
+- An icon under a contrast of 2 to 1 on a dark card, `dark` file included, gets `background: "light"`: it is shown on a light square in the dark
+  theme. A logo made only of white gets `"dark"`, for the light theme.
+- The build scales what is visible to 56 in a box of 64. The margins of the file do not matter.
+- An SVG holds only its own shapes. A link to anything else, even an embedded picture, stops the build.
+- Text becomes shapes. Its font must be in the folder of the pack, as a `.ttf` or `.otf` file.
+
+## Where the first packs come from
+
+- `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from
+  [Lucide](https://lucide.dev), with the line of 1.75 of the design ([licence](packs/generic/LICENSE-lucide.txt)). The 15 others are drawn
+  for Horizon in the same style: a page of 24, a line of 1.75, round ends.
+- `tech`: the shapes and colours of [Simple Icons](https://simpleicons.org). Each name and logo belongs to its owner. The white versions are
+  those of [GitHub](https://brand.github.com/foundations/logo) and [Next.js](https://vercel.com/geist/brands).

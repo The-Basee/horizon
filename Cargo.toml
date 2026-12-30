@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/*", "src-tauri"]
+members = ["crates/*", "kit/build", "src-tauri"]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,6 +14,8 @@ license = "MIT"
 horizon-core = { path = "crates/horizon-core" }
 # outside crates
 proptest = { version = "1", default-features = false, features = ["std"] }
+# the version svg2pdf needs, so that the kit, PNG and PDF share one engine
+resvg = { version = "0.45.1", default-features = false, features = ["text"] }
 rusqlite = { version = "0.44.0", features = ["backup", "bundled"] }
 schemars = "1.2.3"
 serde = { version = "1.0.230", features = ["derive"] }
