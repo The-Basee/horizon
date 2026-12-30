@@ -2,6 +2,7 @@ import { mockIPC } from '@tauri-apps/api/mocks'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { useImportStore } from '@/features/kit'
 import { type Diagram, events, type KitHit, type Operation } from '@/ipc'
 import { fakeLayout } from '@/test/fake-layout'
 import { Canvas } from '../canvas/canvas'
@@ -187,7 +188,6 @@ it('keeps a name that does not exist, as a generic component', async () => {
 
   await userEvent.keyboard('aLedger X | our own')
   expect(await screen.findByText('No icon has this name.')).toBeInTheDocument()
-  expect(await option(/Import an icon/)).toHaveAttribute('aria-disabled', 'true')
   expect(
     screen.getByText('No icon has this name. Enter adds "Ledger X" as a generic component.'),
   ).toHaveAttribute('role', 'status')
@@ -196,6 +196,17 @@ it('keeps a name that does not exist, as a generic component', async () => {
   expect(await node('Ledger X')).toBeInTheDocument()
   expect(rust.batches).toMatchObject([[{ name: 'Ledger X', subtitle: 'our own' }]])
   expect(rust.batches[0]?.[0]).not.toHaveProperty('icon', expect.anything())
+})
+
+it('opens the images of the project when no icon has the name', async () => {
+  useImportStore.setState(useImportStore.getInitialState(), true)
+  await open()
+  await userEvent.keyboard('aLedger X')
+
+  await userEvent.click(await option(/Import an icon/))
+
+  expect(useImportStore.getState().openId).toBe(ID)
+  expect(screen.queryByRole('dialog', { name: 'Add a component' })).not.toBeInTheDocument()
 })
 
 it('offers the generic component last, reached with the arrows', async () => {

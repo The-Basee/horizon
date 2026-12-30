@@ -9,16 +9,14 @@ interface ResultRowProps {
   name: string
   /** On the right, in small. */
   detail?: string
-  isDisabled?: boolean
   onChoose?: () => void
 }
 
 /** One line of the box. The chosen one shows the key that adds it. */
-export function ResultRow({ value, icon, name, detail, isDisabled, onChoose }: ResultRowProps) {
+export function ResultRow({ value, icon, name, detail, onChoose }: ResultRowProps) {
   return (
     <CommandItem
       value={value}
-      disabled={isDisabled}
       onSelect={onChoose}
       className="gap-3 rounded-lg px-2.5 py-2.25 font-medium data-selected:bg-accent"
     >

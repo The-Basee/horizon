@@ -1,8 +1,11 @@
-import { useCallback, useRef, useState } from 'react'
+import { ImagePlus } from 'lucide-react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { ProjectMessage } from '@/components/project-message'
 import { ProjectNameField } from '@/components/project-name-field'
 import { ProjectTile } from '@/components/project-tile'
+import { openImport } from '@/features/kit'
 import { projectLook } from '@/lib/project-look'
+import { type Command, useCommands } from '@/stores/command-store'
 import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from './canvas/canvas'
 import { FolderButton } from './link/folder-button'
@@ -27,6 +30,21 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
   const isFocusBack = useRef(false)
   const [isPanelOpen, setIsPanelOpen] = useState(() => !matchMedia(NARROW).matches)
   const togglePanel = useCallback(() => setIsPanelOpen((isOpen) => !isOpen), [])
+
+  useCommands(
+    useMemo<Command[]>(
+      () => [
+        {
+          id: 'import-images',
+          label: 'Import images',
+          group: 'Actions',
+          icon: ImagePlus,
+          run: () => openImport(projectId),
+        },
+      ],
+      [projectId],
+    ),
+  )
 
   if (!project) {
     return (

@@ -2,6 +2,7 @@ import { Command as CommandPrimitive } from 'cmdk'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Command } from '@/components/ui/command'
 import { Kbd } from '@/components/ui/kbd'
+import { openImport } from '@/features/kit'
 import { errorMessage, type KitHit } from '@/ipc'
 import { useKitSearch } from './hooks/use-kit-search'
 import { GENERIC, lineOf } from './lines'
@@ -160,6 +161,10 @@ export function SearchBox({
         hits={hits}
         isNothingFound={isNothingFound}
         onChoose={choose}
+        onImport={() => {
+          onClose()
+          openImport(projectId)
+        }}
       />
       {problem ? (
         <p role="alert" className="px-2.5 py-1 text-destructive">

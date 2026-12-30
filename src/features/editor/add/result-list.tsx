@@ -19,6 +19,7 @@ interface ResultListProps {
   isNothingFound: boolean
   /** `null`: a generic component, or no icon. */
   onChoose: (hit: KitHit | null) => void
+  onImport: () => void
 }
 
 /** The icons that were found, then the generic component when one is added, or after "No icon" when one is chosen. */
@@ -29,6 +30,7 @@ export function ResultList({
   hits,
   isNothingFound,
   onChoose,
+  onImport,
 }: ResultListProps) {
   const assets = useAssetStore((state) => state.assets)
   useEffect(() => {
@@ -69,13 +71,11 @@ export function ResultList({
         />
       ) : null}
       {isNothingFound ? (
-        // the import itself comes with K3.5
         <ResultRow
           value="import icon"
           icon={<Import />}
           name="Import an icon"
-          detail="Not available yet"
-          isDisabled
+          onChoose={onImport}
         />
       ) : null}
     </CommandList>
