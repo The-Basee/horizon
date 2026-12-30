@@ -6,7 +6,7 @@ const DIAGRAM: Diagram = {
   groups: [{ id: 'server', name: 'Server' }],
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API', group: 'server' },
+    { id: 'api', name: 'REST API', group: 'server', icon: 'go' },
   ],
   connections: [{ id: 'https', from: 'web', to: 'api', label: 'HTTPS' }],
 }
@@ -57,6 +57,8 @@ export function fakeProjects(...names: string[]) {
           ]
         case 'get_diagram':
           return { diagram: DIAGRAM, revision: 0, geometry: null }
+        case 'get_assets':
+          return [{ key: 'go', light: 'data:image/svg+xml,go', background: 'none' }]
         case 'create_project': {
           const made = make((args as { name: string }).name)
           projects = [made, ...projects]

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { useProjectStore } from '@/stores/project-store'
@@ -33,6 +33,10 @@ it('shows the latest project with its changes, then the others', async () => {
   expect(await latest.findByText('Connected Worker to Stripe')).toBeInTheDocument()
   expect(latest.getByText('Claude Code,')).toBeInTheDocument()
   expect(await latest.findByText('REST API')).toBeInTheDocument()
+  // the icon of the kit, once
+  await waitFor(() =>
+    expect(document.querySelectorAll('img[src="data:image/svg+xml,go"]')).toHaveLength(1),
+  )
   expect(cards()).toEqual(['store', 'events'])
 
   await userEvent.click(latest.getByRole('button', { name: 'Open project' }))
