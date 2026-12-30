@@ -56,6 +56,8 @@ export const commands = {
 	matchIcons: (names: string[], options?: InvokeOptions) => __TAURI_INVOKE<(AssetKey | null)[]>("match_icons", { names }, options),
 	/** The pictures of these icons, each one once. A key that does not exist is left out. */
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
+	/** Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG. */
+	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
 };
 
 /** Events */
@@ -129,6 +131,8 @@ export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" |
 "REFUSED" | 
 /**  The document has another text by now: read it again. Nothing was saved. */
 "DOCUMENT_CHANGED" | 
+/**  The picture has too many pixels. The message has the largest size that works. */
+"TOO_LARGE" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -291,8 +295,17 @@ export type DocumentChanged = {
 /**  The stable name of a problem. The interface and the agents test it; people read the message. */
 export type ErrorCode = "UNKNOWN_ITEM" | "UNKNOWN_ICON" | "UNKNOWN_REF" | "DUPLICATE_REF" | "GROUP_CYCLE" | "INVALID_VALUE" | "TOO_LONG" | "REVISION_CHANGED";
 
+export type Exported = {
+	/**  The name of the file in the Downloads folder. */
+	name: string,
+	/**  The characters that Horizon cannot draw: an empty box is in their place. */
+	missing: string[],
+};
+
 /**  How a component is drawn. */
 export type Form = "card" | "icon" | "illustration";
+
+export type Format = "svg" | "png";
 
 /**  A frame around components and other groups. */
 export type Group = {

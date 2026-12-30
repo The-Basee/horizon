@@ -8,12 +8,11 @@ import { benchmarkNames, readBenchmark } from '../../benchmarks/layout.ts'
 import reference from './__fixtures__/reference.json'
 import { type Assets, iconOf } from './picture.tsx'
 import { Scene } from './scene.tsx'
+import { SceneFile } from './scene-file.tsx'
 import { type ThemeName, themes } from './theme.ts'
-import { titleHeight } from './title.tsx'
 
 const pictures = join(process.cwd(), 'benchmarks/pictures')
 const themeNames = Object.keys(themes) as ThemeName[]
-const MARGIN = 32
 const DOT =
   'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg=='
 
@@ -21,30 +20,9 @@ const ICON = { light: DOT, background: 'none' } as const
 
 type Drawing = { diagram: Diagram; geometry: Geometry; theme?: ThemeName; assets?: Assets }
 
-/** The whole file, on the colour behind the diagram, with one element on each line. */
-function draw({ diagram, geometry, theme = 'dark', assets = {} }: Drawing): string {
-  const { x, y, w, h } = geometry.bounds
-  const top = y - titleHeight(diagram) - MARGIN
-  const width = w + 2 * MARGIN
-  const height = y + h + MARGIN - top
-  const picture = renderToStaticMarkup(
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={`${x - MARGIN} ${top} ${width} ${height}`}
-      width={width}
-      height={height}
-    >
-      <title>{diagram.title}</title>
-      <rect
-        x={x - MARGIN}
-        y={top}
-        width={width}
-        height={height}
-        fill={themes[theme].background.color}
-      />
-      <Scene {...{ diagram, geometry, theme, assets }} idPrefix="p" hasTitle />
-    </svg>,
-  )
+/** The whole file, with one element on each line. */
+function draw({ theme = 'dark', assets = {}, ...drawing }: Drawing): string {
+  const picture = renderToStaticMarkup(<SceneFile {...drawing} theme={theme} assets={assets} />)
   return `${picture.replaceAll('><', '>\n<')}\n`
 }
 
@@ -105,6 +83,7 @@ describe('the elements', () => {
   const allowed: Record<string, string[]> = {
     svg: ['xmlns', 'viewBox', 'width', 'height'],
     title: [],
+    desc: [],
     g: ['fill'],
     defs: [],
     linearGradient: ['id', 'x1', 'y1', 'x2', 'y2'],

@@ -32,6 +32,7 @@
     "allow-save-layout",
     "allow-search-kit",
     "allow-match-icons",
-    "allow-get-assets"
+    "allow-get-assets",
+    "allow-export-diagram"
   ]
 }

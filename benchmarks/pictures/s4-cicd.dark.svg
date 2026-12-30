@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 2187 333" width="2187" height="333">
 <title>From commit to production</title>
+<desc>Production, Staging, Test runner, Monitoring, Git repository, CI pipeline, Image registry, Developer</desc>
 <rect x="-32" y="-86" width="2187" height="333" fill="#0a0a0d">
 </rect>
 <g>

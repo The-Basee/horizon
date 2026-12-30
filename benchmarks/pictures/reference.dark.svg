@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 852 470" width="852" height="470">
 <title>
 </title>
+<desc>Web app, Mobile app, REST API, Job queue, Worker, PostgreSQL, Redis, Stripe</desc>
 <rect x="-32" y="-32" width="852" height="470" fill="#0a0a0d">
 </rect>
 <g>
