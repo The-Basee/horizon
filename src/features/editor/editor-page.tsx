@@ -1,0 +1,73 @@
+import { useRef, useState } from 'react'
+import { ProjectMessage } from '@/components/project-message'
+import { ProjectNameField } from '@/components/project-name-field'
+import { ProjectTile } from '@/components/project-tile'
+import { projectLook } from '@/lib/project-look'
+import { useProjectStore } from '@/stores/project-store'
+import { Canvas } from './canvas/canvas'
+
+interface EditorPageProps {
+  projectId: string
+  /** Starts with the name selected, for a project that was just made. */
+  isNew: boolean
+  onLeave: () => void
+}
+
+/** An open project: its title bar, then its diagram. */
+export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
+  const project = useProjectStore(({ projects }) => projects.find(({ id }) => id === projectId))
+  const renameProject = useProjectStore((state) => state.renameProject)
+  const [isRenaming, setIsRenaming] = useState(isNew)
+  const isFocusBack = useRef(false)
+
+  if (!project) {
+    return (
+      <div className="flex min-h-full items-center justify-center p-9">
+        <p className="text-muted-foreground">This project is in the trash.</p>
+      </div>
+    )
+  }
+
+  const { name, diagram_id } = project
+  return (
+    <div className="relative flex h-full flex-col">
+      <header
+        data-tauri-drag-region
+        className="flex h-13 shrink-0 items-center gap-2.5 ps-4.5 pe-3 font-medium"
+      >
+        <ProjectTile {...projectLook(projectId)} />
+        {isRenaming ? (
+          <ProjectNameField
+            name={name}
+            onRename={(next) => renameProject(projectId, next)}
+            onDone={(isWithKey) => {
+              isFocusBack.current = isWithKey
+              setIsRenaming(false)
+            }}
+            className="-ms-1 w-64 px-1"
+          />
+        ) : (
+          <h1 className="min-w-0">
+            <button
+              type="button"
+              title="Rename"
+              ref={(button) => {
+                if (isFocusBack.current) button?.focus()
+                isFocusBack.current = false
+              }}
+              onClick={() => setIsRenaming(true)}
+              className="block max-w-full truncate rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {name}
+            </button>
+          </h1>
+        )}
+      </header>
+      <Canvas diagramId={diagram_id} onLeave={onLeave} />
+      {/* over the message of the canvas, which can be there too */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-18 px-4">
+        <ProjectMessage />
+      </div>
+    </div>
+  )
+}

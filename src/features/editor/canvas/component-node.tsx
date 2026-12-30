@@ -1,0 +1,30 @@
+import type { NodeProps } from '@xyflow/react'
+import { memo } from 'react'
+import { ComponentShape } from '@/scene/component-shape'
+import { themes } from '@/scene/theme'
+import { HiddenHandles } from './hidden-handles'
+import { SCENE_IDS } from './scene-ids'
+import type { ComponentNode as ComponentNodeType } from './to-flow'
+
+export const ComponentNode = memo(
+  function ComponentNode({ data: { component, size, text } }: NodeProps<ComponentNodeType>) {
+    return (
+      <>
+        <svg aria-hidden width={size.w} height={size.h} className="overflow-visible">
+          <ComponentShape
+            component={component}
+            rect={size}
+            text={text}
+            // the pictures come with the kit (K1.2): until then, the first letter of the name
+            asset={undefined}
+            theme={themes.dark}
+            idPrefix={SCENE_IDS}
+          />
+        </svg>
+        <HiddenHandles />
+      </>
+    )
+  },
+  // React Flow moves the node: a new position is not a new drawing
+  (before, after) => before.data === after.data,
+)

@@ -1,9 +1,9 @@
 import { LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
-import { ProjectNameField } from '@/components/project-name-field'
 import { type Place, Sidebar } from '@/components/sidebar'
 import { WindowSky } from '@/components/window-sky'
+import { EditorPage } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
 import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
@@ -12,6 +12,7 @@ import { followProjects, useProjectStore } from '@/stores/project-store'
 
 export function App() {
   const [place, setPlace] = useState<Place>('home')
+  const [newProjectId, setNewProjectId] = useState<string | null>(null)
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
   const { status, projects, trash, createProject, openProject } = useProjectStore()
   const [isSplashOpen, setIsSplashOpen] = useState(true)
@@ -21,6 +22,7 @@ export function App() {
 
   const open = useCallback(
     (projectId: string) => {
+      setNewProjectId(null)
       setPlace({ projectId })
       void openProject(projectId)
     },
@@ -29,7 +31,9 @@ export function App() {
   const createAndOpen = useCallback(
     async (template?: Template) => {
       const project = await createProject('Untitled', template)
-      if (project) open(project.id)
+      if (!project) return
+      open(project.id)
+      setNewProjectId(project.id)
     },
     [createProject, open],
   )
@@ -97,7 +101,12 @@ export function App() {
         ) : place === 'trash' ? (
           <Trash />
         ) : typeof place === 'object' ? (
-          <ProjectPlaceholder key={place.projectId} id={place.projectId} />
+          <EditorPage
+            key={place.projectId}
+            projectId={place.projectId}
+            isNew={place.projectId === newProjectId}
+            onLeave={() => setPlace('home')}
+          />
         ) : (
           <Home onOpen={open} onNew={createAndOpen} />
         )}
@@ -106,29 +115,6 @@ export function App() {
       {/* an answer or a refusal: either way the core has spoken, and Home shows which */}
       {isSplashOpen ? <Splash isReady={status !== 'loading'} onDone={closeSplash} /> : null}
     </WindowSky>
-  )
-}
-
-/** Until E1.2 brings the editor. */
-function ProjectPlaceholder({ id }: { id: string }) {
-  const project = useProjectStore(({ projects }) => projects.find((project) => project.id === id))
-  const renameProject = useProjectStore((state) => state.renameProject)
-
-  return (
-    <div className="flex min-h-full flex-col items-center justify-center gap-4 p-9">
-      {project ? (
-        <>
-          <ProjectNameField
-            name={project.name}
-            onRename={(name) => renameProject(id, name)}
-            className="w-80 px-2 py-1 text-center font-semibold text-2xl"
-          />
-          <p className="text-muted-foreground">The editor is not built yet.</p>
-        </>
-      ) : (
-        <p className="text-muted-foreground">This project is in the trash.</p>
-      )}
-    </div>
   )
 }
 
