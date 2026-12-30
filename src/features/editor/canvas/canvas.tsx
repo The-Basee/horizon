@@ -11,8 +11,10 @@ import { useFolder } from '../link/use-folder'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { FlowCanvas } from './flow-canvas'
+import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
 import { usePicture } from './hooks/use-picture'
+import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { Notice } from './notice'
 
@@ -35,9 +37,20 @@ export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: C
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { save, undo, failure, forgetFailure } = useSave()
+  const { save, send, undo, failure, forgetFailure } = useSave()
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
+  const handleAdded = (ids: ItemId[]) => {
+    setSelection(ids)
+    setNewId(ids[0] ?? null)
+  }
+  const { hint, ...dropHandlers } = useAddImages({
+    projectId,
+    geometry: state.kind === 'shown' ? (state.picture?.geometry ?? null) : null,
+    selection,
+    send,
+    onAdded: handleAdded,
+  })
 
   const focusCanvas = () => pane.current?.focus()
   const hasLost = !isPanelOpen || deletion !== null
@@ -54,6 +67,7 @@ export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: C
         tabIndex={-1}
         aria-busy={state.kind === 'loading'}
         className="relative min-w-0 flex-1 outline-hidden"
+        {...dropHandlers}
       >
         {state.kind === 'loading' ? (
           <Middle>
@@ -106,10 +120,7 @@ export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: C
             pane={pane}
             isOpen={isAdding}
             onOpenChange={setIsAdding}
-            onAdded={(id) => {
-              setSelection([id])
-              setNewId(id)
-            }}
+            onAdded={(id) => handleAdded([id])}
           />
         )}
         {/* always there, so that a screen reader says the text when it arrives */}
@@ -117,6 +128,7 @@ export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: C
           role="status"
           className="pointer-events-none absolute inset-x-0 bottom-20 z-10 flex flex-col items-center gap-2 px-4"
         >
+          <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
           {state.kind === 'shown' && state.hasFailed ? (
             <Notice>
               <span>The layout could not be updated. Your changes are saved.</span>
