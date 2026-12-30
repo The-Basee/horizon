@@ -72,6 +72,7 @@ impl From<ProjectError> for AppError {
             ProjectError::Name(problem) => {
                 Self::new(AppErrorCode::InvalidValue, problem.to_string())
             }
+            ProjectError::Template(_) => Self::internal(&error),
             ProjectError::Db(error) => error.into(),
         }
     }

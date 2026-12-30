@@ -9,7 +9,8 @@ export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/** The last opened first, without the ones in the trash. */
 	listProjects: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_projects", undefined, options),
-	createProject: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("create_project", { name }, options),
+	/** Empty without a template. */
+	createProject: (name: string, template: Template | null, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("create_project", { name, template }, options),
 	renameProject: (id: string, name: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("rename_project", { id, name }, options),
 	duplicateProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("duplicate_project", { id }, options),
 	/** Moves it to the trash. */
@@ -331,6 +332,9 @@ export type ProjectSummary = {
 
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;
+
+/**  A diagram to start from. Its files have the form of `diagram.json`. */
+export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

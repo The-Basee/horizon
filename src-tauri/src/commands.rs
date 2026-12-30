@@ -9,7 +9,7 @@ use horizon_core::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
         IconLookup, Operation,
     },
-    projects::{self, ProjectSummary},
+    projects::{self, ProjectSummary, Template},
 };
 use serde::Deserialize;
 use specta::Type;
@@ -50,9 +50,15 @@ pub async fn list_projects(app: State<'_, App>) -> Answer<Vec<ProjectSummary>> {
     app.run(projects::list).await
 }
 
+/// Empty without a template.
 #[tauri::command]
-pub async fn create_project(app: State<'_, App>, name: String) -> Answer<ProjectSummary> {
-    app.run(move |db| projects::create(db, &name)).await
+pub async fn create_project(
+    app: State<'_, App>,
+    name: String,
+    template: Option<Template>,
+) -> Answer<ProjectSummary> {
+    app.run(move |db| projects::create(db, &name, template))
+        .await
 }
 
 #[tauri::command]
@@ -235,7 +241,7 @@ mod tests {
 
         /// A new project and its diagram.
         fn project(&self) -> (String, String) {
-            let project = block_on(create_project(self.state(), "A".to_owned())).unwrap();
+            let project = block_on(create_project(self.state(), "A".to_owned(), None)).unwrap();
             let id = project.id.to_string();
             let opened = block_on(open_project(self.state(), id.clone())).unwrap();
             assert_eq!(opened, project);

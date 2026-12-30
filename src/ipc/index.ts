@@ -6,13 +6,17 @@ export {
   type AppInfo,
   type BatchResult,
   type Change,
+  type Component,
+  type Connection,
   commands,
   type Diagram,
   type DiagramChanged,
   type DiagramView,
   events,
+  type Group,
   type Operation,
   type ProjectSummary,
+  type Template,
 } from './bindings'
 
 /** Whether a command refused, with a `code` to test and a `message` to show. */
