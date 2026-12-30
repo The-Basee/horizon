@@ -97,7 +97,8 @@ export function measureDiagram(diagram: Diagram, measure: MeasureText, tokens: T
   return sizes
 }
 
-function textWidth({ card }: Tokens): number {
+/** The width of the text in a card, and of an illustration. The drawing needs the same value. */
+export function textWidth({ card }: Tokens): number {
   return card.width - 2 * card.padding - card.iconWell - card.gap
 }
 
