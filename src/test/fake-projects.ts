@@ -61,6 +61,10 @@ export function fakeProjects(...names: string[]) {
           return { diagram: DIAGRAM, revision: 0, geometry: null }
         case 'get_assets':
           return [{ key: 'go', light: 'data:image/svg+xml,go', background: 'none' }]
+        case 'list_kit':
+          return { packs: [], icons: [] }
+        case 'search_kit':
+          return []
         case 'create_project': {
           const made = make((args as { name: string }).name)
           projects = [made, ...projects]

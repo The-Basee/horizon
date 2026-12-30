@@ -13,7 +13,11 @@ use crate::kit::KitError;
 #[serde(deny_unknown_fields)]
 pub struct Pack {
     pub pack: String,
+    /// What the Kit page calls it.
     pub name: String,
+    /// The names and the pictures belong to someone: a logo, not a drawing.
+    #[serde(default)]
+    pub has_trademarks: bool,
     pub entries: Vec<Entry>,
     #[serde(skip)]
     pub folder: PathBuf,

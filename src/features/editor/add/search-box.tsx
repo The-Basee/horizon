@@ -3,11 +3,12 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { Command } from '@/components/ui/command'
 import { Kbd } from '@/components/ui/kbd'
 import { errorMessage, type KitHit } from '@/ipc'
-import { useKitSearch } from './hooks/use-kit-search'
+import { useKitSearch } from '@/lib/use-kit-search'
 import { GENERIC, lineOf } from './lines'
 import { readText } from './operations'
 import { ResultList } from './result-list'
 
+const MOST_RESULTS = 8
 const NO_HITS: KitHit[] = []
 /** A click, or Enter without another key. */
 const PLAIN = { isConnected: false, isKeptOpen: false }
@@ -48,7 +49,7 @@ export function SearchBox({
   const [failure, setFailure] = useState<string | null>(null)
   const isAdd = mode === 'add'
   const name = isAdd ? readText(text).name : text.trim()
-  const { results, search } = useKitSearch(name, projectId)
+  const { results, search } = useKitSearch(name, projectId, MOST_RESULTS)
   const hits = results?.hits ?? NO_HITS
 
   const how = useRef(PLAIN)

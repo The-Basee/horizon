@@ -14,6 +14,14 @@ The icons Horizon ships, each with its source and its licence. `pnpm kit:build` 
 | `build/` | the program behind `pnpm kit:build` |
 | `templates/` | the diagrams a new project can start from |
 
+## The top of `pack.json`
+
+| Field | |
+| --- | --- |
+| `pack` | the name of its folder |
+| `name` | its tab on the Kit page: one or two words |
+| `has_trademarks` | `true` for logos: the page then says that each belongs to its owner |
+
 ## An entry of `pack.json`
 
 ```json

@@ -1,6 +1,7 @@
 {
   "pack": "tech",
   "name": "Technologies",
+  "has_trademarks": true,
   "entries": [
     {
       "key": "javascript",

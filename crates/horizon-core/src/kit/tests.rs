@@ -29,6 +29,12 @@ impl Bench {
             serde_json::from_value(value.clone()).unwrap_or_default()
         };
         for (pack, entries) in packs {
+            // only the logos of the technologies have an owner
+            t.execute(
+                "INSERT INTO packs VALUES (?1, upper(?1), ?1 = 'tech')",
+                [pack],
+            )
+            .unwrap();
             for entry in entries {
                 let text = |field: &str| entry[field].as_str().unwrap();
                 t.execute(
@@ -595,4 +601,34 @@ fn a_name_finds_its_icon_only_when_it_is_exact() {
         keys,
         ["postgresql", "postgresql", "kubernetes", "", "", "", ""]
     );
+}
+
+#[test]
+fn the_list_has_every_icon_and_only_those_of_the_project() {
+    let bench = Bench::new(&[
+        ("generic", vec![icon("user", "User", &[])]),
+        (
+            "tech",
+            vec![icon("redis", "Redis", &[]), icon("go", "Go", &[])],
+        ),
+    ]);
+    let project = bench.project();
+    let own = bench.import(project, "Our logo", "");
+    bench.import(bench.project(), "Theirs", "");
+
+    let KitList { packs, icons } = bench.kit.list(&bench.db, Some(project)).unwrap();
+
+    let packs: Vec<_> = packs
+        .iter()
+        .map(|pack| (&*pack.id, &*pack.name, pack.has_trademarks))
+        .collect();
+    assert_eq!(
+        packs,
+        [("tech", "TECH", true), ("generic", "GENERIC", false)]
+    );
+    let names: Vec<_> = icons.iter().map(|icon| &*icon.name).collect();
+    assert_eq!(names, ["User", "Redis", "Go", "Our logo"]);
+    assert_eq!(icons[1].licence.as_deref(), Some("MIT"));
+    assert_eq!((&icons[3].key, &icons[3].pack), (&own, &None));
+    assert_eq!(bench.kit.list(&bench.db, None).unwrap().icons.len(), 3);
 }

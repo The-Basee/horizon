@@ -81,7 +81,7 @@ pub fn build(packs: &Path, out: &Path) -> Result<Built, KitError> {
     if unfinished.exists() {
         fs::remove_file(&unfinished).map_err(failed(&unfinished))?;
     }
-    database::write(&unfinished, &icons)?;
+    database::write(&unfinished, &packs, &icons)?;
     fs::rename(&unfinished, &file).map_err(failed(&file))?;
     let page = out.join("preview.html");
     fs::write(&page, preview::page(&packs, &icons)).map_err(failed(&page))?;

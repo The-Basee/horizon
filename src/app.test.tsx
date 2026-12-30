@@ -82,9 +82,22 @@ it('gives the focus back to the title after a rename, and says why one is refuse
 it('goes to a page from the sidebar', async () => {
   render(<App />)
 
-  await userEvent.click(screen.getByRole('button', { name: 'Kit' }))
+  await userEvent.click(screen.getByRole('button', { name: /^Kit/ }))
 
   expect(screen.getByRole('heading', { name: 'Kit' })).toBeInTheDocument()
+})
+
+it('opens the Kit with K, which adds to the project that was open', async () => {
+  render(<App />)
+  await userEvent.click(await screen.findByRole('button', { name: 'store' }))
+  await screen.findByRole('heading', { level: 1, name: 'store' })
+
+  await userEvent.keyboard('k')
+
+  expect(await screen.findByRole('heading', { name: 'Kit' })).toBeInTheDocument()
+  expect(
+    await screen.findByText('The icons you add to this project are listed here.'),
+  ).toBeInTheDocument()
 })
 
 it('goes to a page from "Search or run"', async () => {
@@ -101,7 +114,7 @@ it('opens with the splash, ends on Home and does not show it again', async () =>
   expect(screen.getByTestId('splash')).toBeInTheDocument()
 
   await waitForElementToBeRemoved(() => screen.queryByTestId('splash'), { timeout: 3000 })
-  await userEvent.click(screen.getByRole('button', { name: 'Kit' }))
+  await userEvent.click(screen.getByRole('button', { name: /^Kit/ }))
   await userEvent.click(screen.getByRole('button', { name: 'Home' }))
 
   expect(screen.getByRole('heading', { name: 'Pick up where you left off' })).toBeInTheDocument()
@@ -118,7 +131,10 @@ it('opens the page of the agents from the sidebar', async () => {
 
 it('shows an agent that connects, and forgets it when it leaves', async () => {
   let clients: string[] = []
-  mockIPC((command) => (command === 'connected_agents' ? clients : []), { shouldMockEvents: true })
+  mockIPC(
+    (command) => (command === 'connected_agents' ? clients : command === 'list_kit' ? null : []),
+    { shouldMockEvents: true },
+  )
   render(<App />)
   await screen.findByRole('button', { name: 'Connect an AI agent' })
 

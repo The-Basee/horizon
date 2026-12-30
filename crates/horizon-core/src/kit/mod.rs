@@ -1,5 +1,6 @@
 //! The icons: those of `kit.db`, shipped with the app, and those a person added to a project.
 
+mod list;
 mod normal;
 mod picture;
 #[cfg(test)]
@@ -18,6 +19,7 @@ use crate::db::{Db, DbError, diagram::word};
 use crate::model::{AssetKey, ItemId};
 use crate::ops::{IconLookup, MAX_SUGGESTIONS};
 
+pub use list::{KitIcon, KitList, KitPack};
 use normal::{normal, typing_errors, words};
 #[cfg(test)]
 pub(crate) use picture::data_uri;

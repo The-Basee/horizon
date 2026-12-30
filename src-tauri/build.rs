@@ -27,6 +27,7 @@ const COMMANDS: &[&str] = &[
     "redo",
     "save_layout",
     "search_kit",
+    "list_kit",
     "match_icons",
     "get_assets",
     "export_diagram",

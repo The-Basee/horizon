@@ -5,6 +5,7 @@ use std::path::Path;
 use rusqlite::{Connection, params};
 
 use crate::kit::Icon;
+use crate::pack::Pack;
 
 /// `rowid` is written in the order of the packs, so the same sources give the same file.
 const TABLES: &str = include_str!("schema.sql");
@@ -13,10 +14,16 @@ const TABLES: &str = include_str!("schema.sql");
 ///
 /// # Errors
 /// When the file cannot be written.
-pub fn write(file: &Path, icons: &[Icon]) -> rusqlite::Result<()> {
+pub fn write(file: &Path, packs: &[Pack], icons: &[Icon]) -> rusqlite::Result<()> {
     let mut db = Connection::open(file)?;
     let transaction = db.transaction()?;
     transaction.execute_batch(TABLES)?;
+    for pack in packs {
+        transaction.execute(
+            "INSERT INTO packs (id, name, has_trademarks) VALUES (?1, ?2, ?3)",
+            params![pack.pack, pack.name, pack.has_trademarks],
+        )?;
+    }
     {
         let mut asset = transaction.prepare(
             "INSERT INTO assets (key, pack, category, name, aliases, data_light, data_dark, background, source, licence, terms_url)
