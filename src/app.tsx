@@ -1,4 +1,4 @@
-import { Bot, LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
+import { Bot, FileUp, LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { type Place, Sidebar } from '@/components/sidebar'
@@ -6,6 +6,7 @@ import { WindowSky } from '@/components/window-sky'
 import { Agents } from '@/features/agents'
 import { EditorPage } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
+import { ImportMermaid } from '@/features/import-mermaid'
 import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
 import { followAgents, useAgentStore } from '@/stores/agent-store'
@@ -18,6 +19,7 @@ export function App() {
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
   const { status, projects, trash, createProject, openProject } = useProjectStore()
   const [isSplashOpen, setIsSplashOpen] = useState(true)
+  const [isImporting, setIsImporting] = useState(false)
   const closeSplash = useCallback(() => setIsSplashOpen(false), [])
 
   useEffect(followProjects, [])
@@ -73,6 +75,13 @@ export function App() {
           group: 'Actions',
           icon: Plus,
           run: () => void createAndOpen(),
+        },
+        {
+          id: 'import-mermaid',
+          label: 'Import a Mermaid flowchart',
+          group: 'Actions',
+          icon: FileUp,
+          run: () => setIsImporting(true),
         },
       ],
       [createAndOpen],
@@ -130,6 +139,17 @@ export function App() {
         )}
       </main>
       <CommandMenu />
+      {isImporting ? (
+        <ImportMermaid
+          project={
+            typeof place === 'object'
+              ? (projects.find(({ id }) => id === place.projectId) ?? null)
+              : null
+          }
+          onClose={() => setIsImporting(false)}
+          onCreated={open}
+        />
+      ) : null}
       {/* an answer or a refusal: either way the core has spoken, and Home shows which */}
       {isSplashOpen ? <Splash isReady={status !== 'loading'} onDone={closeSplash} /> : null}
     </WindowSky>
