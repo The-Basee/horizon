@@ -13,7 +13,7 @@ AI client ─ stdio, MCP ─► horizon-mcp ─ private local socket ─► the 
 ## Tools
 
 - A tool does a whole job in one call. `edit_diagram` takes a batch and applies all of it or nothing.
-- No tool takes a position, a size, a colour or an arrow path ([domain-rules](../general/domain-rules.md#agents)).
+- No tool takes a position, a size or an arrow path. The palette colour of a group is optional ([domain-rules](../general/domain-rules.md#agents)).
 - Descriptions are written for a model that has never seen Horizon: what it does, when to use it, one example.
 - An error says what is wrong, where (`index`), and what to try (`suggestions`). It never shows a file path outside the linked folder.
 - Answers are compact text. A picture is returned only when asked.

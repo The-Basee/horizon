@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Horizon diagram",
+  "description": "A Horizon diagram, saved as `horizon/diagram.json`.",
+  "type": "object",
+  "properties": {
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "maxItems": 500
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Connection"
+      }
+    },
+    "direction": {
+      "$ref": "#/$defs/Direction"
+    },
+    "format": {
+      "description": "The version of this format.",
+      "type": "integer",
+      "format": "uint32",
+      "const": 1,
+      "minimum": 0
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Group"
+      }
+    },
+    "show_legend": {
+      "type": "boolean"
+    },
+    "subtitle": {
+      "description": "At most 120 visible characters.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "At most 80 visible characters.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "format"
+  ],
+  "$defs": {
+    "AssetKey": {
+      "description": "The icon of an item: `postgresql` from the kit, or `project:<uuid>` for an imported one.\n\nAny other text is kept as a kit key. The kit says if it exists, and suggests the closest ones.",
+      "type": "string"
+    },
+    "Border": {
+      "description": "The line around a group.",
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed"
+      ]
+    },
+    "Color": {
+      "description": "A name of the palette. The theme decides the real colour.",
+      "type": "string",
+      "enum": [
+        "slate",
+        "blue",
+        "green",
+        "amber",
+        "red",
+        "violet",
+        "pink",
+        "teal"
+      ]
+    },
+    "Component": {
+      "description": "One part of the system: a service, a database, a person.",
+      "type": "object",
+      "properties": {
+        "form": {
+          "$ref": "#/$defs/Form"
+        },
+        "group": {
+          "description": "The group that holds this component. Absent: the top level.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "description": "Absent: the generic look.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "name": {
+          "description": "At most 80 visible characters, and not only spaces.",
+          "type": "string"
+        },
+        "note": {
+          "description": "At most 500 visible characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pin": {
+          "description": "Where the person put it by hand. Absent: the layout decides.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subtitle": {
+          "description": "At most 120 visible characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "Connection": {
+      "description": "An arrow between two items, each a component or a group.",
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "id": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "kind": {
+          "$ref": "#/$defs/Kind"
+        },
+        "label": {
+          "description": "At most 60 visible characters.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "$ref": "#/$defs/ItemId"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to"
+      ]
+    },
+    "Direction": {
+      "description": "Where the diagram grows: left to right, or top to bottom.",
+      "type": "string",
+      "enum": [
+        "LR",
+        "TB"
+      ]
+    },
+    "Form": {
+      "description": "How a component is drawn.",
+      "type": "string",
+      "enum": [
+        "card",
+        "icon",
+        "illustration"
+      ]
+    },
+    "Group": {
+      "description": "A frame around components and other groups.",
+      "type": "object",
+      "properties": {
+        "border": {
+          "$ref": "#/$defs/Border"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "direction": {
+          "description": "Absent: the direction of the diagram.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Direction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "group": {
+          "description": "The group that holds this one. Absent: the top level.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ItemId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "name": {
+          "description": "At most 80 visible characters, and not only spaces.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "ItemId": {
+      "description": "The permanent identifier of a component, a group or a connection: a UUID in its usual form.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "Kind": {
+      "description": "What a connection means.",
+      "oneOf": [
+        {
+          "description": "One side calls the other and waits.",
+          "type": "string",
+          "const": "request"
+        },
+        {
+          "description": "An event, a message or a background job.",
+          "type": "string",
+          "const": "async"
+        },
+        {
+          "description": "Both sides send.",
+          "type": "string",
+          "const": "two_way"
+        },
+        {
+          "description": "Linked, without a flow of data.",
+          "type": "string",
+          "const": "relation"
+        }
+      ]
+    },
+    "Point": {
+      "description": "A place on the canvas in whole pixels, so that a file never changes by a rounding.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "y": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ]
+    }
+  }
+}

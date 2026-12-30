@@ -43,6 +43,7 @@ Why, and where each piece goes: [architecture](guides/desktop/architecture.md) Â
 | `src/ipc` | typed commands; `bindings.ts` is generated from Rust |
 | `kit`, `benchmarks`, `e2e` | icon packs and their licences; 20 reference architectures; tests of the real app |
 | `guides` | the rules, written once |
+| `docs/contract.md` | the diagram, the operations, the errors and `diagram.json`, with examples |
 | `docs/issues` | the work plan: every issue, its blockers, its GitHub number |
 
 A folder appears with its first file: the issue that needs it creates it.
@@ -56,7 +57,7 @@ A folder appears with its first file: the issue that needs it creates it.
 | `pnpm test` | Vitest, then `cargo test --workspace` |
 | `pnpm new:feature <name>` | create an interface feature |
 | `pnpm new:crate lib <name>` | create a Rust library, or a program with `bin` |
-| `pnpm generate:bindings` | write `src/ipc/bindings.ts` after a command changes |
+| `pnpm generate:bindings` | write `src/ipc/bindings.ts` and `docs/diagram.schema.json` after a command or a shared type changes |
 | `pnpm dlx shadcn@4.24.1 add <component>` | add a UI primitive |
 | `pnpm tauri build --debug` | build the installable app; the content policy only applies there |
 | `node scripts/sync-ai.mjs` | copy `.claude/` to the other AI tool folders |

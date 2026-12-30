@@ -1,5 +1,8 @@
 //! Rules and data. This crate knows nothing about windows, so every rule can be tested alone.
 
+pub mod model;
+pub mod ops;
+
 use serde::Serialize;
 
 /// What the interface shows about the running app.
