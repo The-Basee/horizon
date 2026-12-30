@@ -16,7 +16,7 @@ use tauri::{AppHandle, Manager};
 use crate::app::App;
 use crate::background;
 use crate::error::{AppError, AppErrorCode};
-use crate::events::DiagramChanged;
+use crate::events::{DiagramChanged, Saved};
 
 struct Desk(AppHandle);
 
@@ -55,12 +55,12 @@ async fn open_project(app: &App, client: &str, params: Value) -> Result<String, 
     let opened = app.run(move |db| agent::open_project(db, wanted)).await?;
     if let Some(diagram_id) = opened.new_diagram {
         // the list of projects follows the changes of the diagrams
-        app.notify(DiagramChanged {
+        app.notify(Saved::Diagram(DiagramChanged {
             diagram_id,
             revision: 0,
             actor: actor(client).to_string(),
             changed_ids: Vec::new(),
-        });
+        }));
     }
     Ok(opened.text)
 }
@@ -90,12 +90,12 @@ async fn edit_diagram(app: &App, client: &str, params: Value) -> Result<agent::E
             agent::edit_diagram(db, icons, &project_id, author, operations)
         })
         .await?;
-    app.notify(DiagramChanged {
+    app.notify(Saved::Diagram(DiagramChanged {
         diagram_id: edited.diagram_id,
         revision: edited.revision,
         actor: actor(client).to_string(),
         changed_ids: edited.changed_ids.clone(),
-    });
+    }));
     Ok(edited)
 }
 
@@ -162,7 +162,9 @@ mod tests {
             let sent = events.clone();
             let kit = folder.path().join("kit.db");
             let app = App::open(folder.path(), &kit, move |change| {
-                sent.lock().unwrap().push(change);
+                if let Saved::Diagram(change) = change {
+                    sent.lock().unwrap().push(change);
+                }
             });
             Self {
                 app,

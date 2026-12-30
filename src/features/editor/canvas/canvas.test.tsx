@@ -203,7 +203,7 @@ it('fits the diagram with Shift+1 and shows its real size with Shift+0, but not 
   open()
   await component('C0')
   const zoom = () => screen.getByRole('button', { name: /^Zoom/ }).textContent
-  expect(zoom()).toBe('30%')
+  await waitFor(() => expect(zoom()).toBe('30%'))
 
   await userEvent.keyboard('{Shift>}[Digit0]{/Shift}')
   await waitFor(() => expect(zoom()).toBe('100%'))
@@ -222,6 +222,8 @@ it('moves with the wheel, zooms with Ctrl and the wheel, and stops at 400% and 1
   if (!pane) throw new Error('there is no pane')
   const zoom = () => screen.getByRole('button', { name: /^Zoom/ }).textContent
 
+  // a wheel before the diagram is centered would be lost
+  await waitFor(() => expect(view()).toBe('translate(350px, 270px) scale(1)'))
   fireEvent.wheel(pane, { deltaX: 20, deltaY: 30 })
   await waitFor(() => expect(view()).toBe('translate(330px, 240px) scale(1)'))
   for (let n = 0; n < 20; n++) fireEvent.wheel(pane, { deltaY: -100, ctrlKey: true })

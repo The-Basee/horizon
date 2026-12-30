@@ -5,13 +5,13 @@ use horizon_core::{db::Db, kit::Kit, ops::IconLookup, projects};
 use tauri::async_runtime::spawn_blocking;
 
 use crate::error::AppError;
-use crate::events::DiagramChanged;
+use crate::events::Saved;
 
 /// What the commands share. When the data cannot be opened, each command answers why.
 pub struct App {
     db: Result<Arc<Db>, AppError>,
     kit: Result<Arc<Kit>, AppError>,
-    notify: Box<dyn Fn(DiagramChanged) + Send + Sync>,
+    notify: Box<dyn Fn(Saved) + Send + Sync>,
 }
 
 /// When `kit.db` cannot be read, a diagram can still be changed, without a new icon.
@@ -28,11 +28,7 @@ impl IconLookup for NoKit {
 }
 
 impl App {
-    pub fn open(
-        folder: &Path,
-        kit: &Path,
-        notify: impl Fn(DiagramChanged) + Send + Sync + 'static,
-    ) -> Self {
+    pub fn open(folder: &Path, kit: &Path, notify: impl Fn(Saved) + Send + Sync + 'static) -> Self {
         Self {
             db: Db::open(folder).map(Arc::new).map_err(AppError::from),
             kit: Kit::open(kit).map(Arc::new).map_err(AppError::from),
@@ -79,7 +75,7 @@ impl App {
     }
 
     /// Tells the interface. Call it after the change is saved.
-    pub fn notify(&self, change: DiagramChanged) {
+    pub fn notify(&self, change: Saved) {
         (self.notify)(change);
     }
 }

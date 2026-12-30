@@ -17,7 +17,7 @@ use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_
 
 use app::App;
 use background::Background;
-use events::{AgentsChanged, DiagramChanged};
+use events::{AgentsChanged, DiagramChanged, DocumentChanged, Saved};
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
 /// A new one is also added to `build.rs` and to `capabilities/main.json`.
@@ -39,6 +39,12 @@ fn registered() -> Builder<tauri::Wry> {
             commands::restore_project,
             commands::delete_project_forever,
             commands::open_project,
+            commands::get_document,
+            commands::save_document,
+            commands::create_document,
+            commands::back_up,
+            commands::list_backups,
+            commands::restore_backup,
             commands::get_diagram,
             commands::recent_changes,
             commands::apply_batch,
@@ -49,7 +55,11 @@ fn registered() -> Builder<tauri::Wry> {
             commands::match_icons,
             commands::get_assets,
         ])
-        .events(collect_events![AgentsChanged, DiagramChanged])
+        .events(collect_events![
+            AgentsChanged,
+            DiagramChanged,
+            DocumentChanged
+        ])
         .typ::<error::AppError>()
 }
 
@@ -92,7 +102,11 @@ pub fn run() -> tauri::Result<()> {
             let handle = app.handle().clone();
             let folder = app.path().app_data_dir()?;
             let state = App::open(&folder, &kit_file(app)?, move |change| {
-                if let Err(error) = change.emit(&handle) {
+                let sent = match change {
+                    Saved::Diagram(change) => change.emit(&handle),
+                    Saved::Document(change) => change.emit(&handle),
+                };
+                if let Err(error) = sent {
                     eprintln!("the interface was not told about a change: {error}");
                 }
             });

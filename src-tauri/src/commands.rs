@@ -4,6 +4,8 @@
 
 use horizon_core::{
     AppInfo,
+    db::backup::{self, Backup},
+    document::{self, Document},
     kit::{AssetData, KitHit},
     model::{AssetKey, ItemId},
     ops::{
@@ -16,11 +18,13 @@ use serde::Deserialize;
 use specta::Type;
 use tauri::{AppHandle, Manager, State};
 
+use std::path::PathBuf;
+
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
 use crate::background::Background;
 use crate::error::{AppError, AppErrorCode};
-use crate::events::DiagramChanged;
+use crate::events::{DiagramChanged, DocumentChanged, Saved};
 
 type Answer<T> = Result<T, AppError>;
 
@@ -117,6 +121,81 @@ pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSumm
     app.run(move |db| projects::open(db, id)).await
 }
 
+/// The text of `arch.md`, or `null` when the project has none.
+#[tauri::command]
+pub async fn get_document(app: State<'_, App>, project_id: String) -> Answer<Option<Document>> {
+    let id = ItemId::try_from(project_id)?;
+    app.run(move |db| document::read(db, id)).await
+}
+
+/// `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now.
+#[tauri::command]
+pub async fn save_document(
+    app: State<'_, App>,
+    project_id: String,
+    markdown: String,
+    base_hash: Option<String>,
+) -> Answer<Document> {
+    let id = ItemId::try_from(project_id)?;
+    let save = move |db: &_| document::save(db, id, markdown, base_hash.as_deref(), &Actor::User);
+    let saved = app.run(save).await?;
+    announce_document(&app, id, &saved);
+    Ok(saved)
+}
+
+/// Writes an outline with the name of the project. A document that is there stays as it is.
+#[tauri::command]
+pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<Document> {
+    let id = ItemId::try_from(project_id)?;
+    let document = app.run(move |db| document::create(db, id)).await?;
+    announce_document(&app, id, &document);
+    Ok(document)
+}
+
+fn announce_document(app: &App, project_id: ItemId, document: &Document) {
+    app.notify(Saved::Document(DocumentChanged {
+        project_id,
+        hash: document.hash.clone(),
+        actor: Actor::User.to_string(),
+    }));
+}
+
+/// Writes everything in one file of the Downloads folder.
+#[tauri::command]
+pub async fn back_up(handle: AppHandle, app: State<'_, App>) -> Answer<Backup> {
+    let [downloads, _] = backup_folders(&handle)?;
+    app.run(move |db| backup::make(db, &downloads)).await
+}
+
+/// The backups of the Downloads folder and the ones kept by a restore, the newest first.
+#[tauri::command]
+pub async fn list_backups(handle: AppHandle, app: State<'_, App>) -> Answer<Vec<Backup>> {
+    let folders = backup_folders(&handle)?;
+    app.run(move |_| backup::list(&folders)).await
+}
+
+/// Replaces everything. What was there is kept as another backup. Read all the data again after it.
+#[tauri::command]
+pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String) -> Answer<()> {
+    let folders = backup_folders(&handle)?;
+    app.run(move |db| backup::restore(db, &name, &folders, &folders[1]))
+        .await
+}
+
+/// The Downloads folder, then the one of the app.
+fn backup_folders(handle: &AppHandle) -> Answer<[PathBuf; 2]> {
+    let paths = handle.path();
+    let data = paths
+        .app_data_dir()
+        .map_err(|error| AppError::internal(&error))?;
+    // some Linux systems have no Downloads folder
+    let downloads = paths
+        .download_dir()
+        .or_else(|_| paths.home_dir())
+        .map_err(|error| AppError::internal(&error))?;
+    Ok([downloads, data.join("backups")])
+}
+
 #[tauri::command]
 pub async fn get_diagram(app: State<'_, App>, diagram_id: String) -> Answer<DiagramView> {
     let id = ItemId::try_from(diagram_id)?;
@@ -160,12 +239,12 @@ pub async fn apply_batch(
         .run_with_icons(move |db, icons| ops::apply_batch(db, icons, request))
         .await?;
     if !is_empty {
-        app.notify(DiagramChanged {
+        app.notify(Saved::Diagram(DiagramChanged {
             diagram_id,
             revision: result.revision,
             actor: Actor::User.to_string(),
             changed_ids: result.changed_ids.clone(),
-        });
+        }));
     }
     Ok(result)
 }
@@ -188,12 +267,12 @@ pub async fn redo(app: State<'_, App>, diagram_id: String) -> Answer<Option<Hist
 
 fn announce(app: &App, diagram_id: ItemId, step: Option<HistoryStep>) -> Option<HistoryStep> {
     step.inspect(|step| {
-        app.notify(DiagramChanged {
+        app.notify(Saved::Diagram(DiagramChanged {
             diagram_id,
             revision: step.revision,
             actor: Actor::User.to_string(),
             changed_ids: step.changed_ids.clone(),
-        });
+        }));
     })
 }
 
@@ -249,6 +328,7 @@ mod tests {
     struct Bench {
         app: tauri::App<MockRuntime>,
         events: Arc<Mutex<Vec<DiagramChanged>>>,
+        documents: Arc<Mutex<Vec<DocumentChanged>>>,
         _folder: tempfile::TempDir,
     }
 
@@ -257,14 +337,17 @@ mod tests {
             let folder = tempfile::tempdir().unwrap();
             let events = Arc::new(Mutex::new(Vec::new()));
             let app = tauri::test::mock_app();
-            let sent = events.clone();
+            let documents = Arc::new(Mutex::new(Vec::new()));
+            let sent = (events.clone(), documents.clone());
             let kit = folder.path().join("kit.db");
-            app.manage(App::open(folder.path(), &kit, move |change| {
-                sent.lock().unwrap().push(change);
+            app.manage(App::open(folder.path(), &kit, move |change| match change {
+                Saved::Diagram(change) => sent.0.lock().unwrap().push(change),
+                Saved::Document(change) => sent.1.lock().unwrap().push(change),
             }));
             Self {
                 app,
                 events,
+                documents,
                 _folder: folder,
             }
         }
@@ -366,6 +449,32 @@ mod tests {
         bench.send(&diagram, json!([])).unwrap();
 
         assert_eq!(bench.revisions(), [0; 0]);
+    }
+
+    #[test]
+    fn a_document_is_saved_then_announced() {
+        let bench = Bench::new();
+        let (id, _) = bench.project();
+        let read = || block_on(get_document(bench.state(), id.clone())).unwrap();
+        let save = |text: &str, base: &Document| {
+            let (text, base) = (text.to_owned(), Some(base.hash.clone()));
+            block_on(save_document(bench.state(), id.clone(), text, base))
+        };
+
+        assert_eq!(read(), None);
+        let outline = block_on(create_document(bench.state(), id.clone())).unwrap();
+        let saved = save("mine", &outline).unwrap();
+        let late = save("late", &outline).unwrap_err();
+
+        assert_eq!(late.code, AppErrorCode::DocumentChanged);
+        assert_eq!(read(), Some(saved.clone()));
+        let events = bench.documents.lock().unwrap();
+        let hashes: Vec<_> = events.iter().map(|event| event.hash.as_str()).collect();
+        assert_eq!(hashes, [outline.hash, saved.hash]);
+        assert_eq!(
+            (events[0].project_id.to_string(), events[0].actor.as_str()),
+            (id.clone(), "user")
+        );
     }
 
     #[test]

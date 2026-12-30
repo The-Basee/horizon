@@ -2,7 +2,8 @@ use std::fmt::Debug;
 
 use horizon_core::{
     agent::AgentError,
-    db::DbError,
+    db::{DbError, backup::BackupError},
+    document::DocumentError,
     kit::KitError,
     model::NotAnId,
     ops::{ApplyError, OpError},
@@ -28,6 +29,8 @@ pub enum AppErrorCode {
     InvalidValue,
     /// Nothing of the batch was applied.
     Refused,
+    /// The document has another text by now: read it again. Nothing was saved.
+    DocumentChanged,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -67,6 +70,18 @@ impl From<DbError> for AppError {
     }
 }
 
+impl From<BackupError> for AppError {
+    fn from(error: BackupError) -> Self {
+        let code = match error {
+            BackupError::NotFound => AppErrorCode::NotFound,
+            BackupError::NotABackup => AppErrorCode::InvalidValue,
+            BackupError::Damaged => AppErrorCode::Damaged,
+            BackupError::Db(error) => return error.into(),
+        };
+        Self::new(code, error.to_string())
+    }
+}
+
 impl From<KitError> for AppError {
     fn from(error: KitError) -> Self {
         match error {
@@ -88,6 +103,18 @@ impl From<ProjectError> for AppError {
             }
             ProjectError::Template(_) => Self::internal(&error),
             ProjectError::Db(error) => error.into(),
+        }
+    }
+}
+
+impl From<DocumentError> for AppError {
+    fn from(error: DocumentError) -> Self {
+        match error {
+            DocumentError::Changed { .. } => {
+                Self::new(AppErrorCode::DocumentChanged, error.to_string())
+            }
+            DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DocumentError::Project(error) => error.into(),
         }
     }
 }
