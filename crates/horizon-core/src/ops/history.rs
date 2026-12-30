@@ -21,6 +21,8 @@ const MAX_HISTORY: u32 = 200;
 pub enum Actor {
     User,
     Agent(String),
+    /// The linked folder: git, or an editor of the person.
+    File,
 }
 
 impl Actor {
@@ -35,6 +37,7 @@ impl fmt::Display for Actor {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::User => f.write_str("user"),
+            Self::File => f.write_str("file"),
             Self::Agent(name) => write!(f, "agent:{name}"),
         }
     }
@@ -130,22 +133,54 @@ pub fn apply_batch(
         } = apply(before.clone(), operations, kit, &imported(db, diagram_id)?)
             .map_err(ApplyError::Refused)?;
 
-        let revision = revision + 1;
-        let forward = Patch::between(&before, &after);
-        let batch = Batch {
-            id: ItemId::new(),
-            diagram_id,
-            revision,
-            inverse: Patch::between(&after, &before),
-        };
-        diagram::save(db, diagram_id, &forward, revision)?;
-        batch.save(db, &actor, &forward)?;
-        touch(db, diagram_id, batch.id.created_at())?;
-        Ok(BatchResult {
-            revision,
-            created,
-            changed_ids: forward.changed_ids(),
-        })
+        let result = save_batch(db, diagram_id, &actor, (&before, &after), revision + 1)?;
+        Ok(BatchResult { created, ..result })
+    })
+}
+
+/// Puts another diagram in the place of this one, as one batch: only what differs changes, and undo takes it back.
+///
+/// # Errors
+/// `Refused` when the diagram does not have this revision any more.
+pub(crate) fn replace_diagram(
+    db: &Db,
+    diagram_id: ItemId,
+    after: &Diagram,
+    expected_revision: u32,
+    actor: &Actor,
+) -> Result<BatchResult, ApplyError> {
+    db.write(|db| match diagram::load(db, diagram_id)? {
+        Some((before, revision)) if revision == expected_revision => {
+            save_batch(db, diagram_id, actor, (&before, after), revision + 1).map_err(Into::into)
+        }
+        _ => Err(refused(
+            ErrorCode::RevisionChanged,
+            "the diagram changed: read it again".to_owned(),
+        )),
+    })
+}
+
+fn save_batch(
+    db: &Sqlite,
+    diagram_id: ItemId,
+    actor: &Actor,
+    (before, after): (&Diagram, &Diagram),
+    revision: u32,
+) -> Result<BatchResult, DbError> {
+    let forward = Patch::between(before, after);
+    let batch = Batch {
+        id: ItemId::new(),
+        diagram_id,
+        revision,
+        inverse: Patch::between(after, before),
+    };
+    diagram::save(db, diagram_id, &forward, revision)?;
+    batch.save(db, actor, &forward)?;
+    touch(db, diagram_id, batch.id.created_at())?;
+    Ok(BatchResult {
+        revision,
+        created: BTreeMap::new(),
+        changed_ids: forward.changed_ids(),
     })
 }
 
