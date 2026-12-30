@@ -17,7 +17,7 @@ use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_
 
 use app::App;
 use background::Background;
-use events::DiagramChanged;
+use events::{AgentsChanged, DiagramChanged};
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
 /// A new one is also added to `build.rs` and to `capabilities/main.json`.
@@ -29,6 +29,7 @@ fn registered() -> Builder<tauri::Wry> {
         .commands(collect_commands![
             commands::app_info,
             commands::agent_setup,
+            commands::connected_agents,
             commands::list_projects,
             commands::create_project,
             commands::rename_project,
@@ -47,7 +48,7 @@ fn registered() -> Builder<tauri::Wry> {
             commands::search_kit,
             commands::get_assets,
         ])
-        .events(collect_events![DiagramChanged])
+        .events(collect_events![AgentsChanged, DiagramChanged])
         .typ::<error::AppError>()
 }
 

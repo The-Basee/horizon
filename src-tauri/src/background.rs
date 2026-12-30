@@ -5,7 +5,9 @@ use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 use tauri::{AppHandle, Manager, WebviewWindow};
+use tauri_specta::Event;
 
+use crate::events::AgentsChanged;
 use crate::tray;
 
 /// Given by `horizon-mcp` when it starts the app for an agent.
@@ -64,6 +66,7 @@ pub fn agents_changed(app: &AppHandle, names: Vec<String>) {
     let state = app.state::<Background>();
     *state.agents.lock().unwrap_or_else(PoisonError::into_inner) = names;
     tray::refresh(app);
+    report(AgentsChanged.emit(app));
     stop_when_unused(app);
 }
 

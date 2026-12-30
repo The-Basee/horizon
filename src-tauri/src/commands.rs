@@ -18,6 +18,7 @@ use tauri::{AppHandle, Manager, State};
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
+use crate::background::Background;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::DiagramChanged;
 
@@ -54,6 +55,12 @@ pub fn agent_setup(handle: AppHandle) -> Answer<AgentSetup> {
         .app_data_dir()
         .map_err(|error| AppError::internal(&error))?;
     agents::setup(&data).map_err(|error| AppError::internal(&error))
+}
+
+/// The names the connected AI clients give themselves, for example `claude-code`. A name can be there twice.
+#[tauri::command]
+pub fn connected_agents(background: State<'_, Background>) -> Vec<String> {
+    background.agents()
 }
 
 /// The last opened first, without the ones in the trash.
