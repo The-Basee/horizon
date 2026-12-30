@@ -1,6 +1,6 @@
 # Database
 
-SQLite through `rusqlite` with `bundled`, in `crates/horizon-core/src/db/`. Issue C1.1 creates it; until then there is no database.
+SQLite through `rusqlite` with `bundled`, in `crates/horizon-core/src/db/`. `Db::open`, then `read` and `write`.
 
 - Only the app opens `horizon.db`. One connection writes, behind a mutex. Tables: [PRD V0 §8](../../PRD-V0.md#8-data-model).
 - At opening: WAL, `synchronous=FULL`, foreign keys on, a busy timeout.
