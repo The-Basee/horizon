@@ -20,36 +20,42 @@
       "id": "01931b9e-7c1a-7000-8000-000000000004",
       "name": "iOS app",
       "subtitle": "Swift",
+      "icon": "mobile-app",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000005",
       "name": "Android app",
       "subtitle": "Kotlin",
+      "icon": "mobile-app",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000006",
       "name": "API",
       "subtitle": "Node.js",
+      "icon": "nodejs",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000007",
       "name": "Push service",
       "subtitle": "Sends notifications",
+      "icon": "service",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000008",
       "name": "Database",
       "subtitle": "PostgreSQL",
+      "icon": "postgresql",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000009",
       "name": "File storage",
       "subtitle": "Photos",
+      "icon": "object-storage",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     }
   ],

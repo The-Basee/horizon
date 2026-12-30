@@ -24,42 +24,49 @@
       "id": "01931b9e-7c1a-7000-8000-000000000005",
       "name": "App database",
       "subtitle": "PostgreSQL",
+      "icon": "postgresql",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000006",
       "name": "Web events",
       "subtitle": "Clicks and visits",
+      "icon": "browser",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000007",
       "name": "Ingestion",
       "subtitle": "Kafka",
+      "icon": "kafka",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000008",
       "name": "Transform",
       "subtitle": "Spark",
+      "icon": "worker",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000009",
       "name": "Data lake",
       "subtitle": "Raw files",
+      "icon": "object-storage",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000010",
       "name": "Warehouse",
       "subtitle": "Clean tables",
+      "icon": "database",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000011",
       "name": "Dashboards",
       "subtitle": "For the team",
+      "icon": "browser",
       "group": "01931b9e-7c1a-7000-8000-000000000004"
     }
   ],
