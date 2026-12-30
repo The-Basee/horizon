@@ -1,0 +1,23 @@
+#!/bin/sh
+# Fast, offline gate. The full gate runs in CI and through the check command. Rules: guides/general/quality-gates.md
+set -e
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+# 1. secrets: no env file other than .env.example, no obvious key material in the staged diff
+if printf '%s\n' "$staged" | grep -E '(^|/)\.env($|\.)' | grep -vq '\.env\.example$'; then
+  echo "pre-commit: refusing to commit an env file (only .env.example is tracked)." >&2
+  exit 1
+fi
+if git diff --cached -U0 | grep -E '^\+' | grep -Eq -- '-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk_live_[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{35}|GOCSPX-[A-Za-z0-9_-]{20,}'; then
+  echo "pre-commit: the staged diff looks like it contains a secret. Remove it." >&2
+  exit 1
+fi
+
+# 2. AI environment and architecture
+node scripts/check-ai-environment.mjs --quiet
+for checker in scripts/check-architecture.mjs apps/*/scripts/check-architecture.mjs; do
+  [ -f "$checker" ] || continue
+  (cd "$(dirname "$(dirname "$checker")")" && node scripts/check-architecture.mjs --quiet)
+done

@@ -69,12 +69,35 @@ flowchart LR
 | **Release 2** | Real-time collaboration, accounts and roles, comments, version history |
 | **Later** | Schema builder with migration and seeding scripts, mobile |
 
+## Run it
+
+You need [Node.js](https://nodejs.org) 24 or newer, [pnpm](https://pnpm.io) 12, [Rust](https://rustup.rs) through rustup, and the
+[system packages of Tauri](https://tauri.app/start/prerequisites/). The right Rust version installs itself on the first build.
+
+```bash
+git clone https://github.com/The-Basee/horizon.git
+cd horizon
+pnpm install
+pnpm dev
+```
+
+The first start compiles the Rust side and takes a few minutes. The next ones take seconds.
+
+| Command | Does |
+|---|---|
+| `pnpm check` | Everything a pull request needs: format, lint, architecture, types, tests, build |
+| `pnpm test` | The tests of the interface and of the Rust crates |
+| `pnpm tauri build --debug` | The installable app, with debug information |
+
+`cargo: command not found`? Open a new terminal, or run `. "$HOME/.cargo/env"`. "Port 1420 is already in use"? Another copy of Horizon is running.
+
 ## Working on Horizon
 
 1. Read [PRD V0](PRD-V0.md).
 2. Pick an [issue](https://github.com/The-Basee/horizon/issues) whose "Blocked by" list is closed. The [work plan](docs/issues/README.md) shows the order.
-3. One issue is one branch and one pull request.
+3. One issue is one branch and one pull request. It is finished when the [definition of done](docs/definition-of-done.md) is met.
+4. The rules of the code are in [`AGENTS.md`](AGENTS.md) and [`guides/`](guides/README.md), for people and for AI agents. Claude Code, OpenCode, Cursor and Codex read them on their own.
 
 ## Licence
 
-To be decided before the first public release (Q-V2 in [PRD V0](PRD-V0.md#14-open-questions)).
+[MIT](LICENSE). The icons and the libraries we ship keep their own licences.

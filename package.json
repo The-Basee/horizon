@@ -1,0 +1,62 @@
+{
+  "name": "horizon",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:web": "vite",
+    "build": "vite build",
+    "tauri": "tauri",
+    "typecheck": "tsc --noEmit",
+    "check:arch": "node scripts/check-architecture.mjs",
+    "lint": "node scripts/check-architecture.mjs && cargo clippy --workspace --all-targets -- -D warnings",
+    "new:feature": "node scripts/new-feature.mjs",
+    "new:crate": "node scripts/new-crate.mjs",
+    "generate:bindings": "cargo run --quiet --package horizon --example bindings",
+    "test": "vitest run && cargo test --workspace",
+    "format": "biome check --write . && cargo fmt --all",
+    "format:check": "biome check --error-on-warnings . && cargo fmt --all --check",
+    "prepare": "test -e .git && git config core.hooksPath .githooks || true",
+    "check:ai": "node scripts/check-ai-environment.mjs",
+    "check": "pnpm check:ai && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@tauri-apps/api": "2.13.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cn": "0.5.2",
+    "lucide-react": "1.97.0",
+    "radix-ui": "1.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "4.24.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.5.0",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@tailwindcss/vite": "4.3.5",
+    "@tauri-apps/cli": "2.13.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "jsdom": "31.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  }
+}
