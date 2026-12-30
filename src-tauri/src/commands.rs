@@ -15,10 +15,12 @@ use horizon_core::{
         Operation,
     },
     projects::{self, ProjectSummary, Template},
+    sync::{self, FolderState, Keep},
 };
 use serde::{Deserialize, Serialize};
 use specta::Type;
 use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking};
+use tauri_plugin_dialog::DialogExt;
 
 use std::path::PathBuf;
 
@@ -27,6 +29,7 @@ use crate::app::App;
 use crate::background::Background;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
+use crate::folders::{self, Folders};
 
 type Answer<T> = Result<T, AppError>;
 
@@ -366,6 +369,114 @@ pub async fn import_asset(
 ) -> Answer<ImportedAsset> {
     app.run(move |db| import::import_asset(db, project_id, &file_name, data))
         .await
+}
+
+/// Asks for a folder in the window of the system. The interface never sends a path.
+async fn pick_folder(handle: &AppHandle) -> Answer<Option<PathBuf>> {
+    let dialog = handle.dialog().file();
+    let folder = spawn_blocking(move || dialog.blocking_pick_folder())
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    folder
+        .map(|folder| {
+            folder
+                .into_path()
+                .map_err(|error| AppError::internal(&error))
+        })
+        .transpose()
+}
+
+/// Links a project to a folder that the person chooses. `null` when they close the window.
+#[tauri::command]
+pub async fn link_folder(
+    handle: AppHandle,
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+    project_id: String,
+) -> Answer<Option<ProjectSummary>> {
+    let project_id = ItemId::try_from(project_id)?;
+    let Some(folder) = pick_folder(&handle).await? else {
+        return Ok(None);
+    };
+    app.run(move |db| sync::link(db, project_id, &folder))
+        .await?;
+    folders.changed();
+    app.run(move |db| projects::get(db, project_id))
+        .await
+        .map(Some)
+}
+
+/// Opens the project of a folder that the person chooses. `null` when they close the window.
+#[tauri::command]
+pub async fn open_folder(
+    handle: AppHandle,
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+) -> Answer<Option<ProjectSummary>> {
+    let Some(folder) = pick_folder(&handle).await? else {
+        return Ok(None);
+    };
+    let project = app.run(move |db| sync::open_folder(db, &folder)).await?;
+    let id = project.id;
+    // its files are read before it is shown
+    app.run(move |db| sync::sync(db, id, None)).await?;
+    folders.changed();
+    Ok(Some(project))
+}
+
+/// The files stay in the folder.
+#[tauri::command]
+pub async fn unlink_folder(
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+    project_id: String,
+) -> Answer<()> {
+    let project_id = ItemId::try_from(project_id)?;
+    app.run(move |db| sync::unlink(db, project_id)).await?;
+    folders.changed();
+    Ok(())
+}
+
+/// Brings the files in step and says which ones are not. `picture` is the diagram as an SVG. `null` without a folder.
+#[tauri::command]
+pub async fn sync_folder(
+    app: State<'_, App>,
+    project_id: String,
+    picture: Option<String>,
+) -> Answer<Option<FolderState>> {
+    let project_id = ItemId::try_from(project_id)?;
+    let work = move |db: &_| -> Result<_, AppError> {
+        // the text of the interface becomes shapes, like every SVG that is shared
+        let picture = picture
+            .map(|svg| Picture::read(&svg)?.write(Format::Svg, 1.0))
+            .transpose()?
+            .and_then(|svg| String::from_utf8(svg).ok());
+        Ok(sync::sync(db, project_id, picture.as_deref())?)
+    };
+    Ok(app.run(work).await?.map(|(state, loaded)| {
+        folders::announce(&app, project_id, loaded);
+        state
+    }))
+}
+
+/// Answers a file that changed on both sides. The other version is kept with the backups.
+#[tauri::command]
+pub async fn resolve_file(
+    handle: AppHandle,
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+    project_id: String,
+    path: String,
+    keep: Keep,
+) -> Answer<()> {
+    let project_id = ItemId::try_from(project_id)?;
+    let backups = backup_folders(&handle)?[1].join("files");
+    let loaded = app
+        .run(move |db| sync::resolve(db, project_id, &path, keep, &backups))
+        .await?;
+    folders::announce(&app, project_id, loaded);
+    folders.changed();
+    Ok(())
 }
 
 #[cfg(test)]

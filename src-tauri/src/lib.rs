@@ -7,6 +7,7 @@ mod background;
 mod commands;
 mod error;
 mod events;
+mod folders;
 mod tray;
 
 use std::path::{Path, PathBuf};
@@ -17,7 +18,8 @@ use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_
 
 use app::App;
 use background::Background;
-use events::{AgentsChanged, DiagramChanged, DocumentChanged, Saved};
+use events::{AgentsChanged, DiagramChanged, DocumentChanged, FolderChanged, Saved};
+use folders::Folders;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
 /// A new one is also added to `build.rs` and to `capabilities/main.json`.
@@ -56,11 +58,17 @@ fn registered() -> Builder<tauri::Wry> {
             commands::get_assets,
             commands::export_diagram,
             commands::import_asset,
+            commands::link_folder,
+            commands::open_folder,
+            commands::unlink_folder,
+            commands::sync_folder,
+            commands::resolve_file,
         ])
         .events(collect_events![
             AgentsChanged,
             DiagramChanged,
-            DocumentChanged
+            DocumentChanged,
+            FolderChanged
         ])
         .typ::<error::AppError>()
 }
@@ -98,12 +106,16 @@ pub fn run() -> tauri::Result<()> {
                 background::show(app);
             }
         }))
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
             let handle = app.handle().clone();
             let folder = app.path().app_data_dir()?;
+            let (folders, changes) = Folders::new();
+            let changed = folders.clone();
             let state = App::open(&folder, &kit_file(app)?, move |change| {
+                changed.changed();
                 let sent = match change {
                     Saved::Diagram(change) => change.emit(&handle),
                     Saved::Document(change) => change.emit(&handle),
@@ -119,6 +131,8 @@ pub fn run() -> tauri::Result<()> {
             app.manage(state);
             app.manage(Background::default());
             let app = app.handle();
+            app.manage(folders.clone());
+            folders.start(app.clone(), changes);
             tray::start(app);
             if std::env::args().any(|option| option == background::OPTION) {
                 background::stay(app);

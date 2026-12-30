@@ -8,7 +8,7 @@ use tauri_specta::Event;
 pub struct DiagramChanged {
     pub diagram_id: ItemId,
     pub revision: u32,
-    /// `user`, or `agent:<name>`.
+    /// `user`, `agent:<name>`, or `file` for the linked folder.
     pub actor: String,
     pub changed_ids: Vec<ItemId>,
 }
@@ -18,8 +18,14 @@ pub struct DiagramChanged {
 pub struct DocumentChanged {
     pub project_id: ItemId,
     pub hash: String,
-    /// `user`, or `agent:<name>`.
+    /// `user`, `agent:<name>`, or `file` for the linked folder.
     pub actor: String,
+}
+
+/// The files of a linked folder are in another state: the interface reads it again with `sync_folder`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct FolderChanged {
+    pub project_id: ItemId,
 }
 
 /// What a command saved, for the interface.

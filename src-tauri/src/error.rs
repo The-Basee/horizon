@@ -10,6 +10,7 @@ use horizon_core::{
     model::NotAnId,
     ops::{ApplyError, OpError},
     projects::ProjectError,
+    sync::SyncError,
 };
 use serde::Serialize;
 use specta::Type;
@@ -37,6 +38,8 @@ pub enum AppErrorCode {
     ImageRefused,
     /// The picture has too many pixels. The message has the largest size that works.
     TooLarge,
+    /// A folder cannot be linked or read. The message says why.
+    FolderRefused,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -93,6 +96,15 @@ impl From<ImportError> for AppError {
         match error {
             ImportError::Project(error) => error.into(),
             _ => Self::new(AppErrorCode::ImageRefused, error.to_string()),
+        }
+    }
+}
+
+impl From<SyncError> for AppError {
+    fn from(error: SyncError) -> Self {
+        match error {
+            SyncError::Project(error) => error.into(),
+            _ => Self::new(AppErrorCode::FolderRefused, error.to_string()),
         }
     }
 }

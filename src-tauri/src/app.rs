@@ -45,6 +45,10 @@ impl App {
         }
     }
 
+    pub fn db(&self) -> Result<Arc<Db>, AppError> {
+        self.db.clone()
+    }
+
     pub fn kit(&self) -> Result<Arc<Kit>, AppError> {
         self.kit.clone()
     }
