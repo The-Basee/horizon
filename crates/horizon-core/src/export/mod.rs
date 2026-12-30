@@ -1,7 +1,8 @@
 //! Files made from the picture that the interface draws: one SVG text gives them all.
 
 mod file;
-mod fonts;
+pub(crate) mod fonts;
+mod pdf;
 
 use resvg::tiny_skia::{Pixmap, Transform};
 use resvg::usvg::roxmltree::Document;
@@ -21,6 +22,7 @@ const MAX_PIXELS: f32 = 100_000_000.0;
 pub enum Format {
     Svg,
     Png,
+    Pdf,
 }
 
 impl Format {
@@ -28,6 +30,7 @@ impl Format {
         match self {
             Self::Svg => "svg",
             Self::Png => "png",
+            Self::Pdf => "pdf",
         }
     }
 }
@@ -47,6 +50,8 @@ pub enum ExportError {
     DiskFull,
     #[error("this folder cannot be written: nothing was saved")]
     ReadOnly,
+    #[error("the PDF could not be made: {0}")]
+    Pdf(svg2pdf::ConversionError),
     #[error("the picture could not be saved")]
     File(#[source] std::io::Error),
 }
@@ -57,6 +62,7 @@ pub struct Picture {
     title: String,
     description: String,
     missing: Vec<char>,
+    has_arabic: bool,
 }
 
 impl Picture {
@@ -94,6 +100,9 @@ impl Picture {
             tree,
             title: text_of("title"),
             description: text_of("desc"),
+            has_arabic: texts
+                .clone()
+                .any(|text| text.contains(|c| matches!(c, '\u{600}'..='\u{6ff}'))),
             missing: fonts::missing(texts),
         })
     }
@@ -117,6 +126,16 @@ impl Picture {
         match format {
             Format::Svg => Ok(self.svg().into_bytes()),
             Format::Png => self.png(scale),
+            Format::Pdf => pdf::write(self, crate::projects::now()).map_err(ExportError::Pdf),
+        }
+    }
+
+    /// Less than 1 when the picture is made smaller, because no page can be so long.
+    #[must_use]
+    pub fn page_scale(&self, format: Format) -> f32 {
+        match format {
+            Format::Pdf => pdf::scale(&self.tree),
+            Format::Svg | Format::Png => 1.0,
         }
     }
 

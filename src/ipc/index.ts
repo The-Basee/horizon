@@ -26,6 +26,7 @@ export {
   type Format,
   type Group,
   type GroupPatch,
+  type ImportedAsset,
   type ItemId,
   type KitHit,
   type Operation,

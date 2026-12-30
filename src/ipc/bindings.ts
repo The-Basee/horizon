@@ -58,6 +58,8 @@ export const commands = {
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
 	/** Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG. */
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
+	/** Adds an image to a project, under a name made from the one of its file. */
+	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
 };
 
 /** Events */
@@ -131,6 +133,8 @@ export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" |
 "REFUSED" | 
 /**  The document has another text by now: read it again. Nothing was saved. */
 "DOCUMENT_CHANGED" | 
+/**  The image cannot be added. The message says why. */
+"IMAGE_REFUSED" | 
 /**  The picture has too many pixels. The message has the largest size that works. */
 "TOO_LARGE" | 
 /**  The data was made by a newer version of the app. */
@@ -300,12 +304,14 @@ export type Exported = {
 	name: string,
 	/**  The characters that Horizon cannot draw: an empty box is in their place. */
 	missing: string[],
+	/**  Less than 1 when a PDF had to be made smaller: no page can be so long. */
+	page_scale: number | null,
 };
 
 /**  How a component is drawn. */
 export type Form = "card" | "icon" | "illustration";
 
-export type Format = "svg" | "png";
+export type Format = "svg" | "png" | "pdf";
 
 /**  A frame around components and other groups. */
 export type Group = {
@@ -342,6 +348,13 @@ export type GroupPatch = {
 export type HistoryStep = {
 	revision: number,
 	changed_ids: ItemId[],
+};
+
+export type ImportedAsset = {
+	key: AssetKey,
+	name: string,
+	/**  Its texts use a font that Horizon does not have: they are drawn with ours. */
+	has_other_font: boolean,
 };
 
 /**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */

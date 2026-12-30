@@ -19,6 +19,8 @@ use crate::model::{AssetKey, ItemId};
 use crate::ops::{IconLookup, MAX_SUGGESTIONS};
 
 use normal::{normal, typing_errors, words};
+#[cfg(test)]
+pub(crate) use picture::data_uri;
 pub use picture::{AssetData, Background};
 
 const EXACT: usize = 100;

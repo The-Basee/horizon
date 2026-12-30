@@ -5,6 +5,7 @@ use horizon_core::{
     db::{DbError, backup::BackupError},
     document::DocumentError,
     export::ExportError,
+    import::ImportError,
     kit::KitError,
     model::NotAnId,
     ops::{ApplyError, OpError},
@@ -32,6 +33,8 @@ pub enum AppErrorCode {
     Refused,
     /// The document has another text by now: read it again. Nothing was saved.
     DocumentChanged,
+    /// The image cannot be added. The message says why.
+    ImageRefused,
     /// The picture has too many pixels. The message has the largest size that works.
     TooLarge,
     /// The data was made by a newer version of the app.
@@ -85,10 +88,19 @@ impl From<BackupError> for AppError {
     }
 }
 
+impl From<ImportError> for AppError {
+    fn from(error: ImportError) -> Self {
+        match error {
+            ImportError::Project(error) => error.into(),
+            _ => Self::new(AppErrorCode::ImageRefused, error.to_string()),
+        }
+    }
+}
+
 impl From<ExportError> for AppError {
     fn from(error: ExportError) -> Self {
         let code = match error {
-            ExportError::Unreadable(_) | ExportError::File(_) => {
+            ExportError::Unreadable(_) | ExportError::Pdf(_) | ExportError::File(_) => {
                 eprintln!("export error: {error:?}");
                 AppErrorCode::Internal
             }

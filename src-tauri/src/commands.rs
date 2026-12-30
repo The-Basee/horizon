@@ -7,6 +7,7 @@ use horizon_core::{
     db::backup::{self, Backup},
     document::{self, Document},
     export::{self, Format, Picture},
+    import::{self, ImportedAsset},
     kit::{AssetData, KitHit},
     model::{AssetKey, ItemId},
     ops::{
@@ -327,6 +328,8 @@ pub struct Exported {
     name: String,
     /// The characters that Horizon cannot draw: an empty box is in their place.
     missing: Vec<char>,
+    /// Less than 1 when a PDF had to be made smaller: no page can be so long.
+    page_scale: f32,
 }
 
 /// Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG.
@@ -344,12 +347,25 @@ pub async fn export_diagram(
         Ok(Exported {
             name: export::save(&folder, picture.title(), format, &bytes)?,
             missing: picture.missing().to_vec(),
+            page_scale: picture.page_scale(format),
         })
     };
     spawn_blocking(work)
         .await
         .map_err(|error| AppError::internal(&error))?
         .map_err(|error: export::ExportError| error.into())
+}
+
+/// Adds an image to a project, under a name made from the one of its file.
+#[tauri::command]
+pub async fn import_asset(
+    app: State<'_, App>,
+    project_id: ItemId,
+    file_name: String,
+    data: Vec<u8>,
+) -> Answer<ImportedAsset> {
+    app.run(move |db| import::import_asset(db, project_id, &file_name, data))
+        .await
 }
 
 #[cfg(test)]
