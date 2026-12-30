@@ -7,6 +7,7 @@
     "core:default",
     "core:window:allow-start-dragging",
     "allow-app-info",
+    "allow-agent-setup",
     "allow-list-projects",
     "allow-create-project",
     "allow-rename-project",

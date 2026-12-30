@@ -7,6 +7,8 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 /** Commands */
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
+	/** What to paste in an AI client. */
+	agentSetup: (options?: InvokeOptions) => __TAURI_INVOKE<AgentSetup>("agent_setup", undefined, options),
 	/** The last opened first, without the ones in the trash. */
 	listProjects: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_projects", undefined, options),
 	/** Empty without a template. */
@@ -78,6 +80,16 @@ export const tauriEvents = {
 };
 
 /* Types */
+export type AgentSetup = {
+	/**  For the terminal: PowerShell on Windows, a POSIX shell elsewhere. */
+	claude_code: string,
+	/**  For `~/.cursor/mcp.json`. */
+	cursor: string,
+	/**  The path alone, for any other client. */
+	command: string,
+	place: ProgramPlace,
+};
+
 /**  The only error the interface receives. It never holds SQL or the path of a file. */
 export type AppError = {
 	code: AppErrorCode,
@@ -317,6 +329,12 @@ export type Point = {
 	x: number,
 	y: number,
 };
+
+export type ProgramPlace = "ready" | 
+/**  Moved, or taken away by an antivirus. */
+"missing" | 
+/**  The app runs from its disk image, so the path will change. */
+"temporary";
 
 /**  What the lists show about a project. */
 export type ProjectSummary = {
