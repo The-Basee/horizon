@@ -8,6 +8,8 @@
     "dev": "tauri dev",
     "dev:web": "vite",
     "build": "vite build",
+    "dev:site": "vite --config site/vite.config.ts",
+    "build:site": "vite build --config site/vite.config.ts",
     "tauri": "tauri",
     "typecheck": "tsc --noEmit",
     "check:arch": "node scripts/check-architecture.mjs",
@@ -20,7 +22,7 @@
     "format:check": "biome check --error-on-warnings . && cargo fmt --all --check",
     "prepare": "test -e .git && git config core.hooksPath .githooks || true",
     "check:ai": "node scripts/check-ai-environment.mjs",
-    "check": "pnpm check:ai && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm check:ai && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm build:site"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "6.0.1",

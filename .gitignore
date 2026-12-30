@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-site/
 target/
 coverage/
 src-tauri/gen/schemas/
