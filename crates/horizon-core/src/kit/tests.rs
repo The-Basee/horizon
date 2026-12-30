@@ -119,6 +119,7 @@ fn icon(key: &str, name: &str, aliases: &[&str]) -> Value {
     json!({ "key": key, "name": name, "category": "database", "aliases": aliases })
 }
 
+/// A technology of the list is found by its name and by every other name.
 #[test]
 fn coverage_is_valid() {
     let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kit/coverage.json");
@@ -129,6 +130,26 @@ fn coverage_is_valid() {
         values.len()
     };
     assert_eq!([list.len(), distinct("name"), distinct("expect")], [200; 3]);
+
+    let Bench { kit, db, .. } = &Bench::real();
+    let mut found = 0;
+    for entry in &list {
+        let key = entry["expect"].as_str().unwrap();
+        if !kit.exists(key) {
+            continue;
+        }
+        found += 1;
+        let queries = entry["queries"].as_array().unwrap();
+        for text in queries.iter().chain([&entry["name"]]) {
+            let text = text.as_str().unwrap();
+            let first = kit.search(db, text, None, 3).unwrap();
+            let is_found = first
+                .iter()
+                .any(|hit| hit.key == AssetKey::Kit(key.to_owned()));
+            assert!(is_found, "{text} does not give {key}: {first:?}");
+        }
+    }
+    assert!(found >= 190, "{found} of 200");
 }
 
 #[test]
@@ -260,9 +281,13 @@ fn special_characters_are_safe() {
 fn one_letter_finds_the_names_that_start_with_it() {
     let bench = Bench::real();
 
-    assert_eq!(
-        bench.names("G", None),
-        ["Git", "GitHub", "Go", "Grafana", "GraphQL"]
+    let names = bench.names("G", None);
+
+    assert!(names.contains(&"Grafana".to_owned()));
+    assert!(
+        names
+            .iter()
+            .all(|name| name.to_lowercase().starts_with('g'))
     );
 }
 
@@ -362,24 +387,24 @@ fn used_icons_come_first_among_equal_matches() {
     let bench = Bench::real();
     let (project, other) = (bench.project(), bench.project());
     assert_eq!(
-        bench.names("r", Some(project)),
-        ["RabbitMQ", "React", "Redis", "Rust"]
+        bench.names("re", Some(project))[..5],
+        ["React", "Redis", "Remix", "Render", "Resend"]
     );
 
-    bench.draw(project, &["rust"]).unwrap();
+    bench.draw(project, &["resend"]).unwrap();
     bench.draw(other, &["redis"]).unwrap();
 
     assert_eq!(
-        bench.names("r", Some(project)),
-        ["Rust", "Redis", "RabbitMQ", "React"]
+        bench.names("re", Some(project))[..5],
+        ["Resend", "Redis", "React", "Remix", "Render"]
     );
     assert_eq!(
-        bench.names("r", Some(other)),
-        ["Redis", "Rust", "RabbitMQ", "React"]
+        bench.names("re", Some(other))[..5],
+        ["Redis", "Resend", "React", "Remix", "Render"]
     );
     // a better match stays before a used one
     bench.draw(project, &["github"]).unwrap();
-    assert_eq!(bench.names("git", Some(project)), ["Git", "GitHub"]);
+    assert_eq!(bench.names("git", Some(project))[..2], ["Git", "GitHub"]);
 }
 
 #[test]

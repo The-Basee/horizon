@@ -45,7 +45,7 @@ gh | GitHub
 git | Git
 dokcer | Docker
 container | Docker
-hashicorp | Vault
+hashicorp vault | Vault
 secrets | Vault
 prom | Prometheus
 grafna | Grafana
@@ -63,4 +63,4 @@ mq | Queue
 event bus | Topic
 waf | Firewall
 storage | Object storage
-s | Scheduler
+s | Scala
