@@ -1,18 +1,22 @@
 //! The desktop shell: one window, and typed commands over `horizon-core`. Rules do not live here.
 
+mod agent_socket;
 mod agents;
 mod app;
+mod background;
 mod commands;
 mod error;
 mod events;
+mod tray;
 
 use std::path::{Path, PathBuf};
 
 use specta_typescript::{Error, Typescript};
-use tauri::{Manager, path::BaseDirectory};
+use tauri::{Manager, WindowEvent, path::BaseDirectory};
 use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
 
 use app::App;
+use background::Background;
 use events::DiagramChanged;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
@@ -66,13 +70,20 @@ fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
     }
 }
 
-/// Opens the app and returns when it is closed.
+/// Opens the app and returns when it stops.
 ///
 /// # Errors
 /// When the window cannot be created, or the system gives no folder for the data.
 pub fn run() -> tauri::Result<()> {
     let registered = registered();
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
+        // first, so that a second copy stops before it does anything
+        .plugin(tauri_plugin_single_instance::init(|app, options, _| {
+            // two agents may start the app at the same moment: that is not a person who opens it
+            if !options.iter().any(|option| option == background::OPTION) {
+                background::show(app);
+            }
+        }))
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
@@ -88,9 +99,32 @@ pub fn run() -> tauri::Result<()> {
                 eprintln!("the program for agents was not copied: {error}");
             }
             app.manage(state);
+            app.manage(Background::default());
+            let app = app.handle();
+            tray::start(app);
+            if std::env::args().any(|option| option == background::OPTION) {
+                background::stay(app);
+            } else {
+                background::show(app);
+            }
+            agent_socket::start(app);
             Ok(())
         })
-        .run(tauri::generate_context!())
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                api.prevent_close();
+                background::hide(window.app_handle());
+            }
+        })
+        .build(tauri::generate_context!())?;
+    app.run(|_app, _event| {
+        // a click on the icon in the Dock
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Reopen { .. } = _event {
+            background::show(_app);
+        }
+    });
+    Ok(())
 }
 
 #[cfg(test)]
