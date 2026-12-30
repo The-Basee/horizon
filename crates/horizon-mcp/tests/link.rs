@@ -15,7 +15,7 @@ use horizon_mcp::client::Client;
 use horizon_mcp::message::{Failure, Outcome, Request};
 use horizon_mcp::server::{Host, serve};
 use serde_json::{Value, json};
-use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
+use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 
 #[derive(Default)]
 struct FakeApp {
@@ -260,6 +260,7 @@ async fn stale_socket() {
 #[cfg(target_os = "linux")]
 #[tokio::test]
 async fn handshake_and_stdout_only_protocol() {
+    use tokio::io::AsyncReadExt;
     let folder = tempfile::tempdir().unwrap();
     let (_app, _task) = start_app(&address_in(folder.path())).await;
     let mut program = tokio::process::Command::new(env!("CARGO_BIN_EXE_horizon-mcp"))
@@ -302,7 +303,7 @@ async fn handshake_and_stdout_only_protocol() {
         true,
     )
     .await;
-    assert_eq!(tools["tools"][0]["name"], "list_projects");
+    assert_eq!(tools["tools"].as_array().unwrap().len(), 5);
     let call = json!({ "name": "list_projects", "arguments": {} });
     let answer = ask(
         json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": call }),

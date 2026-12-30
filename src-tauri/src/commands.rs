@@ -11,7 +11,7 @@ use horizon_core::{
     model::{AssetKey, ItemId},
     ops::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
-        IconLookup, Operation,
+        Operation,
     },
     projects::{self, ProjectSummary, Template},
 };
@@ -33,19 +33,6 @@ type Answer<T> = Result<T, AppError>;
 #[derive(Debug, Deserialize, Type)]
 #[serde(transparent)]
 pub struct Operations(#[specta(type = Vec<Operation>)] Vec<serde_json::Value>);
-
-/// When `kit.db` cannot be read, a diagram can still be changed, without a new icon.
-struct NoKit;
-
-impl IconLookup for NoKit {
-    fn exists(&self, _: &str) -> bool {
-        false
-    }
-
-    fn suggest(&self, _: &str) -> Vec<String> {
-        Vec::new()
-    }
-}
 
 #[tauri::command]
 pub fn app_info() -> AppInfo {
@@ -253,12 +240,8 @@ pub async fn apply_batch(
         expected_revision,
     };
     let is_empty = request.operations.is_empty();
-    let kit = app.kit();
     let result = app
-        .run(move |db| match kit {
-            Ok(kit) => ops::apply_batch(db, &*kit, request),
-            Err(_) => ops::apply_batch(db, &NoKit, request),
-        })
+        .run_with_icons(move |db, icons| ops::apply_batch(db, icons, request))
         .await?;
     if !is_empty {
         app.notify(Saved::Diagram(DiagramChanged {

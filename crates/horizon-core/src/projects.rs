@@ -119,6 +119,12 @@ pub(crate) fn find(db: &Connection, id: ItemId) -> Result<ProjectSummary, Projec
         .ok_or(ProjectError::NotFound)
 }
 
+/// # Errors
+/// `NotFound`.
+pub fn get(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
+    db.read(|db| Ok(find(db, id)))?
+}
+
 /// All the projects that are not in the trash, the last opened first.
 ///
 /// # Errors
@@ -167,6 +173,28 @@ pub fn create(
             document::store(db, id, &document::titled(&name, template.files().1), now())?;
         }
         find(db, id)
+    })
+}
+
+pub(crate) fn is_same_name(one: &str, other: &str) -> bool {
+    one.to_lowercase() == other.to_lowercase()
+}
+
+/// Makes an empty project, or answers `None` when one has this name. Two calls at the same moment make one project.
+///
+/// # Errors
+/// `Name` when the name breaks the rules of a name.
+pub(crate) fn create_unless_named(
+    db: &Db,
+    name: &str,
+) -> Result<Option<ProjectSummary>, ProjectError> {
+    let name = Field::Name.clean(name)?;
+    db.write(|db| {
+        if names(db)?.iter().any(|other| is_same_name(other, &name)) {
+            return Ok(None);
+        }
+        let (id, _) = insert(db, &name)?;
+        find(db, id).map(Some)
     })
 }
 

@@ -1,11 +1,15 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use specta::Type;
 
 use crate::model::{ErrorCode, ItemId, Problem};
 
 /// The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(from = "String", into = "String")]
+#[schemars(
+    description = "The item to change: its id as `get_diagram` shows it, such as `#3f9a`, or the `ref` of an earlier operation of this batch."
+)]
 pub enum Target {
     Id(ItemId),
     Ref(String),

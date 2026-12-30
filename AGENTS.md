@@ -44,6 +44,7 @@ Why, and where each piece goes: [architecture](guides/desktop/architecture.md) Â
 | `kit`, `benchmarks`, `e2e` | icon packs and their licences; 20 reference architectures; tests of the real app |
 | `guides` | the rules, written once |
 | `docs/contract.md` | the diagram, the operations, the errors and `diagram.json`, with examples |
+| `docs/mcp.md` | the tools of the MCP server: what an agent sends and reads |
 | `docs/issues` | the work plan: every issue, its blockers, its GitHub number |
 
 A folder appears with its first file: the issue that needs it creates it.

@@ -3,4 +3,5 @@
 pub mod address;
 pub mod client;
 pub mod message;
+pub mod params;
 pub mod server;
