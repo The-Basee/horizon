@@ -33,6 +33,12 @@ export const commands = {
 	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
 	/** Writes an outline with the name of the project. A document that is there stays as it is. */
 	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** Writes everything in one file of the Downloads folder. */
+	backUp: (options?: InvokeOptions) => __TAURI_INVOKE<Backup>("back_up", undefined, options),
+	/** The backups of the Downloads folder and the ones kept by a restore, the newest first. */
+	listBackups: (options?: InvokeOptions) => __TAURI_INVOKE<Backup[]>("list_backups", undefined, options),
+	/** Replaces everything. What was there is kept as another backup. Read all the data again after it. */
+	restoreBackup: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("restore_backup", { name }, options),
 	getDiagram: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<DiagramView>("get_diagram", { diagramId }, options),
 	/** The last changes in words, the newest first. At most 50. */
 	recentChanges: (diagramId: string, count: number, options?: InvokeOptions) => __TAURI_INVOKE<Change[]>("recent_changes", { diagramId, count }, options),
@@ -155,6 +161,16 @@ export type Background = "none" |
 "light" | 
 /**  A dark square, in the light theme. */
 "dark";
+
+/**  A file that is there to be restored. */
+export type Backup = {
+	name: string,
+	/**  Milliseconds since 1970. */
+	created_at: number,
+	projects: number,
+	/**  Why it cannot be restored. */
+	problem?: string | null,
+};
 
 export type BatchResult = {
 	revision: number,
