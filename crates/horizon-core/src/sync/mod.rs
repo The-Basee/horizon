@@ -24,6 +24,7 @@ use crate::model::{Diagram, FileError, ItemId, MAX_FILE_BYTES, read_file, write_
 use crate::ops::{Actor, ApplyError, BatchResult, replace_diagram};
 use crate::projects::{self, ProjectError, ProjectSummary, now};
 
+pub use files::TEMPORARY;
 use state::{Action, action};
 
 const DOCUMENT: &str = "arch.md";
@@ -218,7 +219,10 @@ pub fn sync(
     match pass.diagram(None)? {
         Ok(found) => {
             loaded.diagram = found;
+            // not the picture of the diagram before, nor one alone on a branch without the diagram
             if let Some(picture) = picture
+                && loaded.diagram.is_none()
+                && pass.root.join(DIAGRAM).is_file()
                 && let Err(problem) = pass.picture(picture)?
             {
                 state.problems.push(problem);

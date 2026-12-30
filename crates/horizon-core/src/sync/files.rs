@@ -4,6 +4,9 @@ use std::fs;
 use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 
+/// How the name of a file starts until it is whole.
+pub const TEMPORARY: &str = ".horizon-";
+
 /// The text of a file, `None` when it is not there.
 pub(super) fn read(path: &Path, most: usize) -> io::Result<Option<Vec<u8>>> {
     let about = match fs::symlink_metadata(path) {
@@ -24,7 +27,7 @@ pub(super) fn read(path: &Path, most: usize) -> io::Result<Option<Vec<u8>>> {
 pub(super) fn write(path: &Path, bytes: &[u8], seen: Option<&[u8]>) -> io::Result<()> {
     let folder = path.parent().ok_or(ErrorKind::NotFound)?;
     let mut builder = tempfile::Builder::new();
-    builder.prefix(".horizon-");
+    builder.prefix(TEMPORARY);
     #[cfg(unix)]
     builder.permissions(std::os::unix::fs::PermissionsExt::from_mode(0o666));
     let mut file = builder.tempfile_in(folder)?;

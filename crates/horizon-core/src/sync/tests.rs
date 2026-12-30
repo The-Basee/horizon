@@ -479,6 +479,16 @@ fn the_picture_is_written_when_it_changed() {
         sync(&a.bench.db, a.project, Some(svg)).unwrap();
         assert_eq!(a.text(PICTURE), svg);
     }
+
+    // the picture of the diagram before a pull
+    let pulled = a.text(DIAGRAM).replace("One", "Uno");
+    fs::write(a.path(DIAGRAM), pulled).unwrap();
+    sync(&a.bench.db, a.project, Some("<old/>")).unwrap();
+    assert_eq!(a.text(PICTURE), "<svg></svg>");
+    // a branch without the diagram
+    fs::remove_dir_all(a.path(FOLDER)).unwrap();
+    sync(&a.bench.db, a.project, Some("<svg/>")).unwrap();
+    assert!(!a.path(FOLDER).exists());
 }
 
 #[cfg(unix)]
