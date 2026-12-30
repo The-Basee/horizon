@@ -60,6 +60,14 @@ export const commands = {
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** The images a person added to a project, the last one first. */
+	listImages: (projectId: ItemId, options?: InvokeOptions) => __TAURI_INVOKE<ProjectImage[]>("list_images", { projectId }, options),
+	/** `aliases` are the other names it is found by. */
+	renameImage: (key: AssetKey, name: string, aliases: string[], options?: InvokeOptions) => __TAURI_INVOKE<null>("rename_image", { key, name, aliases }, options),
+	/** The picture for the dark theme. `null` takes it away. */
+	setDarkVersion: (key: AssetKey, data: number[] | null, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_dark_version", { key, data }, options),
+	/** What had it as its icon gets the generic look. */
+	deleteImage: (key: AssetKey, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_image", { key }, options),
 	/** Links a project to a folder that the person chooses. `null` when they close the window. */
 	linkFolder: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary | null>("link_folder", { projectId }, options),
 	/** Opens the project of a folder that the person chooses. `null` when they close the window. */
@@ -396,6 +404,8 @@ export type ImportedAsset = {
 	name: string,
 	/**  Its texts use a font that Horizon does not have: they are drawn with ours. */
 	has_other_font: boolean,
+	/**  The project had this image already: its name did not change. */
+	was_there: boolean,
 };
 
 /**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */
@@ -483,6 +493,16 @@ export type ProgramPlace = "ready" |
 "missing" | 
 /**  The app runs from its disk image, so the path will change. */
 "temporary";
+
+export type ProjectImage = {
+	key: AssetKey,
+	name: string,
+	/**  The other names it is found by. */
+	aliases: string[],
+	has_dark: boolean,
+	/**  The names of the components and groups that have it as their icon. */
+	used_by: string[],
+};
 
 /**  What the lists show about a project. */
 export type ProjectSummary = {

@@ -34,6 +34,7 @@ export {
   type KitHit,
   type Operation,
   type Point,
+  type ProjectImage,
   type ProjectSummary,
   type Template,
 } from './bindings'
