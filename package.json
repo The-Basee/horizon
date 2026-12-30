@@ -18,6 +18,7 @@
     "new:crate": "node scripts/new-crate.mjs",
     "generate:bindings": "cargo run --quiet --package horizon --example bindings",
     "kit:import": "node kit/import/tech.mjs",
+    "kit:import:interface": "node kit/import/interface.mjs",
     "kit:coverage": "node kit/import/coverage.mjs",
     "kit:build": "cargo run --quiet --package kit-build",
     "test": "vitest run && cargo test --workspace",

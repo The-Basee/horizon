@@ -71,7 +71,8 @@ pub fn read(packs: &Path) -> Result<Vec<Pack>, KitError> {
     let mut folders = Vec::new();
     for item in fs::read_dir(packs).map_err(unreadable)? {
         let path = item.map_err(unreadable)?.path();
-        if path.is_dir() {
+        // the styles of the groups are not pictures: the interface reads them
+        if path.is_dir() && !path.ends_with("groups") {
             folders.push(path);
         }
     }
@@ -164,10 +165,12 @@ fn check_keys(packs: &[Pack]) -> Result<(), KitError> {
     Ok(())
 }
 
-/// The aliases that more than one entry has. It is allowed: the search decides which comes first.
+/// The aliases that more than one entry has. It is allowed: the search decides which comes first. Those of the
+/// interface icons are subjects, made to be shared.
 pub fn shared_aliases(packs: &[Pack]) -> Vec<String> {
     let mut owners: BTreeMap<String, Vec<&str>> = BTreeMap::new();
-    for entry in packs.iter().flat_map(|pack| &pack.entries) {
+    let named = packs.iter().filter(|pack| pack.pack != "interface");
+    for entry in named.flat_map(|pack| &pack.entries) {
         for alias in &entry.aliases {
             owners
                 .entry(alias.to_lowercase())
