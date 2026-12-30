@@ -1,8 +1,9 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import type { AgentSetup } from '@/ipc'
+import { useAgentStore } from '@/stores/agent-store'
 import { Agents } from './agents'
 
 const SETUP: AgentSetup = {
@@ -47,4 +48,18 @@ it.each([
   await show({ place })
 
   expect(screen.getByRole('alert')).toHaveTextContent(text)
+})
+
+it('shows which agents are connected', async () => {
+  useAgentStore.setState({ agents: ['Claude Code', 'goose'] })
+  const claude = await show()
+
+  expect(claude.getByRole('status')).toHaveTextContent(/^Connected$/)
+  const state = (name: string) =>
+    within(screen.getByRole('region', { name })).getByRole('status').textContent
+  expect(state('Cursor')).toBe('')
+  expect(state('Another MCP client')).toBe('goose connected')
+
+  act(() => useAgentStore.setState({ agents: [] }))
+  expect(claude.getByRole('status')).toBeEmptyDOMElement()
 })

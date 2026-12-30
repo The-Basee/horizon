@@ -8,10 +8,12 @@ interface ClientCardProps {
   hint: string
   /** What to copy. */
   text: string
+  /** The state of its agent. Without it, nothing is connected. */
+  state?: string
 }
 
 /** One AI client: what to do, and the text to copy. */
-export function ClientCard({ icon: Icon, name, hint, text }: ClientCardProps) {
+export function ClientCard({ icon: Icon, name, hint, text, state }: ClientCardProps) {
   const code = useRef<HTMLElement>(null)
   const [isCopied, setIsCopied] = useState(false)
 
@@ -36,6 +38,17 @@ export function ClientCard({ icon: Icon, name, hint, text }: ClientCardProps) {
           <h2 className="font-semibold text-base">{name}</h2>
           <p className="text-muted-foreground">{hint}</p>
         </div>
+        {/* always there, so that a screen reader says it when the agent arrives */}
+        <span role="status" className="ms-auto min-w-0">
+          {state ? (
+            <span className="flex items-center gap-1.5 rounded-full bg-sky/16 px-2.5 py-[3px] font-medium text-sky text-xs">
+              <span className="size-1.5 shrink-0 rounded-full bg-sky" />
+              <span className="truncate" title={state}>
+                {state}
+              </span>
+            </span>
+          ) : null}
+        </span>
       </div>
       <div className="flex items-center gap-3 rounded-lg bg-background px-3.5 py-2">
         <code

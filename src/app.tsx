@@ -8,6 +8,7 @@ import { EditorPage } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
 import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
+import { followAgents, useAgentStore } from '@/stores/agent-store'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 import { followProjects, useProjectStore } from '@/stores/project-store'
 
@@ -20,6 +21,8 @@ export function App() {
   const closeSplash = useCallback(() => setIsSplashOpen(false), [])
 
   useEffect(followProjects, [])
+  useEffect(followAgents, [])
+  const agents = useAgentStore((state) => state.agents)
 
   const open = useCallback(
     (projectId: string) => {
@@ -101,8 +104,11 @@ export function App() {
           isLinkedToCode: folder != null,
           ...projectLook(id),
         }))}
-        // shortcut: no agent can connect yet, show its name and state when A1.1 brings the socket
-        agent={{ name: 'Connect an AI agent' }}
+        agent={
+          agents.length === 0
+            ? { name: 'Connect an AI agent' }
+            : { name: agents.join(', '), state: 'Connected' }
+        }
         counts={status === 'ready' ? { trash: trash.length } : {}}
       />
       <main className="my-2 me-2 ms-1 min-w-0 flex-1 overflow-auto rounded-xl border bg-background">
