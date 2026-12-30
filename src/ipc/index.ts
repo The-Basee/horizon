@@ -5,6 +5,7 @@ export {
   type AgentSetup,
   type AppError,
   type AppInfo,
+  type AssetData,
   type BatchResult,
   type Change,
   type Component,

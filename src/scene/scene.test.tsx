@@ -6,7 +6,7 @@ import type { Component, Connection, Diagram, Group } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { benchmarkNames, readBenchmark } from '../../benchmarks/layout.ts'
 import reference from './__fixtures__/reference.json'
-import type { Assets } from './picture.tsx'
+import { type Assets, iconOf } from './picture.tsx'
 import { Scene } from './scene.tsx'
 import { type ThemeName, themes } from './theme.ts'
 import { titleHeight } from './title.tsx'
@@ -16,6 +16,8 @@ const themeNames = Object.keys(themes) as ThemeName[]
 const MARGIN = 32
 const DOT =
   'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg=='
+
+const ICON = { light: DOT, background: 'none' } as const
 
 type Drawing = { diagram: Diagram; geometry: Geometry; theme?: ThemeName; assets?: Assets }
 
@@ -82,7 +84,7 @@ function savedBenchmark(name: string): Drawing {
 
 describe.each(themeNames)('in %s', (theme) => {
   it('matches the reference picture of the design', async () => {
-    const assets = Object.fromEntries(reference.diagram.components.map(({ id }) => [id, DOT]))
+    const assets = Object.fromEntries(reference.diagram.components.map(({ id }) => [id, ICON]))
 
     const picture = draw({ ...reference, theme, assets })
 
@@ -141,7 +143,7 @@ describe('the elements', () => {
   it.each(benchmarkNames)('of %s are plain SVG, with every link inside', (name) => {
     const drawing = savedBenchmark(name)
     const icons = [...(drawing.diagram.components ?? []), ...(drawing.diagram.groups ?? [])]
-    const assets = Object.fromEntries(icons.map(({ icon }) => [icon ?? '', DOT]))
+    const assets = Object.fromEntries(icons.map(({ icon }) => [icon ?? '', ICON]))
 
     const page = parse(draw({ ...drawing, assets }))
 
@@ -186,13 +188,37 @@ describe('a component', () => {
 
   it.each([
     ['is missing', {}],
-    ['is a link', { go: 'https://example.com/go.svg' }],
+    ['is a link', { go: { ...ICON, light: 'https://example.com/go.svg' } }],
   ])('shows the first letter of its name when its icon %s', (_, assets) => {
     const svg = draw({ ...one({ icon: 'go' }), assets })
 
     expect(textsOf(svg)).toEqual(['O', 'Orders'])
     expect(parse(svg).querySelector('image')).toBeNull()
   })
+
+  it.each([
+    ['card', 36, 20],
+    ['icon', 36, 27],
+    ['illustration', 112, 84],
+  ] as const)(
+    'of the form %s has a light square behind an icon that needs one',
+    (form, side, size) => {
+      const drawing = one({ form, icon: 'go' }, { x: 0, y: 0, w: 184, h: 144 })
+      const squares = (background: 'none' | 'light') => {
+        const page = parse(draw({ ...drawing, assets: { go: { ...ICON, background } } }))
+        expect(page.querySelectorAll('image')).toHaveLength(1)
+        return [...page.querySelectorAll(`rect[fill="${themes.dark.iconSquare.color}"]`)].map(
+          (square) => [
+            Number(square.getAttribute('width')),
+            Number(page.querySelector('image')?.getAttribute('width')),
+          ],
+        )
+      }
+
+      expect(squares('none')).toEqual([])
+      expect(squares('light')).toEqual([[side, size]])
+    },
+  )
 
   it('has its name in the middle without a subtitle', () => {
     const nameY = (svg: string) =>
@@ -211,7 +237,7 @@ describe('a component', () => {
   ] as const)('of the form %s has its picture above its name, without a box', (form, size) => {
     const drawing = one({ form, icon: 'go' }, { x: 0, y: 0, w: 112, h: size + 32 })
 
-    const page = parse(draw({ ...drawing, assets: { go: DOT } }))
+    const page = parse(draw({ ...drawing, assets: { go: ICON } }))
 
     const image = page.querySelector('image')
     expect([image?.getAttribute('width'), image?.getAttribute('y')]).toEqual([`${size}`, '0'])
@@ -225,6 +251,30 @@ describe('a component', () => {
     const components = [...(diagram.components ?? []), { id: 'new', name: 'New' }]
 
     expect(textsOf(draw({ diagram: { components }, geometry }))).toEqual(['O', 'Orders'])
+  })
+})
+
+describe('the icon of a theme', () => {
+  const [light, dark] = ['data:image/svg+xml,light', 'data:image/svg+xml,dark']
+
+  it('is the dark picture on the dark theme when there is one', () => {
+    const both = { a: { light, dark, background: 'none' } } as const
+    const single = { a: { light, dark: null, background: 'none' } } as const
+
+    expect(iconOf(both, 'a', { scheme: 'dark' })?.href).toBe(dark)
+    expect(iconOf(both, 'a', { scheme: 'light' })?.href).toBe(light)
+    expect(iconOf(single, 'a', { scheme: 'dark' })?.href).toBe(light)
+  })
+
+  it.each([
+    ['none', false, false],
+    ['light', true, false],
+    ['dark', false, true],
+  ] as const)('with the background %s', (background, onDark, onLight) => {
+    const assets = { a: { light, background } }
+
+    expect(iconOf(assets, 'a', { scheme: 'dark' })?.hasSquare).toBe(onDark)
+    expect(iconOf(assets, 'a', { scheme: 'light' })?.hasSquare).toBe(onLight)
   })
 })
 

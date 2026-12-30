@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { commands } from '@/ipc'
 import { createLayout, type Geometry, type LayoutClient } from '@/layout'
+import { loadIcons } from '@/stores/asset-store'
 import { openDiagram, useDiagramStore } from '@/stores/diagram-store'
 import type { Picture } from '../to-flow'
 
@@ -35,6 +36,10 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
   const diagram = isRead ? store.diagram : null
   const { revision, geometry: saved } = store
   const isEmpty = diagram !== null && !diagram.components?.length && !diagram.groups?.length
+
+  useEffect(() => {
+    if (diagram) void loadIcons(diagram)
+  }, [diagram])
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` asks for the same layout again
   useEffect(() => {
