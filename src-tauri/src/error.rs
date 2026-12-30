@@ -1,7 +1,7 @@
 use std::fmt::Debug;
 
 use horizon_core::{
-    db::DbError,
+    db::{DbError, backup::BackupError},
     document::DocumentError,
     kit::KitError,
     model::NotAnId,
@@ -64,6 +64,18 @@ impl From<DbError> for AppError {
             DbError::UpgradeFailed { .. } | DbError::Folder(_) | DbError::Other(_) => {
                 AppErrorCode::Internal
             }
+        };
+        Self::new(code, error.to_string())
+    }
+}
+
+impl From<BackupError> for AppError {
+    fn from(error: BackupError) -> Self {
+        let code = match error {
+            BackupError::NotFound => AppErrorCode::NotFound,
+            BackupError::NotABackup => AppErrorCode::InvalidValue,
+            BackupError::Damaged => AppErrorCode::Damaged,
+            BackupError::Db(error) => return error.into(),
         };
         Self::new(code, error.to_string())
     }

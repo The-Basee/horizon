@@ -4,6 +4,7 @@
 
 use horizon_core::{
     AppInfo,
+    db::backup::{self, Backup},
     document::{self, Document},
     kit::{AssetData, KitHit},
     model::{AssetKey, ItemId},
@@ -16,6 +17,8 @@ use horizon_core::{
 use serde::Deserialize;
 use specta::Type;
 use tauri::{AppHandle, Manager, State};
+
+use std::path::PathBuf;
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
@@ -168,6 +171,42 @@ fn announce_document(app: &App, project_id: ItemId, document: &Document) {
         hash: document.hash.clone(),
         actor: Actor::User.to_string(),
     }));
+}
+
+/// Writes everything in one file of the Downloads folder.
+#[tauri::command]
+pub async fn back_up(handle: AppHandle, app: State<'_, App>) -> Answer<Backup> {
+    let [downloads, _] = backup_folders(&handle)?;
+    app.run(move |db| backup::make(db, &downloads)).await
+}
+
+/// The backups of the Downloads folder and the ones kept by a restore, the newest first.
+#[tauri::command]
+pub async fn list_backups(handle: AppHandle, app: State<'_, App>) -> Answer<Vec<Backup>> {
+    let folders = backup_folders(&handle)?;
+    app.run(move |_| backup::list(&folders)).await
+}
+
+/// Replaces everything. What was there is kept as another backup. Read all the data again after it.
+#[tauri::command]
+pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String) -> Answer<()> {
+    let folders = backup_folders(&handle)?;
+    app.run(move |db| backup::restore(db, &name, &folders, &folders[1]))
+        .await
+}
+
+/// The Downloads folder, then the one of the app.
+fn backup_folders(handle: &AppHandle) -> Answer<[PathBuf; 2]> {
+    let paths = handle.path();
+    let data = paths
+        .app_data_dir()
+        .map_err(|error| AppError::internal(&error))?;
+    // some Linux systems have no Downloads folder
+    let downloads = paths
+        .download_dir()
+        .or_else(|_| paths.home_dir())
+        .map_err(|error| AppError::internal(&error))?;
+    Ok([downloads, data.join("backups")])
 }
 
 #[tauri::command]

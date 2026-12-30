@@ -1,5 +1,6 @@
 //! `horizon.db`: opening it, upgrading it and running SQL in it. Only the app opens it.
 
+pub mod backup;
 pub(crate) mod diagram;
 mod migrate;
 #[cfg(test)]

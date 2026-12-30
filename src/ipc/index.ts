@@ -7,6 +7,7 @@ export {
   type AppInfo,
   type AssetData,
   type AssetKey,
+  type Backup,
   type BatchResult,
   type Change,
   type Component,
