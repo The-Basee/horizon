@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "pnpm kit:build && tauri dev",
+    "dev": "pnpm kit:build && cargo build --package horizon-mcp && tauri dev",
     "dev:web": "vite",
     "build": "vite build",
     "dev:site": "vite --config site/vite.config.ts",

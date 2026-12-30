@@ -19,6 +19,14 @@ AI client ─ stdio, MCP ─► horizon-mcp ─ private local socket ─► the 
 - Answers are compact text. A picture is returned only when asked.
 - A tool writes only in the folder linked to the project. No tool deletes a project.
 
-The list of tools is in [PRD V0 §9](../../PRD-V0.md#9-mcp-server). The app in the background is not proven yet: **A0.1 decides how it works.**
+The list of tools is in [PRD V0 §9](../../PRD-V0.md#9-mcp-server).
+
+## The link and the life of the app
+
+- Both ends of the link are in `crates/horizon-mcp/`. The app answers in `src-tauri/src/agent_socket.rs`: a new method is one more line there.
+- `horizon-mcp` starts the app that is beside it with `--background`: no window and no focus.
+- Closing the window hides it. Without a window and without an agent, the app stops after 5 minutes (`src-tauri/src/background.rs`).
+- A Linux system without the library of the tray has no tray icon. Opening the app again shows the window.
+- Why the window is hidden and not closed: [the app in the background](../../docs/decisions/background.md).
 
 Related: [commands-and-ipc](commands-and-ipc.md), [security](security.md). Skill `rust-async-patterns`.
