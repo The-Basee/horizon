@@ -1,6 +1,15 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import type { AppError, ProjectSummary } from '@/ipc'
+import type { AppError, Diagram, ProjectSummary } from '@/ipc'
 import { useProjectStore } from '@/stores/project-store'
+
+const DIAGRAM: Diagram = {
+  groups: [{ id: 'server', name: 'Server' }],
+  components: [
+    { id: 'web', name: 'Web app' },
+    { id: 'api', name: 'REST API', group: 'server' },
+  ],
+  connections: [{ id: 'https', from: 'web', to: 'api', label: 'HTTPS' }],
+}
 
 /** A Rust side that keeps projects in memory. The first name is the last opened. */
 export function fakeProjects(...names: string[]) {
@@ -46,6 +55,8 @@ export function fakeProjects(...names: string[]) {
               at: Date.now(),
             },
           ]
+        case 'get_diagram':
+          return { diagram: DIAGRAM, revision: 0, geometry: null }
         case 'create_project': {
           const made = make((args as { name: string }).name)
           projects = [made, ...projects]
