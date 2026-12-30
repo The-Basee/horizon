@@ -1,10 +1,14 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { ProjectMessage } from '@/components/project-message'
 import { ProjectNameField } from '@/components/project-name-field'
 import { ProjectTile } from '@/components/project-tile'
 import { projectLook } from '@/lib/project-look'
 import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from './canvas/canvas'
+import { PanelButton } from './panel/panel-button'
+
+/** Below this width the details lie over the canvas, so they start closed. */
+const NARROW = '(max-width: 1099px)'
 
 interface EditorPageProps {
   projectId: string
@@ -19,6 +23,8 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
   const renameProject = useProjectStore((state) => state.renameProject)
   const [isRenaming, setIsRenaming] = useState(isNew)
   const isFocusBack = useRef(false)
+  const [isPanelOpen, setIsPanelOpen] = useState(() => !matchMedia(NARROW).matches)
+  const togglePanel = useCallback(() => setIsPanelOpen((isOpen) => !isOpen), [])
 
   if (!project) {
     return (
@@ -62,8 +68,14 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
             </button>
           </h1>
         )}
+        <PanelButton isOpen={isPanelOpen} onToggle={togglePanel} className="ms-auto" />
       </header>
-      <Canvas projectId={projectId} diagramId={diagram_id} onLeave={onLeave} />
+      <Canvas
+        projectId={projectId}
+        diagramId={diagram_id}
+        isPanelOpen={isPanelOpen}
+        onLeave={onLeave}
+      />
       {/* over the message of the canvas, which can be there too */}
       <div className="pointer-events-none absolute inset-x-0 bottom-32 px-4">
         <ProjectMessage />

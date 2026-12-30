@@ -100,7 +100,7 @@ async function answer(command: string, args: unknown) {
 
 async function open(diagram: Diagram = {}) {
   rust.diagram = diagram
-  render(<Canvas projectId={ID} diagramId={ID} onLeave={() => {}} />)
+  render(<Canvas projectId={ID} diagramId={ID} isPanelOpen={false} onLeave={() => {}} />)
   const [first] = diagram.components ?? []
   if (first) await screen.findByRole('group', { name: first.name })
   else await screen.findByRole('heading', { name: 'Start with a component' })

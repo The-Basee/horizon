@@ -1,7 +1,8 @@
 import type { Group } from '@/ipc'
 import type { Geometry, TextLines } from '@/layout'
 import tokens from '../../docs/design/tokens.json'
-import { GROUP_ICON, GROUP_ICON_GAP } from '../layout/measure.ts'
+import { GROUP_ICON } from '../layout/measure.ts'
+import { groupNameRect } from './name-rect.ts'
 import { type Icon, Picture } from './picture.tsx'
 import { SceneText } from './scene-text.tsx'
 import type { Theme } from './theme.ts'
@@ -40,7 +41,7 @@ export function GroupFrame({ group, place, text, icon, theme, idPrefix }: GroupF
       ) : null}
       <SceneText
         lines={text.name}
-        x={title.x + (group.icon ? GROUP_ICON + GROUP_ICON_GAP : 0)}
+        x={groupNameRect(title, Boolean(group.icon)).x}
         top={title.y}
         style={tokens.text.caption}
         paint={theme.caption}

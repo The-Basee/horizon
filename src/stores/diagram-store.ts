@@ -17,6 +17,8 @@ type DiagramState = {
   revision: number
   /** The saved places as JSON text. `null` when the layout must be computed again. */
   geometry: string | null
+  /** Who made the last change: `user`, or `agent:<name>`. `null` until something changes. */
+  actor: string | null
   /** Sends the changes. The screen follows when Rust says that they are saved. */
   apply: (operations: Operation[]) => Promise<BatchResult>
 }
@@ -28,6 +30,7 @@ const closed = {
   diagram: null,
   revision: 0,
   geometry: null,
+  actor: null,
 } as const
 
 /** The open diagram, as Rust last sent it. Never edited by hand: every change is a batch. */
@@ -46,6 +49,7 @@ export function openDiagram(diagramId: string): () => void {
   let isStopped = false
   let isReading = false
   let newest = 0
+  let actor: string | null = null
 
   // events that arrive during a read are covered by one more read
   const read = async () => {
@@ -59,7 +63,7 @@ export function openDiagram(diagramId: string): () => void {
         if (isStopped) return
         if (getState().status !== 'ready' || view.revision >= getState().revision) {
           const { diagram, revision, geometry = null } = view
-          setState({ status: 'ready', message: null, diagram, revision, geometry })
+          setState({ status: 'ready', message: null, diagram, revision, geometry, actor })
         }
       } while (newest > asked && newest > getState().revision)
     } catch (error) {
@@ -74,6 +78,7 @@ export function openDiagram(diagramId: string): () => void {
   const listening = events.diagramChanged.listen(({ payload }) => {
     if (isStopped || payload.diagram_id !== diagramId || payload.revision <= newest) return
     newest = payload.revision
+    actor = payload.actor
     if (newest > getState().revision) void read()
   })
   listening.then(read, (error) => {

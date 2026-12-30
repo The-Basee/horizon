@@ -3,8 +3,11 @@ import type { Diagram } from '@/ipc'
 import type { Geometry, Rect } from '@/layout'
 import type { LayoutAnswer, LayoutQuestion } from '@/layout/client'
 
-/** Components in a line, 300 apart. */
-export function lineUp({ components = [], connections = [] }: Diagram, revision: number): Geometry {
+/** Components in a line, 300 apart, and the groups in a line under them. */
+export function lineUp(
+  { components = [], connections = [], groups = [] }: Diagram,
+  revision: number,
+): Geometry {
   const boxes: Record<string, Rect> = Object.fromEntries(
     components.map(({ id }, index) => [id, { x: index * 300, y: 0, w: 184, h: 60 }]),
   )
@@ -12,7 +15,15 @@ export function lineUp({ components = [], connections = [] }: Diagram, revision:
     revision,
     bounds: { x: 0, y: 0, w: components.length * 300, h: 60 },
     boxes,
-    groups: {},
+    groups: Object.fromEntries(
+      groups.map(({ id }, index) => [
+        id,
+        {
+          frame: { x: index * 300, y: 200, w: 212, h: 110 },
+          title: { x: index * 300 + 16, y: 211, w: 180, h: 16 },
+        },
+      ]),
+    ),
     routes: Object.fromEntries(
       connections.map(({ id, from, to }) => {
         const points = [from, to].map((end) => ({ x: boxes[end]?.x ?? 0, y: 30 }))
@@ -20,7 +31,10 @@ export function lineUp({ components = [], connections = [] }: Diagram, revision:
       }),
     ),
     text: Object.fromEntries(
-      components.map(({ id, name }) => [id, { name: [name], subtitle: [], cut: false }]),
+      [...components, ...groups].map(({ id, name }) => [
+        id,
+        { name: [name], subtitle: [], cut: false },
+      ]),
     ),
   }
 }
