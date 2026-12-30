@@ -3,7 +3,7 @@ import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { ItemId } from '@/ipc'
-import { takesKeys } from '../takes-keys'
+import { takesKeys } from '@/lib/takes-keys'
 import { AddBox } from './add-box'
 import { frameOf, placeBox } from './place'
 

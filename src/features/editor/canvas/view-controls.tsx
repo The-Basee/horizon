@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import type { Rect } from '@/layout'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
+import { takesKeys } from '@/lib/takes-keys'
 import { type Command, useCommands } from '@/stores/command-store'
-import { takesKeys } from '../takes-keys'
 import { DURATION_MS, fitTo } from './viewport'
 
 const ZOOM_STEP = 1.25

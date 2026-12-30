@@ -1,8 +1,8 @@
 import { PanelRight } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { IconButton } from '@/components/icon-button'
+import { takesKeys } from '@/lib/takes-keys'
 import { type Command, useCommands } from '@/stores/command-store'
-import { takesKeys } from '../takes-keys'
 
 interface PanelButtonProps {
   isOpen: boolean
