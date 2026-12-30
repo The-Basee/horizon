@@ -94,8 +94,8 @@ The first start compiles the Rust side and takes a few minutes. The next ones ta
 ## Working on Horizon
 
 1. Read [PRD V0](PRD-V0.md).
-2. Pick an [issue](https://github.com/The-Basee/horizon/issues) whose "Blocked by" list is closed. The [work plan](docs/issues/README.md) shows the order.
-3. One issue is one branch and one pull request. It is finished when the [definition of done](docs/definition-of-done.md) is met.
+2. Pick an [issue](https://github.com/The-Basee/horizon/issues) that can start. The [work plan](docs/issues/README.md) shows the order, and the pages of the design.
+3. An issue is made of parts. One part is one branch and one pull request. It is finished when the [definition of done](docs/definition-of-done.md) is met.
 4. The rules of the code are in [`AGENTS.md`](AGENTS.md) and [`guides/`](guides/README.md), for people and for AI agents. Claude Code, OpenCode, Cursor and Codex read them on their own.
 
 ## Licence

@@ -8,7 +8,7 @@
 | `main` | released code |
 | `feat/<issue>-<slug>`, `fix/<slug>`, `chore/<slug>` | one piece of work, from `develop` |
 
-Never push to `main`, `develop`, `staging` or `prod`. One issue, one branch, one pull request.
+Never push to `main`, `develop`, `staging` or `prod`. One part of an issue, one branch, one pull request.
 
 ## Commits
 

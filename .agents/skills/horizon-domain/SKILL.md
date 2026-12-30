@@ -23,4 +23,4 @@ Full rules: [domain-rules](../../../guides/general/domain-rules.md). `horizon-co
 - **Agents**: describe, never draw. They write only in the linked folder and never delete a project.
 - **App**: works offline, makes no network request, no account, no AI inside.
 
-Not decided: the look (D0.1), the layout engine (L0.3), the app in the background (A0.1). Ask, do not guess.
+The look: the Figma design, linked in each page issue. Not decided: a light theme (D0.1), the layout engine (L0.3), the app in the background (A0.1). Ask, do not guess.
