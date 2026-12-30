@@ -179,7 +179,7 @@ Decided by the team: **Tauri** and **SQLite**. The rest is proposed here.
 | Placement | **ELK** (`elkjs`) | 0.12 | EPL-2.0 or GPL-3.0+ | Layered layout with nested groups and labels. *To be confirmed by L0.3* |
 | Arrow routing | **libavoid** (`libavoid-js`) | 0.5 | LGPL-2.1+ | Right-angle arrows that avoid obstacles, updated step by step when a component moves. This is what pinned components need. *To be confirmed by L0.3* |
 | Interface state | **Zustand** | 5.1 | MIT | Small; enough for a view of data owned by Rust |
-| Rust ↔ TypeScript types | **tauri-specta** | 1.0 | MIT | Types generated from Rust, so the two sides cannot disagree |
+| Rust ↔ TypeScript types | **tauri-specta** | 2.0.0-rc.30, pinned | MIT | Types generated from Rust, so the two sides cannot disagree. 1.0 only works with Tauri 1; the 2.0 line has no final release yet |
 | Document editor | **CodeMirror** + `react-markdown` | 6 / 10.1 | MIT | Edits real Markdown, so `arch.md` is never rewritten behind the user's back |
 | PNG export | **resvg** | see note | MIT / Apache-2.0 | Same picture on every system, no browser needed |
 | PDF export | **svg2pdf** | 0.13 | MIT / Apache-2.0 | Vector PDF from the same SVG |
@@ -384,6 +384,7 @@ V0 keeps **SC-001 to SC-006** of `PRD.md` §4.2, and adds:
 | D-V5 | **Proposed** | ELK for placement and libavoid for arrows, after a test | Existing engines instead of writing our own |
 | D-V6 | **Proposed** | One repository | The interface and the core are always released together |
 | D-V7 | **Proposed** | Interface in English only. Text in any language, Arabic included, works inside diagrams | Smaller first release |
+| D-V8 | Team | Our code is under the MIT licence | Short, well known, and other teams can use Horizon freely |
 
 ---
 
@@ -392,10 +393,11 @@ V0 keeps **SC-001 to SC-006** of `PRD.md` §4.2, and adds:
 | ID | Question | Recommendation | Needed by |
 |---|---|---|---|
 | Q-V1 | Do we pay for app signing? Apple's developer account costs $99 per year, and is needed to avoid the macOS warning. Windows needs its own certificate | Release V0 unsigned with instructions; decide after first feedback | O5.1 |
-| Q-V2 | Which licence for our code? | MIT or Apache-2.0 | O0.1 |
+| Q-V2 | ~~Which licence for our code?~~ Answered: MIT (D-V8) | — | — |
 | Q-V3 | Automatic updates? | After V0 | After V0 |
 | Q-V4 | Which three AI clients do we test? | Claude Code, Cursor and one more used by the team | A5.1 |
 | Q-V5 | Which 200 technologies must the kit cover? | Decide in K3.1 | K3.1 |
+| Q-V6 | What is the identifier of the app? `com.thebase.horizon` is a placeholder. It names the data folder, so changing it after a release hides the projects of the people who use it | A name under a domain we own | O5.1 |
 
 ---
 

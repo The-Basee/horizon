@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "skills": {
+    "accessibility": {
+      "source": "addyosmani/web-quality-skills",
+      "sha256": "8d201794951cd4c35f407692c197ce2c03d4f4b5a9d83a1408e0029e83e4bed4"
+    },
+    "api-and-interface-design": {
+      "source": "addyosmani/agent-skills",
+      "sha256": "183501000adfc32a5fc66c16aae158b83d74755ef54b41583a3de60e25254055"
+    },
+    "code-review-and-quality": {
+      "source": "addyosmani/agent-skills@702dac3bb2282d8c88c003acb15070e21331cd08",
+      "sha256": "76c255de643dd9a802640c627276ae117b3af42e9cd6034984bfe043a37e5596"
+    },
+    "codebase-design": {
+      "source": "mattpocock/skills@688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "sha256": "a40966c35385eb99ba4957d2cce054c1e0b5248955960b0519e137841244f6ae"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sha256": "678351265bc844d5470b3daa265dcb0b2e0f021b1853d49d3c1335b0003f6883"
+    },
+    "git-commit": {
+      "source": "github/awesome-copilot@72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "sha256": "e2ec08614f525cb286d6b528af7d0b76cb5232ccb22f80ababf43176b048cb34"
+    },
+    "improve-codebase-architecture": {
+      "source": "mattpocock/skills@688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "sha256": "14a1d58ee30c45e36e8fbd765e369acefad34787f83c05bb59bd412ef89cbfe8"
+    },
+    "performance-optimization": {
+      "source": "addyosmani/agent-skills@702dac3bb2282d8c88c003acb15070e21331cd08",
+      "sha256": "b6d4669f475e59293515ea849460040fb94250baebb8dcd381901a1f4e15128d"
+    },
+    "pnpm": {
+      "source": "antfu/skills",
+      "sha256": "dfe1ba4e3233391e66bdf5c058477925ae74d7a320014782ce56e2ed4af48400"
+    },
+    "rust-async-patterns": {
+      "source": "wshobson/agents@6bd882757248cbe78282d8625b61fec169bf3045",
+      "sha256": "b8c4d5e7e3e18b004811fe027e8b40405ca11ab559d9f826587ea0b993aa1c4a"
+    },
+    "rust-best-practices": {
+      "source": "apollographql/skills@7bb6475737811c4e20d6cee177d582b091ad44e0",
+      "sha256": "e8e9f3e3a75ecd0789c4c7ebcc0edb7c9657bcadf622df7615c9594af2230219"
+    },
+    "rust-testing": {
+      "source": "affaan-m/ecc@d2e4edd648dd8b58386ffdcb821246eb4de66169",
+      "sha256": "c5ab676e66a45b572795b5ff9623e4a6d6e6028246d1a1f8c1e79f245c89ee02"
+    },
+    "security-and-hardening": {
+      "source": "addyosmani/agent-skills",
+      "sha256": "99a024b19431bdea4c1c9d408ec968cb17644a4a8b34c7ecef862815483aad4c"
+    },
+    "shadcn": {
+      "source": "shadcn-ui/ui",
+      "sha256": "b6d149a9a344fadc25caf99171fde1c066eeaf5080873d01a496445e9cec7b21"
+    },
+    "systematic-debugging": {
+      "source": "obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195",
+      "sha256": "c6a6fa323fd23b7c04468b0450a1f8654bad0bd47982d39bba6e5decd865a933"
+    },
+    "tailwind-design-system": {
+      "source": "wshobson/agents",
+      "sha256": "941f416a40fba207a66303b8ec74123c15fbcf569cb2170e14bb0f569246390c"
+    },
+    "tauri-v2": {
+      "source": "nodnarbnitram/claude-code-extensions@35e7f7deae689e12b94f9c242b8f59efe0f66476",
+      "sha256": "817d42657fcd5cde202704f4d1d648557be02f4212bbc683f96666b51b48b16f"
+    },
+    "tdd": {
+      "source": "mattpocock/skills@688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "sha256": "774813733761b371f133a78827c9cdc10ab73eb3042648a9d3d9f618aa9176be"
+    },
+    "typescript-advanced-types": {
+      "source": "wshobson/agents",
+      "sha256": "12ddc7cd8008b294b66b04aa9d7f2341b67f835112f133ee48d2b3343387d5ba"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sha256": "360e7b0dd707719c228657eac93c11e7cd3e33eae2db34b8bbd82cad79976369"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sha256": "7bc162195e0cb8b29cc25614eeacdc0fb880feffeb3f1da96446ddf496273da7"
+    },
+    "vite": {
+      "source": "antfu/skills@33347c73b1227a4e15ee653fc4d617ac2e820b86",
+      "sha256": "f4a38e49ad516f10f58aa02b2b615deb9b49829d8216ed38ad5169956df374c3"
+    },
+    "vitest": {
+      "source": "antfu/skills",
+      "sha256": "cfc931008f343f2b1cce7deeac81d3428aa59d9e842921aa19d0b3d1a3777a78"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sha256": "495268b585d6733a5d90406fe2303eae70cb103f711afbecf5f2403941a0cc94"
+    }
+  }
+}
