@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { ProjectMessage } from '@/components/project-message'
 import { ProjectNameField } from '@/components/project-name-field'
 import { ProjectTile } from '@/components/project-tile'
@@ -7,6 +7,10 @@ import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from './canvas/canvas'
 import { FolderButton } from './link/folder-button'
 import { FolderProblems } from './link/folder-problems'
+import { PanelButton } from './panel/panel-button'
+
+/** Below this width the details lie over the canvas, so they start closed. */
+const NARROW = '(max-width: 1099px)'
 
 interface EditorPageProps {
   projectId: string
@@ -21,6 +25,8 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
   const renameProject = useProjectStore((state) => state.renameProject)
   const [isRenaming, setIsRenaming] = useState(isNew)
   const isFocusBack = useRef(false)
+  const [isPanelOpen, setIsPanelOpen] = useState(() => !matchMedia(NARROW).matches)
+  const togglePanel = useCallback(() => setIsPanelOpen((isOpen) => !isOpen), [])
 
   if (!project) {
     return (
@@ -64,8 +70,9 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
             </button>
           </h1>
         )}
-        <div className="ms-auto shrink-0">
+        <div className="ms-auto flex shrink-0 items-center gap-1">
           <FolderButton project={project} />
+          <PanelButton isOpen={isPanelOpen} onToggle={togglePanel} />
         </div>
       </header>
       <FolderProblems projectId={projectId} />
@@ -73,6 +80,7 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
         folder={project.folder}
         projectId={projectId}
         diagramId={diagram_id}
+        isPanelOpen={isPanelOpen}
         onLeave={onLeave}
       />
       {/* over the message of the canvas, which can be there too */}

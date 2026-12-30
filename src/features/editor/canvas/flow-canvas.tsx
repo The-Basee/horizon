@@ -1,17 +1,26 @@
 import '@xyflow/react/style.css'
-import { Background, type NodeChangeset, ReactFlow } from '@xyflow/react'
-import { type RefObject, useMemo, useState } from 'react'
+import { Background, ReactFlow } from '@xyflow/react'
+import {
+  type Dispatch,
+  type RefObject,
+  type SetStateAction,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react'
 import type { ItemId } from '@/ipc'
 import { SceneDefs } from '@/scene/scene-defs'
 import { themes } from '@/scene/theme'
 import tokens from '../../../../docs/design/tokens.json'
+import type { Save } from '../panel/hooks/use-save'
 import { ComponentNode } from './component-node'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
 import { useMovement } from './hooks/use-movement'
+import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
-import type { FlowNode, Picture } from './to-flow'
+import type { ConnectionEdge as FlowEdge, FlowNode, Picture } from './to-flow'
 import { ViewControls } from './view-controls'
 import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
 
@@ -29,10 +38,11 @@ interface FlowCanvasProps {
   /** What the canvas fills, already on the screen: its size decides the first view. */
   pane: RefObject<HTMLDivElement | null>
   selection: ItemId[]
-  onSelect: (selection: ItemId[]) => void
+  onSelect: Dispatch<SetStateAction<ItemId[]>>
   /** A new item, to bring into view when it has its place. */
   newId: ItemId | null
   onRevealed: () => void
+  save: Save
 }
 
 /**
@@ -46,7 +56,16 @@ export function FlowCanvas({
   onSelect,
   newId,
   onRevealed,
+  save,
 }: FlowCanvasProps) {
+  const [renaming, setRenaming] = useState<ItemId | null>(null)
+  const endRenaming = useCallback(
+    (isWithKey: boolean) => {
+      setRenaming(null)
+      if (isWithKey) pane.current?.focus()
+    },
+    [pane],
+  )
   const flow = useMovement(picture)
   const nodes = useMemo(
     () =>
@@ -58,6 +77,16 @@ export function FlowCanvas({
       ),
     [flow.nodes, selection],
   )
+  const edges = useMemo(
+    () =>
+      flow.edges.map(
+        (edge): FlowEdge =>
+          selection.includes(edge.id)
+            ? { ...edge, selected: true, ariaLabel: `${edge.ariaLabel}, selected` }
+            : edge,
+      ),
+    [flow.edges, selection],
+  )
   const { bounds, boxes } = picture.geometry
   const newBox = newId ? boxes[newId] : undefined
   const [firstView] = useState(() => {
@@ -65,24 +94,31 @@ export function FlowCanvas({
     return fitTo(bounds, { width, height }, SMALLEST_AT_OPENING)
   })
 
-  const handleNodesChange = (changes: NodeChangeset<FlowNode>) => {
-    const selects = changes.getByType('select')
+  const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
-    // an item that was removed does not come back selected
-    const next = new Set(selection.filter((id) => flow.nodes.some((node) => node.id === id)))
-    for (const { id, selected } of selects) {
-      if (selected) next.add(id)
-      else next.delete(id)
-    }
-    onSelect([...next])
+    const { nodes, edges } = flow
+    // from the last selection and not from this drawing: one click tells the nodes, then the arrows
+    onSelect((selection) => {
+      // an item that was removed does not come back selected
+      const next = new Set(
+        selection.filter((id) => [...nodes, ...edges].some((item) => item.id === id)),
+      )
+      for (const { id, selected } of selects) {
+        if (selected) next.add(id)
+        else next.delete(id)
+      }
+      return [...next]
+    })
   }
 
   return (
     <ReactFlow
       aria-label="Diagram"
       nodes={nodes}
-      edges={flow.edges}
-      onNodesChange={handleNodesChange}
+      edges={edges}
+      onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
+      onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
+      onNodeDoubleClick={(_, { id }) => setRenaming(id)}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       zIndexMode="manual"
@@ -112,6 +148,15 @@ export function FlowCanvas({
         bgColor="transparent"
       />
       <ViewControls bounds={bounds} />
+      {renaming ? (
+        <RenameInPlace
+          key={renaming}
+          geometry={picture.geometry}
+          id={renaming}
+          save={save}
+          onDone={endRenaming}
+        />
+      ) : null}
       {newBox ? <Reveal rect={newBox} onDone={onRevealed} /> : null}
     </ReactFlow>
   )

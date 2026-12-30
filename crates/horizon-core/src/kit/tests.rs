@@ -120,6 +120,18 @@ fn icon(key: &str, name: &str, aliases: &[&str]) -> Value {
 }
 
 #[test]
+fn coverage_is_valid() {
+    let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kit/coverage.json");
+    let list: Vec<Value> = serde_json::from_str(&fs::read_to_string(file).unwrap()).unwrap();
+    let distinct = |field: &str| {
+        let values: HashSet<_> = list.iter().map(|entry| entry[field].as_str()).collect();
+        assert!(!values.contains(&None), "{field}");
+        values.len()
+    };
+    assert_eq!([list.len(), distinct("name"), distinct("expect")], [200; 3]);
+}
+
+#[test]
 fn table_of_searches() {
     let bench = Bench::real();
     let table: Vec<_> = include_str!("searches.txt")

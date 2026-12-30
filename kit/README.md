@@ -8,6 +8,8 @@ The icons Horizon ships, each with its source and its licence. `pnpm kit:build` 
 | Path | What |
 | --- | --- |
 | `packs/<pack>/` | `pack.json` and its SVG files |
+| `coverage.json` | the 200 technologies the kit should have. `pnpm kit:coverage` prints the missing ones |
+| `licences.md` | what each source of icons allows |
 | `build/` | the program behind `pnpm kit:build` |
 | `templates/` | the diagrams a new project can start from |
 
