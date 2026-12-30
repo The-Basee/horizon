@@ -6,6 +6,7 @@ use horizon_core::{
     AppInfo,
     db::backup::{self, Backup},
     document::{self, Document},
+    export::{self, Format, Picture},
     kit::{AssetData, KitHit},
     model::{AssetKey, ItemId},
     ops::{
@@ -14,9 +15,9 @@ use horizon_core::{
     },
     projects::{self, ProjectSummary, Template},
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use specta::Type;
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking};
 
 use std::path::PathBuf;
 
@@ -197,16 +198,20 @@ pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String
 
 /// The Downloads folder, then the one of the app.
 fn backup_folders(handle: &AppHandle) -> Answer<[PathBuf; 2]> {
-    let paths = handle.path();
-    let data = paths
+    let data = handle
+        .path()
         .app_data_dir()
         .map_err(|error| AppError::internal(&error))?;
+    Ok([downloads(handle)?, data.join("backups")])
+}
+
+fn downloads(handle: &AppHandle) -> Answer<PathBuf> {
+    let paths = handle.path();
     // some Linux systems have no Downloads folder
-    let downloads = paths
+    paths
         .download_dir()
         .or_else(|_| paths.home_dir())
-        .map_err(|error| AppError::internal(&error))?;
-    Ok([downloads, data.join("backups")])
+        .map_err(|error| AppError::internal(&error))
 }
 
 #[tauri::command]
@@ -331,6 +336,37 @@ pub async fn match_icons(app: State<'_, App>, names: Vec<String>) -> Answer<Vec<
 pub async fn get_assets(app: State<'_, App>, keys: Vec<AssetKey>) -> Answer<Vec<AssetData>> {
     let kit = app.kit()?;
     app.run(move |db| kit.assets(db, &keys)).await
+}
+
+#[derive(Debug, Serialize, Type)]
+pub struct Exported {
+    /// The name of the file in the Downloads folder.
+    name: String,
+    /// The characters that Horizon cannot draw: an empty box is in their place.
+    missing: Vec<char>,
+}
+
+/// Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG.
+#[tauri::command]
+pub async fn export_diagram(
+    handle: AppHandle,
+    svg: String,
+    format: Format,
+    scale: f32,
+) -> Answer<Exported> {
+    let folder = downloads(&handle)?;
+    let work = move || {
+        let picture = Picture::read(&svg)?;
+        let bytes = picture.write(format, scale)?;
+        Ok(Exported {
+            name: export::save(&folder, picture.title(), format, &bytes)?,
+            missing: picture.missing().to_vec(),
+        })
+    };
+    spawn_blocking(work)
+        .await
+        .map_err(|error| AppError::internal(&error))?
+        .map_err(|error: export::ExportError| error.into())
 }
 
 #[cfg(test)]
