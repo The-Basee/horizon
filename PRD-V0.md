@@ -176,8 +176,8 @@ Decided by the team: **Tauri** and **SQLite**. The rest is proposed here.
 | Build tool | **Vite** | 8.4 | MIT | Standard with Tauri |
 | Styling | **Tailwind CSS** + **shadcn/ui** | 4.3 | MIT | Ready components, already known by the team |
 | Canvas | **React Flow** (`@xyflow/react`) | 13.1 | MIT | Zoom, pan, selection, dragging and connecting are ready. We draw our own components inside |
-| Placement | **ELK** (`elkjs`) | 0.12 | EPL-2.0 or GPL-3.0+ | Layered layout with nested groups and labels. *To be confirmed by L0.3* |
-| Arrow routing | **libavoid** (`libavoid-js`) | 0.5 | LGPL-2.1+ | Right-angle arrows that avoid obstacles, updated step by step when a component moves. This is what pinned components need. *To be confirmed by L0.3* |
+| Placement | **ELK** (`elkjs`) | 0.12 | EPL-2.0 or GPL-3.0+ | Layered layout with nested groups, arrows and labels. *Proposed by [L0.3](docs/decisions/layout-engine.md), to be confirmed by the team* |
+| Arrow routing | **libavoid** (`libavoid-js`) | 0.5 | LGPL-2.1+ | Right-angle arrows that avoid obstacles, updated step by step when a component moves. This is what pinned components need. *Not used for a whole diagram ([L0.3](docs/decisions/layout-engine.md)); L2.2 decides* |
 | Interface state | **Zustand** | 5.1 | MIT | Small; enough for a view of data owned by Rust |
 | Rust ↔ TypeScript types | **tauri-specta** | 2.0.0-rc.30, pinned | MIT | Types generated from Rust, so the two sides cannot disagree. 1.0 only works with Tauri 1; the 2.0 line has no final release yet |
 | Document editor | **CodeMirror** + `react-markdown` | 6 / 10.1 | MIT | Edits real Markdown, so `arch.md` is never rewritten behind the user's back |

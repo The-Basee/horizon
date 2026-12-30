@@ -12,9 +12,12 @@ export {
   type Diagram,
   type DiagramChanged,
   type DiagramView,
+  type Direction,
   events,
   type Group,
+  type ItemId,
   type Operation,
+  type Point,
   type ProjectSummary,
   type Template,
 } from './bindings'

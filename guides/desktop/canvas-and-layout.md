@@ -29,8 +29,9 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - A failure or a timeout keeps the previous geometry and is shown. Never an empty canvas.
 - A change here is measured on the 20 diagrams of `benchmarks/` before and after. Zero defects is the target
   ([domain-rules](../general/domain-rules.md#layout)).
-- The engines (`elkjs`, `libavoid-js`) are used unmodified, as separate files: their licences ask for it. **L0.3 confirms them; until
-  then nothing else depends on them.**
+- ELK (`elkjs`) places a whole diagram, its arrows and its labels: [decision](../../docs/decisions/layout-engine.md), proposed to the
+  team. libavoid is only a candidate for the pins (L2.2). The engines are used unmodified, as separate files: their licences ask for it.
+- `pnpm bench` lays out the 20 diagrams in both directions and fails on a defect. `pnpm bench m9` runs one.
 
 ## React Flow
 

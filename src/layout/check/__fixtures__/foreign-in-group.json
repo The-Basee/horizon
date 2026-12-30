@@ -1,0 +1,162 @@
+{
+  "expected": [
+    {
+      "code": "FOREIGN_IN_GROUP",
+      "items": ["c", "g"]
+    }
+  ],
+  "diagram": {
+    "groups": [
+      {
+        "id": "g",
+        "name": "Group"
+      }
+    ],
+    "components": [
+      {
+        "id": "a",
+        "name": "A",
+        "group": "g"
+      },
+      {
+        "id": "d",
+        "name": "D",
+        "group": "g"
+      },
+      {
+        "id": "b",
+        "name": "B"
+      },
+      {
+        "id": "c",
+        "name": "C"
+      }
+    ],
+    "connections": [
+      {
+        "id": "ab",
+        "from": "a",
+        "to": "b",
+        "label": "Reads"
+      },
+      {
+        "id": "dc",
+        "from": "d",
+        "to": "c"
+      }
+    ]
+  },
+  "geometry": {
+    "revision": 1,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 240
+    },
+    "boxes": {
+      "a": {
+        "x": 16,
+        "y": 40,
+        "w": 184,
+        "h": 60
+      },
+      "d": {
+        "x": 16,
+        "y": 140,
+        "w": 184,
+        "h": 60
+      },
+      "b": {
+        "x": 440,
+        "y": 40,
+        "w": 184,
+        "h": 60
+      },
+      "c": {
+        "x": 400,
+        "y": 140,
+        "w": 184,
+        "h": 60
+      }
+    },
+    "groups": {
+      "g": {
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 420,
+          "h": 216
+        },
+        "title": {
+          "x": 16,
+          "y": 11,
+          "w": 40,
+          "h": 16
+        }
+      }
+    },
+    "routes": {
+      "ab": {
+        "points": [
+          {
+            "x": 200,
+            "y": 70
+          },
+          {
+            "x": 440,
+            "y": 70
+          }
+        ],
+        "label": {
+          "rect": {
+            "x": 270,
+            "y": 60,
+            "w": 60,
+            "h": 20
+          },
+          "lines": ["Reads"]
+        }
+      },
+      "dc": {
+        "points": [
+          {
+            "x": 200,
+            "y": 170
+          },
+          {
+            "x": 400,
+            "y": 170
+          }
+        ]
+      }
+    },
+    "text": {
+      "a": {
+        "name": ["A"],
+        "subtitle": [],
+        "cut": false
+      },
+      "b": {
+        "name": ["B"],
+        "subtitle": [],
+        "cut": false
+      },
+      "c": {
+        "name": ["C"],
+        "subtitle": [],
+        "cut": false
+      },
+      "d": {
+        "name": ["D"],
+        "subtitle": [],
+        "cut": false
+      },
+      "g": {
+        "name": ["Group"],
+        "subtitle": [],
+        "cut": false
+      }
+    }
+  }
+}

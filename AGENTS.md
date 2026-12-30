@@ -55,6 +55,7 @@ A folder appears with its first file: the issue that needs it creates it.
 | `pnpm dev` | run the app |
 | `pnpm check` | the one gate: AI environment, format, lint, architecture, types, tests, build |
 | `pnpm test` | Vitest, then `cargo test --workspace` |
+| `pnpm bench` | lay out the 20 benchmarks in both directions; fails on a layout defect |
 | `pnpm new:feature <name>` | create an interface feature |
 | `pnpm new:crate lib <name>` | create a Rust library, or a program with `bin` |
 | `pnpm generate:bindings` | write `src/ipc/bindings.ts` and `docs/diagram.schema.json` after a command or a shared type changes |

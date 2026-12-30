@@ -49,6 +49,12 @@ A test finds them in the diagrams and compares them with the index, so each list
 | `long-label` | a label of 40 characters or more, out of 60 |
 | `arabic` | a label in Arabic |
 
+## Measuring the layout
+
+`pnpm bench` lays out the 20 files in both directions, with the fonts of the app, and prints the defects, the crossings and the time of
+each. It fails when there is a defect. `pnpm vitest run benchmarks` checks the same, and more. [`layout.ts`](layout.ts) runs the engine in
+Node for both.
+
 ## Changing one
 
 1. Edit its text in [`build/`](build/). Never edit the JSON, the index or the table above.
