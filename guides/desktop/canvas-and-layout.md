@@ -18,8 +18,12 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - Colours are final values from `src/scene/theme.ts`, which takes them from `docs/design/tokens.json`: CSS variables do not exist in
   the exported file.
 - One `<text>` for each line, at the place given by the geometry. Fonts: Inter and Noto Sans Arabic, shipped with the app.
+- A right-to-left text is put between two Unicode marks (U+2067 and U+2069), not under `direction="rtl"`: the marks need no change of
+  `text-anchor`. `usvg` loses letters when one text needs two fonts, so the export needs Inter and Noto Sans Arabic in one file (C1.4).
 - Icons are `<image>` with a data URI, so an icon can never run code. Arrow heads are paths, not `<marker>`.
 - Ids inside the SVG start with a prefix given by the caller, so that two pictures on a page do not mix.
+- The drawing of each benchmark is saved in `benchmarks/pictures/`: a change of `src/scene/` shows there
+  ([how to update them](../../benchmarks/README.md#pictures)).
 
 ## `src/layout/`: computed, in a worker
 

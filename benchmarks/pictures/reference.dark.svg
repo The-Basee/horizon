@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 852 470" width="852" height="470">
+<title>
+</title>
+<rect x="-32" y="-32" width="852" height="470" fill="#0a0a0d">
+</rect>
+<g>
+<defs>
+<linearGradient id="p-sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.07">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="p-well" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.13">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0.05">
+</stop>
+</linearGradient>
+<filter id="p-shadow" x="-0.2" y="-0.8" width="1.4" height="2.6">
+<feGaussianBlur stdDeviation="8">
+</feGaussianBlur>
+</filter>
+</defs>
+<g>
+<rect x="0.5" y="0.5" width="211" height="257" rx="21.5" fill="#8f9ccc" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+</rect>
+<text x="16" y="23" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Client</text>
+</g>
+<g>
+<rect x="288.5" y="0.5" width="211" height="405" rx="21.5" fill="#8f9ccc" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+</rect>
+<text x="304" y="23" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Server</text>
+</g>
+<g>
+<rect x="576.5" y="0.5" width="211" height="257" rx="21.5" fill="#8f9ccc" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+</rect>
+<text x="592" y="23" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Data</text>
+</g>
+<g>
+<rect x="576.5" y="296.5" width="211" height="109" rx="21.5" fill="#8f9ccc" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+</rect>
+<text x="592" y="319" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">External</text>
+</g>
+<g fill="none">
+<path d="M198 66L299 66" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M294 70L299 66L294 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M198 214L213 214Q223 214 223 204L223 76Q223 66 233 66L299 66" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M294 70L299 66L294 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M486 66L587 66" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M582 70L587 66L582 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M486 66L501 66Q511 66 511 76L511 204Q511 214 521 214L587 214" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M582 218L587 214L582 210" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M394 96L394 181" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M390 176L394 181L398 176" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M394 244L394 329" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M390 324L394 329L398 324" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M486 362L587 362" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M582 366L587 362L582 358" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="231.5" y="57" width="47" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="255" y="70" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="527" y="57" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="544" y="70" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="521" y="205" width="46" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="544" y="218" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Cache</text>
+</g>
+<g>
+<rect x="515.5" y="353" width="57" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="544" y="366" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Charges</text>
+</g>
+<g>
+<rect x="18" y="46" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="14" y="36" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="14.5" y="36.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="27" y="48" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="35" y="56" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="75" y="62.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Web app</text>
+<text x="75" y="80" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Next.js 16</text>
+</g>
+<g>
+<rect x="18" y="194" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="14" y="184" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="14.5" y="184.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="27" y="196" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="35" y="204" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="75" y="210.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Mobile app</text>
+<text x="75" y="228" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">React Native</text>
+</g>
+<g>
+<rect x="306" y="46" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="302" y="36" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="302.5" y="36.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="315" y="48" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="323" y="56" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="363" y="62.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">REST API</text>
+<text x="363" y="80" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Go</text>
+</g>
+<g>
+<rect x="306" y="194" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="302" y="184" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="302.5" y="184.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="315" y="196" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="323" y="204" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="363" y="210.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Job queue</text>
+<text x="363" y="228" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">RabbitMQ</text>
+</g>
+<g>
+<rect x="306" y="342" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="302" y="332" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="302.5" y="332.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="315" y="344" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="323" y="352" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="363" y="358.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Worker</text>
+<text x="363" y="376" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Python</text>
+</g>
+<g>
+<rect x="594" y="46" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="590" y="36" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="590.5" y="36.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="603" y="48" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="611" y="56" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="651" y="62.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">PostgreSQL</text>
+<text x="651" y="80" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Main database</text>
+</g>
+<g>
+<rect x="594" y="194" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="590" y="184" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="590.5" y="184.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="603" y="196" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="611" y="204" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="651" y="210.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Redis</text>
+<text x="651" y="228" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Cache</text>
+</g>
+<g>
+<rect x="594" y="342" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="590" y="332" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="590.5" y="332.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="603" y="344" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<image x="611" y="352" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iOSIgZmlsbD0iIzYwYTVmYSIvPjwvc3ZnPg==">
+</image>
+<text x="651" y="358.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Stripe</text>
+<text x="651" y="376" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Payments</text>
+</g>
+<g>
+</g>
+</g>
+</svg>
