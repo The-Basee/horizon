@@ -124,6 +124,17 @@ The first start compiles the Rust side and takes a few minutes. The next ones ta
 | `pnpm test` | The tests of the interface and of the Rust crates |
 | `pnpm tauri build --debug` | The installable app, with debug information |
 
+CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its jobs, to run one of them alone:
+
+| Job | Commands |
+|---|---|
+| `check` | `pnpm check:ai`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck` |
+| `web-tests` | `pnpm vitest run`, `pnpm bench`, `pnpm build`, `pnpm build:site` |
+| `rust-tests` | `cargo test --workspace --locked` |
+| `build` | `pnpm tauri build --debug --no-bundle` |
+
+The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
+
 `cargo: command not found`? Open a new terminal, or run `. "$HOME/.cargo/env"`. "Port 1420 is already in use"? Another copy of Horizon is running.
 
 ## Working on Horizon
