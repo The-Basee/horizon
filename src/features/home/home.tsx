@@ -6,19 +6,20 @@ import { useProjectStore } from '@/stores/project-store'
 import { LatestProject } from './latest-project'
 import { ProjectCard } from './project-card'
 
-/** The order and the names of the design. */
+/** The order and the names of the design, then the sixth of the issue. */
 const TEMPLATES: { id: Template; name: string }[] = [
   { id: 'web_app', name: 'Web app' },
   { id: 'event_driven', name: 'Event driven' },
   { id: 'mobile_backend', name: 'Mobile backend' },
   { id: 'data_pipeline', name: 'Data pipeline' },
   { id: 'microservices', name: 'Microservices' },
+  { id: 'rag', name: 'RAG app' },
 ]
 
 interface HomeProps {
   onOpen: (id: string) => void
   /** A new project, from a template or empty. */
-  onNew: (template?: Template) => void
+  onNew: (template?: Template, name?: string) => void
 }
 
 /** The first page: where was I, and what has my agent done? */
@@ -93,7 +94,7 @@ export function Home({ onOpen, onNew }: HomeProps) {
       >
         <span className="text-muted-foreground">Start from a template</span>
         {TEMPLATES.map(({ id, name }) => (
-          <Button key={id} variant="secondary" onClick={() => onNew(id)}>
+          <Button key={id} variant="secondary" onClick={() => onNew(id, name)}>
             {name}
           </Button>
         ))}

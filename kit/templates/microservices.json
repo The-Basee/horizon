@@ -24,54 +24,63 @@
       "id": "01931b9e-7c1a-7000-8000-000000000005",
       "name": "Web app",
       "subtitle": "React",
+      "icon": "react",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000006",
       "name": "API gateway",
       "subtitle": "Routes and limits",
+      "icon": "api-gateway",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000007",
       "name": "Auth",
       "subtitle": "Signs people in",
+      "icon": "service",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000008",
       "name": "Users",
       "subtitle": "Accounts",
+      "icon": "service",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000009",
       "name": "Orders",
       "subtitle": "Carts and orders",
+      "icon": "service",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000010",
       "name": "Catalog",
       "subtitle": "Products",
+      "icon": "service",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000011",
       "name": "Users DB",
       "subtitle": "PostgreSQL",
+      "icon": "postgresql",
       "group": "01931b9e-7c1a-7000-8000-000000000004"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000012",
       "name": "Orders DB",
       "subtitle": "PostgreSQL",
+      "icon": "postgresql",
       "group": "01931b9e-7c1a-7000-8000-000000000004"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000013",
       "name": "Catalog DB",
       "subtitle": "MongoDB",
+      "icon": "mongodb",
       "group": "01931b9e-7c1a-7000-8000-000000000004"
     }
   ],

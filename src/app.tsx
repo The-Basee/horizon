@@ -30,8 +30,8 @@ export function App() {
     [openProject],
   )
   const createAndOpen = useCallback(
-    async (template?: Template) => {
-      const project = await createProject('Untitled', template)
+    async (template?: Template, name = 'Untitled') => {
+      const project = await createProject(name, template)
       if (!project) return
       open(project.id)
       setNewProjectId(project.id)

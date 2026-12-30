@@ -24,48 +24,56 @@
       "id": "01931b9e-7c1a-7000-8000-000000000005",
       "name": "Web app",
       "subtitle": "Next.js 16",
+      "icon": "nextjs",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000006",
       "name": "Mobile app",
       "subtitle": "React Native",
+      "icon": "react",
       "group": "01931b9e-7c1a-7000-8000-000000000001"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000007",
       "name": "REST API",
       "subtitle": "Go",
+      "icon": "go",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000008",
       "name": "Job queue",
       "subtitle": "RabbitMQ",
+      "icon": "rabbitmq",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000009",
       "name": "Worker",
       "subtitle": "Python",
+      "icon": "python",
       "group": "01931b9e-7c1a-7000-8000-000000000002"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000010",
       "name": "PostgreSQL",
       "subtitle": "Main database",
+      "icon": "postgresql",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000011",
       "name": "Redis",
       "subtitle": "Cache",
+      "icon": "redis",
       "group": "01931b9e-7c1a-7000-8000-000000000003"
     },
     {
       "id": "01931b9e-7c1a-7000-8000-000000000012",
       "name": "Stripe",
       "subtitle": "Payments",
+      "icon": "stripe",
       "group": "01931b9e-7c1a-7000-8000-000000000004"
     }
   ],

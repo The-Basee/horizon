@@ -52,7 +52,7 @@ it('starts from a template', async () => {
 
   await userEvent.click(screen.getByRole('button', { name: 'Event driven' }))
 
-  expect(onNew).toHaveBeenCalledExactlyOnceWith('event_driven')
+  expect(onNew).toHaveBeenCalledExactlyOnceWith('event_driven', 'Event driven')
 })
 
 it('renames in place', async () => {
