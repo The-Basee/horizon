@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { commands, errorMessage, events, type ProjectSummary } from '@/ipc'
+import { commands, errorMessage, events, type ProjectSummary, type Template } from '@/ipc'
 
 type ProjectState = {
   status: 'loading' | 'ready' | 'error'
@@ -14,7 +14,7 @@ type ProjectState = {
   deleted: ProjectSummary | null
   load: () => Promise<void>
   /** Answers the new project, or `null` when it failed. */
-  createProject: () => Promise<ProjectSummary | null>
+  createProject: (name: string, template?: Template) => Promise<ProjectSummary | null>
   openProject: (id: string) => Promise<void>
   renameProject: (id: string, name: string) => Promise<void>
   duplicateProject: (id: string) => Promise<void>
@@ -53,7 +53,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => {
         set({ status: 'error', message: errorMessage(error) })
       }
     },
-    createProject: () => act(() => commands.createProject('Untitled')),
+    createProject: (name, template) => act(() => commands.createProject(name, template ?? null)),
     openProject: async (id) => {
       await act(() => commands.openProject(id))
     },

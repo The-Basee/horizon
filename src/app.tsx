@@ -5,6 +5,7 @@ import { ProjectNameField } from '@/components/project-name-field'
 import { type Place, Sidebar } from '@/components/sidebar'
 import { WindowSky } from '@/components/window-sky'
 import { Home, Splash, Trash } from '@/features/home'
+import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 import { followProjects, useProjectStore } from '@/stores/project-store'
@@ -25,10 +26,13 @@ export function App() {
     },
     [openProject],
   )
-  const createAndOpen = useCallback(async () => {
-    const project = await createProject()
-    if (project) open(project.id)
-  }, [createProject, open])
+  const createAndOpen = useCallback(
+    async (template?: Template) => {
+      const project = await createProject('Untitled', template)
+      if (project) open(project.id)
+    },
+    [createProject, open],
+  )
 
   useCommands(
     useMemo<Command[]>(
@@ -53,7 +57,7 @@ export function App() {
           label: 'New project',
           group: 'Actions',
           icon: Plus,
-          run: createAndOpen,
+          run: () => void createAndOpen(),
         },
       ],
       [createAndOpen],

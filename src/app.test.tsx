@@ -32,6 +32,16 @@ it('opens a new project at once, with its name selected', async () => {
   expect(field).not.toHaveFocus()
 })
 
+it('finds a project by its name', async () => {
+  render(<App />)
+  await screen.findByRole('button', { name: 'store' })
+
+  await userEvent.click(screen.getByRole('button', { name: /^Search or run/ }))
+  await userEvent.keyboard('stor{Enter}')
+
+  expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('store')
+})
+
 it('opens a project from the sidebar', async () => {
   render(<App />)
 

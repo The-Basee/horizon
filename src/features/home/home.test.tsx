@@ -31,7 +31,8 @@ it('shows the latest project with its changes, then the others', async () => {
   const latest = within(screen.getByRole('region', { name: 'Latest project' }))
   expect(latest.getByRole('heading', { name: 'payments' })).toBeInTheDocument()
   expect(await latest.findByText('Connected Worker to Stripe')).toBeInTheDocument()
-  expect(latest.getByText('Claude Code, Just now')).toBeInTheDocument()
+  expect(latest.getByText('Claude Code,')).toBeInTheDocument()
+  expect(await latest.findByText('REST API')).toBeInTheDocument()
   expect(cards()).toEqual(['store', 'events'])
 
   await userEvent.click(latest.getByRole('button', { name: 'Open project' }))
@@ -46,14 +47,12 @@ it('says what to do when there is no project', async () => {
   expect(onNew).toHaveBeenCalledOnce()
 })
 
-it('searches every project by name', async () => {
-  await show('payments', 'store', 'events')
+it('starts from a template', async () => {
+  const { onNew } = await show('payments')
 
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search by name' }), ' PAY')
-  expect(cards()).toEqual(['payments'])
+  await userEvent.click(screen.getByRole('button', { name: 'Event driven' }))
 
-  await userEvent.type(screen.getByRole('searchbox', { name: 'Search by name' }), 'x')
-  expect(screen.getByText('No project has this name.')).toBeInTheDocument()
+  expect(onNew).toHaveBeenCalledExactlyOnceWith('event_driven')
 })
 
 it('renames in place', async () => {
