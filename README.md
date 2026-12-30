@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Horizon: system design, drawn for you" width="100%">
+  <img src="docs/assets/banner.webp" alt="Horizon. Describe a system. See it drawn. Free and offline, for macOS, Windows and Linux." width="100%">
 </p>
 
 <p align="center">
@@ -39,6 +39,10 @@ In a hackathon, the jury expects a system design diagram. The team has to produc
 
 You describe. Horizon draws.
 
+<p align="center">
+  <img src="docs/assets/how-it-works.webp" alt="Seven short lines such as 'api > postgres: SQL' become a diagram with groups, icons and labelled arrows" width="100%">
+</p>
+
 - **Automatic layout.** Components, groups, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
 - **A complete kit.** Technologies, clouds, generic components and illustrations, found by typing their name. You can also import your own icons, without a limit.
 - **Made for AI agents.** A local MCP server lets Claude Code, Cursor and other clients build and edit the diagram. The agent never has to guess a position.
@@ -46,7 +50,33 @@ You describe. Horizon draws.
 - **Ready to present.** Export to PNG, SVG or PDF, or copy the image straight into your slides.
 - **Local and free.** It works offline, with no account.
 
-## How it works
+<p align="center">
+  <img src="docs/assets/feature-agents.webp" alt="Works with your AI agent: Claude Code, Cursor or any MCP client can draw for you" width="49%">
+  <img src="docs/assets/feature-code.webp" alt="Lives beside your code: commit the diagram and its document with your changes" width="49%">
+  <img src="docs/assets/feature-offline.webp" alt="Works offline: no account, your projects stay on your computer" width="49%">
+  <img src="docs/assets/feature-icons.webp" alt="Icons included: databases, queues, frameworks and clouds" width="49%">
+</p>
+
+## A look at the app
+
+These pictures are the design we are building, not the finished app.
+
+<p align="center">
+  <img src="docs/assets/screenshot-editor.webp" alt="The editor: the document on the left and the diagram on the right" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshot-home.webp" alt="Home: the latest project, what changed in it, and the recent projects" width="49%">
+  <img src="docs/assets/screenshot-agents.webp" alt="An AI agent draws, and each change can be undone" width="49%">
+  <img src="docs/assets/screenshot-document.webp" alt="The arch.md document beside the diagram" width="49%">
+  <img src="docs/assets/screenshot-kit.webp" alt="The kit: icons for databases, messages, languages and frameworks" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/assets/screenshot-export.webp" alt="Export: PNG, SVG or PDF, with a size and a background, or copied as an image" width="100%">
+</p>
+
+## How it is built
 
 ```mermaid
 flowchart LR
@@ -69,7 +99,21 @@ flowchart LR
 | **Release 2** | Real-time collaboration, accounts and roles, comments, version history |
 | **Later** | Schema builder with migration and seeding scripts, mobile |
 
-## Run it
+## Download
+
+<p align="center">
+  <img src="docs/assets/icon.png" alt="The Horizon app icon" width="96">
+</p>
+
+<p align="center">
+  <a href="https://github.com/The-Basee/horizon/releases"><img src="docs/assets/download-macos.svg" alt="Download for macOS" width="192"></a>
+  <a href="https://github.com/The-Basee/horizon/releases"><img src="docs/assets/download-windows.svg" alt="Download for Windows" width="192"></a>
+  <a href="https://github.com/The-Basee/horizon/releases"><img src="docs/assets/download-linux.svg" alt="Download for Linux" width="192"></a>
+</p>
+
+V0 is not released yet. Its installers will appear on the [releases page](https://github.com/The-Basee/horizon/releases). Until then, run Horizon from the source.
+
+## Run it from the source
 
 You need [Node.js](https://nodejs.org) 24 or newer, [pnpm](https://pnpm.io) 12, [Rust](https://rustup.rs) through rustup, and the
 [system packages of Tauri](https://tauri.app/start/prerequisites/). The right Rust version installs itself on the first build.
@@ -101,3 +145,10 @@ The first start compiles the Rust side and takes a few minutes. The next ones ta
 ## Licence
 
 [MIT](LICENSE). The icons and the libraries we ship keep their own licences.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark-theme.svg">
+    <img src="docs/assets/logo-light-theme.svg" alt="Horizon" width="220">
+  </picture>
+</p>
