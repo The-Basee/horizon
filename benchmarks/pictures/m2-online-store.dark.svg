@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 2017 664" width="2017" height="664">
+<title>Online store</title>
+<rect x="-32" y="-86" width="2017" height="664" fill="#0a0a0d">
+</rect>
+<g>
+<defs>
+<linearGradient id="p-sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.07">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0">
+</stop>
+</linearGradient>
+<linearGradient id="p-well" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ccd6ff" stop-opacity="0.13">
+</stop>
+<stop offset="1" stop-color="#ccd6ff" stop-opacity="0.05">
+</stop>
+</linearGradient>
+<filter id="p-shadow" x="-0.2" y="-0.8" width="1.4" height="2.6">
+<feGaussianBlur stdDeviation="8">
+</feGaussianBlur>
+</filter>
+</defs>
+<g>
+<rect x="482.5" y="55.5" width="1031" height="270" rx="21.5" fill="#60a5fa" fill-opacity="0.06" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1">
+</rect>
+<rect x="498" y="66" width="16" height="16" rx="4" fill="url(#p-well)">
+</rect>
+<text x="506" y="77.64" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="10" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="520" y="78" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Services</text>
+</g>
+<g>
+<rect x="1721.5" y="0.5" width="231" height="349" rx="21.5" fill="#4ade80" fill-opacity="0.06" stroke="#4ade80" stroke-opacity="0.32" stroke-width="1">
+</rect>
+<text x="1737" y="23" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Data</text>
+</g>
+<g fill="none">
+<path d="M340 151L493 151" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M488 155L493 151L488 147" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1718 418L1698 418Q1688 418 1688 408L1688 347Q1688 337 1678 337L1557 337Q1547 337 1547 327L1547 289Q1547 279 1537 279L1221 279" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1713 422L1718 418L1713 414" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M884 297L890.5 297Q894 297 894 300.5L894 300.5Q894 304 897.5 304L1525 304Q1535 304 1535 314L1535 506Q1535 516 1545 516L1718 516" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1713 520L1718 516L1713 512" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M680 146L685 146Q690 146 690 141L690 124.5Q690 121 693.5 121L697 121" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M692 125L697 121L692 117" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M884 136L1735 136Q1745 136 1745 146L1745 212.5Q1745 216 1748.5 216L1752 216" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1747 220L1752 216L1747 212" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1221 249L1226 249Q1231 249 1231 244L1231 234Q1231 224 1241 224L1313 224" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1308 228L1313 224L1308 220" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M884 212L1007 212Q1017 212 1017 222L1017 249.5Q1017 258 1025.5 258L1034 258" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1029 262L1034 258L1029 254" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1500 224L1682 224Q1688 224 1688 230L1688 230Q1688 236 1694 236L1752 236" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1747 240L1752 236L1747 232" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M884 192L889.5 192Q894 192 894 187.5L894 187.5Q894 183 898.5 183L1678 183Q1688 183 1688 173L1688 156Q1688 146 1698 146L1752 146" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1747 150L1752 146L1747 142" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M112 151L153 151" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M148 155L153 151L148 147" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1752 76L1693.5 76Q1688 76 1688 81.5L1688 81.5Q1688 87 1682.5 87L1557 87Q1547 87 1547 97L1547 111Q1547 121 1537 121L884 121" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1747 80L1752 76L1747 72" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M884 106L1525 106Q1535 106 1535 96L1535 66Q1535 56 1545 56L1752 56" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1747 60L1752 56L1747 52" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1034 270L1015.5 270Q1007 270 1007 261.5L1007 261.5Q1007 253 998.5 253L901 253Q894 253 894 260L894 262Q894 267 889 267L884 267" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+</path>
+<path d="M1029 274L1034 270L1029 266" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1037 282L887 282" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M892 278L887 282L892 286" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M680 176L685 176Q690 176 690 181L690 198.5Q690 202 693.5 202L697 202" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M692 206L697 202L692 198" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M680 161L1017 161Q1027 161 1027 171L1027 242.5Q1027 246 1030.5 246L1034 246" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1029 250L1034 246L1029 242" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M340 249L439 249Q449 249 449 239L449 181Q449 171 459 171L493 171" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M488 175L493 171L488 167" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1221 264L1678 264Q1688 264 1688 274L1688 296Q1688 306 1698 306L1752 306" stroke="#6b7086" stroke-width="1.5">
+</path>
+<path d="M1747 310L1752 306L1747 302" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="384" y="141" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="408.5" y="154" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="1592" y="327" width="52" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1618" y="340" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Receipt</text>
+</g>
+<g>
+<rect x="1583" y="506" width="70" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1618" y="519" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Card token</text>
+</g>
+<g>
+<rect x="1601" y="126" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1618" y="139" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="1241" y="215" width="55" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1268.5" y="228" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Reserve</text>
+</g>
+<g>
+<rect x="918" y="203" width="66" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="951" y="216" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Check out</text>
+</g>
+<g>
+<rect x="1601" y="214" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1618" y="227" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="1563" y="77" width="109" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1617.5" y="90" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Index the changes</text>
+</g>
+<g>
+<rect x="1593" y="46" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1617.5" y="59" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Search</text>
+</g>
+<g>
+<rect x="904" y="244" width="93" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="950.5" y="257" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Paid or refused</text>
+</g>
+<g>
+<rect x="925" y="273" width="51" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="950.5" y="286" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Charge</text>
+</g>
+<g>
+<rect x="384" y="239" width="49" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="408.5" y="252" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+</g>
+<g>
+<rect x="1601" y="254" width="34" height="18" rx="6" fill="#0a0a0d">
+</rect>
+<text x="1618" y="267" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+</g>
+<g>
+<rect x="1320" y="204" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1316" y="194" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1316.5" y="194.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1329" y="206" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1347" y="229.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="1377" y="228.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Stock</text>
+</g>
+<g>
+<rect x="1725" y="398" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1721" y="388" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1721.5" y="388.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1734" y="400" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1752" y="423.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">E</text>
+<text x="1782" y="422.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">E-mail provider</text>
+</g>
+<g>
+<rect x="704" y="101" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="700" y="91" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="700.5" y="91.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="713" y="103" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="731" y="126.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
+<text x="761" y="125.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Catalog</text>
+</g>
+<g>
+<rect x="500" y="141" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="496" y="131" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="496.5" y="131.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="509" y="143" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="527" y="166.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="557" y="165.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">API gateway</text>
+</g>
+<g>
+<rect x="1759" y="286" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1755" y="276" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1755.5" y="276.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1768" y="288" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1786" y="311.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">O</text>
+<text x="1816" y="310.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Orders data</text>
+</g>
+<g>
+<rect x="1759" y="206" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1755" y="196" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1755.5" y="196.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1768" y="208" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1786" y="231.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
+<text x="1816" y="230.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Catalog data</text>
+</g>
+<g>
+<rect x="160" y="131" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="156" y="121" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="156.5" y="121.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="169" y="133" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="187" y="156.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="217" y="155.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Storefront</text>
+</g>
+<g>
+<rect x="1759" y="126" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1755" y="116" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1755.5" y="116.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1768" y="128" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1786" y="151.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
+<text x="1816" y="150.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Carts</text>
+</g>
+<g>
+<rect x="160" y="229" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="156" y="219" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="156.5" y="219.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="169" y="231" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="187" y="254.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
+<text x="217" y="253.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Back office</text>
+</g>
+<g>
+<rect x="1041" y="244" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1037" y="234" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1037.5" y="234.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1050" y="246" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1068" y="269.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">O</text>
+<text x="1098" y="268.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Orders</text>
+</g>
+<g>
+<rect x="0" y="79" width="112" height="112" rx="14" fill="url(#p-well)">
+</rect>
+<text x="56" y="151.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="56" y="217.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Shopper</text>
+</g>
+<g>
+<rect x="1759" y="46" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1755" y="36" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1755.5" y="36.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1768" y="48" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1786" y="71.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="1816" y="70.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Search index</text>
+</g>
+<g>
+<rect x="704" y="182" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="700" y="172" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="700.5" y="172.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="713" y="184" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="731" y="207.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
+<text x="761" y="206.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Cart</text>
+</g>
+<g>
+<rect x="1725" y="496" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="1721" y="486" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="1721.5" y="486.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="1734" y="498" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="1752" y="521.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
+<text x="1782" y="512.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Bank</text>
+<text x="1782" y="530" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Card payments</text>
+</g>
+<g>
+<rect x="704" y="262" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+</rect>
+<rect x="700" y="252" width="184" height="60" rx="14" fill="#1a1c27">
+</rect>
+<rect x="700.5" y="252.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+</rect>
+<rect x="713" y="264" width="36" height="36" rx="9" fill="url(#p-well)">
+</rect>
+<text x="731" y="287.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="761" y="286.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Payments</text>
+</g>
+<g>
+<text x="0" y="-30.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#eeeeef" fill-opacity="1">Online store</text>
+</g>
+</g>
+</svg>

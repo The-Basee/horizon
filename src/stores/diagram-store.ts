@@ -82,6 +82,8 @@ export function openDiagram(diagramId: string): () => void {
 
   return () => {
     isStopped = true
+    // opened again, a diagram is read again: what is here can be old by then
+    setState(closed)
     listening.then(
       (stop) => stop(),
       () => {},

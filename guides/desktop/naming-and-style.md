@@ -10,7 +10,7 @@
 | Store file | `<name>-store.ts` in `stores/` (**checked**) | `selection-store.ts` |
 | Callbacks | prop `onX`, handler `handleX` | `onOpen`, `handleOpen` |
 | Booleans | `is` / `has` / `can` | `isOpen` |
-| Crate | `horizon-<name>` (**checked**) | `horizon-core` |
+| Crate | `horizon-<name>` (**checked** in `crates/`); the build tool `kit-build` is the one exception | `horizon-core` |
 | Command | verb and noun, snake_case | `rename_project` |
 | Rust test | what must be true | `an_empty_name_is_refused` |
 

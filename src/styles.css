@@ -1,8 +1,19 @@
+/* The canvas library comes first, so that our own styles win over it. */
+@layer xyflow;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist-mono";
+
+/* The Arabic letters of a diagram, from the file that the layout measures with. */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("./assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -123,6 +134,25 @@
   /* the icons of the design are thinner than Lucide's own 2 */
   .lucide {
     stroke-width: 1.75;
+  }
+}
+
+/* The canvas: React Flow with our colours. It asks to keep its name on it. */
+@layer components {
+  .react-flow {
+    background: transparent;
+  }
+  .react-flow__attribution {
+    margin: 12px;
+    background: transparent;
+  }
+  .react-flow__attribution a {
+    color: var(--text-tertiary);
+  }
+  .react-flow__node:focus-visible {
+    @apply rounded-xl;
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 

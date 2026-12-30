@@ -1,11 +1,15 @@
-import { render, screen, waitForElementToBeRemoved } from '@testing-library/react'
+import { render, screen, waitForElementToBeRemoved, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
+import { fakeLayout } from '@/test/fake-layout'
 import { fakeProjects } from '@/test/fake-projects'
 import { App } from './app'
 
+let rust: ReturnType<typeof fakeProjects>
+
 beforeEach(() => {
-  fakeProjects('payments', 'store')
+  fakeLayout()
+  rust = fakeProjects('payments', 'store')
 })
 
 it('opens on Home', async () => {
@@ -25,11 +29,8 @@ it('opens a new project at once, with its name selected', async () => {
   expect(field).toHaveFocus()
   await userEvent.keyboard('orders{Enter}')
 
-  expect(await screen.findByRole('button', { name: 'orders' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  )
-  expect(field).not.toHaveFocus()
+  expect(await screen.findByRole('button', { name: 'orders', current: 'page' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'orders' })).toBeInTheDocument()
 })
 
 it('finds a project by its name', async () => {
@@ -39,7 +40,7 @@ it('finds a project by its name', async () => {
   await userEvent.click(screen.getByRole('button', { name: /^Search or run/ }))
   await userEvent.keyboard('stor{Enter}')
 
-  expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('store')
+  expect(await screen.findByRole('heading', { level: 1, name: 'store' })).toBeInTheDocument()
 })
 
 it('opens a project from the sidebar', async () => {
@@ -47,7 +48,33 @@ it('opens a project from the sidebar', async () => {
 
   await userEvent.click(await screen.findByRole('button', { name: 'store' }))
 
-  expect(screen.getByRole('textbox', { name: 'Project name' })).toHaveValue('store')
+  expect(await screen.findByRole('heading', { level: 1, name: 'store' })).toBeInTheDocument()
+})
+
+it('renames an open project from its title', async () => {
+  render(<App />)
+  await userEvent.click(await screen.findByRole('button', { name: 'store' }))
+
+  await userEvent.click(within(screen.getByRole('heading', { level: 1 })).getByRole('button'))
+  await userEvent.keyboard('shop{Enter}')
+
+  expect(await screen.findByRole('heading', { level: 1, name: 'shop' })).toBeInTheDocument()
+})
+
+it('gives the focus back to the title after a rename, and says why one is refused', async () => {
+  render(<App />)
+  await userEvent.click(await screen.findByRole('button', { name: 'store' }))
+  const title = () => within(screen.getByRole('heading', { level: 1 })).getByRole('button')
+
+  await userEvent.click(title())
+  await userEvent.keyboard('{Escape}')
+  expect(title()).toHaveFocus()
+
+  rust.refused.with = { code: 'INVALID_VALUE', message: 'the name is too long', problems: [] }
+  await userEvent.click(title())
+  await userEvent.keyboard('shop{Enter}')
+  expect(await screen.findByText('the name is too long')).toBeInTheDocument()
+  expect(title()).toHaveTextContent('store')
 })
 
 it('goes to a page from the sidebar', async () => {

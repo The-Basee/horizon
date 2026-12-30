@@ -55,11 +55,22 @@ A test finds them in the diagrams and compares them with the index, so each list
 each. It fails when there is a defect. `pnpm vitest run benchmarks` checks the same, and more. [`layout.ts`](layout.ts) runs the engine in
 Node for both.
 
+## Pictures
+
+[`pictures/`](pictures/) holds, for each file, the places the layout gave (`.geometry.json`) and the drawing of `src/scene/` on them, one SVG
+for each theme. `reference` is "Example diagram/Plain" of the design. The places are saved, so a picture only changes when the drawing does.
+Icons show a letter until the app reads the kit (K1.2).
+
+- `pnpm vitest run src/scene` compares the drawing with the pictures.
+- After a wanted change of the drawing, `pnpm vitest run src/scene -u` writes them again. Look at them in a browser before keeping them.
+- After a wanted change of the layout, run `node benchmarks/pictures/save-geometry.mjs` first.
+
 ## Changing one
 
 1. Edit its text in [`build/`](build/). Never edit the JSON, the index or the table above.
 2. Run `node benchmarks/build/build.mjs`.
 3. Run `cargo test -p horizon-core --test benchmarks` and `pnpm vitest run benchmarks`.
+4. Save its [picture](#pictures) again.
 
 ```text
 title: Task tracker                                       also: subtitle:, direction: TB
@@ -76,6 +87,7 @@ api > db: SQL                                             > request, ~> async, <
 An id is a UUIDv5 made from `file/key`, for example `s1-web-api-db/api`. So a new line changes nothing else in the JSON, and renaming a
 key is the same as making a new item. Connections that repeat the same pair are numbered in their order: add a new one after the others.
 
-The icons are the names we expect in the kit. The kit does not exist yet (K1.1), so a name may have to follow it.
+The icons are the names we expect in the kit. The kit has only its first 55 icons (K1.1), so a name may have to follow it when the
+others come (K3.2).
 
 If a diagram proves impossible to draw well, even by hand, replace it and write here why.

@@ -290,7 +290,7 @@ Database: `horizon.db` in the app data folder of the system. SQLite in WAL mode,
 | `assets` | `id`, `project_id`, `name`, `aliases`, `mime`, `data_light`, `data_dark`, `source`, `licence`, `sha256` |
 | `settings` | `key`, `value` |
 
-The built-in kit is a second, **read-only** file, `kit.db`, built from `kit/` and shipped with the app. It has the same `assets` columns plus `pack` and `category`, and a full-text index.
+The built-in kit is a second, **read-only** file, `kit.db`, built from `kit/` and shipped with the app. Its `assets` table has `key` (stable), `pack`, `category`, `name`, `aliases`, `data_light`, `data_dark`, `background`, `source`, `licence` and `terms_url`. A `renamed` table keeps the old keys, and there is a full-text index.
 
 **Ready for collaboration later:** permanent identifiers, small operations and an author on each batch mean that Release 2 does not need a new data model (`NFR-FLEX-002`).
 

@@ -1,0 +1,46 @@
+import { vi } from 'vitest'
+import type { Diagram } from '@/ipc'
+import type { Geometry, Rect } from '@/layout'
+import type { LayoutAnswer, LayoutQuestion } from '@/layout/client'
+
+/** Components in a line, 300 apart. */
+export function lineUp({ components = [], connections = [] }: Diagram, revision: number): Geometry {
+  const boxes: Record<string, Rect> = Object.fromEntries(
+    components.map(({ id }, index) => [id, { x: index * 300, y: 0, w: 184, h: 60 }]),
+  )
+  return {
+    revision,
+    bounds: { x: 0, y: 0, w: components.length * 300, h: 60 },
+    boxes,
+    groups: {},
+    routes: Object.fromEntries(
+      connections.map(({ id, from, to }) => {
+        const points = [from, to].map((end) => ({ x: boxes[end]?.x ?? 0, y: 30 }))
+        return [id, { points }]
+      }),
+    ),
+    text: Object.fromEntries(
+      components.map(({ id, name }) => [id, { name: [name], subtitle: [], cut: false }]),
+    ),
+  }
+}
+
+/** Replaces the worker of the layout. `asked` holds the revisions, and `isBroken` makes it fail. */
+export function fakeLayout() {
+  const layout = { asked: [] as number[], isBroken: false }
+  class FakeWorker {
+    onmessage: ((event: MessageEvent<LayoutAnswer>) => void) | null = null
+    onerror = null
+    terminate() {}
+    postMessage({ request, diagram, revision }: LayoutQuestion) {
+      layout.asked.push(revision)
+      const result = layout.isBroken
+        ? ({ ok: false, code: 'LAYOUT_FAILED', detail: 'why' } as const)
+        : ({ ok: true, geometry: lineUp(diagram, revision) } as const)
+      const data = { kind: 'result', request, result } as const
+      queueMicrotask(() => this.onmessage?.(new MessageEvent('message', { data })))
+    }
+  }
+  vi.stubGlobal('Worker', FakeWorker)
+  return layout
+}
