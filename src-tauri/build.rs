@@ -4,6 +4,7 @@ use tauri_build::{AppManifest, Attributes};
 const COMMANDS: &[&str] = &[
     "app_info",
     "agent_setup",
+    "connected_agents",
     "list_projects",
     "create_project",
     "rename_project",

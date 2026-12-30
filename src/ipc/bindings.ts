@@ -9,6 +9,8 @@ export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
 	/** What to paste in an AI client. */
 	agentSetup: (options?: InvokeOptions) => __TAURI_INVOKE<AgentSetup>("agent_setup", undefined, options),
+	/** The names the connected AI clients give themselves, for example `claude-code`. A name can be there twice. */
+	connectedAgents: (options?: InvokeOptions) => __TAURI_INVOKE<string[]>("connected_agents", undefined, options),
 	/** The last opened first, without the ones in the trash. */
 	listProjects: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_projects", undefined, options),
 	/** Empty without a template. */
@@ -44,6 +46,7 @@ export const commands = {
 
 /** Events */
 export const events = {
+	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 };
 
@@ -93,6 +96,9 @@ export type AgentSetup = {
 	command: string,
 	place: ProgramPlace,
 };
+
+/**  An agent connected or left: the interface reads `connected_agents` again. */
+export type AgentsChanged = null;
 
 /**  The only error the interface receives. It never holds SQL or the path of a file. */
 export type AppError = {

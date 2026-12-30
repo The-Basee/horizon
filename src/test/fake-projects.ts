@@ -46,6 +46,8 @@ export function fakeProjects(...names: string[]) {
           return projects
         case 'list_trash':
           return trash
+        case 'connected_agents':
+          return []
         case 'recent_changes':
           return [
             {

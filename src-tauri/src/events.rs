@@ -12,3 +12,7 @@ pub struct DiagramChanged {
     pub actor: String,
     pub changed_ids: Vec<ItemId>,
 }
+
+/// An agent connected or left: the interface reads `connected_agents` again.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct AgentsChanged;
