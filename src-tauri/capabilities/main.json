@@ -3,5 +3,5 @@
   "identifier": "main",
   "description": "What the main window may ask of Tauri. Add one exact permission at a time, with its reason in the pull request.",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
 }

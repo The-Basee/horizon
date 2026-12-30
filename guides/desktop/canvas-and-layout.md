@@ -15,8 +15,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 ## `src/scene/`: one drawing for the canvas and the export
 
 - Components return SVG elements only: no HTML, no CSS class, no hook. The export draws the same SVG without a browser.
-- Colours are final values from `src/scene/theme.ts`, chosen by theme. This is the one place with colour values: CSS variables do not
-  exist in the exported file.
+- Colours are final values from `src/scene/theme.ts`, which takes them from `docs/design/tokens.json`: CSS variables do not exist in
+  the exported file.
 - One `<text>` for each line, at the place given by the geometry. Fonts: Inter and Noto Sans Arabic, shipped with the app.
 - Icons are `<image>` with a data URI, so an icon can never run code. Arrow heads are paths, not `<marker>`.
 - Ids inside the SVG start with a prefix given by the caller, so that two pictures on a page do not mix.

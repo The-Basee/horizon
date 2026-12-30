@@ -2,25 +2,27 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-mono: "Geist Mono Variable", monospace;
+
+  /* 11/16, 13/20, 15/20 and 24/30: the text sizes of the design */
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.25rem;
+  --text-base--letter-spacing: -0.01em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-2xl--letter-spacing: -0.02em;
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,92 +41,163 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-dusk: var(--dusk);
+  --color-tertiary-foreground: var(--text-tertiary);
+  /* the person, and the agent: never decoration */
+  --color-dawn: var(--dawn);
+  --color-sky: var(--sky);
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-control: 8px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 22px;
+  --radius-4xl: 26px;
 }
 
+/* The palette has the names and the values of docs/design/tokens.json. The design is night only. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  color-scheme: dark;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --night: #0a0a0d;
+  --dusk: #111728;
+  --node: #1a1c27;
+  --raised: #1b1b1e;
+  --starlight: #eeeeef;
+  --text-secondary: #a2a5b7;
+  --text-tertiary: #808396;
+  --text-on-light: #0a0b11;
+  --dawn: #c8653a;
+  --sky: #8e9ccb;
+  --line: #6b7086;
+  --arrow: #a2a5b7;
+  --glass-fill: #ffffff12;
+  --glass-selected: #ffffff21;
+  --glass-panel: #8f9ccc0d;
+  --border-subtle: #ffffff14;
+  --border-glass: #ffffff29;
+  --grid-dot: #8e9ccb40;
+  --card-sheen: #ccd6ff12;
+  --icon-well-top: #ccd6ff21;
+  --icon-well-bottom: #ccd6ff0d;
+  --sky-blue: #202c50;
+  --sky-violet: #3a375a;
+  --window-sky-start: #26365f;
+  --window-sky-middle: #443f6c;
+
+  --background: var(--night);
+  --foreground: var(--starlight);
+  --card: var(--node);
+  --card-foreground: var(--starlight);
+  --popover: var(--raised);
+  --popover-foreground: var(--starlight);
+  --primary: var(--starlight);
+  --primary-foreground: var(--text-on-light);
+  --secondary: var(--glass-fill);
+  --secondary-foreground: var(--starlight);
+  --muted: var(--glass-fill);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--glass-selected);
+  --accent-foreground: var(--starlight);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: var(--border-subtle);
+  --input: var(--border-glass);
+  --ring: var(--starlight);
+  --radius: 9px;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
   }
+  body {
+    @apply bg-background text-foreground text-sm;
+  }
+  /* the icons of the design are thinner than Lucide's own 2 */
+  .lucide {
+    stroke-width: 1.75;
+  }
+}
+
+/* Outside the layers, so it wins over every animation class. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s;
+    animation-duration: 0s;
+    animation-iteration-count: 1;
+  }
+}
+
+/* Sky/Window: a fixed size, so the text of the sidebar always lies on the part of the sky it was checked against. */
+@utility bg-window-sky {
+  background-image:
+    url("./assets/stars.svg"),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--night) 8%, transparent) 10%,
+      color-mix(in srgb, var(--night) 32%, transparent) 19%,
+      color-mix(in srgb, var(--night) 62%, transparent) 27%,
+      color-mix(in srgb, var(--night) 87%, transparent) 35%,
+      var(--night) 44%
+    ),
+    linear-gradient(
+      90deg,
+      var(--window-sky-start) 0%,
+      var(--window-sky-middle) 18%,
+      var(--sky-violet) 100%
+    );
+  background-size:
+    1440px 900px,
+    100% 900px,
+    max(100%, 1440px) 900px;
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-color: var(--night);
+}
+
+/* Canvas grid: a dot of 1.2 in the middle of each square of 28. */
+@utility bg-canvas-grid {
+  background-image: radial-gradient(circle, var(--grid-dot) 0.6px, transparent 0.9px);
+  background-size: 28px 28px;
+}
+
+@utility bg-diagram-card {
+  background-image: linear-gradient(180deg, var(--card-sheen), transparent);
+  background-color: var(--node);
+  filter: drop-shadow(0 6px 8px #00000066);
+}
+
+@utility bg-icon-well {
+  background-image: linear-gradient(180deg, var(--icon-well-top), var(--icon-well-bottom));
+}
+
+/* Project tiles: the colour only tells one project from another. */
+@utility bg-tile-orange {
+  background-image: linear-gradient(180deg, #e08654, #c8653a);
+}
+@utility bg-tile-blue {
+  background-image: linear-gradient(180deg, #6e86dc, #4559a8);
+}
+@utility bg-tile-violet {
+  background-image: linear-gradient(180deg, #8a74d6, #5e4ba6);
+}
+@utility bg-tile-teal {
+  background-image: linear-gradient(180deg, #4fa69b, #2f756c);
+}
+@utility bg-tile-gold {
+  background-image: linear-gradient(180deg, #c9a24a, #95732a);
+}
+
+/* Logo/App icon, drawn at 512: the sizes follow the width of the icon. */
+@utility bg-app-icon {
+  background-image:
+    linear-gradient(180deg, #0a0b1100 0%, #0a0b1140 35%, #0a0b11cc 62%, #0a0b11 85%),
+    linear-gradient(90deg, #2a3c70, #4e4880);
 }
