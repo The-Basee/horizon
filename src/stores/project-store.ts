@@ -1,0 +1,94 @@
+import { create } from 'zustand'
+import { commands, errorMessage, events, type ProjectSummary } from '@/ipc'
+
+type ProjectState = {
+  status: 'loading' | 'ready' | 'error'
+  /** Why the projects cannot be shown. */
+  message: string | null
+  /** The last opened first. */
+  projects: ProjectSummary[]
+  trash: ProjectSummary[]
+  /** What the last action could not do. */
+  failure: string | null
+  /** The project that was just moved to the trash, while Undo is offered. */
+  deleted: ProjectSummary | null
+  load: () => Promise<void>
+  /** Answers the new project, or `null` when it failed. */
+  createProject: () => Promise<ProjectSummary | null>
+  openProject: (id: string) => Promise<void>
+  renameProject: (id: string, name: string) => Promise<void>
+  duplicateProject: (id: string) => Promise<void>
+  deleteProject: (project: ProjectSummary) => Promise<void>
+  restoreProject: (id: string) => Promise<void>
+  deleteForever: (id: string) => Promise<void>
+  dismiss: () => void
+}
+
+/** The projects, as Rust last sent them. Each action asks Rust, then reads the lists again. */
+export const useProjectStore = create<ProjectState>()((set, get) => {
+  async function act<T>(action: () => Promise<T>): Promise<T | null> {
+    set({ failure: null, deleted: null })
+    try {
+      const answer = await action()
+      await get().load()
+      return answer
+    } catch (error) {
+      set({ failure: errorMessage(error) })
+      return null
+    }
+  }
+
+  return {
+    status: 'loading',
+    message: null,
+    projects: [],
+    trash: [],
+    failure: null,
+    deleted: null,
+    load: async () => {
+      try {
+        const [projects, trash] = await Promise.all([commands.listProjects(), commands.listTrash()])
+        set({ status: 'ready', message: null, projects, trash })
+      } catch (error) {
+        set({ status: 'error', message: errorMessage(error) })
+      }
+    },
+    createProject: () => act(() => commands.createProject('Untitled')),
+    openProject: async (id) => {
+      await act(() => commands.openProject(id))
+    },
+    renameProject: async (id, name) => {
+      await act(() => commands.renameProject(id, name))
+    },
+    duplicateProject: async (id) => {
+      await act(() => commands.duplicateProject(id))
+    },
+    deleteProject: async (project) => {
+      const answer = await act(async () => {
+        await commands.deleteProject(project.id)
+        return project
+      })
+      if (answer) set({ deleted: answer })
+    },
+    restoreProject: async (id) => {
+      await act(() => commands.restoreProject(id))
+    },
+    deleteForever: async (id) => {
+      await act(() => commands.deleteProjectForever(id))
+    },
+    dismiss: () => set({ failure: null, deleted: null }),
+  }
+})
+
+/** Reads the projects, and again when a diagram changes. Returns what stops it. */
+export function followProjects(): () => void {
+  const { load } = useProjectStore.getState()
+  const listening = events.diagramChanged.listen(() => void load())
+  void load()
+  return () => {
+    listening.then(
+      (stop) => stop(),
+      () => {},
+    )
+  }
+}

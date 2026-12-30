@@ -11,7 +11,9 @@ globalThis.ResizeObserver ??= class {
 }
 Element.prototype.scrollIntoView ??= () => {}
 
-afterEach(() => {
+afterEach(async () => {
   cleanup()
+  // a listener of Tauri is taken away in the next task, and still needs the mock
+  await new Promise((resolve) => setTimeout(resolve))
   clearMocks()
 })
