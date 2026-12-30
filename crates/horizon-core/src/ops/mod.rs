@@ -1,6 +1,8 @@
 //! The operations: the only way to change a diagram, for the person and the agents. Explained in `docs/contract.md`.
 
 mod apply;
+#[cfg(test)]
+mod apply_tests;
 mod check;
 mod history;
 mod inverse;
