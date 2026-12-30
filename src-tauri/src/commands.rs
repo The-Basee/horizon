@@ -13,8 +13,9 @@ use horizon_core::{
 };
 use serde::Deserialize;
 use specta::Type;
-use tauri::State;
+use tauri::{AppHandle, Manager, State};
 
+use crate::agents::{self, AgentSetup};
 use crate::app::App;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::DiagramChanged;
@@ -42,6 +43,16 @@ impl IconLookup for NoKit {
 #[tauri::command]
 pub fn app_info() -> AppInfo {
     horizon_core::app_info()
+}
+
+/// What to paste in an AI client.
+#[tauri::command]
+pub fn agent_setup(handle: AppHandle) -> Answer<AgentSetup> {
+    let data = handle
+        .path()
+        .app_data_dir()
+        .map_err(|error| AppError::internal(&error))?;
+    agents::setup(&data).map_err(|error| AppError::internal(&error))
 }
 
 /// The last opened first, without the ones in the trash.

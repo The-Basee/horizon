@@ -3,6 +3,7 @@ use tauri_build::{AppManifest, Attributes};
 /// Listed here, a command is refused until `capabilities/main.json` allows it.
 const COMMANDS: &[&str] = &[
     "app_info",
+    "agent_setup",
     "list_projects",
     "create_project",
     "rename_project",

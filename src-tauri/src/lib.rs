@@ -1,5 +1,6 @@
 //! The desktop shell: one window, and typed commands over `horizon-core`. Rules do not live here.
 
+mod agents;
 mod app;
 mod commands;
 mod error;
@@ -23,6 +24,7 @@ fn registered() -> Builder<tauri::Wry> {
         .error_handling(ErrorHandlingMode::Throw)
         .commands(collect_commands![
             commands::app_info,
+            commands::agent_setup,
             commands::list_projects,
             commands::create_project,
             commands::rename_project,
@@ -69,6 +71,9 @@ pub fn run() -> tauri::Result<()> {
                 }
             });
             state.start();
+            if let Err(error) = agents::keep_program(&folder) {
+                eprintln!("the program for agents was not copied: {error}");
+            }
             app.manage(state);
             Ok(())
         })

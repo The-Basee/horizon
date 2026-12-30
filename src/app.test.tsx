@@ -105,3 +105,11 @@ it('opens with the splash, ends on Home and does not show it again', async () =>
   expect(screen.getByRole('heading', { name: 'Pick up where you left off' })).toBeInTheDocument()
   expect(screen.queryByTestId('splash')).not.toBeInTheDocument()
 })
+
+it('opens the page of the agents from the sidebar', async () => {
+  render(<App />)
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Connect an AI agent' }))
+
+  expect(screen.getByRole('heading', { name: 'Connect an AI agent' })).toBeInTheDocument()
+})

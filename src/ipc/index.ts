@@ -2,6 +2,7 @@
 import type { AppError } from './bindings'
 
 export {
+  type AgentSetup,
   type AppError,
   type AppInfo,
   type BatchResult,
