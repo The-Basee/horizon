@@ -46,6 +46,12 @@ The icons Horizon ships, each with its source and its licence. `pnpm kit:build` 
 - An SVG holds only its own shapes. A link to anything else, even an embedded picture, stops the build.
 - Text becomes shapes. Its font must be in the folder of the pack, as a `.ttf` or `.otf` file.
 
+## Being found
+
+People find an icon by its key, its name and its aliases; case, accents, spaces and symbols do not count, and small typing errors are
+accepted. What people type and what must come first is in [searches.txt](../crates/horizon-core/src/kit/searches.txt): add a line with a new
+icon.
+
 ## Where the first packs come from
 
 - `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from

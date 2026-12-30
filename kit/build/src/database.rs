@@ -7,27 +7,7 @@ use rusqlite::{Connection, params};
 use crate::kit::Icon;
 
 /// `rowid` is written in the order of the packs, so the same sources give the same file.
-const TABLES: &str = "
-CREATE TABLE assets (
-  key TEXT PRIMARY KEY,
-  pack TEXT NOT NULL,
-  category TEXT NOT NULL,
-  name TEXT NOT NULL,
-  aliases TEXT NOT NULL,
-  data_light BLOB NOT NULL,
-  data_dark BLOB,
-  background TEXT NOT NULL CHECK (background IN ('none', 'light', 'dark')),
-  source TEXT NOT NULL,
-  licence TEXT NOT NULL,
-  terms_url TEXT
-) STRICT;
-CREATE TABLE renamed (
-  old_key TEXT PRIMARY KEY,
-  key TEXT NOT NULL REFERENCES assets
-) STRICT;
-CREATE VIRTUAL TABLE assets_fts USING fts5 (
-  name, aliases, category, content='assets', tokenize='unicode61 remove_diacritics 2'
-);";
+const TABLES: &str = include_str!("schema.sql");
 
 /// Writes a new database. The file must not exist.
 ///

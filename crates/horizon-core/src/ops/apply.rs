@@ -13,7 +13,7 @@ pub trait IconLookup {
     fn suggest(&self, key: &str) -> Vec<String>;
 }
 
-const MAX_SUGGESTIONS: usize = 5;
+pub(crate) const MAX_SUGGESTIONS: usize = 5;
 
 /// The diagram after the batch, and the id of each `ref`.
 #[derive(Debug)]

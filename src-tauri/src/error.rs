@@ -2,6 +2,7 @@ use std::fmt::Debug;
 
 use horizon_core::{
     db::DbError,
+    kit::KitError,
     model::NotAnId,
     ops::{ApplyError, OpError},
     projects::ProjectError,
@@ -62,6 +63,18 @@ impl From<DbError> for AppError {
             }
         };
         Self::new(code, error.to_string())
+    }
+}
+
+impl From<KitError> for AppError {
+    fn from(error: KitError) -> Self {
+        match error {
+            KitError::Unreadable(ref source) => {
+                eprintln!("kit error: {source:?}");
+                Self::new(AppErrorCode::Internal, error.to_string())
+            }
+            KitError::Db(error) => error.into(),
+        }
     }
 }
 

@@ -52,7 +52,7 @@ A folder appears with its first file: the issue that needs it creates it.
 
 | Command | Does |
 | --- | --- |
-| `pnpm dev` | run the app |
+| `pnpm dev` | build the kit, then run the app |
 | `pnpm check` | the one gate: AI environment, format, lint, architecture, types, tests, build |
 | `pnpm test` | Vitest, then `cargo test --workspace` |
 | `pnpm bench` | lay out the 20 benchmarks in both directions; fails on a layout defect |
