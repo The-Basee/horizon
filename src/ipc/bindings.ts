@@ -414,7 +414,7 @@ export type ProjectSummary = {
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;
 
-/**  A diagram to start from. Its files have the form of `diagram.json`. */
+/**  A diagram and its document to start from. The files have the form of `diagram.json` and of `arch.md` without its title. */
 export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices" | "rag";
 
 /* Tauri Specta runtime */

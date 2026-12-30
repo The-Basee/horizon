@@ -9,6 +9,7 @@ use specta::Type;
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::db::{Db, DbError, diagram};
+use crate::document;
 use crate::model::{AssetKey, Diagram, Field, FileError, ItemId, Problem, read_file};
 use crate::ops::Patch;
 
@@ -57,7 +58,7 @@ const TRASH_TIME: i64 = 30 * 24 * 60 * 60 * 1000;
 
 const EXAMPLE_NAME: &str = "Example project";
 
-/// A diagram to start from. Its files have the form of `diagram.json`.
+/// A diagram and its document to start from. The files have the form of `diagram.json` and of `arch.md` without its title.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum Template {
@@ -70,17 +71,28 @@ pub enum Template {
 }
 
 impl Template {
+    const fn files(self) -> (&'static str, &'static str) {
+        macro_rules! files {
+            ($name:literal) => {
+                (
+                    include_str!(concat!("../../../kit/templates/", $name, ".json")),
+                    include_str!(concat!("../../../kit/templates/", $name, ".md")),
+                )
+            };
+        }
+        match self {
+            Self::WebApp => files!("web-app"),
+            Self::EventDriven => files!("event-driven"),
+            Self::MobileBackend => files!("mobile-backend"),
+            Self::DataPipeline => files!("data-pipeline"),
+            Self::Microservices => files!("microservices"),
+            Self::Rag => files!("rag"),
+        }
+    }
+
     /// With new ids, so that one template can be used many times.
     fn diagram(self) -> Result<Diagram, FileError> {
-        let file = match self {
-            Self::WebApp => include_str!("../../../kit/templates/web-app.json"),
-            Self::EventDriven => include_str!("../../../kit/templates/event-driven.json"),
-            Self::MobileBackend => include_str!("../../../kit/templates/mobile-backend.json"),
-            Self::DataPipeline => include_str!("../../../kit/templates/data-pipeline.json"),
-            Self::Microservices => include_str!("../../../kit/templates/microservices.json"),
-            Self::Rag => include_str!("../../../kit/templates/rag.json"),
-        };
-        Ok(with_new_ids(read_file(file)?, &HashMap::new()))
+        Ok(with_new_ids(read_file(self.files().0)?, &HashMap::new()))
     }
 }
 
@@ -137,7 +149,7 @@ fn select(db: &Db, which: &str) -> Result<Vec<ProjectSummary>, DbError> {
     })
 }
 
-/// Makes a project with the diagram of a template, or an empty one.
+/// Makes a project with the diagram and the document of a template, or an empty one.
 ///
 /// # Errors
 /// `Name` when the name breaks the rules of a name.
@@ -150,8 +162,9 @@ pub fn create(
     let diagram = template.map(Template::diagram).transpose()?;
     db.write(|db| {
         let (id, diagram_id) = insert(db, &name)?;
-        if let Some(diagram) = diagram {
+        if let (Some(template), Some(diagram)) = (template, diagram) {
             fill(db, diagram_id, &diagram)?;
+            document::store(db, id, &document::titled(&name, template.files().1), now())?;
         }
         find(db, id)
     })
@@ -271,8 +284,10 @@ fn make_example(db: &Db) -> Result<(), DbError> {
             && !has_projects
             && let Ok(example) = Template::WebApp.diagram()
         {
-            let (_, diagram_id) = insert(db, EXAMPLE_NAME)?;
+            let (id, diagram_id) = insert(db, EXAMPLE_NAME)?;
             fill(db, diagram_id, &example)?;
+            let document = document::titled(EXAMPLE_NAME, Template::WebApp.files().1);
+            document::store(db, id, &document, now())?;
         }
         Ok(())
     })
@@ -655,7 +670,26 @@ mod tests {
             let view = read_diagram(&db, project.diagram_id).unwrap().unwrap();
             assert_eq!(view.diagram.components.len(), project.components as usize);
             assert!((6..=14).contains(&project.components), "{template:?}");
-            assert_eq!(view.diagram.clone().check(), Ok(view.diagram));
+            assert_eq!(view.diagram.clone().check(), Ok(view.diagram.clone()));
+
+            let document = document::read(&db, project.id).unwrap().unwrap().markdown;
+            let outline = document::titled("A", include_str!("document/outline.md"));
+            let titles = |text: &str| -> Vec<_> {
+                document::sections(text)
+                    .into_iter()
+                    .map(|section| section.title)
+                    .collect()
+            };
+            assert_eq!(titles(&document), titles(&outline), "{template:?}");
+            assert!(document.contains("TODO"), "{template:?}");
+            for component in view.diagram.components {
+                let row = format!(
+                    "| {} | {} |",
+                    component.name,
+                    component.subtitle.unwrap_or_default()
+                );
+                assert!(document.contains(&row), "{template:?} has no line {row}");
+            }
         }
     }
 

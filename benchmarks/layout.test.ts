@@ -273,10 +273,9 @@ const icons = new Set(
     readKit(`packs/${pack}/pack.json`).entries.map(({ key }: { key: string }) => key),
   ),
 )
-const templates = readdirSync(join(kit, 'templates')).map((file): [string, Diagram] => [
-  file.replace('.json', ''),
-  readKit(`templates/${file}`),
-])
+const templates = readdirSync(join(kit, 'templates'))
+  .filter((file) => file.endsWith('.json'))
+  .map((file): [string, Diagram] => [file.replace('.json', ''), readKit(`templates/${file}`)])
 
 it.each(templates)('%s has a good size, a title and only icons of the kit', (_, diagram) => {
   const { title, components = [] } = diagram
