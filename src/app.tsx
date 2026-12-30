@@ -1,15 +1,25 @@
 import { LayoutTemplate, Shapes } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { type Place, Sidebar } from '@/components/sidebar'
 import { Button } from '@/components/ui/button'
 import { WindowSky } from '@/components/window-sky'
+import { Splash } from '@/features/home'
 import { type AppInfo, commands } from '@/ipc'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 
 export function App() {
   const [place, setPlace] = useState<Place>('home')
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
+  const [isReady, setIsReady] = useState(false)
+  const [isSplashOpen, setIsSplashOpen] = useState(true)
+  const closeSplash = useCallback(() => setIsSplashOpen(false), [])
+
+  // An answer or a refusal: either way the core has spoken, and the page behind the splash shows which.
+  useEffect(() => {
+    const handleAnswer = () => setIsReady(true)
+    commands.appInfo().then(handleAnswer, handleAnswer)
+  }, [])
 
   useCommands(
     useMemo<Command[]>(
@@ -34,6 +44,7 @@ export function App() {
         {place === 'kit' ? <KitPlaceholder /> : <HomePlaceholder />}
       </main>
       <CommandMenu />
+      {isSplashOpen ? <Splash isReady={isReady} onDone={closeSplash} /> : null}
     </WindowSky>
   )
 }
