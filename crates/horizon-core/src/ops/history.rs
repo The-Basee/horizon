@@ -1,0 +1,293 @@
+use std::collections::{BTreeMap, HashSet};
+use std::fmt;
+
+use rusqlite::{Connection as Sqlite, OptionalExtension};
+use serde::Serialize;
+use specta::Type;
+
+use super::apply::{Applied, apply};
+use super::{IconLookup, OpError, Operation, Patch};
+use crate::db::{Db, DbError, diagram};
+use crate::model::{Diagram, ErrorCode, Field, ItemId, Problem};
+
+/// The batches of a diagram that undo can go back over.
+const MAX_HISTORY: u32 = 200;
+
+/// Who made a change.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+#[serde(into = "String")]
+#[specta(type = String)]
+pub enum Actor {
+    User,
+    Agent(String),
+}
+
+impl Actor {
+    /// # Errors
+    /// When the name breaks the rules of a name.
+    pub fn agent(name: &str) -> Result<Self, Problem> {
+        Field::Name.clean(name).map(Self::Agent)
+    }
+}
+
+impl fmt::Display for Actor {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::User => f.write_str("user"),
+            Self::Agent(name) => write!(f, "agent:{name}"),
+        }
+    }
+}
+
+impl From<Actor> for String {
+    fn from(actor: Actor) -> Self {
+        actor.to_string()
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct BatchRequest {
+    pub diagram_id: ItemId,
+    pub actor: Actor,
+    pub operations: Vec<Operation>,
+    /// The revision the caller has read. When the diagram has another one, the batch is refused.
+    pub expected_revision: Option<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct BatchResult {
+    pub revision: u32,
+    /// The id of each `ref`.
+    pub created: BTreeMap<String, ItemId>,
+    pub changed_ids: Vec<ItemId>,
+}
+
+/// What undo or redo did.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct HistoryStep {
+    pub revision: u32,
+    pub changed_ids: Vec<ItemId>,
+}
+
+/// Why nothing was applied.
+#[derive(Debug, thiserror::Error)]
+pub enum ApplyError {
+    #[error("the batch has {} problems", .0.len())]
+    Refused(Vec<OpError>),
+    #[error(transparent)]
+    Db(#[from] DbError),
+}
+
+impl From<rusqlite::Error> for ApplyError {
+    fn from(error: rusqlite::Error) -> Self {
+        Self::Db(error.into())
+    }
+}
+
+/// The only way to change a diagram, for the person and for the agents: all the operations or none, saved when this
+/// returns, and undone in one step. An empty batch changes nothing, not even the revision.
+///
+/// # Errors
+/// `Refused` with all the problems of the batch, or the error of the database.
+pub fn apply_batch(
+    db: &Db,
+    kit: &dyn IconLookup,
+    request: BatchRequest,
+) -> Result<BatchResult, ApplyError> {
+    let BatchRequest {
+        diagram_id,
+        actor,
+        operations,
+        expected_revision,
+    } = request;
+    if let Actor::Agent(_) = actor {
+        check_offered(&operations)?;
+    }
+    db.write(|db| {
+        let (before, revision) = diagram::load(db, diagram_id)?.ok_or_else(|| {
+            refused(
+                ErrorCode::UnknownItem,
+                format!("no diagram has the id {diagram_id}"),
+            )
+        })?;
+        if let Some(expected) = expected_revision.filter(|expected| *expected != revision) {
+            return Err(refused(
+                ErrorCode::RevisionChanged,
+                format!("the diagram is at revision {revision}, not {expected}: read it again"),
+            ));
+        }
+        if operations.is_empty() {
+            return Ok(BatchResult {
+                revision,
+                created: BTreeMap::new(),
+                changed_ids: Vec::new(),
+            });
+        }
+        let Applied {
+            diagram: after,
+            created,
+        } = apply(before.clone(), operations, kit, &imported(db, diagram_id)?)
+            .map_err(ApplyError::Refused)?;
+
+        let revision = revision + 1;
+        let forward = Patch::between(&before, &after);
+        let batch = Batch {
+            id: ItemId::new(),
+            diagram_id,
+            revision,
+            inverse: Patch::between(&after, &before),
+        };
+        diagram::save(db, diagram_id, &forward, revision)?;
+        batch.save(db, &actor, &forward)?;
+        touch(db, diagram_id, batch.id.created_at())?;
+        Ok(BatchResult {
+            revision,
+            created,
+            changed_ids: forward.changed_ids(),
+        })
+    })
+}
+
+/// Takes back the last batch, whoever made it. `None` when there is nothing to take back.
+///
+/// # Errors
+/// The error of the database.
+pub fn undo(db: &Db, diagram_id: ItemId) -> Result<Option<HistoryStep>, DbError> {
+    step(
+        db,
+        diagram_id,
+        "SELECT id, inverse FROM batches WHERE diagram_id = ?1 AND undone = 0 ORDER BY revision DESC LIMIT 1",
+        true,
+    )
+}
+
+/// Does again the last batch that was undone. `None` when there is none, or when a change came after the undo.
+///
+/// # Errors
+/// The error of the database.
+pub fn redo(db: &Db, diagram_id: ItemId) -> Result<Option<HistoryStep>, DbError> {
+    step(
+        db,
+        diagram_id,
+        "SELECT id, forward FROM batches WHERE diagram_id = ?1 AND undone = 1 ORDER BY revision LIMIT 1",
+        false,
+    )
+}
+
+fn step(
+    db: &Db,
+    diagram_id: ItemId,
+    next: &str,
+    undone: bool,
+) -> Result<Option<HistoryStep>, DbError> {
+    db.write(|db| {
+        let key = diagram_id.to_string();
+        let found: Option<(String, String)> = db
+            .prepare_cached(next)?
+            .query_row([&key], |row| Ok((row.get(0)?, row.get(1)?)))
+            .optional()?;
+        let Some((batch, patch)) = found else {
+            return Ok(None);
+        };
+        let patch: Patch = serde_json::from_str(&patch).map_err(|_| DbError::Damaged)?;
+        let revision: u32 = db
+            .prepare_cached("SELECT revision + 1 FROM diagrams WHERE id = ?1")?
+            .query_row([&key], |row| row.get(0))?;
+        diagram::save(db, diagram_id, &patch, revision)?;
+        db.prepare_cached("UPDATE batches SET undone = ?2 WHERE id = ?1")?
+            .execute((batch, undone))?;
+        touch(db, diagram_id, ItemId::new().created_at())?;
+        Ok(Some(HistoryStep {
+            revision,
+            changed_ids: patch.changed_ids(),
+        }))
+    })
+}
+
+struct Batch {
+    id: ItemId,
+    diagram_id: ItemId,
+    revision: u32,
+    inverse: Patch,
+}
+
+impl Batch {
+    /// What was undone can no longer be done again, and the oldest batches go.
+    fn save(&self, db: &Sqlite, actor: &Actor, forward: &Patch) -> Result<(), DbError> {
+        let diagram = self.diagram_id.to_string();
+        db.prepare_cached("DELETE FROM batches WHERE diagram_id = ?1 AND undone = 1")?
+            .execute([&diagram])?;
+        db.prepare_cached(
+            "INSERT INTO batches (id, diagram_id, revision, actor, forward, inverse, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+        )?
+        .execute((
+            self.id.to_string(),
+            &diagram,
+            self.revision,
+            actor.to_string(),
+            json(forward)?,
+            json(&self.inverse)?,
+            self.id.created_at(),
+        ))?;
+        db.prepare_cached(
+            "DELETE FROM batches WHERE diagram_id = ?1 AND revision <=
+               (SELECT revision FROM batches WHERE diagram_id = ?1 ORDER BY revision DESC LIMIT 1 OFFSET ?2)",
+        )?
+        .execute((&diagram, MAX_HISTORY))?;
+        Ok(())
+    }
+}
+
+fn json(patch: &Patch) -> Result<String, DbError> {
+    serde_json::to_string(patch)
+        .map_err(|error| rusqlite::Error::ToSqlConversionFailure(Box::new(error)).into())
+}
+
+/// The project changed now: the lists of projects show it.
+fn touch(db: &Sqlite, diagram_id: ItemId, now: i64) -> Result<(), DbError> {
+    db.prepare_cached(
+        "UPDATE projects SET updated_at = ?2 WHERE id = (SELECT project_id FROM diagrams WHERE id = ?1)",
+    )?
+    .execute((diagram_id.to_string(), now))?;
+    Ok(())
+}
+
+/// The pictures the person added to this project.
+fn imported(db: &Sqlite, diagram_id: ItemId) -> Result<HashSet<ItemId>, DbError> {
+    let mut statement = db.prepare_cached(
+        "SELECT a.id FROM assets a JOIN diagrams d ON d.project_id = a.project_id WHERE d.id = ?1",
+    )?;
+    let ids = statement
+        .query_map([diagram_id.to_string()], |row| row.get::<_, String>(0))?
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(ids.iter().filter_map(|id| ItemId::parse(id)).collect())
+}
+
+fn check_offered(operations: &[Operation]) -> Result<(), ApplyError> {
+    let errors: Vec<OpError> = (0u32..)
+        .zip(operations)
+        .filter(|(_, operation)| !operation.offered_to_agents())
+        .map(|(index, _)| {
+            let message = "only the person can pin, unpin or tidy up";
+            OpError::new(Some(index), Problem::new(ErrorCode::InvalidValue, message))
+        })
+        .collect();
+    if errors.is_empty() {
+        Ok(())
+    } else {
+        Err(ApplyError::Refused(errors))
+    }
+}
+
+fn refused(code: ErrorCode, message: String) -> ApplyError {
+    ApplyError::Refused(vec![OpError::new(None, Problem::new(code, message))])
+}
+
+/// The diagram, with the revision that travels beside it.
+///
+/// # Errors
+/// The error of the database. `None` when no diagram has this id.
+pub fn read_diagram(db: &Db, id: ItemId) -> Result<Option<(Diagram, u32)>, DbError> {
+    db.read(|db| diagram::load(db, id))
+}

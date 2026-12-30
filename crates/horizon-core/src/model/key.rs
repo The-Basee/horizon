@@ -30,6 +30,19 @@ pub struct ItemId(#[specta(type = String)] Uuid);
 pub struct NotAnId(String);
 
 impl ItemId {
+    /// A new one. Later ids sort after the earlier ones.
+    pub(crate) fn new() -> Self {
+        Self(Uuid::now_v7())
+    }
+
+    /// When it was made, in milliseconds since 1970.
+    pub(crate) fn created_at(self) -> i64 {
+        self.0.get_timestamp().map_or(0, |time| {
+            let (seconds, nanos) = time.to_unix();
+            seconds as i64 * 1000 + i64::from(nanos / 1_000_000)
+        })
+    }
+
     /// Reads the 36 character form only: `uuid` alone would also accept 32 letters, which can be a `ref`.
     pub(crate) fn parse(text: &str) -> Option<Self> {
         (text.len() == 36)
