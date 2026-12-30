@@ -20,6 +20,11 @@ const KEPT_VERSIONS: u32 = 20;
 /// Between two versions made by the same author, in milliseconds.
 const VERSION_TIME: i64 = 5 * 60 * 1000;
 
+const LAST_VERSION: &str = "SELECT actor, created_at FROM document_versions WHERE project_id = ?1 ORDER BY id DESC LIMIT 1";
+const DELETE_OLD_VERSIONS: &str =
+    "DELETE FROM document_versions WHERE project_id = ?1 AND id NOT IN
+    (SELECT id FROM document_versions WHERE project_id = ?1 ORDER BY id DESC LIMIT ?2)";
+
 const OUTLINE: &str = include_str!("outline.md");
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -156,9 +161,7 @@ fn keep_version(
     let project = project.to_string();
     let actor = actor.to_string();
     let last: Option<(String, i64)> = db
-        .prepare_cached(
-            "SELECT actor, created_at FROM document_versions WHERE project_id = ?1 ORDER BY id DESC LIMIT 1",
-        )?
+        .prepare_cached(LAST_VERSION)?
         .query_row([&project], |row| Ok((row.get(0)?, row.get(1)?)))
         .optional()?;
     if last.is_some_and(|(by, at)| by == actor && (0..VERSION_TIME).contains(&(now - at))) {
@@ -168,11 +171,8 @@ fn keep_version(
         "INSERT INTO document_versions (id, project_id, markdown, actor, created_at) VALUES (?1, ?2, ?3, ?4, ?5)",
     )?
     .execute((ItemId::new().to_string(), &project, markdown, actor, now))?;
-    db.prepare_cached(
-        "DELETE FROM document_versions WHERE project_id = ?1 AND id NOT IN
-           (SELECT id FROM document_versions WHERE project_id = ?1 ORDER BY id DESC LIMIT ?2)",
-    )?
-    .execute((&project, KEPT_VERSIONS))?;
+    db.prepare_cached(DELETE_OLD_VERSIONS)?
+        .execute((&project, KEPT_VERSIONS))?;
     Ok(())
 }
 
@@ -323,6 +323,34 @@ mod tests {
 
         let kept: Vec<_> = versions(&db).into_iter().map(|(text, _)| text).collect();
         assert_eq!(kept, (5..25).map(|n| n.to_string()).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn the_texts_of_the_versions_are_not_read_to_find_one() {
+        let (db, _, _folder) = store_with_project();
+        for sql in [LAST_VERSION, DELETE_OLD_VERSIONS] {
+            let steps: Vec<String> = db
+                .read(|db| {
+                    let mut plan = db.prepare(&format!("EXPLAIN QUERY PLAN {sql}"))?;
+                    let count = plan.parameter_count();
+                    let steps = plan
+                        .query_map(rusqlite::params_from_iter(vec!["1"; count]), |row| {
+                            row.get(3)
+                        })?;
+                    Ok(steps.collect::<Result<_, _>>()?)
+                })
+                .unwrap();
+            for step in steps
+                .iter()
+                .filter(|step| step.contains("document_versions"))
+            {
+                assert!(step.contains("COVERING INDEX"), "{step}");
+            }
+            assert!(
+                !steps.iter().any(|step| step.contains("TEMP B-TREE")),
+                "{steps:?}"
+            );
+        }
     }
 
     #[test]
