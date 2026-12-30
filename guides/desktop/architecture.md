@@ -20,6 +20,7 @@ src/                    the interface               React
 | Calling a command | `src/ipc/` |
 | Drawing a diagram | `src/scene/` ([canvas-and-layout](canvas-and-layout.md)) |
 | Placing it | `src/layout/`, in a worker |
+| Checking the icons and building `kit.db` | `kit/build/`, a program that is not shipped ([kit](../../kit/README.md)) |
 | Something for AI agents | `crates/horizon-mcp` for the protocol, `horizon-core` for the rule ([agents-and-mcp](agents-and-mcp.md)) |
 
 ## Rules
@@ -32,7 +33,7 @@ src/                    the interface               React
 - The interface has no network and no browser storage (**checked**). It calls commands.
 - Dependencies between crates go through `[workspace.dependencies]` of the root `Cargo.toml`, with one version each.
 - Create a crate with `pnpm new:crate <lib|bin> <name>`, and only when a second program needs the code or the build needs the
-  border. A module is enough otherwise.
+  border. A module is enough otherwise. The one exception is `kit-build` in `kit/build/`: a build tool that no other crate may use.
 
 ## Adding something, from the bottom up
 

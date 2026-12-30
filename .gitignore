@@ -3,6 +3,9 @@ dist/
 dist-site/
 target/
 coverage/
+kit/kit.db
+kit/kit.db.tmp
+kit/preview.html
 src-tauri/gen/schemas/
 *.tsbuildinfo
 *.log

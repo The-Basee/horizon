@@ -17,6 +17,7 @@
     "new:feature": "node scripts/new-feature.mjs",
     "new:crate": "node scripts/new-crate.mjs",
     "generate:bindings": "cargo run --quiet --package horizon --example bindings",
+    "kit:build": "cargo run --quiet --package kit-build",
     "test": "vitest run && cargo test --workspace",
     "bench": "node scripts/bench.mjs",
     "format": "biome check --write . && cargo fmt --all",
