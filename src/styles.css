@@ -202,8 +202,8 @@
     linear-gradient(90deg, #2a3c70, #4e4880);
 }
 
-/* The splash: the night sky, the glow behind the sun and the line of the horizon. */
-@utility bg-splash-sky {
+/* The night sky of the splash and of the website, then for the splash the glow behind the sun and the line of the horizon. */
+@utility bg-night-sky {
   background-image:
     url("./assets/stars.svg"),
     linear-gradient(

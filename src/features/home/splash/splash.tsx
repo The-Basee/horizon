@@ -91,7 +91,7 @@ export function Splash({ isReady, onDone }: SplashProps) {
       className="fixed inset-0 z-50 overflow-hidden"
     >
       <div className={cn(MOVING, 'inset-0 bg-background', moment === 4 && 'opacity-0')} />
-      <div className={cn(MOVING, 'inset-0 bg-splash-sky', look.sky)} />
+      <div className={cn(MOVING, 'inset-0 bg-night-sky', look.sky)} />
       <div
         className={cn(
           MOVING,
