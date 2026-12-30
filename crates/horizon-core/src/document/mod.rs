@@ -1,5 +1,6 @@
 //! `arch.md`: one Markdown text for each project, kept byte for byte.
 
+mod link;
 mod sections;
 
 use rusqlite::{Connection, OptionalExtension};
@@ -7,6 +8,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use specta::Type;
 
+pub use link::may_open;
 pub use sections::{Section, SectionError, replace_section, sections};
 
 use crate::db::{Db, DbError};

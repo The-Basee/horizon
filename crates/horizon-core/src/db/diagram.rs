@@ -179,7 +179,7 @@ fn add_item(db: &Sqlite, diagram: &str, id: ItemId, kind: &str) -> Result<(), Db
 }
 
 /// The word that JSON uses for this value: the tables and the file have the same ones.
-fn text<T: Serialize>(value: &T) -> Option<String> {
+pub(crate) fn text<T: Serialize>(value: &T) -> Option<String> {
     match serde_json::to_value(value) {
         Ok(Value::String(word)) => Some(word),
         _ => None,

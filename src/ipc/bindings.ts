@@ -27,12 +27,16 @@ export const commands = {
 	deleteProjectForever: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project_forever", { id }, options),
 	/** Puts it first in the list. */
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
+	/** Remembers what an open project shows. `document_width` is in percent. */
+	saveView: (id: string, view: View, documentWidth: number, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("save_view", { id, view, documentWidth }, options),
 	/** The text of `arch.md`, or `null` when the project has none. */
 	getDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document | null>("get_document", { projectId }, options),
 	/** `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now. */
 	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
 	/** Writes an outline with the name of the project. A document that is there stays as it is. */
 	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** Opens the address of a link in the browser or the mail app of the system. */
+	openLink: (address: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("open_link", { address }, options),
 	/** Writes everything in one file of the Downloads folder. */
 	backUp: (options?: InvokeOptions) => __TAURI_INVOKE<Backup>("back_up", undefined, options),
 	/** The backups of the Downloads folder and the ones kept by a restore, the newest first. */
@@ -72,6 +76,10 @@ export const commands = {
 	syncFolder: (projectId: string, picture: string | null, options?: InvokeOptions) => __TAURI_INVOKE<FolderState | null>("sync_folder", { projectId, picture }, options),
 	/** Answers a file that changed on both sides. The other version is kept with the backups. */
 	resolveFile: (projectId: string, path: string, keep: Keep, options?: InvokeOptions) => __TAURI_INVOKE<null>("resolve_file", { projectId, path, keep }, options),
+	/** Stops the app: the answer to `Quitting`. */
+	quit: (options?: InvokeOptions) => __TAURI_INVOKE<void>("quit", undefined, options),
+	/** The other answer to `Quitting`: a text could not be saved, so the person is asked in the window. */
+	keepOpen: (options?: InvokeOptions) => __TAURI_INVOKE<void>("keep_open", undefined, options),
 };
 
 /** Events */
@@ -80,6 +88,7 @@ export const events = {
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
 	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
+	quitting: makeEvent<Quitting, Quitting>("quitting"),
 };
 
 /** Built-in Tauri events */
@@ -525,13 +534,25 @@ export type ProjectSummary = {
 	/**  Milliseconds since 1970. */
 	updated_at: number,
 	components: number,
+	/**  How it was last looked at. */
+	view: View,
+	/**  The part of the width that the document takes in `Both`, in percent. */
+	document_width: number,
 };
+
+/**  The person quits: the interface saves what is not saved yet, then calls `quit`. */
+export type Quitting = null;
 
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;
 
 /**  A diagram and its document to start from. The files have the form of `diagram.json` and of `arch.md` without its title. */
 export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices" | "rag";
+
+/**  What an open project shows. */
+export type View = "document" | 
+/**  The document beside the diagram. */
+"both" | "canvas";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

@@ -18,7 +18,7 @@ use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_
 
 use app::App;
 use background::Background;
-use events::{AgentsChanged, DiagramChanged, DocumentChanged, FolderChanged, Saved};
+use events::{AgentsChanged, DiagramChanged, DocumentChanged, FolderChanged, Quitting, Saved};
 use folders::Folders;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
@@ -41,9 +41,11 @@ fn registered() -> Builder<tauri::Wry> {
             commands::restore_project,
             commands::delete_project_forever,
             commands::open_project,
+            commands::save_view,
             commands::get_document,
             commands::save_document,
             commands::create_document,
+            commands::open_link,
             commands::back_up,
             commands::list_backups,
             commands::restore_backup,
@@ -64,12 +66,15 @@ fn registered() -> Builder<tauri::Wry> {
             commands::unlink_folder,
             commands::sync_folder,
             commands::resolve_file,
+            commands::quit,
+            commands::keep_open,
         ])
         .events(collect_events![
             AgentsChanged,
             DiagramChanged,
             DocumentChanged,
-            FolderChanged
+            FolderChanged,
+            Quitting
         ])
         .typ::<error::AppError>()
 }
@@ -135,6 +140,8 @@ pub fn run() -> tauri::Result<()> {
             app.manage(folders.clone());
             folders.start(app.clone(), changes);
             tray::start(app);
+            #[cfg(target_os = "macos")]
+            tray::replace_quit(app)?;
             if std::env::args().any(|option| option == background::OPTION) {
                 background::stay(app);
             } else {

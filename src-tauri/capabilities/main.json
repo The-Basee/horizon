@@ -15,6 +15,7 @@
     "allow-duplicate-project",
     "allow-delete-project",
     "allow-open-project",
+    "allow-save-view",
     "allow-list-trash",
     "allow-restore-project",
     "allow-delete-project-forever",
@@ -22,6 +23,7 @@
     "allow-get-document",
     "allow-save-document",
     "allow-create-document",
+    "allow-open-link",
     "allow-back-up",
     "allow-list-backups",
     "allow-restore-backup",
@@ -40,6 +42,8 @@
     "allow-open-folder",
     "allow-unlink-folder",
     "allow-sync-folder",
-    "allow-resolve-file"
+    "allow-resolve-file",
+    "allow-quit",
+    "allow-keep-open"
   ]
 }
