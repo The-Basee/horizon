@@ -391,7 +391,10 @@ mod tests {
             count("SELECT count(*) FROM assets WHERE pack = 'generic'"),
             25
         );
-        assert_eq!(count("SELECT count(*) FROM assets WHERE pack = 'tech'"), 190);
+        assert_eq!(
+            count("SELECT count(*) FROM assets WHERE pack = 'tech'"),
+            190
+        );
         // the reference picture of the design
         assert_eq!(
             count(
