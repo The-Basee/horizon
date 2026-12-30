@@ -7,6 +7,28 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 /** Commands */
 export const commands = {
 	appInfo: (options?: InvokeOptions) => __TAURI_INVOKE<AppInfo>("app_info", undefined, options),
+	/** The last opened first, without the ones in the trash. */
+	listProjects: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary[]>("list_projects", undefined, options),
+	createProject: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("create_project", { name }, options),
+	renameProject: (id: string, name: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("rename_project", { id, name }, options),
+	duplicateProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("duplicate_project", { id }, options),
+	/** Moves it to the trash. */
+	deleteProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project", { id }, options),
+	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<OpenedProject>("open_project", { id }, options),
+	getDiagram: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<DiagramView>("get_diagram", { diagramId }, options),
+	/** All the operations or none. Refused, the error holds every problem. */
+	applyBatch: (diagramId: string, operations: Operations, expectedRevision: number | null, options?: InvokeOptions) => __TAURI_INVOKE<BatchResult>("apply_batch", { diagramId, operations, expectedRevision }, options),
+	/** `null` when there is nothing to undo. */
+	undo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("undo", { diagramId }, options),
+	/** `null` when there is nothing to do again. */
+	redo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("redo", { diagramId }, options),
+	/** Ignored when the diagram has another revision by now. */
+	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
+};
+
+/** Events */
+export const events = {
+	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 };
 
 /** Built-in Tauri events */
@@ -46,6 +68,21 @@ export const tauriEvents = {
 };
 
 /* Types */
+/**  The only error the interface receives. It never holds SQL or the path of a file. */
+export type AppError = {
+	code: AppErrorCode,
+	/**  Written for a person. */
+	message: string,
+	/**  The problems of a refused batch. Empty for every other error. */
+	problems: OpError[],
+};
+
+export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" | 
+/**  Nothing of the batch was applied. */
+"REFUSED" | 
+/**  The data was made by a newer version of the app. */
+"TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
+
 /**  What the interface shows about the running app. */
 export type AppInfo = {
 	version: string,
@@ -57,6 +94,13 @@ export type AppInfo = {
  *  Any other text is kept as a kit key. The kit says if it exists, and suggests the closest ones.
  */
 export type AssetKey = string;
+
+export type BatchResult = {
+	revision: number,
+	/**  The id of each `ref`. */
+	created: { [key in string]: ItemId },
+	changed_ids: ItemId[],
+};
 
 /**  The line around a group. */
 export type Border = "solid" | "dashed";
@@ -122,6 +166,23 @@ export type Diagram = {
 	connections?: Connection[],
 };
 
+/**  A diagram has a new revision. It carries what changed, not the data: the interface reads the diagram again. */
+export type DiagramChanged = {
+	diagram_id: ItemId,
+	revision: number,
+	/**  `user`, or `agent:<name>`. */
+	actor: string,
+	changed_ids: ItemId[],
+};
+
+/**  A diagram, and what travels beside it. */
+export type DiagramView = {
+	diagram: Diagram,
+	revision: number,
+	/**  The saved places, as the JSON text the layout wrote. `null` when they are missing or older than the diagram. */
+	geometry?: string | null,
+};
+
 /**  Where the diagram grows: left to right, or top to bottom. */
 export type Direction = "LR" | "TB";
 
@@ -162,6 +223,12 @@ export type GroupPatch = {
 	direction?: Direction | null,
 };
 
+/**  What undo or redo did. */
+export type HistoryStep = {
+	revision: number,
+	changed_ids: ItemId[],
+};
+
 /**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */
 export type ItemId = string;
 
@@ -184,6 +251,12 @@ export type OpError = {
 	message: string,
 	/**  What to write instead, the closest first. Often empty. */
 	suggestions: string[],
+};
+
+/**  A project and its diagram. */
+export type OpenedProject = {
+	project: ProjectSummary,
+	diagram_id: ItemId,
 };
 
 /**
@@ -221,10 +294,24 @@ subtitle?: string | null; direction?: Direction; show_legend?: boolean } |
 /**  Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents. */
 { op: "relayout" };
 
+/**  Operations that are not read yet, so that a wrong one is reported with its index. */
+export type Operations = Operation[];
+
 /**  A place on the canvas in whole pixels, so that a file never changes by a rounding. */
 export type Point = {
 	x: number,
 	y: number,
+};
+
+/**  What the lists show about a project. */
+export type ProjectSummary = {
+	id: ItemId,
+	name: string,
+	/**  The code folder it is linked to. */
+	folder?: string | null,
+	/**  Milliseconds since 1970. */
+	updated_at: number,
+	components: number,
 };
 
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */

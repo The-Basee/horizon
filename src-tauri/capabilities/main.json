@@ -3,5 +3,20 @@
   "identifier": "main",
   "description": "What the main window may ask of Tauri. Add one exact permission at a time, with its reason in the pull request.",
   "windows": ["main"],
-  "permissions": ["core:default", "core:window:allow-start-dragging"]
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "allow-app-info",
+    "allow-list-projects",
+    "allow-create-project",
+    "allow-rename-project",
+    "allow-duplicate-project",
+    "allow-delete-project",
+    "allow-open-project",
+    "allow-get-diagram",
+    "allow-apply-batch",
+    "allow-undo",
+    "allow-redo",
+    "allow-save-layout"
+  ]
 }
