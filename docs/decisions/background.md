@@ -1,9 +1,9 @@
 # The app in the background
 
-**Status: proposed on 2026-12-30, waiting for macOS, Windows and the team** (R-V2). Only Linux is measured.
+**Status: chosen by YacineMK on 2026-12-30, from the results on Linux** (R-V2). macOS and Windows are still to be measured.
 
-**Proposal: keep the layout in the web view, in a window that is never shown.** Set `backgroundThrottling: "disabled"` for macOS. Plan B
-works, but it is slower, so it is kept for a system that fails.
+**The layout stays in the web view, in a window that is hidden.** `backgroundThrottling: "disabled"` is set for macOS. Plan B works, but it
+is slower, so it is kept for a system that fails.
 
 ## The question
 
@@ -72,7 +72,6 @@ cargo run --manifest-path spikes/background/Cargo.toml -- --measure --throttling
 
 It prints CSV. Add it to the table, with the versions of the system and of the web view, and whether the computer is on battery or is a virtual machine.
 
-## To decide
+## Still open
 
-1. Does the team accept the proposal, once macOS and Windows are measured?
-2. If one of them fails, is plan B used there only, with its slower layouts?
+If macOS or Windows fails its measure, the team decides whether plan B is used there, with its slower layouts.
