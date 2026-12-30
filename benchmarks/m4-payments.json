@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "title": "Card payments",
+  "direction": "TB",
+  "groups": [
+    {
+      "id": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28",
+      "name": "Payment core",
+      "color": "violet"
+    }
+  ],
+  "components": [
+    {
+      "id": "11969925-db5c-57e3-9450-69bd4caeb77f",
+      "name": "Bank of the buyer"
+    },
+    {
+      "id": "249fdc54-62c4-5b0f-a2b8-1832b0dc79f5",
+      "name": "Payment form",
+      "icon": "typescript"
+    },
+    {
+      "id": "3582863c-1e70-5295-a746-5177574add0b",
+      "name": "Shop"
+    },
+    {
+      "id": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "name": "Payments API",
+      "icon": "rust",
+      "group": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28"
+    },
+    {
+      "id": "85179675-e957-5833-9ab0-072ffd6d73e7",
+      "name": "Card vault",
+      "subtitle": "Tokens only",
+      "group": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28"
+    },
+    {
+      "id": "896f4790-f5f1-5ee7-ad7b-ba692f79f9d8",
+      "name": "Webhook sender",
+      "group": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28"
+    },
+    {
+      "id": "9ce117bf-4625-5f7c-af65-87b579cddefe",
+      "name": "Event log",
+      "icon": "kafka",
+      "group": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28"
+    },
+    {
+      "id": "a3554768-46de-5402-82a3-b10d7c71857c",
+      "name": "Fraud check",
+      "icon": "python",
+      "group": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28"
+    },
+    {
+      "id": "ccc82d0d-62af-584d-b979-b82a63bf5d58",
+      "name": "Card network"
+    },
+    {
+      "id": "d4327e0a-c063-57a0-ae4d-637b4ec6be00",
+      "name": "Reconciliation",
+      "subtitle": "Every morning"
+    },
+    {
+      "id": "d8d62b56-3e09-5ae2-b669-19809b6f6eb1",
+      "name": "Ledger",
+      "icon": "postgresql",
+      "group": "4386e676-d2eb-5642-b2d6-fb8b38bbfd28"
+    },
+    {
+      "id": "e097e80c-c87c-5481-9373-8656c60ad931",
+      "name": "Acquirer"
+    }
+  ],
+  "connections": [
+    {
+      "id": "06bc266a-2f09-5076-ba68-45b99903f7c4",
+      "from": "ccc82d0d-62af-584d-b979-b82a63bf5d58",
+      "to": "e097e80c-c87c-5481-9373-8656c60ad931",
+      "label": "Answer"
+    },
+    {
+      "id": "7d48da90-fa1f-5988-b695-1a5ca6b696de",
+      "from": "3582863c-1e70-5295-a746-5177574add0b",
+      "to": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "label": "Capture"
+    },
+    {
+      "id": "87ce2789-da3b-560b-b99b-531f748e5d04",
+      "from": "9ce117bf-4625-5f7c-af65-87b579cddefe",
+      "to": "896f4790-f5f1-5ee7-ad7b-ba692f79f9d8",
+      "kind": "async"
+    },
+    {
+      "id": "92ee2411-c0eb-5768-ac91-1145f03afc19",
+      "from": "3582863c-1e70-5295-a746-5177574add0b",
+      "to": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "label": "Refund"
+    },
+    {
+      "id": "98d6144f-4f03-5b07-8eeb-d9ac8e2e368d",
+      "from": "896f4790-f5f1-5ee7-ad7b-ba692f79f9d8",
+      "to": "3582863c-1e70-5295-a746-5177574add0b",
+      "kind": "async",
+      "label": "payment.succeeded, payment.failed, refund.created"
+    },
+    {
+      "id": "9e84ee56-3f2e-538d-9020-6c827e3ad9fb",
+      "from": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "to": "e097e80c-c87c-5481-9373-8656c60ad931",
+      "label": "Authorise"
+    },
+    {
+      "id": "a2ff61f0-7742-54b4-8261-eee1a95e4898",
+      "from": "85179675-e957-5833-9ab0-072ffd6d73e7",
+      "to": "249fdc54-62c4-5b0f-a2b8-1832b0dc79f5",
+      "label": "Token"
+    },
+    {
+      "id": "af7ba722-d4ab-5e8e-b305-d57b40487ad0",
+      "from": "ccc82d0d-62af-584d-b979-b82a63bf5d58",
+      "to": "11969925-db5c-57e3-9450-69bd4caeb77f",
+      "label": "Authorise"
+    },
+    {
+      "id": "b1bbe7c9-9ea3-5a08-9151-9a9eea154e42",
+      "from": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "to": "85179675-e957-5833-9ab0-072ffd6d73e7",
+      "label": "Token to card"
+    },
+    {
+      "id": "b3a5c9bf-67b0-56ac-8af0-4012de7a2cdf",
+      "from": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "to": "a3554768-46de-5402-82a3-b10d7c71857c",
+      "label": "Score"
+    },
+    {
+      "id": "bc1557cf-20a4-525d-a7f7-35e88c514859",
+      "from": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "to": "9ce117bf-4625-5f7c-af65-87b579cddefe",
+      "kind": "async"
+    },
+    {
+      "id": "bd188f0c-75c8-5123-a3a6-1fe0a66b1bb4",
+      "from": "11969925-db5c-57e3-9450-69bd4caeb77f",
+      "to": "ccc82d0d-62af-584d-b979-b82a63bf5d58",
+      "label": "Approved or declined"
+    },
+    {
+      "id": "c0c8c162-9e17-59b0-a11b-552c3eec3cc3",
+      "from": "e097e80c-c87c-5481-9373-8656c60ad931",
+      "to": "d4327e0a-c063-57a0-ae4d-637b4ec6be00",
+      "kind": "async",
+      "label": "Settlement file"
+    },
+    {
+      "id": "cbb2c2d5-aa3c-5ef3-8aab-edc173792db2",
+      "from": "d4327e0a-c063-57a0-ae4d-637b4ec6be00",
+      "to": "d8d62b56-3e09-5ae2-b669-19809b6f6eb1",
+      "label": "Compare"
+    },
+    {
+      "id": "ec6c7f31-0557-5c00-a7d0-ae25ca9dfef7",
+      "from": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "to": "d8d62b56-3e09-5ae2-b669-19809b6f6eb1",
+      "label": "Two lines for each movement"
+    },
+    {
+      "id": "f84b219f-4b55-5bf3-873f-acc5ff9f7765",
+      "from": "e097e80c-c87c-5481-9373-8656c60ad931",
+      "to": "ccc82d0d-62af-584d-b979-b82a63bf5d58",
+      "label": "ISO 8583"
+    },
+    {
+      "id": "fdb8a72e-1417-5819-8580-79113bc0c41d",
+      "from": "3582863c-1e70-5295-a746-5177574add0b",
+      "to": "6605fd7f-686b-577f-bb4c-013eebfcfd3b",
+      "label": "Create a payment"
+    },
+    {
+      "id": "fe2f5a99-ff6d-5ab5-96f3-0de7e6534411",
+      "from": "249fdc54-62c4-5b0f-a2b8-1832b0dc79f5",
+      "to": "85179675-e957-5833-9ab0-072ffd6d73e7",
+      "label": "Card number, sent once over a separate connection"
+    }
+  ]
+}

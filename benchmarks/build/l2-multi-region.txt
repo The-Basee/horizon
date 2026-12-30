@@ -1,0 +1,92 @@
+title: Two regions, one service
+about: Multi-region cloud: two almost identical sides, groups 3 levels deep
+covers: nested-3, group-connection, parallel, long-label
+
+users "Users" form=illustration
+dns "Global DNS" subtitle="Nearest healthy region"
+cdn "CDN"
+group europe "Europe" color=blue border=dashed
+  eulb "Load balancer"
+  group euapp "Private network" color=slate
+    group euservices "Services" icon=kubernetes color=violet
+      euweb "Web" icon=nextjs
+      euapi "API" icon=go
+      euworker "Worker" icon=go
+      eusearch "Search" icon=elasticsearch
+      euscaler "Autoscaler"
+    group eudata "Data" color=green
+      eudb "Primary database" icon=postgresql
+      eureplica "Read replica" icon=postgresql
+      eucache "Cache" icon=redis
+      euqueue "Queue" icon=kafka
+  eufiles "Files"
+  eukeys "Keys" icon=vault
+  eulogs "Logs" icon=loki
+group america "America" color=red border=dashed
+  uslb "Load balancer"
+  group usapp "Private network" color=slate
+    group usservices "Services" icon=kubernetes color=violet
+      usweb "Web" icon=nextjs
+      usapi "API" icon=go
+      usworker "Worker" icon=go
+      ussearch "Search" icon=elasticsearch
+      usscaler "Autoscaler"
+    group usdata "Data" color=green
+      usdb "Standby database" icon=postgresql
+      usreplica "Read replica" icon=postgresql
+      uscache "Cache" icon=redis
+      usqueue "Queue" icon=kafka
+  usfiles "Files"
+  uskeys "Keys" icon=vault
+  uslogs "Logs" icon=loki
+health "Health checks"
+failover "Failover" subtitle="A person confirms"
+metrics "Metrics" icon=prometheus
+oncall "On-call engineer" form=icon
+backup "Backups" subtitle="Third region"
+
+users > dns
+users > cdn
+dns > eulb: Europe
+dns > uslb: America
+cdn > eufiles
+cdn > usfiles
+eulb > euweb
+euweb > euapi
+euapi > eudb: Write
+euapi > eureplica: Read
+euapi > eucache
+euapi > eusearch: Query
+euapi ~> euqueue
+euqueue ~> euworker
+euworker > eusearch
+eudb ~> eureplica
+euscaler > euworker: More copies
+euservices > eukeys
+euservices ~> eulogs
+uslb > usweb
+usweb > usapi
+usapi > usreplica: Read
+usapi > uscache
+usapi > ussearch: Query
+usapi ~> usqueue
+usqueue ~> usworker
+usworker > ussearch
+usdb ~> usreplica
+usscaler > usworker: More copies
+usservices > uskeys
+usservices ~> uslogs
+usapi > eudb: Write, until the failover makes the standby primary
+eudb ~> usdb: Changes
+eudb ~> usdb: Full copy on Sunday
+euqueue <> usqueue: Mirror
+eufiles <> usfiles: Copy
+health > eulb: Every 10 s
+health > uslb: Every 10 s
+health ~> failover
+failover > dns: Change the weights
+failover > usdb: Promote
+health ~> metrics
+metrics ~> oncall
+oncall > failover
+eudb ~> backup

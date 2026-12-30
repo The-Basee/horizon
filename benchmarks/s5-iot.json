@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "title": "Greenhouse sensors",
+  "components": [
+    {
+      "id": "2f4283a7-6c5f-5fcf-8925-21518ace3ea9",
+      "name": "Measurements",
+      "subtitle": "Time series database"
+    },
+    {
+      "id": "37a5f488-e92c-5bd9-ad0f-ed78ea14b2cb",
+      "name": "Dashboard",
+      "icon": "grafana"
+    },
+    {
+      "id": "391c6c08-d441-5205-97ec-73704fe7bb76",
+      "name": "Light",
+      "subtitle": "Sensor",
+      "form": "icon"
+    },
+    {
+      "id": "4c8e2865-d339-5ff3-be7d-cf9f1d0c542c",
+      "name": "Water valve",
+      "form": "icon"
+    },
+    {
+      "id": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "name": "MQTT broker",
+      "icon": "mqtt"
+    },
+    {
+      "id": "6c9afc66-b06e-5ec9-94cd-af6ea7d241a2",
+      "name": "Humidity",
+      "subtitle": "Sensor",
+      "form": "icon"
+    },
+    {
+      "id": "9eb69625-71e7-596d-9a04-1d63f871d335",
+      "name": "Temperature",
+      "subtitle": "Sensor",
+      "form": "icon"
+    },
+    {
+      "id": "b4d448bc-681f-5ddb-b3b6-94141d441eee",
+      "name": "Soil",
+      "subtitle": "Sensor",
+      "form": "icon"
+    },
+    {
+      "id": "f37c28bd-80ec-5cff-a8c7-f89df7dd4ed8",
+      "name": "Camera",
+      "subtitle": "One picture an hour",
+      "form": "icon"
+    },
+    {
+      "id": "fa1ab822-368d-5ffa-9544-5a74a1450832",
+      "name": "Rules engine"
+    }
+  ],
+  "connections": [
+    {
+      "id": "2f74bad1-c1f6-56a9-9e37-8c332774fce8",
+      "from": "b4d448bc-681f-5ddb-b3b6-94141d441eee",
+      "to": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "kind": "async",
+      "label": "Every minute"
+    },
+    {
+      "id": "59cde80c-af6f-512e-906c-bdbb97e8339e",
+      "from": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "to": "fa1ab822-368d-5ffa-9544-5a74a1450832",
+      "kind": "async"
+    },
+    {
+      "id": "73583232-3b0e-589b-8fdd-289a99ba0c6f",
+      "from": "9eb69625-71e7-596d-9a04-1d63f871d335",
+      "to": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "kind": "async",
+      "label": "Every 10 s"
+    },
+    {
+      "id": "7f971942-e0fc-5fa7-87b4-8d47bff36601",
+      "from": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "to": "2f4283a7-6c5f-5fcf-8925-21518ace3ea9",
+      "kind": "async"
+    },
+    {
+      "id": "8f826a73-0d0c-50e4-811d-f0aa0c682ed2",
+      "from": "391c6c08-d441-5205-97ec-73704fe7bb76",
+      "to": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "kind": "async",
+      "label": "Every minute"
+    },
+    {
+      "id": "8ff9a95c-5a21-568e-93da-0b2abe0c221f",
+      "from": "37a5f488-e92c-5bd9-ad0f-ed78ea14b2cb",
+      "to": "2f4283a7-6c5f-5fcf-8925-21518ace3ea9",
+      "label": "Query"
+    },
+    {
+      "id": "9bc5c94a-844d-5db9-ac52-a99b2c30b02d",
+      "from": "f37c28bd-80ec-5cff-a8c7-f89df7dd4ed8",
+      "to": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "kind": "async",
+      "label": "JPEG"
+    },
+    {
+      "id": "ddb7c262-6a65-5260-a2ce-9d8f55216b5d",
+      "from": "fa1ab822-368d-5ffa-9544-5a74a1450832",
+      "to": "4c8e2865-d339-5ff3-be7d-cf9f1d0c542c",
+      "kind": "async",
+      "label": "Open or close"
+    },
+    {
+      "id": "e72d241f-9d13-5e12-8d9f-ecfd3127cd4b",
+      "from": "6c9afc66-b06e-5ec9-94cd-af6ea7d241a2",
+      "to": "650c41ae-e16b-569e-b697-db03d3e10a3e",
+      "kind": "async",
+      "label": "Every 10 s"
+    }
+  ]
+}

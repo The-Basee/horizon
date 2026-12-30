@@ -1,0 +1,13 @@
+title: Task tracker
+about: Web, API and database: the simplest case
+
+browser "Web app" icon=react
+proxy "Reverse proxy" icon=nginx
+api "REST API" subtitle="Tasks and users" icon=go
+db "PostgreSQL 16" icon=postgresql
+cache "Redis" subtitle="Sessions" icon=redis
+
+browser > proxy: HTTPS
+proxy > api: HTTP
+api > db: SQL
+api > cache

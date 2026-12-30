@@ -1,0 +1,71 @@
+title: Agents that repair a code base
+about: Multi-agent system: 5 groups and long-distance connections
+covers: group-connection, loop, parallel, long-label, self
+
+dev "Developer" form=illustration
+group apps "apps/web" icon=nextjs color=blue
+  dashboard "Dashboard"
+  trigger "Trigger API" subtitle="Route handlers"
+  stream "Live log" subtitle="Server-sent events"
+  auth "Sign in" icon=github
+group orchestrator "Orchestrator" color=violet
+  planner "Planner"
+  router "Router"
+  state "Run state" icon=redis
+  budget "Token budget"
+  supervisor "Supervisor" subtitle="Can restart itself"
+group agents "Agents" color=amber
+  reader "Code reader"
+  writer "Code writer"
+  tester "Test writer"
+  reviewer "Reviewer"
+  security "Security check"
+  docs "Documentation"
+group tools "Tools" icon=docker color=teal
+  sandbox "Sandbox" subtitle="One container for each run"
+  search "Code search" icon=elasticsearch
+  repo "Git" icon=git
+  browser "Headless browser"
+group data "Data" color=green
+  runs "Runs" icon=postgresql
+  memory "Long-term memory" subtitle="pgvector" icon=postgresql
+  artifacts "Diffs and reports"
+llm "Language models"
+github "Pull requests" icon=github
+chat "Team chat" icon=slack
+
+dev > dashboard: Describe the bug
+dashboard > trigger: POST /trigger/repository/issue
+auth > github: OAuth
+dashboard > auth
+trigger > planner: Start a run
+trigger > runs: Save
+planner > llm: Plan
+agents > llm: Prompts
+planner > router: Steps
+router > state
+router > reader
+router > writer
+router > tester
+router > security
+router > docs
+reader > search
+reader > memory: What earlier runs learned about this folder
+writer > repo: Branch
+writer > sandbox: Build
+tester > sandbox: Run the tests
+tester > browser
+writer > reviewer: Diff
+reviewer > writer: Changes requested
+reviewer > github: Open
+security > sandbox
+docs > repo: Commit
+reviewer > artifacts
+reviewer ~> memory: What to remember
+supervisor > supervisor: Restart after an error
+supervisor > state: Every 5 s
+budget > router: Stop
+state ~> stream: Progress
+stream ~> dashboard: Events
+supervisor ~> chat: Run finished
+github ~> trigger: A comment on the pull request starts another run

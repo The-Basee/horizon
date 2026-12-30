@@ -1,0 +1,211 @@
+{
+  "format": 1,
+  "title": "Online store",
+  "groups": [
+    {
+      "id": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e",
+      "name": "Services",
+      "icon": "docker",
+      "color": "blue"
+    },
+    {
+      "id": "c2aed224-7980-5e20-ae28-dbdfcb99a38a",
+      "name": "Data",
+      "color": "green"
+    }
+  ],
+  "components": [
+    {
+      "id": "13d2b5aa-2ab6-5276-8276-895704549d90",
+      "name": "Stock",
+      "icon": "go",
+      "group": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e"
+    },
+    {
+      "id": "2102c92d-bb5d-5f40-a20d-7c844c0649b5",
+      "name": "E-mail provider"
+    },
+    {
+      "id": "376acb83-fcdf-5e30-958b-1c1fc363448b",
+      "name": "Catalog",
+      "icon": "go",
+      "group": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e"
+    },
+    {
+      "id": "3e5f20f3-2c7f-5521-ba89-b437dccd9534",
+      "name": "API gateway",
+      "icon": "nginx",
+      "group": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e"
+    },
+    {
+      "id": "418c0ad3-e983-5e85-9302-d17cd1098a39",
+      "name": "Orders data",
+      "icon": "postgresql",
+      "group": "c2aed224-7980-5e20-ae28-dbdfcb99a38a"
+    },
+    {
+      "id": "43ded0e6-04b4-597f-b093-0f4a046e9735",
+      "name": "Catalog data",
+      "icon": "postgresql",
+      "group": "c2aed224-7980-5e20-ae28-dbdfcb99a38a"
+    },
+    {
+      "id": "4deecf96-ff86-533a-9405-bd7fa61043fe",
+      "name": "Storefront",
+      "icon": "nextjs"
+    },
+    {
+      "id": "70961211-1000-5c6b-891e-b598a16a7db3",
+      "name": "Carts",
+      "icon": "redis",
+      "group": "c2aed224-7980-5e20-ae28-dbdfcb99a38a"
+    },
+    {
+      "id": "99f5be1e-62d2-5f58-8d5d-7cb79d0724f6",
+      "name": "Back office",
+      "icon": "react"
+    },
+    {
+      "id": "ac674e35-ae29-5991-a746-da799dd76647",
+      "name": "Orders",
+      "icon": "go",
+      "group": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e"
+    },
+    {
+      "id": "b57201d0-fb2d-589b-8ce7-00ee904bcdd1",
+      "name": "Shopper",
+      "form": "illustration"
+    },
+    {
+      "id": "c0bb4c72-822a-59e2-b3cc-ad69cbc56ab8",
+      "name": "Search index",
+      "icon": "elasticsearch",
+      "group": "c2aed224-7980-5e20-ae28-dbdfcb99a38a"
+    },
+    {
+      "id": "c9ba2e7d-aebb-5fd3-b511-eb8d6293ea00",
+      "name": "Cart",
+      "icon": "nodejs",
+      "group": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e"
+    },
+    {
+      "id": "ebef3144-4798-5509-852f-ddf118bd3098",
+      "name": "Bank",
+      "subtitle": "Card payments"
+    },
+    {
+      "id": "f7f4d1ed-a3b0-5835-8559-a4a57e983f33",
+      "name": "Payments",
+      "icon": "go",
+      "group": "a6c2327c-ad45-57a9-95b7-9bf0accd1b0e"
+    }
+  ],
+  "connections": [
+    {
+      "id": "09669209-770b-5976-bb89-9cb0862bca3e",
+      "from": "4deecf96-ff86-533a-9405-bd7fa61043fe",
+      "to": "3e5f20f3-2c7f-5521-ba89-b437dccd9534",
+      "label": "HTTPS"
+    },
+    {
+      "id": "0f841d4f-55e6-57da-89ca-5026c5a4a5de",
+      "from": "ac674e35-ae29-5991-a746-da799dd76647",
+      "to": "2102c92d-bb5d-5f40-a20d-7c844c0649b5",
+      "kind": "async",
+      "label": "Receipt"
+    },
+    {
+      "id": "1f2c69c0-66db-5e06-9a6e-2fcda4ac1007",
+      "from": "f7f4d1ed-a3b0-5835-8559-a4a57e983f33",
+      "to": "ebef3144-4798-5509-852f-ddf118bd3098",
+      "label": "Card token"
+    },
+    {
+      "id": "2969eea9-3f44-563a-a4ba-62059ebfd225",
+      "from": "3e5f20f3-2c7f-5521-ba89-b437dccd9534",
+      "to": "376acb83-fcdf-5e30-958b-1c1fc363448b"
+    },
+    {
+      "id": "388bc69c-50f7-57fc-bd6a-0ec86b71976a",
+      "from": "376acb83-fcdf-5e30-958b-1c1fc363448b",
+      "to": "43ded0e6-04b4-597f-b093-0f4a046e9735",
+      "label": "SQL"
+    },
+    {
+      "id": "39af5634-e9bb-5596-95e9-7ee60af5f83a",
+      "from": "ac674e35-ae29-5991-a746-da799dd76647",
+      "to": "13d2b5aa-2ab6-5276-8276-895704549d90",
+      "label": "Reserve"
+    },
+    {
+      "id": "5ac94adb-5a08-550c-9210-36a38b50e0cf",
+      "from": "c9ba2e7d-aebb-5fd3-b511-eb8d6293ea00",
+      "to": "ac674e35-ae29-5991-a746-da799dd76647",
+      "label": "Check out"
+    },
+    {
+      "id": "649c13fb-2584-5048-96ae-60f3543343e3",
+      "from": "13d2b5aa-2ab6-5276-8276-895704549d90",
+      "to": "43ded0e6-04b4-597f-b093-0f4a046e9735",
+      "label": "SQL"
+    },
+    {
+      "id": "66f8fe5d-ed0b-55f4-8a5d-887f1c6cc0ff",
+      "from": "c9ba2e7d-aebb-5fd3-b511-eb8d6293ea00",
+      "to": "70961211-1000-5c6b-891e-b598a16a7db3"
+    },
+    {
+      "id": "88c9bc01-7fe0-50cc-aec0-4c396ec804dd",
+      "from": "b57201d0-fb2d-589b-8ce7-00ee904bcdd1",
+      "to": "4deecf96-ff86-533a-9405-bd7fa61043fe"
+    },
+    {
+      "id": "8b23106e-af0d-54ac-9f84-69e07b129a4e",
+      "from": "376acb83-fcdf-5e30-958b-1c1fc363448b",
+      "to": "c0bb4c72-822a-59e2-b3cc-ad69cbc56ab8",
+      "kind": "async",
+      "label": "Index the changes"
+    },
+    {
+      "id": "a488bfa1-da17-5349-aae6-39a786af0d01",
+      "from": "376acb83-fcdf-5e30-958b-1c1fc363448b",
+      "to": "c0bb4c72-822a-59e2-b3cc-ad69cbc56ab8",
+      "label": "Search"
+    },
+    {
+      "id": "b8b768f0-610f-5cfa-88bf-8ff5a85b8745",
+      "from": "f7f4d1ed-a3b0-5835-8559-a4a57e983f33",
+      "to": "ac674e35-ae29-5991-a746-da799dd76647",
+      "kind": "async",
+      "label": "Paid or refused"
+    },
+    {
+      "id": "bdf05109-8c44-5e1f-a7c7-113246aa60a6",
+      "from": "ac674e35-ae29-5991-a746-da799dd76647",
+      "to": "f7f4d1ed-a3b0-5835-8559-a4a57e983f33",
+      "label": "Charge"
+    },
+    {
+      "id": "c8de2f50-3636-5296-a2c6-e0e8d8eb9b67",
+      "from": "3e5f20f3-2c7f-5521-ba89-b437dccd9534",
+      "to": "c9ba2e7d-aebb-5fd3-b511-eb8d6293ea00"
+    },
+    {
+      "id": "d2b1d34c-4a0f-546a-9a2f-6b9dab1d0664",
+      "from": "3e5f20f3-2c7f-5521-ba89-b437dccd9534",
+      "to": "ac674e35-ae29-5991-a746-da799dd76647"
+    },
+    {
+      "id": "d95ffe6c-d269-5930-bc04-a1bbb3e92d33",
+      "from": "99f5be1e-62d2-5f58-8d5d-7cb79d0724f6",
+      "to": "3e5f20f3-2c7f-5521-ba89-b437dccd9534",
+      "label": "HTTPS"
+    },
+    {
+      "id": "f3424c0d-6a97-5294-912b-4ca0a7090b8b",
+      "from": "ac674e35-ae29-5991-a746-da799dd76647",
+      "to": "418c0ad3-e983-5e85-9302-d17cd1098a39",
+      "label": "SQL"
+    }
+  ]
+}

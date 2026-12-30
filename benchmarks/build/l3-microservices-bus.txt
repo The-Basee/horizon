@@ -1,0 +1,110 @@
+title: Food delivery
+about: Microservices around an event bus: 60 connections, one component with more than 15
+covers: fan-15, loop, parallel, long-label
+
+group clients "Clients" color=teal
+  eater "Customer app" icon=flutter
+  courier "Courier app" icon=flutter
+  kitchen "Restaurant tablet" icon=react
+  admin "Support console" icon=react
+gateway "API gateway" icon=nginx
+auth "Sign in" icon=keycloak
+bus "Event bus" icon=kafka
+group ordering "Ordering" color=blue
+  menu "Menus" icon=go
+  basket "Baskets" icon=nodejs
+  orders "Orders" icon=java
+  pricing "Prices" icon=go
+  promo "Promotions" icon=nodejs
+group paying "Paying" color=violet
+  payments "Payments" icon=java
+  wallet "Wallet" icon=java
+  payout "Payouts" icon=java
+  fraud "Fraud" icon=python
+group delivery "Delivery" color=amber
+  dispatch "Dispatch" icon=rust
+  tracking "Tracking" icon=elixir
+  routes "Routes" icon=rust
+  eta "Arrival time" icon=python
+group people "People" color=pink
+  profiles "Profiles" icon=go
+  ratings "Ratings" icon=nodejs
+  notify "Notifications" icon=nodejs
+  support "Tickets" icon=ruby
+group data "Data" color=green
+  menudb "Menus" icon=mongodb
+  orderdb "Orders" icon=postgresql
+  paydb "Money" icon=postgresql
+  geodb "Positions" icon=redis
+  userdb "People" icon=postgresql
+  baskets "Baskets" icon=redis
+  lake "Data lake"
+group outside "Outside" color=slate border=dashed
+  bank "Bank"
+  maps "Maps"
+  sms "SMS"
+  mail "E-mail"
+  push "Push"
+search "Search" icon=elasticsearch
+analytics "Analytics" icon=clickhouse
+
+eater > gateway: HTTPS
+courier > gateway: HTTPS
+kitchen > gateway: HTTPS
+admin > gateway: HTTPS
+gateway > auth: Token
+gateway > menu
+gateway > basket
+gateway > orders
+gateway > tracking: WebSocket
+gateway > profiles
+gateway > ratings
+gateway > support
+menu > menudb
+menu > search: Query
+basket > baskets
+basket > pricing: Total
+pricing > promo
+orders > orderdb: SQL
+orders > basket: Lock
+orders > payments: Charge
+payments > paydb: SQL
+payments > fraud: Score
+payments > bank: Card
+wallet > paydb: SQL
+payout > paydb: SQL
+payout > bank: Transfer
+dispatch > routes: Best courier
+routes > maps
+eta > routes
+tracking > geodb
+dispatch > geodb: Couriers around the restaurant
+profiles > userdb: SQL
+ratings > userdb: SQL
+support > userdb: SQL
+notify > sms
+notify > mail
+notify > push
+orders ~> bus: Order placed, accepted, ready, delivered or cancelled
+payments ~> bus: Paid
+dispatch ~> bus: Courier found
+tracking ~> bus: Position
+menu ~> bus: Menu changed
+ratings ~> bus: New rating
+profiles ~> bus: Profile changed
+bus ~> dispatch: Order ready
+bus ~> notify: Everything a person must know
+bus ~> search: Index
+bus ~> analytics
+bus ~> lake: Every event
+bus ~> wallet: Refund
+bus ~> payout: Delivered
+bus ~> eta: Position
+bus ~> promo: First order
+bus ~> support: Late order
+bus ~> fraud
+eta > tracking: New time
+push ~> eater
+push ~> courier
+analytics > lake: Query
+admin > analytics: Reports

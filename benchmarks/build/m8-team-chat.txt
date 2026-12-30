@@ -1,0 +1,40 @@
+title: Team chat
+about: A component connected to itself, and two-way connections
+covers: self, loop
+
+web "Web client" icon=react
+desktop "Desktop client" icon=tauri
+phone "Phone client" icon=flutter
+group realtime "Realtime" color=violet
+  socket "Socket servers" subtitle="6 copies" icon=elixir
+  presence "Presence" icon=redis
+  bus "Message bus" icon=nats
+group app "Application" color=blue
+  api "API" icon=nodejs
+  messages "Messages" icon=go
+  files "Files" icon=go
+  bots "Bots" subtitle="Can answer themselves" icon=python
+  db "Messages data" icon=cassandra
+  objects "Attachments"
+search "Search" icon=elasticsearch
+push "Push notifications"
+
+web <> socket: WebSocket
+desktop <> socket: WebSocket
+phone <> socket: WebSocket
+socket > socket: Move a client to another copy
+socket > presence: Heartbeat
+socket <> bus
+web > api: HTTPS
+desktop > api: HTTPS
+phone > api: HTTPS
+api > messages
+api > files
+messages > db
+messages ~> bus: New message
+bus ~> bots
+bots > bots: Try again after 5 s
+bots > messages: Answer
+files > objects
+messages ~> search: Index
+bus ~> push: Nobody connected

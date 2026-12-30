@@ -1,0 +1,93 @@
+title: Sales figures of 300 shops
+about: Data pipeline: a long chain, very wide
+covers: loop, long-label, parallel, group-connection
+
+group shops "Shops" color=amber
+  tills "Tills"
+  stock "Stock terminals"
+  web "Web orders" icon=shopify
+  loyalty "Loyalty cards"
+group collect "Collect" color=blue
+  cdc "Change capture" icon=debezium
+  upload "File upload" subtitle="CSV every night"
+  api "Partner API" icon=fastapi
+  topic "Raw topic" icon=kafka
+  deadletter "Rejected" icon=kafka
+group bronze "Bronze" color=red
+  landing "Raw files"
+  schema "Schema registry"
+  audit "Counts" subtitle="In and out"
+group silver "Silver" icon=spark color=slate
+  dedupe "Remove doubles"
+  clean "Clean"
+  join "Join"
+  currency "Currencies"
+  privacy "Hide names"
+  tables "Clean tables"
+group gold "Gold" color=violet
+  daily "Sales of the day"
+  margin "Margins"
+  forecast "Forecast" icon=python
+  marts "Marts" icon=clickhouse
+group serve "Serve" color=green
+  semantic "Definitions" subtitle="One meaning for each figure"
+  cache "Cache" icon=redis
+  dashboards "Dashboards" icon=grafana
+  sheets "Spreadsheets"
+  mobile "Manager app" icon=flutter
+  export "Accounting export"
+group control "Control" color=teal
+  scheduler "Scheduler" icon=airflow
+  quality "Quality tests"
+  lineage "Lineage"
+  catalog "Catalog"
+  alerts "Alerts" icon=slack
+rates "Exchange rates" subtitle="Central bank"
+archive "Archive" subtitle="10 years"
+team "Data team" form=illustration
+
+tills ~> cdc
+stock > upload
+web > api: HTTPS
+loyalty > api: HTTPS
+cdc ~> topic
+upload ~> topic
+api ~> topic
+topic ~> landing
+topic ~> deadletter: Wrong schema
+topic > schema: Check
+landing > audit
+landing > dedupe
+dedupe > clean
+clean > currency
+rates > currency: 16:00
+currency > join: Sales
+dedupe > join: Customers and shops
+join > privacy: Customers, shops and products joined by day
+privacy > tables
+tables > daily
+tables > margin
+tables > forecast: 3 years
+daily > marts
+margin > marts
+forecast > marts
+marts > semantic
+semantic > cache
+cache > dashboards
+cache > mobile
+semantic > sheets
+semantic > export
+landing ~> archive
+scheduler > silver: 02:00
+scheduler > gold: 04:00
+scheduler > quality
+quality > tables: Before the shops open
+quality > tables: Again at noon
+quality ~> alerts
+alerts ~> team
+team > scheduler: Run again
+tables ~> lineage
+marts ~> lineage
+lineage > catalog
+team > catalog
+deadletter ~> alerts

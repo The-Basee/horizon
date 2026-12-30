@@ -1,0 +1,22 @@
+title: From commit to production
+about: CI/CD: circular connections
+covers: loop
+
+dev "Developer" form=icon
+repo "Git repository" icon=git
+ci "CI pipeline"
+tests "Test runner"
+registry "Image registry" icon=docker
+staging "Staging" icon=kubernetes
+prod "Production" icon=kubernetes
+monitor "Monitoring" icon=grafana
+
+dev > repo: Push
+repo ~> ci: Webhook
+ci > tests: Run
+tests > repo: Report the status
+ci > registry: Push the image
+registry ~> staging: Deploy
+staging > prod: Approve
+prod > monitor: Metrics
+monitor ~> dev: Alert

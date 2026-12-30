@@ -1,0 +1,31 @@
+title: Questions on company documents
+about: RAG: two flows that meet in one database, long labels
+covers: long-label
+
+user "Employee" form=illustration
+group app "Application" icon=docker color=blue
+  web "Chat page" icon=nextjs
+  api "Answer API" subtitle="Python" icon=fastapi
+  rerank "Reranker"
+group ingestion "Ingestion" color=amber
+  watcher "Folder watcher"
+  split "Text splitter"
+  embed "Embedding worker" icon=python
+  queue "Queue" icon=rabbitmq
+group stores "Stores" color=green
+  vectors "Vector index" subtitle="pgvector" icon=postgresql
+  files "Original files"
+  history "Conversations" icon=postgresql
+llm "Language model" subtitle="Outside provider"
+
+user > web: Question
+web > api: HTTPS, streamed answer
+api > vectors: 20 closest passages
+api > rerank: Keep the 5 best
+api > llm: Question and the 5 passages, with their sources
+api > history: Save
+watcher > files: New and changed files
+watcher ~> queue
+queue ~> split
+split > embed: Passages of 500 tokens, 50 in common
+embed > vectors: Vector, text, page and file name

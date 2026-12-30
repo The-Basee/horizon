@@ -1,0 +1,623 @@
+{
+  "format": 1,
+  "title": "Food delivery",
+  "groups": [
+    {
+      "id": "35e7eafc-8f3d-59f5-9b77-ea8cc14229f6",
+      "name": "People",
+      "color": "pink"
+    },
+    {
+      "id": "5f662b29-0685-586d-b2a7-775bd908a1c1",
+      "name": "Outside",
+      "border": "dashed"
+    },
+    {
+      "id": "6b98d346-7a6c-5c05-90c5-672f91a6cddf",
+      "name": "Data",
+      "color": "green"
+    },
+    {
+      "id": "82d1c7a8-5618-5d33-aef0-89bd57e30623",
+      "name": "Delivery",
+      "color": "amber"
+    },
+    {
+      "id": "8bcf830e-c22f-56b2-aa76-a539dbb4f23a",
+      "name": "Ordering",
+      "color": "blue"
+    },
+    {
+      "id": "9489c58f-6829-50d3-8587-88c0d174fffe",
+      "name": "Paying",
+      "color": "violet"
+    },
+    {
+      "id": "ff03ce95-9725-501c-9300-382be950bbd2",
+      "name": "Clients",
+      "color": "teal"
+    }
+  ],
+  "components": [
+    {
+      "id": "02facabe-42b7-515b-841b-78574c7d07ea",
+      "name": "Baskets",
+      "icon": "nodejs",
+      "group": "8bcf830e-c22f-56b2-aa76-a539dbb4f23a"
+    },
+    {
+      "id": "04c11589-72c1-5fbb-a230-26a902ca05fb",
+      "name": "Fraud",
+      "icon": "python",
+      "group": "9489c58f-6829-50d3-8587-88c0d174fffe"
+    },
+    {
+      "id": "0694e2d7-c7fb-51e5-a174-f28de0ea21d0",
+      "name": "Ratings",
+      "icon": "nodejs",
+      "group": "35e7eafc-8f3d-59f5-9b77-ea8cc14229f6"
+    },
+    {
+      "id": "0b8d2d39-a9e6-5aba-96a9-fa4be9036ead",
+      "name": "Promotions",
+      "icon": "nodejs",
+      "group": "8bcf830e-c22f-56b2-aa76-a539dbb4f23a"
+    },
+    {
+      "id": "0eb7029c-5780-5f8d-b9f8-0937aa33062c",
+      "name": "Sign in",
+      "icon": "keycloak"
+    },
+    {
+      "id": "1d14f48a-bfbe-5134-8864-2c436eab7c31",
+      "name": "Analytics",
+      "icon": "clickhouse"
+    },
+    {
+      "id": "2024b836-1847-5d34-912b-011f91b860b4",
+      "name": "Baskets",
+      "icon": "redis",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "21906144-dac1-5358-8300-ee2f5eafc812",
+      "name": "Notifications",
+      "icon": "nodejs",
+      "group": "35e7eafc-8f3d-59f5-9b77-ea8cc14229f6"
+    },
+    {
+      "id": "250da96e-fff2-559d-a461-ccf199b21c1b",
+      "name": "Money",
+      "icon": "postgresql",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "28e0e8c5-623c-529d-916f-d600470bbeba",
+      "name": "Bank",
+      "group": "5f662b29-0685-586d-b2a7-775bd908a1c1"
+    },
+    {
+      "id": "28f97cbb-fccf-5c9d-8da2-5279b3694e6d",
+      "name": "Orders",
+      "icon": "java",
+      "group": "8bcf830e-c22f-56b2-aa76-a539dbb4f23a"
+    },
+    {
+      "id": "2a18e974-b0a7-50b1-a0f8-b902595563ca",
+      "name": "Search",
+      "icon": "elasticsearch"
+    },
+    {
+      "id": "32b29a55-60d1-5e15-a531-b442812c945a",
+      "name": "Menus",
+      "icon": "mongodb",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "3a926679-eccc-53b7-80ed-67d402e04a5a",
+      "name": "Positions",
+      "icon": "redis",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "41d5c259-0ada-54e7-9df3-6423ebf47e90",
+      "name": "Customer app",
+      "icon": "flutter",
+      "group": "ff03ce95-9725-501c-9300-382be950bbd2"
+    },
+    {
+      "id": "4793b863-6781-50e5-a327-f37bce16b4fe",
+      "name": "Routes",
+      "icon": "rust",
+      "group": "82d1c7a8-5618-5d33-aef0-89bd57e30623"
+    },
+    {
+      "id": "498c7176-8781-5a7e-ae73-f0650d24112b",
+      "name": "Payouts",
+      "icon": "java",
+      "group": "9489c58f-6829-50d3-8587-88c0d174fffe"
+    },
+    {
+      "id": "4d4f5e86-f258-5bea-86a5-bdc5f771b029",
+      "name": "Payments",
+      "icon": "java",
+      "group": "9489c58f-6829-50d3-8587-88c0d174fffe"
+    },
+    {
+      "id": "501a8c07-4e57-525d-94fc-c4c4f06a1e06",
+      "name": "Push",
+      "group": "5f662b29-0685-586d-b2a7-775bd908a1c1"
+    },
+    {
+      "id": "510c31e0-d4a5-5b58-bdc3-2625d69d0802",
+      "name": "Tickets",
+      "icon": "ruby",
+      "group": "35e7eafc-8f3d-59f5-9b77-ea8cc14229f6"
+    },
+    {
+      "id": "64092433-c480-5887-918b-18ca2e0a0293",
+      "name": "Support console",
+      "icon": "react",
+      "group": "ff03ce95-9725-501c-9300-382be950bbd2"
+    },
+    {
+      "id": "680247a7-4ef4-5a70-8b4a-5ea6730f5847",
+      "name": "Orders",
+      "icon": "postgresql",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "6ff5be84-ba30-513a-bfd8-978c8238e873",
+      "name": "Wallet",
+      "icon": "java",
+      "group": "9489c58f-6829-50d3-8587-88c0d174fffe"
+    },
+    {
+      "id": "71ec2218-2594-5803-99fa-756a954f92f9",
+      "name": "Prices",
+      "icon": "go",
+      "group": "8bcf830e-c22f-56b2-aa76-a539dbb4f23a"
+    },
+    {
+      "id": "89da7778-8c7d-58ff-b3ea-ed2b78fd841f",
+      "name": "Restaurant tablet",
+      "icon": "react",
+      "group": "ff03ce95-9725-501c-9300-382be950bbd2"
+    },
+    {
+      "id": "8ee23872-2c6f-52a1-a8b5-2e16593552c5",
+      "name": "E-mail",
+      "group": "5f662b29-0685-586d-b2a7-775bd908a1c1"
+    },
+    {
+      "id": "900043d7-a203-5dbf-9380-39170c191a11",
+      "name": "Maps",
+      "group": "5f662b29-0685-586d-b2a7-775bd908a1c1"
+    },
+    {
+      "id": "92e195f6-4386-5597-9503-ee691e64c581",
+      "name": "Arrival time",
+      "icon": "python",
+      "group": "82d1c7a8-5618-5d33-aef0-89bd57e30623"
+    },
+    {
+      "id": "9cb137e3-a989-5af8-b88c-77ef0e5049da",
+      "name": "Data lake",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "a0643757-9928-51a9-953d-83a1609ea734",
+      "name": "Courier app",
+      "icon": "flutter",
+      "group": "ff03ce95-9725-501c-9300-382be950bbd2"
+    },
+    {
+      "id": "a58f0318-3b72-525b-8057-f6940e197528",
+      "name": "People",
+      "icon": "postgresql",
+      "group": "6b98d346-7a6c-5c05-90c5-672f91a6cddf"
+    },
+    {
+      "id": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "name": "API gateway",
+      "icon": "nginx"
+    },
+    {
+      "id": "bada6d75-7e6a-5e29-8030-848599578a4c",
+      "name": "Tracking",
+      "icon": "elixir",
+      "group": "82d1c7a8-5618-5d33-aef0-89bd57e30623"
+    },
+    {
+      "id": "ce9e47e6-21c4-5a9a-91b4-210656ffd4c0",
+      "name": "Dispatch",
+      "icon": "rust",
+      "group": "82d1c7a8-5618-5d33-aef0-89bd57e30623"
+    },
+    {
+      "id": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "name": "Event bus",
+      "icon": "kafka"
+    },
+    {
+      "id": "db80890f-b0d0-5389-a4b0-6ae20c516439",
+      "name": "Menus",
+      "icon": "go",
+      "group": "8bcf830e-c22f-56b2-aa76-a539dbb4f23a"
+    },
+    {
+      "id": "e37ad3ed-6680-5212-a31a-b58549a70376",
+      "name": "Profiles",
+      "icon": "go",
+      "group": "35e7eafc-8f3d-59f5-9b77-ea8cc14229f6"
+    },
+    {
+      "id": "ec99b0e3-d544-5d2e-8eba-4028caa9215e",
+      "name": "SMS",
+      "group": "5f662b29-0685-586d-b2a7-775bd908a1c1"
+    }
+  ],
+  "connections": [
+    {
+      "id": "028acc91-4f15-598e-b6a7-f043f8344a1a",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "e37ad3ed-6680-5212-a31a-b58549a70376"
+    },
+    {
+      "id": "083579eb-5861-5559-859f-2caf6264c71b",
+      "from": "21906144-dac1-5358-8300-ee2f5eafc812",
+      "to": "ec99b0e3-d544-5d2e-8eba-4028caa9215e"
+    },
+    {
+      "id": "103a005c-0792-54bf-8886-c7d58fa0b745",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "0694e2d7-c7fb-51e5-a174-f28de0ea21d0"
+    },
+    {
+      "id": "19198a63-a664-581b-a9bf-4792adf89114",
+      "from": "4793b863-6781-50e5-a327-f37bce16b4fe",
+      "to": "900043d7-a203-5dbf-9380-39170c191a11"
+    },
+    {
+      "id": "19af4f73-8ced-5b8f-8f54-7cc293510531",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "9cb137e3-a989-5af8-b88c-77ef0e5049da",
+      "kind": "async",
+      "label": "Every event"
+    },
+    {
+      "id": "1b924df1-864d-5a3a-91bc-893a39bfcf26",
+      "from": "bada6d75-7e6a-5e29-8030-848599578a4c",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "Position"
+    },
+    {
+      "id": "1fe1e6be-fda8-5ad1-b4e8-99145873f8f5",
+      "from": "21906144-dac1-5358-8300-ee2f5eafc812",
+      "to": "8ee23872-2c6f-52a1-a8b5-2e16593552c5"
+    },
+    {
+      "id": "2c4c708f-3458-523f-8401-1d12732480f5",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "92e195f6-4386-5597-9503-ee691e64c581",
+      "kind": "async",
+      "label": "Position"
+    },
+    {
+      "id": "2cc23412-9df6-53ed-9270-c6f426716921",
+      "from": "1d14f48a-bfbe-5134-8864-2c436eab7c31",
+      "to": "9cb137e3-a989-5af8-b88c-77ef0e5049da",
+      "label": "Query"
+    },
+    {
+      "id": "316d4664-83f3-57f5-ac4f-b4247a0090cc",
+      "from": "db80890f-b0d0-5389-a4b0-6ae20c516439",
+      "to": "2a18e974-b0a7-50b1-a0f8-b902595563ca",
+      "label": "Query"
+    },
+    {
+      "id": "3415b1a4-625b-566c-8b26-bff5ad06cc7f",
+      "from": "510c31e0-d4a5-5b58-bdc3-2625d69d0802",
+      "to": "a58f0318-3b72-525b-8057-f6940e197528",
+      "label": "SQL"
+    },
+    {
+      "id": "36873912-6774-5f41-a4da-e0dcecd5c6de",
+      "from": "4d4f5e86-f258-5bea-86a5-bdc5f771b029",
+      "to": "250da96e-fff2-559d-a461-ccf199b21c1b",
+      "label": "SQL"
+    },
+    {
+      "id": "38c24c10-2c36-573d-8971-1aaaec61f2a6",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "1d14f48a-bfbe-5134-8864-2c436eab7c31",
+      "kind": "async"
+    },
+    {
+      "id": "3c10950b-d4bf-5429-9a09-588718ac8302",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "ce9e47e6-21c4-5a9a-91b4-210656ffd4c0",
+      "kind": "async",
+      "label": "Order ready"
+    },
+    {
+      "id": "41875e3b-7c5a-578b-a90f-509c07bc2d4b",
+      "from": "4d4f5e86-f258-5bea-86a5-bdc5f771b029",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "Paid"
+    },
+    {
+      "id": "44f65bbf-07a2-5e4d-8b64-4074be375918",
+      "from": "41d5c259-0ada-54e7-9df3-6423ebf47e90",
+      "to": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "label": "HTTPS"
+    },
+    {
+      "id": "489f3b2c-001f-5bc3-8282-842cb717974e",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "0b8d2d39-a9e6-5aba-96a9-fa4be9036ead",
+      "kind": "async",
+      "label": "First order"
+    },
+    {
+      "id": "4a6f20bf-e564-5ecd-9cf7-e73cbd205c95",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "02facabe-42b7-515b-841b-78574c7d07ea"
+    },
+    {
+      "id": "4cbdada3-7b76-581f-8e00-b879ad2c3dc1",
+      "from": "71ec2218-2594-5803-99fa-756a954f92f9",
+      "to": "0b8d2d39-a9e6-5aba-96a9-fa4be9036ead"
+    },
+    {
+      "id": "4eafe33d-958c-5af9-bd9e-92239f2188c1",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "510c31e0-d4a5-5b58-bdc3-2625d69d0802",
+      "kind": "async",
+      "label": "Late order"
+    },
+    {
+      "id": "4ed5a34c-95d9-5bf2-833b-e275d99d89ab",
+      "from": "28f97cbb-fccf-5c9d-8da2-5279b3694e6d",
+      "to": "02facabe-42b7-515b-841b-78574c7d07ea",
+      "label": "Lock"
+    },
+    {
+      "id": "5dfa4248-af86-5688-a667-1d26f1e05f88",
+      "from": "4d4f5e86-f258-5bea-86a5-bdc5f771b029",
+      "to": "28e0e8c5-623c-529d-916f-d600470bbeba",
+      "label": "Card"
+    },
+    {
+      "id": "61b01aac-49c2-517b-bade-5e7329727b19",
+      "from": "a0643757-9928-51a9-953d-83a1609ea734",
+      "to": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "label": "HTTPS"
+    },
+    {
+      "id": "64022fbf-6c6f-5da4-b4e9-32acee5496b8",
+      "from": "89da7778-8c7d-58ff-b3ea-ed2b78fd841f",
+      "to": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "label": "HTTPS"
+    },
+    {
+      "id": "668c2f14-fc9d-5db8-a95f-6145785bd8d9",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "28f97cbb-fccf-5c9d-8da2-5279b3694e6d"
+    },
+    {
+      "id": "6be7253f-7d4b-5f25-8e51-970efeb07685",
+      "from": "6ff5be84-ba30-513a-bfd8-978c8238e873",
+      "to": "250da96e-fff2-559d-a461-ccf199b21c1b",
+      "label": "SQL"
+    },
+    {
+      "id": "6c0874e8-23bc-5e9d-8717-6119c2c340aa",
+      "from": "bada6d75-7e6a-5e29-8030-848599578a4c",
+      "to": "3a926679-eccc-53b7-80ed-67d402e04a5a"
+    },
+    {
+      "id": "6d59b622-c844-5d17-a5cb-3095d8fc3327",
+      "from": "28f97cbb-fccf-5c9d-8da2-5279b3694e6d",
+      "to": "4d4f5e86-f258-5bea-86a5-bdc5f771b029",
+      "label": "Charge"
+    },
+    {
+      "id": "6e6bdfd2-656d-54a9-8108-524692f81457",
+      "from": "64092433-c480-5887-918b-18ca2e0a0293",
+      "to": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "label": "HTTPS"
+    },
+    {
+      "id": "7711716c-3d43-5f74-b31e-649e03b928af",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "2a18e974-b0a7-50b1-a0f8-b902595563ca",
+      "kind": "async",
+      "label": "Index"
+    },
+    {
+      "id": "7ebaaf17-bacc-5b63-ac07-2b769b072995",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "bada6d75-7e6a-5e29-8030-848599578a4c",
+      "label": "WebSocket"
+    },
+    {
+      "id": "7eeb4916-c2cb-5a30-a058-14f6554f5dcc",
+      "from": "0694e2d7-c7fb-51e5-a174-f28de0ea21d0",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "New rating"
+    },
+    {
+      "id": "8349bd60-635c-5ade-a998-401446986b5c",
+      "from": "4d4f5e86-f258-5bea-86a5-bdc5f771b029",
+      "to": "04c11589-72c1-5fbb-a230-26a902ca05fb",
+      "label": "Score"
+    },
+    {
+      "id": "8413d0a0-0618-575c-aca7-f44776e4412a",
+      "from": "28f97cbb-fccf-5c9d-8da2-5279b3694e6d",
+      "to": "680247a7-4ef4-5a70-8b4a-5ea6730f5847",
+      "label": "SQL"
+    },
+    {
+      "id": "860da3e5-7c7e-5744-bfa4-b28f280c4b1d",
+      "from": "498c7176-8781-5a7e-ae73-f0650d24112b",
+      "to": "28e0e8c5-623c-529d-916f-d600470bbeba",
+      "label": "Transfer"
+    },
+    {
+      "id": "89413564-1406-5b87-bc1c-78c26947b8d9",
+      "from": "92e195f6-4386-5597-9503-ee691e64c581",
+      "to": "bada6d75-7e6a-5e29-8030-848599578a4c",
+      "label": "New time"
+    },
+    {
+      "id": "90425e85-8e4b-5153-b129-0fb5d6629228",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "04c11589-72c1-5fbb-a230-26a902ca05fb",
+      "kind": "async"
+    },
+    {
+      "id": "908bccf1-371a-5950-93b2-81651563ebb4",
+      "from": "64092433-c480-5887-918b-18ca2e0a0293",
+      "to": "1d14f48a-bfbe-5134-8864-2c436eab7c31",
+      "label": "Reports"
+    },
+    {
+      "id": "9174472e-c2d2-57ab-8902-9e77f9173843",
+      "from": "501a8c07-4e57-525d-94fc-c4c4f06a1e06",
+      "to": "41d5c259-0ada-54e7-9df3-6423ebf47e90",
+      "kind": "async"
+    },
+    {
+      "id": "92cfeac5-5a6b-5fdb-ab86-fbbf9303786a",
+      "from": "92e195f6-4386-5597-9503-ee691e64c581",
+      "to": "4793b863-6781-50e5-a327-f37bce16b4fe"
+    },
+    {
+      "id": "94c7b8af-166c-5fcb-a6ba-df73b84568c8",
+      "from": "21906144-dac1-5358-8300-ee2f5eafc812",
+      "to": "501a8c07-4e57-525d-94fc-c4c4f06a1e06"
+    },
+    {
+      "id": "97eb3905-72d9-5b7f-85ed-c882748a95d5",
+      "from": "ce9e47e6-21c4-5a9a-91b4-210656ffd4c0",
+      "to": "4793b863-6781-50e5-a327-f37bce16b4fe",
+      "label": "Best courier"
+    },
+    {
+      "id": "996f1bf8-ddef-5861-9599-04eb36083bd7",
+      "from": "02facabe-42b7-515b-841b-78574c7d07ea",
+      "to": "71ec2218-2594-5803-99fa-756a954f92f9",
+      "label": "Total"
+    },
+    {
+      "id": "9c8a5830-9df0-5093-aaff-d72cb5e9636b",
+      "from": "0694e2d7-c7fb-51e5-a174-f28de0ea21d0",
+      "to": "a58f0318-3b72-525b-8057-f6940e197528",
+      "label": "SQL"
+    },
+    {
+      "id": "a3895957-e65e-549e-9cc3-0f214c9324ef",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "0eb7029c-5780-5f8d-b9f8-0937aa33062c",
+      "label": "Token"
+    },
+    {
+      "id": "a47f4adb-ed41-5322-b5b0-b7d81264a5d1",
+      "from": "ce9e47e6-21c4-5a9a-91b4-210656ffd4c0",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "Courier found"
+    },
+    {
+      "id": "a9b27f63-8b93-55cb-a672-59d7d3b278d6",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "db80890f-b0d0-5389-a4b0-6ae20c516439"
+    },
+    {
+      "id": "ad7b0029-b0bc-5364-9511-8ed7b6072135",
+      "from": "02facabe-42b7-515b-841b-78574c7d07ea",
+      "to": "2024b836-1847-5d34-912b-011f91b860b4"
+    },
+    {
+      "id": "c2c827c4-3c28-5580-bb5b-debf26b4c0ee",
+      "from": "b7db76ae-8099-59c3-9646-4c23887c8fef",
+      "to": "510c31e0-d4a5-5b58-bdc3-2625d69d0802"
+    },
+    {
+      "id": "c2d12523-ec73-555b-a9f5-5ddff6c89c97",
+      "from": "501a8c07-4e57-525d-94fc-c4c4f06a1e06",
+      "to": "a0643757-9928-51a9-953d-83a1609ea734",
+      "kind": "async"
+    },
+    {
+      "id": "c638f18e-619d-54f4-89cd-2de9d6d457d1",
+      "from": "db80890f-b0d0-5389-a4b0-6ae20c516439",
+      "to": "32b29a55-60d1-5e15-a531-b442812c945a"
+    },
+    {
+      "id": "c7171140-a00a-52ff-b26b-6bd72736dfb6",
+      "from": "e37ad3ed-6680-5212-a31a-b58549a70376",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "Profile changed"
+    },
+    {
+      "id": "ca2f6377-52d0-5c08-ae6f-b825c46e9e7b",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "6ff5be84-ba30-513a-bfd8-978c8238e873",
+      "kind": "async",
+      "label": "Refund"
+    },
+    {
+      "id": "d0368632-c53e-561d-a30d-5ba94d48c755",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "498c7176-8781-5a7e-ae73-f0650d24112b",
+      "kind": "async",
+      "label": "Delivered"
+    },
+    {
+      "id": "d198f87a-070f-515d-9c62-7d7ad79c9233",
+      "from": "ce9e47e6-21c4-5a9a-91b4-210656ffd4c0",
+      "to": "3a926679-eccc-53b7-80ed-67d402e04a5a",
+      "label": "Couriers around the restaurant"
+    },
+    {
+      "id": "d2ef4082-4326-570e-a8e8-d00be537de85",
+      "from": "db80890f-b0d0-5389-a4b0-6ae20c516439",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "Menu changed"
+    },
+    {
+      "id": "da269851-ebeb-5686-9a11-6f0abf4e4101",
+      "from": "498c7176-8781-5a7e-ae73-f0650d24112b",
+      "to": "250da96e-fff2-559d-a461-ccf199b21c1b",
+      "label": "SQL"
+    },
+    {
+      "id": "ddd2a9a6-cb35-583b-baee-3d86368c572e",
+      "from": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "to": "21906144-dac1-5358-8300-ee2f5eafc812",
+      "kind": "async",
+      "label": "Everything a person must know"
+    },
+    {
+      "id": "e216015d-8013-51c6-8c58-73a50c2b4b2b",
+      "from": "e37ad3ed-6680-5212-a31a-b58549a70376",
+      "to": "a58f0318-3b72-525b-8057-f6940e197528",
+      "label": "SQL"
+    },
+    {
+      "id": "e4383ef4-db17-5949-b529-21c364bfa215",
+      "from": "28f97cbb-fccf-5c9d-8da2-5279b3694e6d",
+      "to": "d712bd93-c944-5b1b-b79f-c32a962df0f7",
+      "kind": "async",
+      "label": "Order placed, accepted, ready, delivered or cancelled"
+    }
+  ]
+}

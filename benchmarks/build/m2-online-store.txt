@@ -1,0 +1,40 @@
+title: Online store
+about: Two connections between the same pair, both ways and in one way
+covers: parallel
+
+shopper "Shopper" form=illustration
+web "Storefront" icon=nextjs
+admin "Back office" icon=react
+group services "Services" icon=docker color=blue
+  gateway "API gateway" icon=nginx
+  catalog "Catalog" icon=go
+  cart "Cart" icon=nodejs
+  orders "Orders" icon=go
+  payments "Payments" icon=go
+  stock "Stock" icon=go
+group data "Data" color=green
+  catalogdb "Catalog data" icon=postgresql
+  ordersdb "Orders data" icon=postgresql
+  carts "Carts" icon=redis
+  search "Search index" icon=elasticsearch
+bank "Bank" subtitle="Card payments"
+mail "E-mail provider"
+
+shopper > web
+web > gateway: HTTPS
+admin > gateway: HTTPS
+gateway > catalog
+gateway > cart
+gateway > orders
+catalog > catalogdb: SQL
+catalog > search: Search
+catalog ~> search: Index the changes
+cart > carts
+cart > orders: Check out
+orders > ordersdb: SQL
+orders > payments: Charge
+payments ~> orders: Paid or refused
+payments > bank: Card token
+orders > stock: Reserve
+stock > catalogdb: SQL
+orders ~> mail: Receipt

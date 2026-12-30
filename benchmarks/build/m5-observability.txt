@@ -1,0 +1,44 @@
+title: One collector for every service
+about: One component with 15 connections, 12 of them arriving
+covers: fan-15
+
+group services "Services" icon=kubernetes color=blue
+  accounts "Accounts" icon=go
+  billing "Billing" icon=java
+  catalog "Catalog" icon=go
+  search "Search" icon=rust
+  uploads "Uploads" icon=nodejs
+  chat "Chat" icon=elixir
+  reports "Reports" icon=python
+  gateway "Gateway" icon=nginx
+group machines "Machines" color=amber
+  hosts "Hosts" icon=linux
+  databases "Databases" icon=postgresql
+  queues "Queues" icon=rabbitmq
+  caches "Caches" icon=redis
+collector "Collector" subtitle="OpenTelemetry" icon=opentelemetry
+metrics "Metrics" icon=prometheus
+traces "Traces" icon=jaeger
+logs "Logs" icon=loki
+dashboards "Dashboards" icon=grafana
+pager "On-call phone" form=icon
+
+accounts ~> collector: OTLP
+billing ~> collector: OTLP
+catalog ~> collector: OTLP
+search ~> collector: OTLP
+uploads ~> collector: OTLP
+chat ~> collector: OTLP
+reports ~> collector: OTLP
+gateway ~> collector: Access log
+hosts ~> collector: CPU, memory, disk
+databases ~> collector: Slow queries
+queues ~> collector: Depth
+caches ~> collector: Hit rate
+collector > metrics: Remote write
+collector > traces: Spans
+collector > logs: Lines
+dashboards > metrics
+dashboards > traces
+dashboards > logs
+metrics ~> pager: Alert

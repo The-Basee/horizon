@@ -1,0 +1,164 @@
+{
+  "s1-web-api-db": {
+    "components": 5,
+    "connections": 4,
+    "_covers": []
+  },
+  "s2-serverless": {
+    "components": 7,
+    "connections": 7,
+    "_covers": []
+  },
+  "s3-mobile-backend": {
+    "components": 8,
+    "connections": 9,
+    "_covers": []
+  },
+  "s4-cicd": {
+    "components": 8,
+    "connections": 9,
+    "_covers": [
+      "loop"
+    ]
+  },
+  "s5-iot": {
+    "components": 10,
+    "connections": 9,
+    "_covers": []
+  },
+  "m1-rag": {
+    "components": 12,
+    "connections": 11,
+    "_covers": [
+      "long-label"
+    ]
+  },
+  "m2-online-store": {
+    "components": 15,
+    "connections": 18,
+    "_covers": [
+      "parallel"
+    ]
+  },
+  "m3-saas-tenants": {
+    "components": 13,
+    "connections": 12,
+    "_covers": [
+      "nested-3",
+      "group-connection"
+    ]
+  },
+  "m4-payments": {
+    "components": 12,
+    "connections": 18,
+    "_covers": [
+      "loop",
+      "parallel",
+      "long-label"
+    ]
+  },
+  "m5-observability": {
+    "components": 18,
+    "connections": 19,
+    "_covers": [
+      "fan-15"
+    ]
+  },
+  "m6-video-platform": {
+    "components": 15,
+    "connections": 20,
+    "_covers": [
+      "loop"
+    ]
+  },
+  "m7-clinic-arabic": {
+    "components": 11,
+    "connections": 13,
+    "_covers": [
+      "arabic",
+      "loop",
+      "parallel",
+      "long-label"
+    ]
+  },
+  "m8-team-chat": {
+    "components": 14,
+    "connections": 19,
+    "_covers": [
+      "self",
+      "loop"
+    ]
+  },
+  "m9-kubernetes": {
+    "components": 19,
+    "connections": 19,
+    "_covers": [
+      "nested-3",
+      "group-connection"
+    ]
+  },
+  "m10-machine-learning": {
+    "components": 23,
+    "connections": 27,
+    "_covers": [
+      "loop",
+      "nested-3",
+      "long-label"
+    ]
+  },
+  "l1-multi-agent": {
+    "components": 26,
+    "connections": 35,
+    "_covers": [
+      "group-connection",
+      "loop",
+      "parallel",
+      "long-label",
+      "self"
+    ]
+  },
+  "l2-multi-region": {
+    "components": 34,
+    "connections": 45,
+    "_covers": [
+      "nested-3",
+      "group-connection",
+      "parallel",
+      "long-label"
+    ]
+  },
+  "l3-microservices-bus": {
+    "components": 38,
+    "connections": 60,
+    "_covers": [
+      "fan-15",
+      "loop",
+      "parallel",
+      "long-label"
+    ]
+  },
+  "l4-data-pipeline": {
+    "components": 36,
+    "connections": 45,
+    "_covers": [
+      "loop",
+      "long-label",
+      "parallel",
+      "group-connection"
+    ]
+  },
+  "l5-dense": {
+    "components": 40,
+    "connections": 60,
+    "_covers": [
+      "nested-3",
+      "group-connection",
+      "loop",
+      "parallel",
+      "self",
+      "fan-15",
+      "long-label",
+      "arabic"
+    ]
+  }
+}
