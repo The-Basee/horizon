@@ -33,6 +33,7 @@
     "allow-search-kit",
     "allow-match-icons",
     "allow-get-assets",
-    "allow-export-diagram"
+    "allow-export-diagram",
+    "allow-import-asset"
   ]
 }

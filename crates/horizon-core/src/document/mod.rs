@@ -36,12 +36,17 @@ pub struct Document {
 
 impl Document {
     fn new(markdown: String) -> Self {
-        let hash = Sha256::digest(&markdown)
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect();
+        let hash = hash(markdown.as_bytes());
         Self { markdown, hash }
     }
+}
+
+/// The SHA-256, in letters.
+pub(crate) fn hash(data: &[u8]) -> String {
+    Sha256::digest(data)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
 #[derive(Debug, thiserror::Error)]

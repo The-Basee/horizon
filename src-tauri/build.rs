@@ -30,6 +30,7 @@ const COMMANDS: &[&str] = &[
     "match_icons",
     "get_assets",
     "export_diagram",
+    "import_asset",
 ];
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

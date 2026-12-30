@@ -1,7 +1,7 @@
 //! Files made from the picture that the interface draws: one SVG text gives them all.
 
 mod file;
-mod fonts;
+pub(crate) mod fonts;
 mod pdf;
 
 use resvg::tiny_skia::{Pixmap, Transform};

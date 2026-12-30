@@ -55,6 +55,7 @@ fn registered() -> Builder<tauri::Wry> {
             commands::match_icons,
             commands::get_assets,
             commands::export_diagram,
+            commands::import_asset,
         ])
         .events(collect_events![
             AgentsChanged,
