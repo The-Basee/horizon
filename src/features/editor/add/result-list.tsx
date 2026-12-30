@@ -1,4 +1,4 @@
-import { Import, Shapes } from 'lucide-react'
+import { Ban, Import, Shapes } from 'lucide-react'
 import { useEffect } from 'react'
 import { CommandList } from '@/components/ui/command'
 import type { KitHit } from '@/ipc'
@@ -10,18 +10,26 @@ import { GENERIC, lineOf } from './lines'
 import { ResultRow } from './result-row'
 
 interface ResultListProps {
+  mode: 'add' | 'choose'
   /** What is typed now, without its subtitle. */
   name: string
   /** The text that `hits` answers. */
   searched: string
   hits: KitHit[]
   isNothingFound: boolean
-  /** `null`: a generic component. */
+  /** `null`: a generic component, or no icon. */
   onChoose: (hit: KitHit | null) => void
 }
 
-/** The icons that were found, then the generic component, which is always there. */
-export function ResultList({ name, searched, hits, isNothingFound, onChoose }: ResultListProps) {
+/** The icons that were found, then the generic component when one is added, or after "No icon" when one is chosen. */
+export function ResultList({
+  mode,
+  name,
+  searched,
+  hits,
+  isNothingFound,
+  onChoose,
+}: ResultListProps) {
   const assets = useAssetStore((state) => state.assets)
   useEffect(() => {
     void loadAssets(hits.map(({ key }) => key))
@@ -29,6 +37,15 @@ export function ResultList({ name, searched, hits, isNothingFound, onChoose }: R
   const generic = lineOf(GENERIC, searched)
   return (
     <CommandList label="Icons" className="max-h-none *:flex *:flex-col *:gap-1.5">
+      {mode === 'choose' && !name ? (
+        <ResultRow
+          key={generic}
+          value={generic}
+          icon={<Ban />}
+          name="No icon"
+          onChoose={() => onChoose(null)}
+        />
+      ) : null}
       {hits.map((hit) => {
         const line = lineOf(hit.key, searched)
         return (
@@ -42,7 +59,7 @@ export function ResultList({ name, searched, hits, isNothingFound, onChoose }: R
           />
         )
       })}
-      {name ? (
+      {mode === 'add' && name ? (
         <ResultRow
           key={generic}
           value={generic}
