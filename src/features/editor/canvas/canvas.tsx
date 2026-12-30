@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import type { ItemId } from '@/ipc'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { AddComponent } from '../add/add-component'
+import { useFolder } from '../link/use-folder'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { FlowCanvas } from './flow-canvas'
@@ -18,15 +19,18 @@ import { Notice } from './notice'
 interface CanvasProps {
   projectId: string
   diagramId: string
+  /** The linked folder, which holds a picture of the diagram too. */
+  folder?: string | null
   isPanelOpen: boolean
   /** Back to the projects, when the diagram cannot be read. */
   onLeave: () => void
 }
 
 /** The diagram of a project, always the one that is saved, and the details of what is selected in it. */
-export function Canvas({ projectId, diagramId, isPanelOpen, onLeave }: CanvasProps) {
+export function Canvas({ projectId, diagramId, folder, isPanelOpen, onLeave }: CanvasProps) {
   const pane = useRef<HTMLDivElement>(null)
   const { state, retry } = usePicture(diagramId)
+  useFolder(projectId, folder, state.kind === 'shown' ? state.picture : null)
   const [selection, setSelection] = useState<ItemId[]>([])
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)

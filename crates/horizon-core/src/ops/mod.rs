@@ -21,6 +21,7 @@ pub use apply::IconLookup;
 pub(crate) use apply::MAX_SUGGESTIONS;
 pub use changes::{Change, recent_changes};
 pub use check::{check, parse};
+pub(crate) use history::replace_diagram;
 pub use history::{
     Actor, ApplyError, BatchRequest, BatchResult, DiagramView, HistoryStep, MAX_GEOMETRY_BYTES,
     apply_batch, read_diagram, redo, save_layout, undo,

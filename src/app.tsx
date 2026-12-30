@@ -1,4 +1,13 @@
-import { Archive, Bot, FileUp, LayoutTemplate, Plus, Shapes, Trash2 } from 'lucide-react'
+import {
+  Archive,
+  Bot,
+  FileUp,
+  FolderOpen,
+  LayoutTemplate,
+  Plus,
+  Shapes,
+  Trash2,
+} from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { type Place, Sidebar } from '@/components/sidebar'
@@ -18,7 +27,7 @@ export function App() {
   const [place, setPlace] = useState<Place>('home')
   const [newProjectId, setNewProjectId] = useState<string | null>(null)
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
-  const { status, projects, trash, createProject, openProject } = useProjectStore()
+  const { status, projects, trash, createProject, openProject, openFolder } = useProjectStore()
   const [isSplashOpen, setIsSplashOpen] = useState(true)
   const [isImporting, setIsImporting] = useState(false)
   const [isBackupOpen, setIsBackupOpen] = useState(false)
@@ -45,6 +54,11 @@ export function App() {
     },
     [createProject, open],
   )
+
+  const openLinked = useCallback(async () => {
+    const project = await openFolder()
+    if (project) open(project.id)
+  }, [openFolder, open])
 
   useCommands(
     useMemo<Command[]>(
@@ -79,6 +93,13 @@ export function App() {
           run: () => void createAndOpen(),
         },
         {
+          id: 'open-folder',
+          label: 'Open folder',
+          group: 'Actions',
+          icon: FolderOpen,
+          run: () => void openLinked(),
+        },
+        {
           id: 'import-mermaid',
           label: 'Import a Mermaid flowchart',
           group: 'Actions',
@@ -93,7 +114,7 @@ export function App() {
           run: () => setIsBackupOpen(true),
         },
       ],
-      [createAndOpen],
+      [createAndOpen, openLinked],
     ),
   )
   useCommands(
@@ -144,7 +165,7 @@ export function App() {
             onLeave={() => setPlace('home')}
           />
         ) : (
-          <Home onOpen={open} onNew={createAndOpen} />
+          <Home onOpen={open} onNew={createAndOpen} onOpenFolder={openLinked} />
         )}
       </main>
       <CommandMenu />

@@ -60,6 +60,16 @@ export const commands = {
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** Links a project to a folder that the person chooses. `null` when they close the window. */
+	linkFolder: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary | null>("link_folder", { projectId }, options),
+	/** Opens the project of a folder that the person chooses. `null` when they close the window. */
+	openFolder: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary | null>("open_folder", undefined, options),
+	/** The files stay in the folder. */
+	unlinkFolder: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("unlink_folder", { projectId }, options),
+	/** Brings the files in step and says which ones are not. `picture` is the diagram as an SVG. `null` without a folder. */
+	syncFolder: (projectId: string, picture: string | null, options?: InvokeOptions) => __TAURI_INVOKE<FolderState | null>("sync_folder", { projectId, picture }, options),
+	/** Answers a file that changed on both sides. The other version is kept with the backups. */
+	resolveFile: (projectId: string, path: string, keep: Keep, options?: InvokeOptions) => __TAURI_INVOKE<null>("resolve_file", { projectId, path, keep }, options),
 };
 
 /** Events */
@@ -67,6 +77,7 @@ export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
+	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
 };
 
 /** Built-in Tauri events */
@@ -137,6 +148,8 @@ export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" |
 "IMAGE_REFUSED" | 
 /**  The picture has too many pixels. The message has the largest size that works. */
 "TOO_LARGE" | 
+/**  A folder cannot be linked or read. The message says why. */
+"FOLDER_REFUSED" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -266,7 +279,7 @@ export type Diagram = {
 export type DiagramChanged = {
 	diagram_id: ItemId,
 	revision: number,
-	/**  `user`, or `agent:<name>`. */
+	/**  `user`, `agent:<name>`, or `file` for the linked folder. */
 	actor: string,
 	changed_ids: ItemId[],
 };
@@ -292,7 +305,7 @@ export type Document = {
 export type DocumentChanged = {
 	project_id: ItemId,
 	hash: string,
-	/**  `user`, or `agent:<name>`. */
+	/**  `user`, `agent:<name>`, or `file` for the linked folder. */
 	actor: string,
 };
 
@@ -306,6 +319,34 @@ export type Exported = {
 	missing: string[],
 	/**  Less than 1 when a PDF had to be made smaller: no page can be so long. */
 	page_scale: number | null,
+};
+
+/**  A file that is not in step, and why. */
+export type FileProblem = {
+	path: string,
+	state: FileState,
+	message: string,
+};
+
+export type FileState = 
+/**  Changed here and in the folder: the person chooses. */
+"conflict" | 
+/**  Not written until it can be read again. */
+"invalid" | 
+/**  The folder refuses to be written. */
+"not_saved";
+
+/**  The files of a linked folder are in another state: the interface reads it again with `sync_folder`. */
+export type FolderChanged = {
+	project_id: ItemId,
+};
+
+export type FolderState = {
+	folder: string,
+	/**  The folder is not there: a disk that was removed, or another name. */
+	is_missing: boolean,
+	/**  Empty when all is in step. */
+	problems: FileProblem[],
 };
 
 /**  How a component is drawn. */
@@ -359,6 +400,8 @@ export type ImportedAsset = {
 
 /**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */
 export type ItemId = string;
+
+export type Keep = "mine" | "file";
 
 /**  What a connection means. */
 export type Kind = 

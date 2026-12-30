@@ -5,6 +5,8 @@ import { ProjectTile } from '@/components/project-tile'
 import { projectLook } from '@/lib/project-look'
 import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from './canvas/canvas'
+import { FolderButton } from './link/folder-button'
+import { FolderProblems } from './link/folder-problems'
 import { PanelButton } from './panel/panel-button'
 
 /** Below this width the details lie over the canvas, so they start closed. */
@@ -68,9 +70,14 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
             </button>
           </h1>
         )}
-        <PanelButton isOpen={isPanelOpen} onToggle={togglePanel} className="ms-auto" />
+        <div className="ms-auto flex shrink-0 items-center gap-1">
+          <FolderButton project={project} />
+          <PanelButton isOpen={isPanelOpen} onToggle={togglePanel} />
+        </div>
       </header>
+      <FolderProblems projectId={projectId} />
       <Canvas
+        folder={project.folder}
         projectId={projectId}
         diagramId={diagram_id}
         isPanelOpen={isPanelOpen}

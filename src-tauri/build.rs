@@ -31,6 +31,11 @@ const COMMANDS: &[&str] = &[
     "get_assets",
     "export_diagram",
     "import_asset",
+    "link_folder",
+    "open_folder",
+    "unlink_folder",
+    "sync_folder",
+    "resolve_file",
 ];
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

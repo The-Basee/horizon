@@ -19,7 +19,7 @@ use crate::model::{AssetKey, ItemId};
 use crate::projects::{ProjectError, find};
 
 /// The largest file, in bytes.
-const MAX_BYTES: usize = 5 * 1024 * 1024;
+pub(crate) const MAX_BYTES: usize = 5 * 1024 * 1024;
 const TIME: Duration = Duration::from_secs(5);
 /// The parser of SVG calls itself for each level.
 const STACK: usize = 16 * 1024 * 1024;
@@ -75,6 +75,30 @@ pub fn import_asset(
     file_name: &str,
     data: Vec<u8>,
 ) -> Result<ImportedAsset, ImportError> {
+    save(db, project, None, file_name, data)
+}
+
+/// The same, for an image that a diagram already names.
+///
+/// # Errors
+/// When the file is refused, or when the id is taken.
+pub(crate) fn import_with_id(
+    db: &Db,
+    project: ItemId,
+    id: ItemId,
+    file_name: &str,
+    data: Vec<u8>,
+) -> Result<ImportedAsset, ImportError> {
+    save(db, project, Some(id), file_name, data)
+}
+
+fn save(
+    db: &Db,
+    project: ItemId,
+    id: Option<ItemId>,
+    file_name: &str,
+    data: Vec<u8>,
+) -> Result<ImportedAsset, ImportError> {
     if data.len() > MAX_BYTES {
         return Err(ImportError::TooLarge);
     }
@@ -83,9 +107,9 @@ pub fn import_asset(
     db.write(|db| {
         find(db, project)?;
         let saved = db
-            .prepare_cached("SELECT id, name FROM assets WHERE project_id = ?1 AND sha256 = ?2")
+            .prepare_cached("SELECT id, name FROM assets WHERE project_id = ?1 AND ((?3 IS NULL AND sha256 = ?2) OR id = ?3)")
             .map_err(DbError::from)?
-            .query_row(params![project.to_string(), hash], |row| {
+            .query_row(params![project.to_string(), hash, id.map(|id| id.to_string())], |row| {
                 Ok((crate::db::diagram::word(row, "id")?, row.get("name")?))
             })
             .optional()
@@ -93,7 +117,7 @@ pub fn import_asset(
         let (id, name) = match saved {
             Some(saved) => saved,
             None => {
-                let (id, name) = (ItemId::new(), nice_name(file_name));
+                let (id, name) = (id.unwrap_or_else(ItemId::new), nice_name(file_name));
                 db.execute(
                     "INSERT INTO assets (id, project_id, name, mime, data_light, sha256)
                      VALUES (?1, ?2, ?3, ?4, ?5, ?6)",

@@ -10,6 +10,7 @@ use resvg::usvg::{self, ImageHrefResolver, Options, Tree, WriteOptions};
 use serde::Deserialize;
 use specta::Type;
 
+pub(crate) use file::file_name;
 pub use file::save;
 
 /// The longest side of a PNG, in pixels.

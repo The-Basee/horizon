@@ -9,6 +9,7 @@ pub mod kit;
 pub mod model;
 pub mod ops;
 pub mod projects;
+pub mod sync;
 
 use serde::Serialize;
 

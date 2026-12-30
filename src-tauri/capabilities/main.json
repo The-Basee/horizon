@@ -34,6 +34,11 @@
     "allow-match-icons",
     "allow-get-assets",
     "allow-export-diagram",
-    "allow-import-asset"
+    "allow-import-asset",
+    "allow-link-folder",
+    "allow-open-folder",
+    "allow-unlink-folder",
+    "allow-sync-folder",
+    "allow-resolve-file"
   ]
 }

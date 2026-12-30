@@ -56,7 +56,7 @@ fn refused(error: io::Error) -> ExportError {
 }
 
 /// "Shop: API / v2" is "shop-api-v2". It is a valid name on the three systems.
-fn file_name(title: &str) -> String {
+pub(crate) fn file_name(title: &str) -> String {
     let words: Vec<_> = title
         .split(|c: char| c.is_whitespace() || c.is_control() || r#"-<>:"/\|?*"#.contains(c))
         .filter(|word| !word.is_empty())

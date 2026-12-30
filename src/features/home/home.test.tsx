@@ -11,7 +11,7 @@ async function show(...names: string[]) {
   const onOpen = vi.fn()
   const onNew = vi.fn()
   await useProjectStore.getState().load()
-  render(<Home onOpen={onOpen} onNew={onNew} />)
+  render(<Home onOpenFolder={() => {}} onOpen={onOpen} onNew={onNew} />)
   return { ...rust, onOpen, onNew }
 }
 
@@ -117,7 +117,7 @@ it('says why the projects cannot be shown, and tries again', async () => {
   const { refused } = fakeProjects('payments')
   refused.with = { code: 'TOO_NEW', message: 'update the app to open it', problems: [] }
   await useProjectStore.getState().load()
-  render(<Home onOpen={() => {}} onNew={() => {}} />)
+  render(<Home onOpenFolder={() => {}} onOpen={() => {}} onNew={() => {}} />)
   expect(screen.getByRole('alert')).toHaveTextContent('update the app to open it')
 
   refused.with = undefined
