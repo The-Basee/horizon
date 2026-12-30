@@ -18,8 +18,8 @@ use crate::model::{
 pub use apply::IconLookup;
 pub use check::{check, parse};
 pub use history::{
-    Actor, ApplyError, BatchRequest, BatchResult, HistoryStep, apply_batch, read_diagram, redo,
-    undo,
+    Actor, ApplyError, BatchRequest, BatchResult, DiagramView, HistoryStep, MAX_GEOMETRY_BYTES,
+    apply_batch, read_diagram, redo, save_layout, undo,
 };
 pub(crate) use inverse::Patch;
 pub use target::Target;

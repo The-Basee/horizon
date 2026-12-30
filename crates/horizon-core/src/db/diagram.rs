@@ -9,11 +9,14 @@ use crate::model::{Component, Connection, Diagram, Group, ItemId, Point};
 use crate::ops::Patch;
 
 /// The diagram and its revision. The lists are sorted by id, like in `diagram.json`.
+/// `None` when it does not exist, or when its project is in the trash.
 pub(crate) fn load(db: &Sqlite, id: ItemId) -> Result<Option<(Diagram, u32)>, DbError> {
     let key = id.to_string();
     let header = db
         .prepare_cached(
-            "SELECT title, subtitle, direction, show_legend, revision FROM diagrams WHERE id = ?1",
+            "SELECT title, subtitle, direction, show_legend, revision
+             FROM diagrams d JOIN projects p ON p.id = d.project_id
+             WHERE d.id = ?1 AND p.deleted_at IS NULL",
         )?
         .query_row([&key], |row| {
             let diagram = Diagram {
@@ -183,7 +186,7 @@ fn text<T: Serialize>(value: &T) -> Option<String> {
     }
 }
 
-fn word<T: DeserializeOwned>(row: &Row, column: &str) -> rusqlite::Result<T> {
+pub(crate) fn word<T: DeserializeOwned>(row: &Row, column: &str) -> rusqlite::Result<T> {
     let value: Option<String> = row.get(column)?;
     serde_json::from_value(value.map_or(Value::Null, Value::String)).map_err(|error| {
         let index = row.as_ref().column_index(column).unwrap_or_default();

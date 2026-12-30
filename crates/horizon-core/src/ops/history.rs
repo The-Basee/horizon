@@ -2,13 +2,14 @@ use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 
 use rusqlite::{Connection as Sqlite, OptionalExtension};
-use serde::Serialize;
+use serde::{Serialize, de::IgnoredAny};
 use specta::Type;
 
 use super::apply::{Applied, apply};
 use super::{IconLookup, OpError, Operation, Patch};
 use crate::db::{Db, DbError, diagram};
 use crate::model::{Diagram, ErrorCode, Field, ItemId, Problem};
+use crate::projects::now;
 
 /// The batches of a diagram that undo can go back over.
 const MAX_HISTORY: u32 = 200;
@@ -181,22 +182,24 @@ fn step(
     undone: bool,
 ) -> Result<Option<HistoryStep>, DbError> {
     db.write(|db| {
-        let key = diagram_id.to_string();
+        let Some((_, revision)) = diagram::load(db, diagram_id)? else {
+            return Ok(None);
+        };
         let found: Option<(String, String)> = db
             .prepare_cached(next)?
-            .query_row([&key], |row| Ok((row.get(0)?, row.get(1)?)))
+            .query_row([diagram_id.to_string()], |row| {
+                Ok((row.get(0)?, row.get(1)?))
+            })
             .optional()?;
         let Some((batch, patch)) = found else {
             return Ok(None);
         };
+        let revision = revision + 1;
         let patch: Patch = serde_json::from_str(&patch).map_err(|_| DbError::Damaged)?;
-        let revision: u32 = db
-            .prepare_cached("SELECT revision + 1 FROM diagrams WHERE id = ?1")?
-            .query_row([&key], |row| row.get(0))?;
         diagram::save(db, diagram_id, &patch, revision)?;
         db.prepare_cached("UPDATE batches SET undone = ?2 WHERE id = ?1")?
             .execute((batch, undone))?;
-        touch(db, diagram_id, ItemId::new().created_at())?;
+        touch(db, diagram_id, now())?;
         Ok(Some(HistoryStep {
             revision,
             changed_ids: patch.changed_ids(),
@@ -284,10 +287,63 @@ fn refused(code: ErrorCode, message: String) -> ApplyError {
     ApplyError::Refused(vec![OpError::new(None, Problem::new(code, message))])
 }
 
-/// The diagram, with the revision that travels beside it.
+/// A diagram, and what travels beside it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct DiagramView {
+    pub diagram: Diagram,
+    pub revision: u32,
+    /// The saved places, as the JSON text the layout wrote. `null` when they are missing or older than the diagram.
+    pub geometry: Option<String>,
+}
+
+/// The largest layout that is saved, in bytes.
+pub const MAX_GEOMETRY_BYTES: usize = 2 * 1024 * 1024;
+
+/// `None` when no diagram has this id, or when its project is in the trash.
 ///
 /// # Errors
-/// The error of the database. `None` when no diagram has this id.
-pub fn read_diagram(db: &Db, id: ItemId) -> Result<Option<(Diagram, u32)>, DbError> {
-    db.read(|db| diagram::load(db, id))
+/// The error of the database.
+pub fn read_diagram(db: &Db, id: ItemId) -> Result<Option<DiagramView>, DbError> {
+    db.read(|db| {
+        let Some((diagram, revision)) = diagram::load(db, id)? else {
+            return Ok(None);
+        };
+        let geometry = db
+            .prepare_cached("SELECT geometry FROM layouts WHERE diagram_id = ?1 AND revision = ?2")?
+            .query_row((id.to_string(), revision), |row| row.get(0))
+            .optional()?;
+        Ok(Some(DiagramView {
+            diagram,
+            revision,
+            geometry,
+        }))
+    })
+}
+
+/// Keeps the places the layout computed. Does nothing when the diagram has another revision by now.
+///
+/// # Errors
+/// `Refused` when the text is over 2 MB or is not JSON, or the error of the database.
+pub fn save_layout(db: &Db, id: ItemId, revision: u32, geometry: &str) -> Result<(), ApplyError> {
+    if geometry.len() > MAX_GEOMETRY_BYTES {
+        return Err(refused(
+            ErrorCode::TooLong,
+            "a layout has at most 2 MB".to_owned(),
+        ));
+    }
+    if serde_json::from_str::<IgnoredAny>(geometry).is_err() {
+        return Err(refused(
+            ErrorCode::InvalidValue,
+            "a layout is JSON".to_owned(),
+        ));
+    }
+    db.write(|db| {
+        db.prepare_cached(
+            "INSERT INTO layouts (diagram_id, revision, geometry)
+             SELECT id, revision, ?3 FROM diagrams WHERE id = ?1 AND revision = ?2
+             ON CONFLICT (diagram_id) DO UPDATE SET revision = excluded.revision, geometry = excluded.geometry",
+        )?
+        .execute((id.to_string(), revision, geometry))?;
+        Ok(())
+    })
 }

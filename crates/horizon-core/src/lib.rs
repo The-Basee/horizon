@@ -3,6 +3,7 @@
 pub mod db;
 pub mod model;
 pub mod ops;
+pub mod projects;
 
 use serde::Serialize;
 
