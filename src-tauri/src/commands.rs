@@ -241,6 +241,12 @@ pub async fn search_kit(
         .await
 }
 
+/// The icon that has each of these names, in the same order. `null` when none has it exactly.
+#[tauri::command]
+pub async fn match_icons(app: State<'_, App>, names: Vec<String>) -> Answer<Vec<Option<AssetKey>>> {
+    Ok(app.kit()?.named(&names))
+}
+
 /// The pictures of these icons, each one once. A key that does not exist is left out.
 #[tauri::command]
 pub async fn get_assets(app: State<'_, App>, keys: Vec<AssetKey>) -> Answer<Vec<AssetData>> {
