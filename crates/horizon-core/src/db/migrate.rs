@@ -8,7 +8,10 @@ use rusqlite::{Connection, MAIN_DB, TransactionBehavior};
 use super::DbError;
 
 /// In order. A released file is never edited: add one.
-pub(super) const MIGRATIONS: &[&str] = &[include_str!("../../migrations/0001_init.sql")];
+pub(super) const MIGRATIONS: &[&str] = &[
+    include_str!("../../migrations/0001_init.sql"),
+    include_str!("../../migrations/0002_document_versions_index.sql"),
+];
 
 const BACKUPS: &str = "backups";
 const KEPT_BACKUPS: usize = 3;
