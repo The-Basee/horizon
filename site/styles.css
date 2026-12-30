@@ -1,0 +1,63 @@
+@import "../src/styles.css";
+
+/* The website is the only place with Instrument Serif. */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+
+@theme inline {
+  --font-serif: "Instrument Serif", serif;
+}
+
+/* The planet of the hero and of the last section: its edge catches the light. */
+@utility horizon-curve {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(181vw, 60rem);
+  aspect-ratio: 2.6;
+  translate: -50% 0;
+  border-radius: 50%;
+  background-color: var(--night);
+  box-shadow:
+    0 -1px 0 color-mix(in srgb, var(--sky) 70%, transparent),
+    0 -6px 40px color-mix(in srgb, var(--sky) 40%, transparent);
+}
+
+@utility download-button {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  gap: 0.5625rem;
+  border-radius: 13.5px;
+  padding-inline: 1.3125rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  &:hover {
+    background-color: color-mix(in srgb, var(--primary) 85%, transparent);
+  }
+}
+
+/* the ground of the diagram and of the icons in the pictures */
+@utility bg-site-card {
+  background-color: #14151a;
+}
+
+@utility heading {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+}
+
+@utility lead {
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.6875rem;
+  letter-spacing: -0.01em;
+}

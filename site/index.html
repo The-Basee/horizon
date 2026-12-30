@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="dark motion-safe:scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horizon: describe a system, see it drawn</title>
+    <meta name="description" content="Horizon turns a description of your system into a clean diagram. It works offline, with your AI agent, on macOS, Windows and Linux." />
+    <meta name="theme-color" content="#0a0a0d" />
+    <link rel="icon" href="../src/assets/logo-mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <nav aria-label="Main" class="fixed inset-x-0 top-6 z-10 mx-auto flex h-12 w-fit items-center gap-5 rounded-xl border bg-popover px-5 font-medium sm:gap-6">
+      <a href="#top" aria-label="Horizon, top of the page"><img src="../src/assets/logo-mark.svg" alt="" width="22" height="22" /></a>
+      <a class="hover:text-muted-foreground" href="#app">App</a>
+      <a class="hover:text-muted-foreground" href="#kit">Kit</a>
+      <a class="hover:text-muted-foreground" href="#agents">Agents</a>
+      <a class="hover:text-muted-foreground" href="https://github.com/The-Basee/horizon#readme">Guide</a>
+    </nav>
+
+    <header id="top" class="relative overflow-hidden pb-12">
+      <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[1180px] bg-night-sky"></div>
+      <div class="relative pt-31 text-center font-serif">
+        <p class="text-[clamp(1.5rem,2.5vw,2.25rem)] leading-tight tracking-[-0.01em]">Describe a system. See it drawn.</p>
+        <h1 class="mt-[-0.07em] text-[min(27.8vw,25rem)] leading-none tracking-[-0.03em]">Horizon</h1>
+      </div>
+      <div class="relative mx-auto mt-[max(-6vw,-5.375rem)] min-h-0 aspect-[1152/416] w-[min(80vw,72rem)] max-md:ms-6 max-md:w-[44rem]">
+        <img class="max-w-none w-full rounded-2xl border shadow-2xl" src="./assets/editor.webp" width="1152" height="608" alt="The editor of Horizon: a document on one side, and on the other the diagram of a payments API with its web app, server, database and queue." />
+      </div>
+      <div class="relative">
+        <div aria-hidden="true" class="horizon-curve"></div>
+        <div class="relative flex flex-col items-center gap-4 pt-[clamp(2.5rem,4.2vw,3.75rem)]">
+          <a class="download-button" data-download="" href="https://github.com/The-Basee/horizon">
+            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+            Download Horizon
+          </a>
+          <p class="text-muted-foreground">
+            Free for <a class="text-foreground underline-offset-4 hover:underline" data-download="macos" href="https://github.com/The-Basee/horizon">macOS</a>, <a class="text-foreground underline-offset-4 hover:underline" data-download="windows" href="https://github.com/The-Basee/horizon">Windows</a> and <a class="text-foreground underline-offset-4 hover:underline" data-download="linux" href="https://github.com/The-Basee/horizon">Linux</a>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="app" class="mx-auto max-w-300 scroll-mt-24 px-5 pt-20 sm:px-8 lg:pt-27 xl:px-0">
+        <h2 class="heading">From a sentence to a diagram</h2>
+        <div class="mt-12 grid items-center gap-12 lg:mt-16 lg:grid-cols-[21.25rem_1fr] lg:gap-16">
+          <ol class="flex flex-col gap-10">
+            <li id="agents" class="scroll-mt-24">
+              <h3 class="font-serif text-[1.75rem] leading-[2.125rem]">Say what you built</h3>
+              <p class="lead mt-2">Ask Claude Code, Cursor or any MCP client to draw your project. Or press A and type it yourself.</p>
+            </li>
+            <li>
+              <h3 class="font-serif text-[1.75rem] leading-[2.125rem]">Watch it take shape</h3>
+              <p class="lead mt-2">Horizon finds the icons, places every component and routes the arrows. You see each change as it happens.</p>
+            </li>
+            <li>
+              <h3 class="font-serif text-[1.75rem] leading-[2.125rem]">Put it to work</h3>
+              <p class="lead mt-2">Copy it into your slides, export it, or keep it in your repository beside the code.</p>
+            </li>
+          </ol>
+          <img class="h-auto w-full rounded-lg" src="./assets/add.webp" width="797" height="601" loading="lazy" alt="Typing “re” in the box of the editor offers Redis, React and REST API, while Claude Code edits the worker of the diagram." />
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-300 px-5 pt-24 pb-20 sm:px-8 lg:pt-32 xl:px-0">
+        <h2 class="heading">Made for people who build systems</h2>
+        <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-5">
+          <article id="code" class="relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border bg-site-card isolate p-6 sm:p-8 lg:col-span-3 lg:min-h-102">
+            <h3 class="relative font-serif text-[1.75rem] leading-[2.125rem]">Lives beside your code</h3>
+            <p class="lead relative mt-1.5">Link a folder and Horizon writes arch.md, a picture and a readable copy of the diagram. Review all three in the same commit.</p>
+            <ul class="mt-10 flex flex-col gap-2 rounded-xl border bg-background px-5 py-5 font-mono text-xs leading-5 lg:mt-auto">
+              <li class="flex items-center gap-2.5 "><svg aria-hidden="true" class="size-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>payments-api</li>
+              <li class="flex items-center gap-2.5 ps-5.5"><svg aria-hidden="true" class="size-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6" /></svg>arch.md</li>
+              <li class="flex items-center gap-2.5 ps-5.5"><svg aria-hidden="true" class="size-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg>horizon</li>
+              <li class="flex items-center gap-2.5 ps-11"><svg aria-hidden="true" class="size-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6" /></svg>diagram.svg</li>
+              <li class="flex items-center gap-2.5 ps-11"><svg aria-hidden="true" class="size-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v6h6" /></svg>diagram.json</li>
+            </ul>
+          </article>
+          <article id="offline" class="relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border bg-site-card isolate p-6 sm:p-8 lg:col-span-2">
+            <h3 class="relative font-serif text-[1.75rem] leading-[2.125rem]">Works offline</h3>
+            <p class="lead relative mt-1.5">No account and no network requests. Your projects stay on your computer.</p>
+            <div aria-hidden="true" class="absolute inset-x-0 top-0 -z-10 h-[900px] bg-night-sky"></div>
+            <img class="relative mx-auto mt-10 lg:mt-auto lg:mb-6" src="./assets/app-icon.webp" width="150" height="150" loading="lazy" alt="" />
+          </article>
+          <article id="kit" class="relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border bg-site-card isolate p-6 sm:p-8 lg:col-span-2 lg:min-h-102">
+            <h3 class="relative font-serif text-[1.75rem] leading-[2.125rem]">The icons are included</h3>
+            <p class="lead relative mt-1.5">Databases, queues, frameworks and clouds. Or import your own.</p>
+            <img class="mt-10 h-auto w-full max-w-103 lg:my-auto" src="./assets/icons.svg" width="412" height="128" loading="lazy" alt="PostgreSQL, Redis, Go, React, Docker, Kubernetes, Next.js, Rust, Stripe, GraphQL, Python and Cloudflare" />
+          </article>
+          <article id="tidy" class="relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border bg-site-card isolate p-6 sm:p-8 pb-0 sm:pb-0 lg:col-span-3">
+            <h3 class="relative font-serif text-[1.75rem] leading-[2.125rem]">Tidy without fighting you</h3>
+            <p class="lead relative mt-1.5">Horizon arranges everything, and leaves the components you moved by hand exactly where you put them.</p>
+            <img class="mt-10 h-auto w-full lg:mt-auto" src="./assets/diagram.webp" width="636" height="240" loading="lazy" alt="A diagram in three groups. PostgreSQL, moved by hand, is outlined." />
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[900px] bg-night-sky"></div>
+      <h2 class="heading relative px-5 pt-32 pb-32 lg:pt-47">See your system clearly.</h2>
+      <div class="relative">
+        <div aria-hidden="true" class="horizon-curve"></div>
+        <div class="relative flex flex-col items-center gap-4 pt-[clamp(2.5rem,4.2vw,3.75rem)]">
+          <a class="download-button" data-download="" href="https://github.com/The-Basee/horizon">
+            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+            Download Horizon
+          </a>
+          <p class="text-muted-foreground">
+            Free for <a class="text-foreground underline-offset-4 hover:underline" data-download="macos" href="https://github.com/The-Basee/horizon">macOS</a>, <a class="text-foreground underline-offset-4 hover:underline" data-download="windows" href="https://github.com/The-Basee/horizon">Windows</a> and <a class="text-foreground underline-offset-4 hover:underline" data-download="linux" href="https://github.com/The-Basee/horizon">Linux</a>
+          </p>
+        </div>
+        <div class="relative mx-auto mt-24 flex max-w-300 flex-wrap items-center justify-between gap-4 px-5 pb-10 sm:px-8 xl:px-0">
+          <span class="flex items-center gap-1.5 font-semibold text-lg tracking-[-0.04em]"><img src="../src/assets/logo-mark.svg" alt="" width="18" height="18" />Horizon</span>
+          <ul class="flex gap-6 text-muted-foreground">
+            <li><a class="hover:text-foreground" href="https://github.com/The-Basee/horizon#readme">Guide</a></li>
+            <li><a class="hover:text-foreground" href="https://github.com/The-Basee/horizon">GitHub</a></li>
+            <li><a class="hover:text-foreground" href="#offline">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
