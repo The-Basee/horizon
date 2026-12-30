@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { fitTo, SMALLEST_AT_OPENING } from './viewport'
+import { fitTo, reveal, SMALLEST_AT_OPENING } from './viewport'
 
 const pane = { width: 1096, height: 696 }
 
@@ -18,4 +18,14 @@ it('opens a very large diagram at 25%, on its top left', () => {
 
   expect(fitTo(bounds, pane, SMALLEST_AT_OPENING)).toEqual({ zoom: 0.25, x: 148, y: 28 })
   expect(fitTo(bounds, pane).zoom).toBe(0.1)
+})
+
+it.each([
+  ['whole on the screen', { x: 0, y: 0 }, null],
+  ['at the very edge', { x: 912, y: 636 }, null],
+  ['cut on the right', { x: 1000, y: 0 }, { x: -136, y: 0, zoom: 1 }],
+  ['above and on the left', { x: -500, y: -300 }, { x: 548, y: 348, zoom: 1 }],
+  ['far under', { x: 0, y: 5000 }, { x: 0, y: -4412, zoom: 1 }],
+])('moves only for a new item that is not in view: %s', (_, at, expected) => {
+  expect(reveal({ ...at, w: 184, h: 60 }, { x: 0, y: 0, zoom: 1 }, pane)).toEqual(expected)
 })

@@ -59,7 +59,8 @@ async function agentChanges(diagram: Diagram, revision: number) {
   })
 }
 
-const open = (onLeave = () => {}) => render(<Canvas diagramId={ID} onLeave={onLeave} />)
+const open = (onLeave = () => {}) =>
+  render(<Canvas projectId={ID} diagramId={ID} onLeave={onLeave} />)
 const component = (name: string | RegExp) => screen.findByRole('group', { name })
 const leftOf = (element: HTMLElement) =>
   Number.parseFloat(element.style.transform.split('(')[1] ?? '')

@@ -49,7 +49,6 @@ export function toFlow({ diagram, geometry }: Picture, fade?: Fade, previous?: F
         ...placed(group.id, frame),
         type: 'frame',
         zIndex: parents.get(group.id)?.length ?? 0,
-        focusable: false,
         ariaRole: 'group',
         ariaLabel: group.name,
         data: {

@@ -1,6 +1,8 @@
 import type { Viewport } from '@xyflow/react'
 import type { Rect } from '@/layout'
 
+/** How long the view takes to go somewhere. */
+export const DURATION_MS = 200
 export const ZOOM = { smallest: 0.1, largest: 4 }
 /** Smaller than this, a diagram that opens cannot be read. */
 export const SMALLEST_AT_OPENING = 0.25
@@ -16,4 +18,16 @@ export function fitTo(bounds: Rect, pane: Size, smallest = ZOOM.smallest): Viewp
   const start = (from: number, length: number, available: number) =>
     MARGIN + Math.max(0, (available - length * zoom) / 2) - from * zoom
   return { x: start(bounds.x, bounds.w, room.w), y: start(bounds.y, bounds.h, room.h), zoom }
+}
+
+/** The view moved just enough to show an item, or `null` when it is already whole on the screen. */
+export function reveal(item: Rect, { x, y, zoom }: Viewport, pane: Size): Viewport | null {
+  const step = (start: number, length: number, available: number) => {
+    if (start >= 0 && start + length <= available) return 0
+    // the start wins when the item is larger than the pane
+    return Math.max(MARGIN - start, Math.min(0, available - MARGIN - start - length))
+  }
+  const across = step(item.x * zoom + x, item.w * zoom, pane.width)
+  const down = step(item.y * zoom + y, item.h * zoom, pane.height)
+  return across === 0 && down === 0 ? null : { x: x + across, y: y + down, zoom }
 }

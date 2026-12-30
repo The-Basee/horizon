@@ -6,6 +6,7 @@ export {
   type AppError,
   type AppInfo,
   type AssetData,
+  type AssetKey,
   type BatchResult,
   type Change,
   type Component,
@@ -18,6 +19,7 @@ export {
   events,
   type Group,
   type ItemId,
+  type KitHit,
   type Operation,
   type Point,
   type ProjectSummary,
@@ -29,7 +31,8 @@ export function isAppError(error: unknown): error is AppError {
   return typeof error === 'object' && error !== null && 'code' in error && 'message' in error
 }
 
-/** What to show a person about any error. */
+/** What to show a person about any error. A refused batch says why in its first problem. */
 export function errorMessage(error: unknown): string {
-  return isAppError(error) ? error.message : 'something went wrong: try again'
+  if (!isAppError(error)) return 'something went wrong: try again'
+  return error.problems?.[0]?.message ?? error.message
 }
