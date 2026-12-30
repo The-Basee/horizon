@@ -90,15 +90,6 @@ flowchart LR
 
 **Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow, ELK and libavoid. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
 
-## Roadmap
-
-| Release | What it brings |
-|---|---|
-| **V0** | Desktop app: editor, automatic layout, kit, import, `arch.md`, export, local MCP server |
-| **Release 1** | Self-hosting: use Horizon in the browser, on a local network or a server |
-| **Release 2** | Real-time collaboration, accounts and roles, comments, version history |
-| **Later** | Schema builder with migration and seeding scripts, mobile |
-
 ## Download
 
 <p align="center">
