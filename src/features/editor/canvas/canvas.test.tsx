@@ -229,6 +229,34 @@ it('moves with the wheel, zooms with Ctrl and the wheel, and stops at 400% and 1
   await waitFor(() => expect(zoom()).toBe('10%'))
 })
 
+it('moves with Shift and the arrows, and zooms with + and -, around the middle', async () => {
+  holds({ groups: [{ id: 'data', name: 'Data' }], components: [WEB] }, 1)
+  render(<input aria-label="Name" />)
+  open()
+  const web = await component('Web app')
+  const zoom = () => screen.getByRole('button', { name: /^Zoom/ }).textContent
+  await waitFor(() => expect(view()).toBe('translate(350px, 270px) scale(1)'))
+
+  await userEvent.keyboard('{Shift>}{ArrowRight}{ArrowDown}{/Shift}')
+  await waitFor(() => expect(view()).toBe('translate(270px, 190px) scale(1)'))
+  // the arrows alone are for the selection
+  await userEvent.keyboard('{ArrowLeft}{ArrowUp}')
+  expect(view()).toBe('translate(270px, 190px) scale(1)')
+  web.focus()
+  await userEvent.keyboard('{Shift>}{ArrowLeft}{ArrowUp}{/Shift}')
+  await waitFor(() => expect(view()).toBe('translate(350px, 270px) scale(1)'))
+
+  await userEvent.keyboard('+')
+  await waitFor(() => expect(zoom()).toBe('125%'))
+  await userEvent.keyboard('--')
+  await waitFor(() => expect(zoom()).toBe('80%'))
+  await userEvent.type(screen.getByRole('textbox'), '+-{Shift>}{ArrowRight}{/Shift}')
+  expect(zoom()).toBe('80%')
+  await userEvent.click(document.body)
+  await userEvent.keyboard('=')
+  await waitFor(() => expect(view()).toBe('translate(350px, 270px) scale(1)'))
+})
+
 it('keeps the middle of the view when the window gets smaller', async () => {
   holds({ components: [WEB] }, 1)
   open()

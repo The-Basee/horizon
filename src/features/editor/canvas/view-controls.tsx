@@ -1,5 +1,5 @@
 import { useReactFlow, useShallow, useViewportStore } from '@xyflow/react'
-import { Maximize, Scan } from 'lucide-react'
+import { Maximize, Scan, ZoomIn, ZoomOut } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import type { Rect } from '@/layout'
@@ -8,6 +8,14 @@ import { type Command, useCommands } from '@/stores/command-store'
 import { fitTo } from './viewport'
 
 const DURATION_MS = 200
+const ZOOM_STEP = 1.25
+/** With Shift: the arrows alone are for the selection (E2.6). How far the view goes, on the screen. */
+const PAN: Record<string, { x: number; y: number }> = {
+  ArrowLeft: { x: -80, y: 0 },
+  ArrowRight: { x: 80, y: 0 },
+  ArrowUp: { x: 0, y: -80 },
+  ArrowDown: { x: 0, y: 80 },
+}
 
 /** The zoom at the bottom, its shortcuts and its commands. Inside React Flow, whose view it moves. */
 export function ViewControls({ bounds }: { bounds: Rect }) {
@@ -30,17 +38,33 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
     return {
       fit: () => void setViewport(fitTo(bounds, pane), movement()),
       realSize: () => void zoomTo(1, movement()),
+      // the steps are not animated: a key that is held would start again from halfway
+      zoomIn: () => void zoomTo(getViewport().zoom * ZOOM_STEP),
+      zoomOut: () => void zoomTo(getViewport().zoom / ZOOM_STEP),
+      pan: (step: { x: number; y: number }) => {
+        const { x, y, zoom } = getViewport()
+        void setViewport({ x: x - step.x, y: y - step.y, zoom })
+      },
     }
-  }, [bounds, pane, setViewport, zoomTo])
+  }, [bounds, pane, getViewport, setViewport, zoomTo])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, code, shiftKey, metaKey, ctrlKey, altKey } = event
-      if (!shiftKey || metaKey || ctrlKey || altKey) return
+      const { target, code, key, shiftKey, metaKey, ctrlKey, altKey } = event
+      // an open menu has already used its arrows
+      if (event.defaultPrevented || metaKey || ctrlKey || altKey) return
       if (target instanceof Element && target.closest('input, textarea, [contenteditable]')) return
+      const step = shiftKey ? PAN[key] : undefined
       // the key and not its character, which changes from one keyboard to another
-      if (code === 'Digit1') actions.fit()
-      if (code === 'Digit0') actions.realSize()
+      if (shiftKey && code === 'Digit1') actions.fit()
+      else if (shiftKey && code === 'Digit0') actions.realSize()
+      // here the character: "+" is on another key on each keyboard, and is "=" without Shift on many
+      else if (key === '+' || key === '=') actions.zoomIn()
+      else if (key === '-') actions.zoomOut()
+      else if (step) {
+        event.preventDefault()
+        actions.pan(step)
+      }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -63,6 +87,20 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
           icon: Scan,
           run: actions.realSize,
         },
+        {
+          id: 'zoom-in',
+          label: 'Zoom in',
+          group: 'Actions',
+          icon: ZoomIn,
+          run: actions.zoomIn,
+        },
+        {
+          id: 'zoom-out',
+          label: 'Zoom out',
+          group: 'Actions',
+          icon: ZoomOut,
+          run: actions.zoomOut,
+        },
       ],
       [actions],
     ),
@@ -73,7 +111,7 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
       variant="ghost"
       size="sm"
       aria-label={`Zoom ${zoom}%, go to 100%`}
-      title="Zoom to 100% (Shift+0)"
+      title={'Zoom to 100% (Shift+0)\nZoom in and out: + and -\nMove: Shift+arrows'}
       onClick={actions.realSize}
       className="absolute end-3 bottom-6 z-10 px-3 text-xs"
     >
