@@ -48,6 +48,13 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
 
+## Quick entry
+
+- `src/features/editor/quick-entry/`: `api > postgres: SQL` in the bar of the tools, key `Q`. `parse.ts` reads the text or says where its problem is,
+  and `plan.ts` turns it into one batch. Both are pure.
+- A name is reused when an item has it, then when a component has its icon. With `Group / name`, only an item of that group or of no group is reused.
+- The label is for every connection of its line.
+
 ## Drawing over a diagram
 
 - What a person draws (`src/features/editor/draw/`) is a layer over the diagram, with places of its own. The layout never reads or moves it.
