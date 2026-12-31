@@ -49,6 +49,18 @@ it('reuses_by_alias, after the exact name', () => {
   ])
 })
 
+it('uses a component again only with the same version', () => {
+  const plain = { id: 'plain', name: 'PostgreSQL', icon: 'postgresql' }
+  const other = { id: 'other', name: 'PostgreSQL 16', icon: 'postgresql' }
+
+  expect(operations('postgres 16', { components: [plain] })).toMatchObject([
+    { op: 'add_component', name: 'PostgreSQL 16' },
+  ])
+  expect(operations('api > postgres 16', { components: [API, plain, other] })).toMatchObject([
+    { op: 'connect', to: 'other' },
+  ])
+})
+
 it('keeps what was typed beside a drawing, and a version after a product', () => {
   expect(operations('web > postgres 16')).toMatchObject([
     { name: 'web', icon: 'browser' },

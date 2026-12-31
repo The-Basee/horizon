@@ -94,12 +94,17 @@ export function planOf(lines: Line[], diagram: Diagram, hits: Hits, choices: Cho
       const inside = found.filter((entry) => entry.group === group.id)
       return inside.length > 0 ? inside : found.filter((entry) => !entry.group && entry !== group)
     }
-    const byName = fits(entries.filter(({ forms }) => forms.includes(normal(name))))
-    const byIcon = fits(entries.filter(({ icon }) => product && icon === product.key))
+    const finalName = nameOf(name, product)
+    const asked = [normal(name), normal(finalName)]
+    const byName = fits(entries.filter(({ forms }) => forms.some((form) => asked.includes(form))))
+    // with a version, another component of the same product is not what was asked
+    const byIcon = fits(
+      entries.filter(({ icon }) => finalName === product?.name && icon === product.key),
+    )
     const same = byName.length > 0 ? byName : byIcon
     const entry =
       choose(`${group?.id ?? ''} ${normal(name)}`, name, same) ??
-      add({ name: nameOf(name, product), icon: hit?.key, isGroup: false }, name)
+      add({ name: finalName, icon: hit?.key, isGroup: false }, name)
     if (group && entry.group !== group.id) {
       entry.group = group.id
       entry.isMoved = true
