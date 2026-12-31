@@ -1,10 +1,12 @@
 import type { ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ItemId, Point } from '@/ipc'
+import type { ItemId, Mark, Point } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { moveItems } from '@/layout/pins'
 import { takesKeys } from '@/lib/takes-keys'
-import { useToolStore } from '../../draw/tool-store'
+import { useDrawingStore } from '@/stores/drawing-store'
+import { carried } from '../../draw/edit'
+import { isMarkSelected, useToolStore } from '../../draw/tool-store'
 import { newGroups } from '../../groups/new-groups'
 import type { Save } from '../../panel/hooks/use-save'
 import { arrange } from '../arrange'
@@ -14,6 +16,7 @@ import type { ConnectionEdge, FlowNode, Picture } from '../to-flow'
 const onGrid = (value: number) => Math.round(value / 8) * 8
 /** A step of a drag that takes longer is seen, in milliseconds: the arrows are then simple lines until the drop. */
 const SLOW_MS = 12
+const NOWHERE: Point = { x: 0, y: 0 }
 const STEPS: Record<string, Point> = {
   ArrowLeft: { x: -8, y: 0 },
   ArrowRight: { x: 8, y: 0 },
@@ -29,6 +32,8 @@ type Move = {
   /** The one under the pointer first. */
   ids: ItemId[]
   by: Point
+  /** How far the selected drawings are from where they are saved. */
+  marksBy: Point
   /** On the canvas. `null` with the keys. */
   pointer: Point | null
   geometry: Geometry
@@ -65,9 +70,20 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
     [current, picture],
   )
 
-  const drop = async ({ ids, pointer }: Move) => {
-    const operations = arrange(shown, ids, pointer)
-    if (operations.length === 0 || !(await save(operations))) setMove(null)
+  const drop = async (move: Move) => {
+    const operations = arrange(shown, move.ids, move.pointer)
+    if (operations.length === 0) return setMove(null)
+    const { marksBy } = move
+    const { marks, change } = useDrawingStore.getState()
+    const isSelected = ({ id }: Mark) => isMarkSelected(useToolStore.getState(), id)
+    const hasMarks = (marksBy.x !== 0 || marksBy.y !== 0) && marks.some(isSelected)
+    if (hasMarks) {
+      change(marks.map((mark) => (isSelected(mark) ? carried(mark, marksBy) : mark)))
+      setMove({ ...move, marksBy: NOWHERE })
+    }
+    if (await save(operations)) return
+    setMove(null)
+    if (hasMarks) useDrawingStore.getState().undo()
   }
   // the listeners of the window keep the last ones
   const latest = useRef({ picture, shown, current, selection, drop })
@@ -90,7 +106,8 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
       if (ids.length === 0 || useToolStore.getState().selectedId) return
       event.preventDefault()
       const isSame = current?.ids.join() === ids.join()
-      const { from, by } = isSame && current ? current : { from: shown, by: { x: 0, y: 0 } }
+      const { from, by, marksBy } =
+        isSame && current ? current : { from: shown, by: NOWHERE, marksBy: NOWHERE }
       setMove(
         stepTo(
           {
@@ -98,6 +115,7 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
             from,
             ids,
             by: { x: by.x + step.x, y: by.y + step.y },
+            marksBy: { x: marksBy.x + step.x, y: marksBy.y + step.y },
             pointer: null,
           },
           current,
@@ -124,6 +142,8 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
     /** The group that takes what is dragged, when it is released now. */
     target: (current && pointer && newGroups(shown, current.ids, pointer)[0]?.group) || null,
     isMoving: current !== null,
+    marksBy: current?.marksBy ?? null,
+    flow,
     handlers: {
       onInit: (instance: ReactFlowInstance<FlowNode, ConnectionEdge>) => {
         flow.current = instance
@@ -153,6 +173,7 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
               from,
               ids: [node.id, ...others],
               by,
+              marksBy: by,
               pointer:
                 (on && flow.current?.screenToFlowPosition({ x: on.clientX, y: on.clientY })) ??
                 null,

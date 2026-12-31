@@ -1,21 +1,12 @@
 import { useEffect } from 'react'
-import type { Point } from '@/ipc'
+import type { Mark, Point } from '@/ipc'
+import { isShortcut } from '@/lib/shortcuts'
 import { takesKeys } from '@/lib/takes-keys'
 import { useDrawingStore } from '@/stores/drawing-store'
-import { moved, put } from '../edit'
-import { selectMark, type Tool, takeTool, useToolStore } from '../tool-store'
+import { carried, moved, put } from '../edit'
+import { isMarkSelected, takeTool, useToolStore } from '../tool-store'
+import { TOOLS } from '../tools'
 
-const TOOLS: Record<string, Tool> = {
-  h: 'hand',
-  v: 'select',
-  s: 'rectangle',
-  d: 'diamond',
-  o: 'ellipse',
-  r: 'arrow',
-  l: 'line',
-  p: 'pencil',
-  t: 'text',
-}
 const STEPS: Record<string, Point> = {
   ArrowLeft: { x: -8, y: 0 },
   ArrowRight: { x: 8, y: 0 },
@@ -23,45 +14,40 @@ const STEPS: Record<string, Point> = {
   ArrowDown: { x: 0, y: 8 },
 }
 
-/** The keys of the tools, and those of the drawing that is selected. */
-export function useDrawKeys(undoChange: () => boolean) {
+/** The keys of the tools, and those that move or turn the selected drawings. */
+export function useDrawKeys() {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.altKey || takesKeys(event.target)) return
-      const drawing = useDrawingStore.getState()
-      const { tool, selectedId } = useToolStore.getState()
-      if (drawing.status !== 'ready') return
-      const key = event.key.toLowerCase()
+      if (event.defaultPrevented || takesKeys(event.target)) return
+      const { status, marks, change } = useDrawingStore.getState()
+      const state = useToolStore.getState()
+      if (status !== 'ready') return
       const use = (action: () => void) => {
         event.preventDefault()
         action()
       }
-      if (event.ctrlKey || event.metaKey) {
-        if (key === 'y' || (key === 'z' && event.shiftKey)) use(drawing.redo)
-        else if (key === 'z') use(() => undoChange() || drawing.undo())
-        return
+      const next = TOOLS.find(({ tool }) => isShortcut(event, tool))
+      if (next) return use(() => takeTool(next.tool))
+      const hasMarks = state.selectedId !== null || state.markIds.length > 0
+      if (event.key === 'Escape' && (hasMarks || state.tool !== 'select')) {
+        return use(() => takeTool('select'))
       }
-      const next = TOOLS[key]
-      if (next && !event.shiftKey) use(() => takeTool(next))
-      else if (key === 'escape' && (selectedId || tool !== 'select')) use(() => takeTool('select'))
 
-      const selected = drawing.marks.find(({ id }) => id === selectedId)
-      const step = event.shiftKey ? undefined : STEPS[event.key]
-      if (!selected) return
-      const { shape } = selected
-      const turn = event.shiftKey ? { ArrowLeft: -15, ArrowRight: 15 }[event.key] : undefined
-      if (turn && shape.type === 'figure') {
+      const isSelected = ({ id }: Mark) => isMarkSelected(state, id)
+      const selected = marks.find(({ id }) => id === state.selectedId)
+      const step = isShortcut(event, 'move') ? STEPS[event.key] : undefined
+      if (step && marks.some(isSelected)) {
+        // one that moves alone lets go of what it held on to
+        const move = selected ? moved : carried
+        use(() => change(marks.map((mark) => (isSelected(mark) ? move(mark, step) : mark))))
+      } else if (selected?.shape.type === 'figure' && isShortcut(event, 'turn')) {
+        const { shape } = selected
+        const turn = event.key === 'ArrowLeft' ? -15 : 15
         const angle = ((shape.angle ?? 0) + turn + 360) % 360
-        use(() => drawing.change(put(drawing.marks, { ...selected, shape: { ...shape, angle } })))
-      } else if (step) use(() => drawing.change(put(drawing.marks, moved(selected, step))))
-      else if (key === 'delete' || key === 'backspace') {
-        use(() => {
-          drawing.change(drawing.marks.filter(({ id }) => id !== selectedId))
-          selectMark(null)
-        })
+        use(() => change(put(marks, { ...selected, shape: { ...shape, angle } })))
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [undoChange])
+  }, [])
 }

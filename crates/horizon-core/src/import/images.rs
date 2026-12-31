@@ -67,7 +67,7 @@ pub fn list_images(db: &Db, project: ItemId) -> Result<Vec<ProjectImage>, DbErro
     })
 }
 
-fn clean(name: &str) -> Result<String, ImportError> {
+pub(super) fn clean(name: &str) -> Result<String, ImportError> {
     let cleaned = Field::Name.clean(name);
     cleaned.map_err(|problem| ImportError::Name(problem.to_string()))
 }

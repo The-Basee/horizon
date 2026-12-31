@@ -43,7 +43,7 @@ import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
 const nodeTypes = { component: ComponentNode, frame: FrameNode }
 const edgeTypes = { connection: ConnectionEdge }
 
-/** The texts of React Flow also speak of deleting, which comes with E2.6. */
+/** The texts of React Flow also speak of keys that Horizon does not have. */
 const TEXTS = {
   'node.a11yDescription.default': 'Press Enter to select it.',
   'edge.a11yDescription.default': '',
@@ -109,6 +109,7 @@ export function FlowCanvas({
     shown: picture,
     isMoving,
     target,
+    marksBy,
     handlers,
   } = useArrange({ picture: saved, selection, save })
   const flow = useMovement(picture, isMoving, isTidying)
@@ -156,13 +157,7 @@ export function FlowCanvas({
     // its label comes first, and can stay empty
     onRename(id)
   }
-  const handleKeyDown = useLinkKeys({
-    diagram: picture.diagram,
-    selection,
-    save,
-    onDeleted: leaveSelection,
-    onLink: handleLink,
-  })
+  const handleKeyDown = useLinkKeys(handleLink)
   const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
     const { nodes, edges } = flow
@@ -233,6 +228,7 @@ export function FlowCanvas({
       <DrawLayer
         picture={picture}
         isHand={isHand}
+        movedBy={marksBy}
         onTake={leaveSelection}
         onLink={handleLink}
         onWriteOn={onRename}

@@ -33,10 +33,10 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | MCP | a change of the document from an old text, from another project, while the person writes, or that removes most of it | Nothing is written without the hash of the text as it is now. The person who types is not interrupted, and the text before a large change is kept (`agent/writing.rs`) |
 | MCP | positions, unknown fields, 501 operations, a project without its id | Refused, with what to do. No tool deletes a project, takes a path or uses the network |
 | MCP | a file to export named `../x`, `/etc/x`, `C:x`, `con` or `diagram`, a link in place of `horizon/` or of the file, a file of the person with the same name | Nothing is written. The name is a list of allowed characters, the real path of `horizon/` is compared, and no link is followed (`sync/exported.rs`) |
+| Clipboard | something copied that another program wrote: another format, unknown fields, an address of the web as an image, a script in an SVG, items that do not exist | Rust reads it like a file, with the limits of a diagram and the reader of the images. Nothing is pasted when one part is refused (`import/copied.rs`) |
 | Socket | text that is not JSON, a million levels, a line without an end, another version, a folder open to others, a second app | An error for this message only. The folder is `0700` and the socket `0600` (`horizon-mcp/tests/link.rs`) |
 
-Not in the app yet, so not tested: ZIP files (K3.6), pasted diagrams (E2.6), and the MCP tools for documents (A4.1). Each adds its line
-here with its attacks.
+Not listed here yet: the attacks tried on ZIP files (K3.6), whose tests are in `import/zip_tests.rs`.
 
 ## The app
 

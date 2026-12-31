@@ -11,7 +11,8 @@ use horizon_core::{
     drawing::{self, Mark},
     export::{self, Choices, ExportError, Format, Picture},
     import::{
-        self, Cloud, CloudPack, CloudReport, ImportError, ImportedAsset, ProjectImage, ZipReport,
+        self, Cloud, CloudPack, CloudReport, Copied, ImportError, ImportedAsset, ProjectImage,
+        ZipReport,
     },
     kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
@@ -493,6 +494,13 @@ pub async fn import_asset(
     data: Vec<u8>,
 ) -> Answer<ImportedAsset> {
     app.run(move |db| import::import_asset(db, project_id, &file_name, data))
+        .await
+}
+
+/// What was copied, ready to be pasted in this project. Its images are added when the project does not have them.
+#[tauri::command]
+pub async fn read_copied(app: State<'_, App>, project_id: ItemId, text: String) -> Answer<Copied> {
+    app.run(move |db| import::read_copied(db, project_id, &text))
         .await
 }
 

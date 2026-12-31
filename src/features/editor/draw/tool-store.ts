@@ -22,6 +22,8 @@ type ToolState = {
   color: Mark['color']
   line: ArrowLine
   selectedId: string | null
+  /** The drawings that are selected together, or with items of the diagram. */
+  markIds: string[]
   /** The first end of a link made with the keyboard. */
   linkFrom: ItemId | null
   /** The text that is written now. It may not be in the drawing yet. */
@@ -34,6 +36,7 @@ export const useToolStore = create<ToolState>()(() => ({
   color: 'slate',
   line: 'straight',
   selectedId: null,
+  markIds: [],
   linkFrom: null,
   writing: null,
   dropped: null,
@@ -41,9 +44,18 @@ export const useToolStore = create<ToolState>()(() => ({
 
 /** Another tool leaves the selection, which only Select has. */
 export function takeTool(tool: Tool) {
-  useToolStore.setState({ tool, selectedId: null, linkFrom: null })
+  useToolStore.setState({ tool, selectedId: null, markIds: [], linkFrom: null })
 }
 
 export function selectMark(selectedId: string | null) {
-  useToolStore.setState({ tool: 'select', selectedId, linkFrom: null })
+  useToolStore.setState({ tool: 'select', selectedId, markIds: [], linkFrom: null })
 }
+
+/** The drawings that a frame or "Select all" takes. */
+export function selectMarks(markIds: string[]) {
+  useToolStore.setState({ tool: 'select', selectedId: null, markIds, linkFrom: null })
+}
+
+/** Every selected drawing. */
+export const isMarkSelected = ({ selectedId, markIds }: ToolState, id: string) =>
+  id === selectedId || markIds.includes(id)

@@ -35,6 +35,7 @@ beforeEach(() => {
   mockIPC(
     (command, args) => {
       if (command === 'get_diagram') return { diagram: {}, revision: 0, geometry: null }
+      if (command === 'recent_changes') return []
       if (command === 'get_drawing') return structuredClone(rust.marks)
       if (command === 'save_drawing') {
         if (rust.error) throw rust.error

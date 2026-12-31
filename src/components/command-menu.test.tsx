@@ -4,6 +4,7 @@ import { Box } from 'lucide-react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 import { CommandMenu } from './command-menu'
+import { ShortcutHelp } from './shortcut-help'
 
 const platform = vi.hoisted(() => ({ isMac: false }))
 vi.mock('@/lib/platform', () => platform)
@@ -85,4 +86,23 @@ it('opens with Cmd+K on macOS, where Ctrl+K belongs to the text fields', async (
   await userEvent.keyboard('{Meta>}k{/Meta}')
 
   expect(screen.getByRole('dialog', { name: 'Search or run' })).toBeInTheDocument()
+})
+
+it('lists every shortcut with "?", and from the commands, which show their keys', async () => {
+  render(
+    <>
+      <Page commands={[{ ...command('Undo'), shortcut: 'undo' }]} />
+      <CommandMenu />
+      <ShortcutHelp />
+    </>,
+  )
+
+  await userEvent.keyboard('?')
+  expect(screen.getByRole('dialog', { name: 'Keyboard shortcuts' })).toHaveTextContent(
+    /UndoCtrl Z.*Pin or unpinShift P/,
+  )
+  await userEvent.keyboard('{Escape}{Control>}k{/Control}')
+  expect(screen.getByRole('option', { name: 'Undo' })).toHaveTextContent('UndoCtrl Z')
+  await userEvent.click(screen.getByRole('option', { name: 'Keyboard shortcuts' }))
+  expect(screen.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible()
 })

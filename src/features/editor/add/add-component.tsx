@@ -3,7 +3,7 @@ import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } fr
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { ItemId } from '@/ipc'
-import { takesKeys } from '@/lib/takes-keys'
+import { asksFor, withKeys } from '@/lib/shortcuts'
 import { endDrop } from '../draw/drop'
 import { useToolStore } from '../draw/tool-store'
 import type { Apply } from '../panel/hooks/use-save'
@@ -57,10 +57,7 @@ export function AddComponent({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, key, metaKey, ctrlKey, altKey } = event
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey || takesKeys(target)) return
-      // the character and not the key: "/" needs Shift on a French keyboard
-      if (key.toLowerCase() !== 'a' && key !== '/') return
+      if (!asksFor(event, 'add')) return
       // or the letter is typed in the box
       event.preventDefault()
       onOpenChange(true)
@@ -79,7 +76,7 @@ export function AddComponent({
               variant="ghost"
               size="icon"
               aria-label="Add a component"
-              title="Add a component (A)"
+              title={withKeys('Add a component', 'add')}
               className="aria-expanded:bg-accent"
             >
               <Plus />

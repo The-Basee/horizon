@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SearchField } from '@/components/search-field'
 import { Button } from '@/components/ui/button'
 import type { AssetKey, KitList, ProjectSummary } from '@/ipc'
+import { isShortcut } from '@/lib/shortcuts'
 import { CloudDialog } from '../cloud/cloud-dialog'
 import { useDroppedFiles } from '../import/hooks/use-dropped-files'
 import { importFiles, openImport } from '../import/import-store'
@@ -49,8 +50,8 @@ export function Browser({ list, project }: BrowserProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, key, metaKey, ctrlKey, altKey } = event
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey || key !== '/') return
+      const { target } = event
+      if (event.defaultPrevented || !isShortcut(event, 'searchKit')) return
       if (target instanceof Element && target.closest('input, [role=dialog], [role=menu]')) return
       // or it is typed in the field
       event.preventDefault()

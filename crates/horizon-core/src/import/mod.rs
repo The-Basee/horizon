@@ -3,6 +3,7 @@
 mod cloud;
 #[cfg(test)]
 mod cloud_tests;
+mod copied;
 mod dropped;
 mod image;
 mod images;
@@ -28,6 +29,7 @@ use crate::model::{AssetKey, ItemId};
 use crate::projects::{ProjectError, find};
 
 pub use cloud::{Cloud, CloudPack, CloudReport, import_cloud, list_clouds};
+pub use copied::{Copied, CopiedAsset, read_copied};
 pub(crate) use dropped::is_picture;
 pub use dropped::{dropped_files, read_file, read_zip};
 pub(crate) use images::check_aliases;
@@ -68,6 +70,8 @@ pub enum ImportError {
     OtherType,
     #[error("this image does not exist any more")]
     NoImage,
+    #[error("this cannot be pasted: {0}")]
+    Copied(String),
     #[error("{0}")]
     Name(String),
     #[error(transparent)]

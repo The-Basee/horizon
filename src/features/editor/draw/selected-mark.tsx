@@ -11,7 +11,8 @@ import { SelectedFigure } from './selected-figure'
 import { type Hit, targetAt } from './target-at'
 import { TargetOutline } from './target-outline'
 
-const PADDING = 6
+/** Around a selected drawing, on the screen. */
+export const PADDING = 6
 
 interface SelectedMarkProps {
   mark: Mark

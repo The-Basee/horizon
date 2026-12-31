@@ -52,6 +52,7 @@
     "allow-export-choices",
     "allow-save-export-choices",
     "allow-import-asset",
+    "allow-read-copied",
     "allow-read-dropped",
     "allow-import-zip",
     "allow-list-clouds",

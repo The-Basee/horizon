@@ -50,6 +50,31 @@ pub(crate) fn base64(bytes: &[u8]) -> String {
     text
 }
 
+/// `None` when a letter is not one of base64.
+pub(crate) fn from_base64(text: &str) -> Option<Vec<u8>> {
+    let letters = text.trim_end_matches('=').as_bytes();
+    let mut bytes = Vec::with_capacity(letters.len() * 3 / 4);
+    for group in letters.chunks(4) {
+        let mut bits = 0u32;
+        for at in 0..4 {
+            let value = match group.get(at).copied() {
+                Some(letter @ b'A'..=b'Z') => letter - b'A',
+                Some(letter @ b'a'..=b'z') => letter - b'a' + 26,
+                Some(letter @ b'0'..=b'9') => letter - b'0' + 52,
+                Some(b'+') => 62,
+                Some(b'/') => 63,
+                Some(_) => return None,
+                None => 0,
+            };
+            bits = bits << 6 | u32::from(value);
+        }
+        let [_, all @ ..] = bits.to_be_bytes();
+        // one letter alone has less than a byte
+        bytes.extend(all.iter().take(group.len() - 1));
+    }
+    Some(bytes)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -67,7 +92,10 @@ mod tests {
             ("foobar", "Zm9vYmFy"),
         ] {
             assert_eq!(base64(text.as_bytes()), expected);
+            assert_eq!(from_base64(expected).unwrap(), text.as_bytes());
         }
         assert_eq!(base64(&[0xfb, 0xff]), "+/8=");
+        assert_eq!(from_base64("+/8="), Some(vec![0xfb, 0xff]));
+        assert_eq!(from_base64("a b="), None);
     }
 }

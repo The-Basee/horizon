@@ -83,6 +83,8 @@ export const commands = {
 	saveExportChoices: (choices: Choices, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_export_choices", { choices }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** What was copied, ready to be pasted in this project. Its images are added when the project does not have them. */
+	readCopied: (projectId: ItemId, text: string, options?: InvokeOptions) => __TAURI_INVOKE<Copied>("read_copied", { projectId, text }, options),
 	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
 	readDropped: (id: number, options?: InvokeOptions) => __TAURI_INVOKE<number[]>("read_dropped", { id }, options),
 	/**
@@ -351,6 +353,26 @@ export type ConnectionPatch = {
 	label?: string | null,
 };
 
+/**  Items with the connections between them, the drawings, and the images that their project added. */
+export type Copied = {
+	horizon: number,
+	groups: Group[],
+	components: Component[],
+	connections: Connection[],
+	marks: Mark[],
+	assets: CopiedAsset[],
+};
+
+export type CopiedAsset = {
+	id: AssetKey,
+	name: string,
+	aliases: string[],
+	/**  A `data:` address. */
+	data: string,
+	/**  The same, for the dark theme. */
+	dark?: string | null,
+};
+
 /**  Something that breaks a rule of the layout, found by the interface. */
 export type Defect = {
 	/**  Such as `LABEL_OVERLAP`. */
@@ -517,6 +539,8 @@ export type GroupPatch = {
 export type HistoryStep = {
 	revision: number,
 	changed_ids: ItemId[],
+	/**  The batch that was taken back or done again, and who made it. */
+	change: Change,
 };
 
 /**  How far the import of a ZIP is. */
@@ -572,6 +596,8 @@ export type KitIcon = {
 	licence?: string | null,
 	/**  The rules of its owner. */
 	terms_url?: string | null,
+	/**  The other names of an icon the person added. */
+	aliases?: string[],
 };
 
 /**  The whole kit, without its pictures: they are read apart, with `get_assets`. */

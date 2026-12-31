@@ -19,6 +19,8 @@ import { SourcePicker } from './source-picker'
 const LARGEST_FILE = 1024 * 1024
 
 interface ImportMermaidProps {
+  /** What was pasted before the window opened. */
+  text?: string
   /** The open project, which can receive the diagram. */
   project: ProjectSummary | null
   onClose: () => void
@@ -26,9 +28,14 @@ interface ImportMermaidProps {
 }
 
 /** Makes a diagram from a Mermaid flowchart, pasted or read from a file. */
-export function ImportMermaid({ project, onClose, onCreated }: ImportMermaidProps) {
+export function ImportMermaid({
+  text: pasted = '',
+  project,
+  onClose,
+  onCreated,
+}: ImportMermaidProps) {
   const input = useRef<HTMLInputElement>(null)
-  const [text, setText] = useState('')
+  const [text, setText] = useState(pasted)
   const [fileName, setFileName] = useState<string | null>(null)
   const [fileProblem, setFileProblem] = useState<string | null>(null)
   const [chosen, setChosen] = useState(0)

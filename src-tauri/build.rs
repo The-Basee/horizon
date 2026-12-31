@@ -43,6 +43,7 @@ const COMMANDS: &[&str] = &[
     "export_choices",
     "save_export_choices",
     "import_asset",
+    "read_copied",
     "read_dropped",
     "import_zip",
     "list_clouds",

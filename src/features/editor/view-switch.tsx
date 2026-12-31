@@ -2,7 +2,7 @@ import { Columns2, FileText, type LucideIcon, Workflow } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { ViewSwitch as Switch, VIEWS } from '@/components/view-switch'
 import type { View } from '@/ipc'
-import { isMac } from '@/lib/platform'
+import { isShortcut } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
 
 const ICONS: Record<View, LucideIcon> = { document: FileText, both: Columns2, canvas: Workflow }
@@ -17,13 +17,11 @@ interface ViewSwitchProps {
 export function ViewSwitch({ selected, onSelect }: ViewSwitchProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, code, metaKey, ctrlKey, altKey, shiftKey } = event
-      const isShortcut = isMac ? metaKey && !ctrlKey : ctrlKey && !metaKey
-      if (event.defaultPrevented || !isShortcut || altKey || shiftKey) return
+      const { target } = event
+      if (event.defaultPrevented) return
       // also while typing in the document, but not behind a window that is open
       if (target instanceof Element && target.closest('[role=dialog]')) return
-      // the key and not its character, which changes from one keyboard to another
-      const view = VIEWS.find((_, index) => code === `Digit${index + 1}`)
+      const view = VIEWS.find(({ value }) => isShortcut(event, value))
       if (!view) return
       event.preventDefault()
       onSelect(view.value)
@@ -40,6 +38,7 @@ export function ViewSwitch({ selected, onSelect }: ViewSwitchProps) {
           label: `View: ${label}`,
           group: 'Actions',
           icon: ICONS[value],
+          shortcut: value,
           run: () => onSelect(value),
         })),
       [onSelect],

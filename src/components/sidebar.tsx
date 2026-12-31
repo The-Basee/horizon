@@ -8,7 +8,8 @@ import type { ProjectTileProps } from '@/components/project-tile'
 import { SidebarRow } from '@/components/sidebar-row'
 import { SidebarSection } from '@/components/sidebar-section'
 import { WindowControls } from '@/components/window-controls'
-import { isMac, shortcut } from '@/lib/platform'
+import { isMac } from '@/lib/platform'
+import { keysOf } from '@/lib/shortcuts'
 
 /** Where the person can go from the sidebar. */
 export type Place = 'home' | 'kit' | 'trash' | 'agents' | { projectId: string }
@@ -110,7 +111,7 @@ export function Sidebar({
           aria-hidden
           className="shrink-0 font-medium text-xs transition-fold group-data-folded/sidebar:opacity-0"
         >
-          {shortcut('K')}
+          {keysOf('commands')}
         </span>
       </button>
 

@@ -21,10 +21,10 @@ use crate::ops::{IconLookup, MAX_SUGGESTIONS};
 
 pub use list::{KitIcon, KitList, KitPack};
 use normal::{normal, typing_errors, words};
-pub(crate) use picture::base64;
 #[cfg(test)]
 pub(crate) use picture::data_uri;
 pub use picture::{AssetData, Background};
+pub(crate) use picture::{base64, from_base64};
 
 /// The pack of the icons that the person downloaded from the clouds.
 const CLOUDS: &str = "clouds";

@@ -80,6 +80,7 @@ fn registered() -> Builder<tauri::Wry> {
             commands::export_choices,
             commands::save_export_choices,
             commands::import_asset,
+            commands::read_copied,
             commands::read_dropped,
             commands::import_zip,
             commands::list_clouds,
