@@ -28,6 +28,9 @@ file. If it does not, delete the file and download it again.
 
 1. Open the `.dmg` and drag **Horizon** to **Applications**. Do not start it from the `.dmg`: an AI agent would not find it later.
 2. Open Horizon. macOS says that it could not verify that the app is free of malware. Choose **Done**, not **Move to Trash**.
+
+   <img src="assets/install-macos-warning.png" alt="The warning of macOS: Horizon Not Opened. Its buttons are Move to Trash and Done" width="292">
+
 3. Open **System Settings**, then **Privacy & Security**. Near the end of the page, beside the line about Horizon, choose **Open Anyway**.
 4. Confirm with your password or Touch ID.
 
