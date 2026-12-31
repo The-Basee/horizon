@@ -123,6 +123,7 @@ export function FlowCanvas({
   return (
     <ReactFlow
       aria-label="Diagram"
+      className="fade-in animate-in duration-250 ease-out"
       nodes={nodes}
       edges={edges}
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
