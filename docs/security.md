@@ -30,6 +30,7 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | MCP | orders in a name, a note and a label, quotes and line ends that imitate another item | They stay quoted text on their line. The worst is a batch, and one undo takes it back (`agent/tests.rs`) |
 | MCP | a picture from an agent | The same reader and limits as an SVG file. The agent sends its text, never a path |
 | MCP | positions, unknown fields, 501 operations, a project without its id | Refused, with what to do. No tool deletes a project, takes a path or uses the network |
+| MCP | a file to export named `../x`, `/etc/x`, `C:x`, `con` or `diagram`, a link in place of `horizon/` or of the file, a file of the person with the same name | Nothing is written. The name is a list of allowed characters, the real path of `horizon/` is compared, and no link is followed (`sync/exported.rs`) |
 | Socket | text that is not JSON, a million levels, a line without an end, another version, a folder open to others, a second app | An error for this message only. The folder is `0700` and the socket `0600` (`horizon-mcp/tests/link.rs`) |
 
 Not in the app yet, so not tested: ZIP files (K3.6), pasted diagrams (E2.6), and the MCP tools for documents (A4.1). Each adds its line

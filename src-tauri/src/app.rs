@@ -15,7 +15,7 @@ pub struct App {
 }
 
 /// When `kit.db` cannot be read, a diagram can still be changed, without a new icon.
-struct NoKit;
+pub struct NoKit;
 
 impl IconLookup for NoKit {
     fn exists(&self, _: &str) -> bool {

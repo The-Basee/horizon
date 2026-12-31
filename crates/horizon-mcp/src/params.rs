@@ -56,6 +56,27 @@ pub struct GetDiagram {
     pub project_id: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum FileType {
+    Png,
+    Svg,
+    Pdf,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct ExportDiagram {
+    /// The id that `open_project` answers.
+    #[schemars(required)]
+    pub project_id: Option<String>,
+    /// The name of the file, without a folder, for example "architecture". Letters from a to z, digits, spaces, dots,
+    /// `_` and `-`.
+    #[schemars(length(min = 1, max = 81))]
+    pub name: String,
+    pub format: FileType,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct EditDiagram {

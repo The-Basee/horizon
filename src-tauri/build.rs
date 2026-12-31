@@ -28,6 +28,8 @@ const COMMANDS: &[&str] = &[
     "undo",
     "redo",
     "save_layout",
+    "drawing_requests",
+    "answer_drawing",
     "get_drawing",
     "save_drawing",
     "search_kit",

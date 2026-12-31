@@ -4,6 +4,7 @@
 
 use horizon_core::{
     AppInfo,
+    agent::Drawn,
     db::Db,
     db::backup::{self, Backup},
     document::{self, Document},
@@ -41,6 +42,7 @@ use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, ImportProgress, Saved};
 use crate::folders::{self, Folders};
+use crate::layout_bridge::{Bridge, DrawingRequest};
 
 type Answer<T> = Result<T, AppError>;
 
@@ -335,6 +337,18 @@ pub async fn save_layout(
     let id = ItemId::try_from(diagram_id)?;
     app.run(move |db| ops::save_layout(db, id, revision, &geometry))
         .await
+}
+
+/// The diagrams that agents wait for, until each one is answered.
+#[tauri::command]
+pub fn drawing_requests(bridge: State<'_, Bridge>) -> Vec<DrawingRequest> {
+    bridge.requests()
+}
+
+/// `null` when the diagram could not be placed.
+#[tauri::command]
+pub fn answer_drawing(bridge: State<'_, Bridge>, id: u32, drawn: Option<Drawn>) {
+    bridge.answer(id, drawn);
 }
 
 /// What the person drew over a diagram.

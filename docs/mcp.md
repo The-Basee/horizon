@@ -12,8 +12,13 @@ their rules: [the contract](contract.md). The exact descriptions and JSON Schema
 | `import_asset` | `project_id`, `name`, `svg` | the key of the picture | no |
 | `get_diagram` | `project_id` | the diagram, one line for each item | yes |
 | `edit_diagram` | `project_id`, `operations` (1 to 500) | the new revision, the ids created and the warnings | no |
+| `render_diagram` | `project_id` | a PNG, then one line of text | yes |
+| `check_diagram` | `project_id` | the layout defects and what is probably forgotten | yes |
+| `tidy_diagram` | `project_id` | the new revision | no |
+| `export_diagram` | `project_id`, `name`, `format` (`png`, `svg` or `pdf`) | the path of the file | no |
 
 For a new diagram: `open_project`, `search_kit`, `edit_diagram`. For a change: `open_project`, `get_diagram`, `edit_diagram`.
+After an edit: `check_diagram` and `render_diagram`.
 
 ## Projects
 
@@ -87,6 +92,33 @@ wherever it takes a UUID. If it later fits two items, the batch is refused, neve
 - A warning does not stop a batch: `"\"Redis\" has no connection"`. A component is also joined by a connection of a group that holds it.
 - The person can edit at the same time. Changes of different items are both kept; on the same field, the last one stays.
 
+## Seeing and checking
+
+`render_diagram` answers a PNG, dark, at 2× and with 1,600 px at most on its longest side, then `1600x900 px, revision 12, components=14`: an
+agent that cannot see pictures still learns something. What the person drew over the diagram is on it.
+
+```json
+{
+  "ok": false,
+  "revision": 12,
+  "layout_defects": [{ "code": "LABEL_OVERLAP", "items": ["REST API", "SQL"] }],
+  "suggestions": ["\"Redis\" has no connection", "Group \"Workers\" is empty"]
+}
+```
+
+- `ok` is about the layout only. A suggestion can be meant: the agent decides. A connection without a label is named by its two ends.
+- The picture is always of the newest revision. The window can be hidden and the project closed. After 5 seconds without a picture the
+  answer is `LAYOUT_TIMEOUT`, and the changes are saved all the same.
+- An empty diagram is not an error: the answer says that there is nothing to draw.
+- `tidy_diagram` computes every place again except the pinned ones. The person takes it back with one undo.
+
+## Files
+
+`export_diagram` writes `horizon/<name>.<format>` in the folder that the person linked to the project, and makes `horizon/` when it is not
+there. The name has 1 to 81 characters: letters from a to z, digits, spaces, `.`, `_` and `-`, and starts with a letter or a digit. A path,
+a name that Windows keeps for itself (`con`) and `diagram.svg`, which Horizon keeps in step, are refused. A picture that an agent exported is replaced, as
+long as nobody changed it. Any other file is left as it is.
+
 ## Errors
 
 The answer starts with a code, then says what is wrong, where, and what to do:
@@ -102,6 +134,8 @@ Nothing was changed. Send the whole batch again, corrected.
 | `INVALID_VALUE` | a wrong parameter: 31 texts, a name of 81 characters |
 | `REFUSED` | a problem in the batch: nothing was changed |
 | `IMAGE_REFUSED` | the picture of `import_asset` is damaged, too large or not safe: nothing was added |
+| `FOLDER_REFUSED` | no folder is linked, it is not there, it holds a link, or the file is not one of Horizon: nothing was written |
+| `LAYOUT_TIMEOUT` | the diagram was not drawn within 5 seconds: try again |
 | `APP_NOT_FOUND`, `APP_CLOSED`, `TIMEOUT` | the app did not start, was closed or did not answer. After the last two a batch may be applied: read the diagram before sending it again |
 | `VERSION`, `UNKNOWN_METHOD` | the app and `horizon-mcp` are not of the same version |
 

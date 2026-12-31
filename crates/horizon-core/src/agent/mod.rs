@@ -2,6 +2,7 @@
 //!
 //! The changes themselves go through `ops`, like those of the person. Explained in `docs/mcp.md`.
 
+mod drawn;
 mod explain;
 mod short;
 #[cfg(test)]
@@ -14,6 +15,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::db::{Db, DbError};
+use crate::export::ExportError;
 use crate::import::{self, ImportError};
 use crate::kit::{Kit, KitError};
 use crate::model::{Field, ItemId};
@@ -21,7 +23,12 @@ use crate::ops::{
     self, Actor, ApplyError, BatchRequest, DiagramView, IconLookup, MAX_OPERATIONS, OpError,
 };
 use crate::projects::{self, ProjectError, ProjectSummary, now};
+use crate::sync::SyncError;
 
+pub use drawn::{
+    Checked, Defect, Drawn, Rendered, Subject, check, export_diagram, may_export, nothing_to_draw,
+    render, subject, tidy_diagram,
+};
 use short::ShortIds;
 
 /// The most texts of one search.
@@ -49,6 +56,10 @@ pub enum AgentError {
     Kit(#[from] KitError),
     #[error("{0}. Nothing was added: correct the SVG and send it again")]
     Import(#[from] ImportError),
+    #[error(transparent)]
+    Export(#[from] ExportError),
+    #[error(transparent)]
+    Folder(#[from] SyncError),
     #[error(transparent)]
     Db(#[from] DbError),
 }

@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use specta::Type;
 
 pub use choices::{Choices, last, remember};
-pub(crate) use file::file_name;
+pub(crate) use file::{file_name, is_reserved};
 pub use file::{save, saved};
 
 /// The longest side of a PNG, in pixels.
@@ -29,7 +29,8 @@ pub enum Format {
 }
 
 impl Format {
-    const fn ending(self) -> &'static str {
+    #[must_use]
+    pub const fn ending(self) -> &'static str {
         match self {
             Self::Svg => "svg",
             Self::Png => "png",
@@ -59,6 +60,13 @@ pub enum ExportError {
     Pdf(svg2pdf::ConversionError),
     #[error("the picture could not be saved")]
     File(#[source] std::io::Error),
+}
+
+/// A PNG file and its size in pixels.
+pub struct Png {
+    pub bytes: Vec<u8>,
+    pub width: u32,
+    pub height: u32,
 }
 
 /// A picture for the clipboard: four bytes for each pixel, from the top left.
@@ -167,9 +175,27 @@ impl Picture {
     }
 
     fn png(&self, scale: f32) -> Result<Vec<u8>, ExportError> {
-        self.draw(scale)?
-            .encode_png()
-            .map_err(|error| ExportError::File(std::io::Error::other(error)))
+        encoded(&self.draw(scale)?)
+    }
+
+    /// A PNG at 2×, or smaller when a side would have more than `most` pixels or the picture is too large.
+    ///
+    /// # Errors
+    /// When the picture cannot be written.
+    pub fn png_within(&self, most: f32) -> Result<Png, ExportError> {
+        let size = self.tree.size();
+        let scale = (most / size.width().max(size.height())).min(2.0);
+        let drawn = self.draw(scale.min(self.max_scale()))?;
+        Ok(Png {
+            bytes: encoded(&drawn)?,
+            width: drawn.width(),
+            height: drawn.height(),
+        })
+    }
+
+    fn max_scale(&self) -> f32 {
+        let (width, height) = (self.tree.size().width(), self.tree.size().height());
+        (MAX_SIDE / width.max(height)).min((MAX_PIXELS / (width * height)).sqrt())
     }
 
     /// # Errors
@@ -193,7 +219,7 @@ impl Picture {
             return Err(ExportError::Scale);
         }
         let (width, height) = (self.tree.size().width(), self.tree.size().height());
-        let max = (MAX_SIDE / width.max(height)).min((MAX_PIXELS / (width * height)).sqrt());
+        let max = self.max_scale();
         if scale > max {
             return Err(ExportError::TooLarge {
                 max: (max * 10.0).floor() / 10.0,
@@ -209,6 +235,12 @@ impl Picture {
         );
         Ok(pixels)
     }
+}
+
+fn encoded(pixels: &Pixmap) -> Result<Vec<u8>, ExportError> {
+    pixels
+        .encode_png()
+        .map_err(|error| ExportError::File(std::io::Error::other(error)))
 }
 
 fn escaped(text: &str) -> String {

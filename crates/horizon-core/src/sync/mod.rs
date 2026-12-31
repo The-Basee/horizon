@@ -4,6 +4,7 @@
 //! an answer, and one that cannot be read is left as it is.
 
 mod assets;
+mod exported;
 mod files;
 mod state;
 #[cfg(test)]
@@ -24,6 +25,7 @@ use crate::model::{Diagram, FileError, ItemId, MAX_FILE_BYTES, read_file, write_
 use crate::ops::{Actor, ApplyError, BatchResult, replace_diagram};
 use crate::projects::{self, ProjectError, ProjectSummary, now};
 
+pub use exported::{check_name, export};
 pub use files::TEMPORARY;
 use state::{Action, action};
 
@@ -50,6 +52,20 @@ pub enum SyncError {
     SameDiagram(String),
     #[error("the other version could not be kept, so nothing was changed: {0}")]
     Backup(io::Error),
+    #[error(
+        "this project has no linked folder. Ask the person to link one in Horizon, with \"Link to a folder\" in the bar of the project"
+    )]
+    NotLinked,
+    #[error(
+        "\"{0}\" cannot be the name of the file: use 1 to 81 letters from a to z, digits, spaces, dots, _ and -, starting with a letter or a digit. It is never a path"
+    )]
+    FileName(String),
+    #[error(
+        "{0} is there already, and it is not a picture that Horizon exported. Use another name"
+    )]
+    NotOurs(String),
+    #[error("nothing was written: {0}")]
+    NotWritten(io::Error),
     #[error(transparent)]
     Project(#[from] ProjectError),
 }

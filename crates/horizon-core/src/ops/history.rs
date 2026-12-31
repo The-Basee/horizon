@@ -100,15 +100,42 @@ pub fn apply_batch(
     kit: &dyn IconLookup,
     request: BatchRequest,
 ) -> Result<BatchResult, ApplyError> {
+    if let Actor::Agent(_) = request.actor {
+        check_offered(&request.operations)?;
+    }
+    apply_all(db, kit, request)
+}
+
+/// Tidy up for an agent: every place is computed again, and what the person pinned stays. One step of undo.
+///
+/// # Errors
+/// `Refused` when there is no such diagram, or the error of the database.
+pub(crate) fn tidy(
+    db: &Db,
+    kit: &dyn IconLookup,
+    diagram_id: ItemId,
+    actor: Actor,
+) -> Result<BatchResult, ApplyError> {
+    let request = BatchRequest {
+        diagram_id,
+        actor,
+        operations: vec![Operation::Relayout {}],
+        expected_revision: None,
+    };
+    apply_all(db, kit, request)
+}
+
+fn apply_all(
+    db: &Db,
+    kit: &dyn IconLookup,
+    request: BatchRequest,
+) -> Result<BatchResult, ApplyError> {
     let BatchRequest {
         diagram_id,
         actor,
         operations,
         expected_revision,
     } = request;
-    if let Actor::Agent(_) = actor {
-        check_offered(&operations)?;
-    }
     db.write(|db| {
         let (before, revision) = diagram::load(db, diagram_id)?.ok_or_else(|| {
             refused(

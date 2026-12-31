@@ -1,6 +1,29 @@
 [
   {
     "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Check the diagram"
+    },
+    "description": "Looks for problems in the diagram. Use it at the end of your work. Answers \"ok\", \"layout_defects\" with the names of the items that overlap or are too close, and \"suggestions\": components without a connection, empty groups and missing icons. For a layout defect call tidy_diagram; for a suggestion call edit_diagram, unless it is meant.\nExample: {\"project_id\": \"0193...\"}",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "type": "object"
+    },
+    "name": "check_diagram"
+  },
+  {
+    "annotations": {
       "destructiveHint": true,
       "idempotentHint": false,
       "openWorldHint": false,
@@ -596,6 +619,52 @@
   },
   {
     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Export the diagram"
+    },
+    "description": "Writes the diagram as a png, svg or pdf file in `horizon/`, in the folder that the person linked to the project. Use it when a document needs a picture under its own name: `horizon/diagram.svg` is already kept up to date by Horizon. A picture that you exported before is replaced; any other file is not. Answers the path of the file.\nExample: {\"project_id\": \"0193...\", \"name\": \"payment flow\", \"format\": \"png\"}",
+    "inputSchema": {
+      "$defs": {
+        "FileType": {
+          "enum": [
+            "png",
+            "svg",
+            "pdf"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/FileType"
+        },
+        "name": {
+          "description": "The name of the file, without a folder, for example \"architecture\". Letters from a to z, digits, spaces, dots,\n`_` and `-`.",
+          "maxLength": 81,
+          "minLength": 1,
+          "type": "string"
+        },
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "name",
+        "format"
+      ],
+      "type": "object"
+    },
+    "name": "export_diagram"
+  },
+  {
+    "annotations": {
       "openWorldHint": false,
       "readOnlyHint": true,
       "title": "Read the diagram"
@@ -700,6 +769,29 @@
     "annotations": {
       "openWorldHint": false,
       "readOnlyHint": true,
+      "title": "See the diagram"
+    },
+    "description": "Shows the diagram as a picture, with the last changes. Use it after edit_diagram to see your work as the person sees it, then correct names, groups and connections. Answers a PNG of 1600 pixels at most, and one line with its size, the revision and the number of components. If you cannot see pictures, use check_diagram.\nExample: {\"project_id\": \"0193...\"}",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "type": "object"
+    },
+    "name": "render_diagram"
+  },
+  {
+    "annotations": {
+      "openWorldHint": false,
+      "readOnlyHint": true,
       "title": "Search icons"
     },
     "description": "Finds icons for components and groups: technologies, cloud services, general shapes, and the pictures the person added. Answers the 3 best icons for each text, as `key \"Name\"`. Use it before edit_diagram, with all the texts in one call (30 at most), and write the key in \"icon\". A product can be missing: send its general word in the same call too, such as \"s3\" and \"object storage\". Never guess a key. When nothing fits, use \"icon\": null.\nExample: {\"project_id\": \"0193...\", \"texts\": [\"next.js\", \"postgres\", \"sqs\", \"message queue\"]}",
@@ -728,5 +820,30 @@
       "type": "object"
     },
     "name": "search_kit"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Tidy up the diagram"
+    },
+    "description": "Computes every place in the diagram again, except what the person pinned. Use it only when check_diagram finds a layout defect, when many arrows cross after several edits, or when the person asks: they know the diagram by its places. They can undo it in one step.\nExample: {\"project_id\": \"0193...\"}",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "type": "object"
+    },
+    "name": "tidy_diagram"
   }
 ]

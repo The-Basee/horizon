@@ -21,6 +21,7 @@ use crate::ops::{IconLookup, MAX_SUGGESTIONS};
 
 pub use list::{KitIcon, KitList, KitPack};
 use normal::{normal, typing_errors, words};
+pub(crate) use picture::base64;
 #[cfg(test)]
 pub(crate) use picture::data_uri;
 pub use picture::{AssetData, Background};

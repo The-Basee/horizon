@@ -39,8 +39,10 @@ pub enum AppErrorCode {
     ImageRefused,
     /// The picture has too many pixels. The message has the largest size that works.
     TooLarge,
-    /// A folder cannot be linked or read. The message says why.
+    /// A folder cannot be linked, read or written. The message says why.
     FolderRefused,
+    /// The interface did not draw the diagram in time.
+    LayoutTimeout,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -107,6 +109,7 @@ impl From<SyncError> for AppError {
     fn from(error: SyncError) -> Self {
         match error {
             SyncError::Project(error) => error.into(),
+            SyncError::FileName(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
             _ => Self::new(AppErrorCode::FolderRefused, error.to_string()),
         }
     }
@@ -199,6 +202,8 @@ impl From<AgentError> for AppError {
             AgentError::Import(_) => AppErrorCode::ImageRefused,
             AgentError::Project(error) => return error.into(),
             AgentError::Kit(error) => return error.into(),
+            AgentError::Export(error) => return error.into(),
+            AgentError::Folder(error) => return error.into(),
             AgentError::Db(error) => return error.into(),
         };
         Self::new(code, error.to_string())

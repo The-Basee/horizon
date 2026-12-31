@@ -54,6 +54,10 @@ export const commands = {
 	redo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("redo", { diagramId }, options),
 	/** Ignored when the diagram has another revision by now. */
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
+	/** The diagrams that agents wait for, until each one is answered. */
+	drawingRequests: (options?: InvokeOptions) => __TAURI_INVOKE<DrawingRequest[]>("drawing_requests", undefined, options),
+	/** `null` when the diagram could not be placed. */
+	answerDrawing: (id: number, drawn: Drawn | null, options?: InvokeOptions) => __TAURI_INVOKE<void>("answer_drawing", { id, drawn }, options),
 	/** What the person drew over a diagram. */
 	getDrawing: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<Mark[]>("get_drawing", { diagramId }, options),
 	/** Replaces the whole drawing. */
@@ -121,6 +125,7 @@ export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
+	drawingRequested: makeEvent<DrawingRequested, DrawingRequested>("drawing-requested"),
 	filesDragged: makeEvent<FilesDragged, FilesDragged>("files-dragged"),
 	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
 	importProgress: makeEvent<ImportProgress, ImportProgress>("import-progress"),
@@ -195,8 +200,10 @@ export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" |
 "IMAGE_REFUSED" | 
 /**  The picture has too many pixels. The message has the largest size that works. */
 "TOO_LARGE" | 
-/**  A folder cannot be linked or read. The message says why. */
+/**  A folder cannot be linked, read or written. The message says why. */
 "FOLDER_REFUSED" | 
+/**  The interface did not draw the diagram in time. */
+"LAYOUT_TIMEOUT" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -342,6 +349,13 @@ export type ConnectionPatch = {
 	label?: string | null,
 };
 
+/**  Something that breaks a rule of the layout, found by the interface. */
+export type Defect = {
+	/**  Such as `LABEL_OVERLAP`. */
+	code: string,
+	items: ItemId[],
+};
+
 /**  What a diagram contains. Its id and its revision belong to the database, not to its content. */
 export type Diagram = {
 	/**  At most 80 visible characters. Can be empty. */
@@ -389,6 +403,23 @@ export type DocumentChanged = {
 	hash: string,
 	/**  `user`, `agent:<name>`, or `file` for the linked folder. */
 	actor: string,
+};
+
+/**  A diagram to draw. It stays in the list until it is answered, so a page that loads again finds it. */
+export type DrawingRequest = {
+	id: number,
+	diagram_id: ItemId,
+};
+
+/**  An agent waits for the picture of a diagram: the interface reads `drawing_requests`. */
+export type DrawingRequested = null;
+
+/**  A diagram as the interface drew it. */
+export type Drawn = {
+	revision: number,
+	/**  The whole picture. */
+	svg: string,
+	defects: Defect[],
 };
 
 /**  A file that a person dropped, to read with `read_dropped`. */

@@ -70,6 +70,10 @@ pub enum Saved {
     Document(DocumentChanged),
 }
 
+/// An agent waits for the picture of a diagram: the interface reads `drawing_requests`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct DrawingRequested;
+
 /// An agent connected or left: the interface reads `connected_agents` again.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
 pub struct AgentsChanged;

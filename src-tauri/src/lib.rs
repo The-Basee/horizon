@@ -9,6 +9,7 @@ mod dropped;
 mod error;
 mod events;
 mod folders;
+mod layout_bridge;
 #[cfg(target_os = "linux")]
 mod pinch;
 mod tray;
@@ -23,10 +24,11 @@ use app::App;
 use background::Background;
 use dropped::Dropped;
 use events::{
-    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, ImportProgress,
-    Quitting, Saved,
+    AgentsChanged, DiagramChanged, DocumentChanged, DrawingRequested, FilesDragged, FolderChanged,
+    ImportProgress, Quitting, Saved,
 };
 use folders::Folders;
+use layout_bridge::Bridge;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
 /// A new one is also added to `build.rs` and to `capabilities/main.json`.
@@ -62,6 +64,8 @@ fn registered() -> Builder<tauri::Wry> {
             commands::undo,
             commands::redo,
             commands::save_layout,
+            commands::drawing_requests,
+            commands::answer_drawing,
             commands::get_drawing,
             commands::save_drawing,
             commands::search_kit,
@@ -95,6 +99,7 @@ fn registered() -> Builder<tauri::Wry> {
             AgentsChanged,
             DiagramChanged,
             DocumentChanged,
+            DrawingRequested,
             FilesDragged,
             FolderChanged,
             ImportProgress,
@@ -161,6 +166,7 @@ pub fn run() -> tauri::Result<()> {
             }
             app.manage(state);
             app.manage(Background::default());
+            app.manage(Bridge::to_window(app.handle()));
             app.manage(Dropped::default());
             app.manage(commands::StopImport::default());
             if let Some(window) = app.config().app.windows.first() {

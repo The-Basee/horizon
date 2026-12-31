@@ -37,6 +37,8 @@
     "allow-undo",
     "allow-redo",
     "allow-save-layout",
+    "allow-drawing-requests",
+    "allow-answer-drawing",
     "allow-get-drawing",
     "allow-save-drawing",
     "allow-search-kit",

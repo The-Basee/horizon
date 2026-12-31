@@ -16,7 +16,7 @@ import { type Place, Sidebar } from '@/components/sidebar'
 import { WindowButtons } from '@/components/window-buttons'
 import { WindowSky } from '@/components/window-sky'
 import { Agents } from '@/features/agents'
-import { EditorPage } from '@/features/editor'
+import { EditorPage, followDrawings } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
 import { ImportMermaid } from '@/features/import-mermaid'
 import { ImportDialog, Kit } from '@/features/kit'
@@ -46,6 +46,7 @@ export function App() {
   useEffect(followProjects, [])
   useEffect(followAgents, [])
   useEffect(followQuit, [])
+  useEffect(followDrawings, [])
   const agents = useAgentStore((state) => state.agents)
   const kitCount = useKitStore((state) => state.list?.icons.length)
   const lastProject = projects.find(({ id }) => id === lastProjectId) ?? null
