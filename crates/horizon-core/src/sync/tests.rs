@@ -443,6 +443,29 @@ fn an_image_that_is_not_used_any_more_goes_unless_the_person_changed_it() {
 }
 
 #[test]
+fn a_path_of_somebody_else_never_leaves_the_folder_of_the_images() {
+    let a = Linked::new();
+    fs::write(a.path("mine.txt"), "mine").unwrap();
+    // as in a backup that was made to harm
+    a.bench
+        .db
+        .write::<_, DbError>(|db| {
+            db.execute(
+                "INSERT INTO synced_files (project_id, path, synced_hash, state)
+                 VALUES (?1, 'horizon/assets/../../mine.txt', ?2, 'ok')",
+                [a.project.to_string(), hash(b"mine")],
+            )?;
+            Ok(())
+        })
+        .unwrap();
+
+    a.add("One", None);
+    a.sync();
+
+    assert_eq!(a.text("mine.txt"), "mine");
+}
+
+#[test]
 fn a_folder_is_linked_once_and_the_same_diagram_is_not_opened_twice() {
     let a = Linked::new();
     a.add("One", None);
