@@ -10,6 +10,7 @@ import { useDrawingStore } from '@/stores/drawing-store'
 import { AddComponent } from '../add/add-component'
 import { DrawBar } from '../draw/draw-bar'
 import { useToolStore } from '../draw/tool-store'
+import { useGrouping } from '../groups/use-grouping'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { FlowCanvas } from './flow-canvas'
@@ -51,7 +52,19 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { apply, save, send, link, repeated, undo, undoChange, failure, forgetFailure } = useSave()
+  const [renaming, setRenaming] = useState<ItemId | null>(null)
+  const { apply, save, send, link, repeated, undo, undoChange, failure, refuse, forgetFailure } =
+    useSave()
+  const group = useGrouping({
+    selection,
+    send,
+    refuse,
+    onGrouped: useCallback((id: ItemId) => {
+      setSelection([id])
+      setNewId(id)
+      setRenaming(id)
+    }, []),
+  })
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
   const drawing = useDrawingStore()
@@ -121,6 +134,8 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             onSelect={setSelection}
             newId={newId}
             onRevealed={forgetNew}
+            renaming={renaming}
+            onRename={setRenaming}
             save={save}
             link={link}
           />
@@ -234,6 +249,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           selection={selection}
           onSelect={setSelection}
           save={save}
+          onGroup={group}
         />
       ) : null}
     </div>
