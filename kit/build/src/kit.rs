@@ -81,7 +81,7 @@ pub fn build(packs: &Path, out: &Path) -> Result<Built, KitError> {
     if unfinished.exists() {
         fs::remove_file(&unfinished).map_err(failed(&unfinished))?;
     }
-    database::write(&unfinished, &icons)?;
+    database::write(&unfinished, &packs, &icons)?;
     fs::rename(&unfinished, &file).map_err(failed(&file))?;
     let page = out.join("preview.html");
     fs::write(&page, preview::page(&packs, &icons)).map_err(failed(&page))?;
@@ -93,14 +93,25 @@ pub fn build(packs: &Path, out: &Path) -> Result<Built, KitError> {
 }
 
 fn icon<'a>(pack: &'a Pack, entry: &'a Entry, fonts: &Arc<Database>) -> Result<Icon<'a>, KitError> {
-    let read = |name: &String| {
+    let text = |name: &String| {
         let file = pack.folder.join(name);
-        let text =
-            fs::read_to_string(&file).map_err(|error| KitError::Read(file.clone(), error))?;
-        Picture::read(&text, fonts).map_err(|error| KitError::Picture(file, error))
+        match fs::read_to_string(&file) {
+            Ok(text) => Ok((file, text)),
+            Err(error) => Err(KitError::Read(file, error)),
+        }
     };
-    let light = read(&entry.light)?;
-    let dark = entry.dark.as_ref().map(read).transpose()?;
+    let picture = |(file, text): &(PathBuf, String), names| {
+        Picture::read(&with_colors(text, names), fonts)
+            .map_err(|error| KitError::Picture(file.clone(), error))
+    };
+    let first = text(&entry.light)?;
+    let light = picture(&first, LIGHT)?;
+    let dark = match &entry.dark {
+        Some(name) => Some(picture(&text(name)?, DARK)?),
+        // one file that follows the theme
+        None if first.1.contains("var-") => Some(picture(&first, DARK)?),
+        None => None,
+    };
     let background = entry
         .background
         .unwrap_or_else(|| picture::background(&light, dark.as_ref(), color("node")));
@@ -110,6 +121,28 @@ fn icon<'a>(pack: &'a Pack, entry: &'a Entry, fonts: &Arc<Database>) -> Result<I
         light: light.svg,
         dark: dark.map(|picture| picture.svg),
         background,
+    })
+}
+
+/// The names of colours a picture can use, and the colour of the design each one is in a theme.
+type ColorNames = [(&'static str, &'static str); 3];
+const LIGHT: ColorNames = [
+    ("var-ink", "textOnLight"),
+    ("var-accent", "dawn"),
+    ("var-surface", "starlight"),
+];
+const DARK: ColorNames = [
+    ("var-ink", "starlight"),
+    ("var-accent", "dawn"),
+    ("var-surface", "node"),
+];
+
+fn with_colors(svg: &str, names: ColorNames) -> String {
+    if !svg.contains("var-") {
+        return svg.to_owned();
+    }
+    names.iter().fold(svg.to_owned(), |svg, (name, token)| {
+        svg.replace(name, &hex(color(token)))
     })
 }
 
@@ -145,6 +178,10 @@ pub fn color(name: &str) -> [u8; 3] {
         .expect("the design has this colour");
     let [_, red, green, blue] = hex.to_be_bytes();
     [red, green, blue]
+}
+
+pub fn hex([red, green, blue]: [u8; 3]) -> String {
+    format!("#{red:02x}{green:02x}{blue:02x}")
 }
 
 #[cfg(test)]
@@ -316,6 +353,31 @@ mod tests {
     }
 
     #[test]
+    fn theme_colors_replaced() {
+        let packs = packs(&[("generic", vec![entry("server")])]);
+        let svg = SQUARE.replace("red", "var-surface").replace(
+            "</svg>",
+            r#"<path d="M1 1h7" stroke="var-ink"/><path d="M1 8h7" stroke="var-accent"/></svg>"#,
+        );
+        fs::write(packs.path().join("generic/icon.svg"), svg).unwrap();
+        build(packs.path(), packs.path()).unwrap();
+
+        let (light, dark): (Vec<u8>, Vec<u8>) = open(packs.path())
+            .query_row("SELECT data_light, data_dark FROM assets", [], |row| {
+                Ok((row.get(0)?, row.get(1)?))
+            })
+            .unwrap();
+
+        for (svg, names) in [(light, LIGHT), (dark, DARK)] {
+            let svg = String::from_utf8(svg).unwrap();
+            assert!(!svg.contains("var-"), "{svg}");
+            for (name, token) in names {
+                assert!(svg.contains(&hex(color(token))), "{name}: {svg}");
+            }
+        }
+    }
+
+    #[test]
     fn a_bad_picture_is_named() {
         let packs = packs(&[("tech", vec![entry("redis")])]);
         let file = packs.path().join("tech/icon.svg");
@@ -381,6 +443,21 @@ mod tests {
     }
 
     #[test]
+    fn lucide_count() {
+        let packs = crate::pack::read(&real_packs()).unwrap();
+        let interface = packs.iter().find(|pack| pack.pack == "interface").unwrap();
+
+        // all but the ones Lucide will remove
+        assert_eq!(interface.entries.len(), 2196);
+        // a tag of Lucide that stands for others is replaced by them
+        let is_marker = |text: &String| text.starts_with('$') && text.len() > 1;
+        for entry in &interface.entries {
+            assert!(!entry.aliases.iter().any(is_marker), "{entry:?}");
+            assert!(!is_marker(&entry.category), "{entry:?}");
+        }
+    }
+
+    #[test]
     fn the_first_packs_are_complete() {
         let out = tempfile::tempdir().unwrap();
         build(&real_packs(), out.path()).unwrap();
@@ -391,7 +468,28 @@ mod tests {
             count("SELECT count(*) FROM assets WHERE pack = 'generic'"),
             25
         );
-        assert_eq!(count("SELECT count(*) FROM assets WHERE pack = 'tech'"), 30);
+        assert_eq!(
+            count("SELECT count(*) FROM assets WHERE pack = 'tech'"),
+            191
+        );
+        // one file for both themes, readable on a card of each
+        assert_eq!(
+            count(
+                "SELECT count(*) FROM assets WHERE pack IN ('generic', 'interface')
+                 AND (data_dark IS NULL OR background != 'none')"
+            ),
+            0
+        );
+        let styles: Vec<Value> =
+            serde_json::from_str(include_str!("../../packs/groups/styles.json")).unwrap();
+        assert_eq!(styles.len(), 7);
+        for style in styles {
+            let icon = format!(
+                "SELECT count(*) FROM assets WHERE key = '{}'",
+                style["icon"].as_str().unwrap()
+            );
+            assert_eq!(count(&icon), 1, "{style}");
+        }
         // the reference picture of the design
         assert_eq!(
             count(

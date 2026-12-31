@@ -1,0 +1,37 @@
+# The jobs that differ on each system. Minutes of macOS and Windows are paid in a private repository, so those two run
+# only when a person starts them: gh workflow run systems.yml --ref <branch>
+name: systems
+on:
+  workflow_dispatch:
+  pull_request:
+    # no test and no build reads these. docs/contract.md, docs/design and kit/**/*.md are read: they stay out of the list
+    paths-ignore: &texts ["*.md", "guides/**", "docs/assets/**", "docs/decisions/**", "docs/issues/**"]
+  push:
+    branches: [develop, main]
+    paths-ignore: *texts
+permissions:
+  contents: read
+concurrency:
+  # a push does not stop a run that a person started
+  group: systems-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  rust-tests:
+    strategy: &systems
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","macos-latest","windows-latest"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/setup
+      - run: cargo test --workspace --locked
+  build:
+    strategy: *systems
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/setup
+      - run: pnpm tauri build --debug --no-bundle

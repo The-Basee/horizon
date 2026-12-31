@@ -377,7 +377,11 @@ mod tests {
 
         // as the first version of the app made it
         version(
-            "PRAGMA user_version = 1; DROP INDEX document_versions_project;
+            "DROP TABLE drawings;
+            PRAGMA user_version = 1;
+             ALTER TABLE projects DROP COLUMN view;
+             ALTER TABLE projects DROP COLUMN document_width;
+             DROP INDEX document_versions_project;
              CREATE INDEX document_versions_project ON document_versions (project_id, created_at);",
         );
         bench.restore(&backup.name).unwrap();

@@ -3,11 +3,14 @@
 pub mod agent;
 pub mod db;
 pub mod document;
+pub mod drawing;
 pub mod export;
+pub mod import;
 pub mod kit;
 pub mod model;
 pub mod ops;
 pub mod projects;
+pub mod sync;
 
 use serde::Serialize;
 

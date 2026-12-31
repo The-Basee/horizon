@@ -2,16 +2,25 @@ import { EdgeLabelRenderer, type EdgeProps } from '@xyflow/react'
 import { memo } from 'react'
 import { Connection } from '@/scene/connection'
 import { Label } from '@/scene/label'
-import { themes } from '@/scene/theme'
+import { type Theme, themes } from '@/scene/theme'
+import tokens from '../../../../docs/design/tokens.json'
 import { type ConnectionEdge as ConnectionEdgeType, LAYERS } from './to-flow'
+
+/** What the person selected, brighter. An export never shows it. */
+const bright = { color: tokens.colors.starlight, opacity: 1 }
+const selectedTheme: Theme = { ...themes.dark, arrow: bright }
 
 /** An arrow and its label. When its path changes, the old one leaves while the new one arrives. */
 export const ConnectionEdge = memo(
-  function ConnectionEdge({ data }: EdgeProps<ConnectionEdgeType>) {
+  function ConnectionEdge({ data, selected }: EdgeProps<ConnectionEdgeType>) {
     if (!data) return null
     return data.arrows.map(({ route: { points, label }, opacity }) => (
       <g key={JSON.stringify([points, label])} opacity={opacity}>
-        <Connection connection={data.connection} route={{ points }} theme={themes.dark} />
+        <Connection
+          connection={data.connection}
+          route={{ points }}
+          theme={selected ? selectedTheme : themes.dark}
+        />
         {label ? (
           // over every arrow, not only its own
           <EdgeLabelRenderer>
@@ -27,5 +36,5 @@ export const ConnectionEdge = memo(
       </g>
     ))
   },
-  (before, after) => before.data === after.data,
+  (before, after) => before.data === after.data && before.selected === after.selected,
 )

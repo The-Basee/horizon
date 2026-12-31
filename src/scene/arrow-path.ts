@@ -1,8 +1,8 @@
 import type { Point } from '@/ipc'
 import { segmentsOf } from '../layout/shapes.ts'
 
-/** The size of a head, and the space between its tip and the item. */
-const HEAD = { length: 5, halfWidth: 4, gap: 3 }
+/** The size of a head, as those that a person draws, and the space between its tip and the item. */
+const HEAD = { length: 14, halfWidth: 6, gap: 2 }
 
 type Heads = { atStart: boolean; atEnd: boolean }
 

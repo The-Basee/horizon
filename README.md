@@ -44,7 +44,7 @@ You describe. Horizon draws.
 </p>
 
 - **Automatic layout.** Components, groups, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
-- **A complete kit.** Technologies, clouds, generic components and illustrations, found by typing their name. You can also import your own icons, without a limit.
+- **A complete kit.** Technologies, clouds and generic components, found by typing their name. You can also import your own icons, without a limit.
 - **Made for AI agents.** A local MCP server lets Claude Code, Cursor and other clients build and edit the diagram. The agent never has to guess a position.
 - **`arch.md` beside the diagram.** The explanation and the picture stay together, in your repository.
 - **Ready to present.** Export to PNG, SVG or PDF, or copy the image straight into your slides.
@@ -88,7 +88,7 @@ flowchart LR
   core --> folder[Your repository: arch.md, SVG, JSON]
 ```
 
-**Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow, ELK and libavoid. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
+**Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow and ELK. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
 
 ## Download
 
@@ -123,6 +123,17 @@ The first start compiles the Rust side and takes a few minutes. The next ones ta
 | `pnpm check` | Everything a pull request needs: format, lint, architecture, types, tests, build |
 | `pnpm test` | The tests of the interface and of the Rust crates |
 | `pnpm tauri build --debug` | The installable app, with debug information |
+
+CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its jobs, to run one of them alone:
+
+| Job | Commands |
+|---|---|
+| `check` | `pnpm check:ai`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck` |
+| `web-tests` | `pnpm vitest run`, `pnpm bench`, `pnpm build`, `pnpm build:site` |
+| `rust-tests` | `cargo test --workspace --locked` |
+| `build` | `pnpm tauri build --debug --no-bundle` |
+
+The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
 
 `cargo: command not found`? Open a new terminal, or run `. "$HOME/.cargo/env"`. "Port 1420 is already in use"? Another copy of Horizon is running.
 

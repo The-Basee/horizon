@@ -1,17 +1,33 @@
 import '@xyflow/react/style.css'
-import { Background, type NodeChangeset, ReactFlow } from '@xyflow/react'
-import { type RefObject, useMemo, useState } from 'react'
+import { Background, ReactFlow } from '@xyflow/react'
+import {
+  type Dispatch,
+  type RefObject,
+  type SetStateAction,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react'
 import type { ItemId } from '@/ipc'
+import { drawnPicture } from '@/lib/drawn-picture'
 import { SceneDefs } from '@/scene/scene-defs'
 import { themes } from '@/scene/theme'
+import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
+import { DrawLayer } from '../draw/draw-layer'
+import { selectMark, takeTool } from '../draw/tool-store'
+import type { Link, Save } from '../panel/hooks/use-save'
+import { tidyUp } from './arrange'
 import { ComponentNode } from './component-node'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
+import { useArrange } from './hooks/use-arrange'
+import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
+import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
-import type { FlowNode, Picture } from './to-flow'
+import type { ConnectionEdge as FlowEdge, FlowNode, Picture } from './to-flow'
 import { ViewControls } from './view-controls'
 import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
 
@@ -29,10 +45,12 @@ interface FlowCanvasProps {
   /** What the canvas fills, already on the screen: its size decides the first view. */
   pane: RefObject<HTMLDivElement | null>
   selection: ItemId[]
-  onSelect: (selection: ItemId[]) => void
+  onSelect: Dispatch<SetStateAction<ItemId[]>>
   /** A new item, to bring into view when it has its place. */
   newId: ItemId | null
   onRevealed: () => void
+  save: Save
+  link: Link
 }
 
 /**
@@ -40,14 +58,25 @@ interface FlowCanvasProps {
  * hides an arrow when its two ends are out of view, even if its path is not.
  */
 export function FlowCanvas({
-  picture,
+  picture: saved,
   pane,
   selection,
   onSelect,
   newId,
   onRevealed,
+  save,
+  link,
 }: FlowCanvasProps) {
-  const flow = useMovement(picture)
+  const [renaming, setRenaming] = useState<ItemId | null>(null)
+  const endRenaming = useCallback(
+    (isWithKey: boolean) => {
+      setRenaming(null)
+      if (isWithKey) pane.current?.focus()
+    },
+    [pane],
+  )
+  const { shown: picture, isMoving, handlers } = useArrange({ picture: saved, selection, save })
+  const flow = useMovement(picture, isMoving)
   const nodes = useMemo(
     () =>
       flow.nodes.map(
@@ -58,41 +87,84 @@ export function FlowCanvas({
       ),
     [flow.nodes, selection],
   )
-  const { bounds, boxes } = picture.geometry
+  const edges = useMemo(
+    () =>
+      flow.edges.map(
+        (edge): FlowEdge =>
+          selection.includes(edge.id)
+            ? { ...edge, selected: true, ariaLabel: `${edge.ariaLabel}, selected` }
+            : edge,
+      ),
+    [flow.edges, selection],
+  )
+  const { boxes } = picture.geometry
+  const marks = useDrawingStore((state) => state.marks)
+  const { bounds } = useMemo(() => drawnPicture(picture, marks).geometry, [picture, marks])
+  const arranged = tidyUp(saved.diagram)
   const newBox = newId ? boxes[newId] : undefined
-  const [firstView] = useState(() => {
+  const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
-    return fitTo(bounds, { width, height }, SMALLEST_AT_OPENING)
+    const size = { width, height }
+    return { size, view: fitTo(bounds, size, SMALLEST_AT_OPENING) }
   })
 
-  const handleNodesChange = (changes: NodeChangeset<FlowNode>) => {
-    const selects = changes.getByType('select')
+  const leaveSelection = useCallback(() => onSelect([]), [onSelect])
+  const handleLink = async (from: ItemId, to: ItemId) => {
+    takeTool('select')
+    const id = await link(from, to)
+    if (!id) return
+    onSelect([id])
+    // its label comes first, and can stay empty
+    setRenaming(id)
+  }
+  const handleKeyDown = useLinkKeys({
+    diagram: picture.diagram,
+    selection,
+    save,
+    onDeleted: leaveSelection,
+    onLink: handleLink,
+  })
+  const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
-    // an item that was removed does not come back selected
-    const next = new Set(selection.filter((id) => flow.nodes.some((node) => node.id === id)))
-    for (const { id, selected } of selects) {
-      if (selected) next.add(id)
-      else next.delete(id)
-    }
-    onSelect([...next])
+    const { nodes, edges } = flow
+    if (selects.some(({ selected }) => selected)) selectMark(null)
+    // from the last selection and not from this drawing: one click tells the nodes, then the arrows
+    onSelect((selection) => {
+      // an item that was removed does not come back selected
+      const next = new Set(
+        selection.filter((id) => [...nodes, ...edges].some((item) => item.id === id)),
+      )
+      for (const { id, selected } of selects) {
+        if (selected) next.add(id)
+        else next.delete(id)
+      }
+      return [...next]
+    })
   }
 
   return (
     <ReactFlow
       aria-label="Diagram"
+      className="fade-in animate-in duration-250 ease-out"
       nodes={nodes}
-      edges={flow.edges}
-      onNodesChange={handleNodesChange}
+      edges={edges}
+      onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
+      onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
+      onPaneClick={() => selectMark(null)}
+      onNodeDoubleClick={(_, { id }) => setRenaming(id)}
+      onEdgeDoubleClick={(_, { id }) => setRenaming(id)}
+      onKeyDownCapture={handleKeyDown}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       zIndexMode="manual"
-      defaultViewport={firstView}
+      defaultViewport={opening.view}
       minZoom={ZOOM.smallest}
       maxZoom={ZOOM.largest}
       panOnScroll
       panOnScrollSpeed={1}
       zoomOnDoubleClick={false}
-      nodesDraggable={false}
+      nodeDragThreshold={4}
+      {...handlers}
       nodesConnectable={false}
       edgesFocusable={false}
       deleteKeyCode={null}
@@ -111,7 +183,26 @@ export function FlowCanvas({
         color="var(--grid-dot)"
         bgColor="transparent"
       />
-      <ViewControls bounds={bounds} />
+      <DrawLayer
+        picture={picture}
+        onTake={leaveSelection}
+        onLink={handleLink}
+        onWriteOn={setRenaming}
+      />
+      <ViewControls
+        bounds={bounds}
+        openedAt={opening.size}
+        onTidyUp={arranged.length > 0 ? () => void save(arranged) : null}
+      />
+      {renaming ? (
+        <RenameInPlace
+          key={renaming}
+          geometry={picture.geometry}
+          id={renaming}
+          save={save}
+          onDone={endRenaming}
+        />
+      ) : null}
       {newBox ? <Reveal rect={newBox} onDone={onRevealed} /> : null}
     </ReactFlow>
   )

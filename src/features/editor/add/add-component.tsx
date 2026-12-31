@@ -1,9 +1,9 @@
 import { Plus } from 'lucide-react'
-import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
+import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { ItemId } from '@/ipc'
-import { takesKeys } from '../takes-keys'
+import { takesKeys } from '@/lib/takes-keys'
 import { AddBox } from './add-box'
 import { frameOf, placeBox } from './place'
 
@@ -15,6 +15,8 @@ interface AddComponentProps {
   isOpen: boolean
   onOpenChange: (isOpen: boolean) => void
   onAdded: (id: ItemId) => void
+  /** The other tools of the canvas, beside the button. */
+  children?: ReactNode
 }
 
 /** The Add button of the canvas, its keys, and the box they open. */
@@ -25,6 +27,7 @@ export function AddComponent({
   isOpen,
   onOpenChange,
   onAdded,
+  children,
 }: AddComponentProps) {
   // measured when the box opens, then kept: adding several components does not move it
   const place = useRef<{ x: number; y: number } | null>(null)
@@ -57,8 +60,8 @@ export function AddComponent({
   return (
     <Popover open={isOpen} onOpenChange={onOpenChange}>
       <PopoverAnchor virtualRef={anchor} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center">
-        <div className="pointer-events-auto rounded-xl border bg-popover p-1.5">
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center px-16">
+        <div className="pointer-events-auto flex flex-wrap justify-center gap-1.5 rounded-xl border bg-popover p-1.5">
           <PopoverTrigger asChild>
             <Button
               variant="ghost"
@@ -70,6 +73,7 @@ export function AddComponent({
               <Plus />
             </Button>
           </PopoverTrigger>
+          {children}
         </div>
       </div>
       <PopoverContent

@@ -16,12 +16,12 @@ export function SidebarSection({ title, onAdd, children }: SidebarSectionProps) 
 
   return (
     <section aria-label={title}>
-      <div className="flex items-center gap-1.5 px-2.5 pt-4 pb-1.5 text-muted-foreground group-data-folded/sidebar:justify-center">
+      <div className="flex items-center gap-1.5 px-2.5 pt-4 pb-1.5 text-muted-foreground">
         <button
           type="button"
           aria-expanded={isOpen}
           onClick={() => setIsOpen(!isOpen)}
-          className="flex min-w-0 flex-1 items-center gap-1.5 rounded-sm text-start font-medium text-xs outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-folded/sidebar:hidden"
+          className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-sm text-start font-medium text-xs outline-hidden transition-fold hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring group-data-folded/sidebar:invisible group-data-folded/sidebar:opacity-0"
         >
           <ChevronDown
             className={cn('size-3 shrink-0 transition-transform', !isOpen && '-rotate-90')}
@@ -34,7 +34,7 @@ export function SidebarSection({ title, onAdd, children }: SidebarSectionProps) 
             label="Link a folder of code"
             size="icon-xs"
             onClick={onAdd}
-            className="-my-1 -me-1.25 group-data-folded/sidebar:m-0"
+            className="-my-1 -me-1.25 transition-fold group-data-folded/sidebar:me-2.5"
           />
         ) : null}
       </div>

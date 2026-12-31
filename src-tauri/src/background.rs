@@ -7,7 +7,7 @@ use std::time::Duration;
 use tauri::{AppHandle, Manager, WebviewWindow};
 use tauri_specta::Event;
 
-use crate::events::AgentsChanged;
+use crate::events::{AgentsChanged, Quitting};
 use crate::tray;
 
 /// Given by `horizon-mcp` when it starts the app for an agent.
@@ -16,11 +16,16 @@ pub const OPTION: &str = "--background";
 /// How long the app stays without a window and without an agent.
 const PATIENCE: Duration = Duration::from_mins(5);
 
+/// How long the interface has to save the last text, when the person quits.
+const LAST_SAVE: Duration = Duration::from_secs(2);
+
 #[derive(Default)]
 pub struct Background {
     agents: Mutex<Vec<String>>,
     /// Goes up when something changes, so that an older wait ends without an effect.
     changes: AtomicU64,
+    /// Goes up at each quit, and when the interface asks to stay.
+    quits: AtomicU64,
 }
 
 impl Background {
@@ -62,6 +67,32 @@ pub fn stay(app: &AppHandle) {
     stop_when_unused(app);
 }
 
+/// Stops when the interface has saved the last text, or after `LAST_SAVE` when it does not answer.
+pub fn quit(app: &AppHandle) {
+    let turn = next_quit(app);
+    report(Quitting.emit(app));
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(LAST_SAVE).await;
+        if app.state::<Background>().quits.load(Ordering::Relaxed) == turn {
+            app.exit(0);
+        }
+    });
+}
+
+/// Does not stop: a text could not be saved, and the person is asked first.
+pub fn keep_open(app: &AppHandle) {
+    next_quit(app);
+    show(app);
+}
+
+fn next_quit(app: &AppHandle) -> u64 {
+    app.state::<Background>()
+        .quits
+        .fetch_add(1, Ordering::Relaxed)
+        + 1
+}
+
 pub fn agents_changed(app: &AppHandle, names: Vec<String>) {
     let state = app.state::<Background>();
     *state.agents.lock().unwrap_or_else(PoisonError::into_inner) = names;
@@ -84,7 +115,8 @@ fn stop_when_unused(app: &AppHandle) {
         // when the system does not say, the person may see the window
         let is_seen = window(&app).is_some_and(|window| window.is_visible().unwrap_or(true));
         if is_last && !is_seen && state.agents().is_empty() {
-            app.exit(0);
+            // a text can still wait for an answer of the person
+            quit(&app);
         }
     });
 }

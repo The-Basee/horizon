@@ -177,7 +177,7 @@ Decided by the team: **Tauri** and **SQLite**. The rest is proposed here.
 | Styling | **Tailwind CSS** + **shadcn/ui** | 4.3 | MIT | Ready components, already known by the team |
 | Canvas | **React Flow** (`@xyflow/react`) | 13.1 | MIT | Zoom, pan, selection, dragging and connecting are ready. We draw our own components inside |
 | Placement | **ELK** (`elkjs`) | 0.12 | EPL-2.0 or GPL-3.0+ | Layered layout with nested groups, arrows and labels. *Proposed by [L0.3](docs/decisions/layout-engine.md), to be confirmed by the team* |
-| Arrow routing | **libavoid** (`libavoid-js`) | 0.5 | LGPL-2.1+ | Right-angle arrows that avoid obstacles, updated step by step when a component moves. This is what pinned components need. *Not used for a whole diagram ([L0.3](docs/decisions/layout-engine.md)); L2.2 decides* |
+| Arrow routing | ELK, and our own `src/layout/router.ts` when a component was moved by hand | — | — | ELK cannot keep a component at a place. libavoid does not place labels and has an LGPL licence; our router has no defect on the 20 benchmarks with every component pinned |
 | Interface state | **Zustand** | 5.1 | MIT | Small; enough for a view of data owned by Rust |
 | Rust ↔ TypeScript types | **tauri-specta** | 2.0.0-rc.30, pinned | MIT | Types generated from Rust, so the two sides cannot disagree. 1.0 only works with Tauri 1; the 2.0 line has no final release yet |
 | Document editor | **CodeMirror** + `react-markdown` | 6 / 10.1 | MIT | Edits real Markdown, so `arch.md` is never rewritten behind the user's back |
@@ -276,13 +276,14 @@ Database: `horizon.db` in the app data folder of the system. SQLite in WAL mode,
 
 | Table | Main columns |
 |---|---|
-| `projects` | `id`, `name`, `folder_path`, `created_at`, `updated_at`, `last_opened_at`, `deleted_at` |
+| `projects` | `id`, `name`, `folder_path`, `created_at`, `updated_at`, `last_opened_at`, `deleted_at`, `view` (`document` / `both` / `canvas`), `document_width` (percent) |
 | `diagrams` | `id`, `project_id`, `title`, `subtitle`, `direction` (`LR` / `TB`), `show_legend`, `revision` |
 | `items` | `id`, `diagram_id`, `type` (`component` / `group`). Lets a connection point to either |
 | `groups` | `id`, `diagram_id`, `parent_id`, `name`, `asset_id`, `color`, `border` (`solid` / `dashed`), `direction` |
 | `components` | `id`, `diagram_id`, `group_id`, `name`, `subtitle`, `asset_id`, `form` (`card` / `icon` / `illustration`), `note`, `pinned_x`, `pinned_y` |
 | `connections` | `id`, `diagram_id`, `source_id`, `target_id`, `kind` (`request` / `async` / `two_way` / `relation`), `label` |
 | `layouts` | `diagram_id`, `revision`, `geometry` (JSON). Can be deleted at any time |
+| `drawings` | `diagram_id`, `marks` (JSON): what a person draws over the diagram. User data |
 | `batches` | `id`, `diagram_id`, `revision`, `actor` (`user` / `agent:<name>`), `forward`, `inverse`, `undone`, `created_at` |
 | `documents` | `project_id`, `markdown`, `updated_at` |
 | `document_versions` | `id`, `project_id`, `markdown`, `actor`, `created_at`. The last 20 |

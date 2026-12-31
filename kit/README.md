@@ -8,8 +8,19 @@ The icons Horizon ships, each with its source and its licence. `pnpm kit:build` 
 | Path | What |
 | --- | --- |
 | `packs/<pack>/` | `pack.json` and its SVG files |
+| `packs/groups/styles.json` | the ready styles of a group: an icon, a colour and a border. The details panel reads them |
+| `coverage.json` | the 200 technologies the kit should have. `pnpm kit:coverage` prints the missing ones |
+| `licences.md` | what each source of icons allows |
 | `build/` | the program behind `pnpm kit:build` |
 | `templates/` | the diagrams a new project can start from |
+
+## The top of `pack.json`
+
+| Field | |
+| --- | --- |
+| `pack` | the name of its folder |
+| `name` | its tab on the Kit page: one or two words |
+| `has_trademarks` | `true` for logos: the page then says that each belongs to its owner |
 
 ## An entry of `pack.json`
 
@@ -42,6 +53,8 @@ The icons Horizon ships, each with its source and its licence. `pnpm kit:build` 
 - **A logo is never changed**: its own shape and its own colour. `dark` is for a version its owner publishes.
 - An icon under a contrast of 2 to 1 on a dark card, `dark` file included, gets `background: "light"`: it is shown on a light square in the dark
   theme. A logo made only of white gets `"dark"`, for the light theme.
+- A picture that uses `var-ink`, `var-accent` and `var-surface` as colours follows the theme: one file, without `dark`. The build writes the
+  colours of the design in their place.
 - The build scales what is visible to 56 in a box of 64. The margins of the file do not matter.
 - An SVG holds only its own shapes. A link to anything else, even an embedded picture, stops the build.
 - Text becomes shapes. Its font must be in the folder of the pack, as a `.ttf` or `.otf` file.
@@ -57,5 +70,10 @@ icon.
 - `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from
   [Lucide](https://lucide.dev), with the line of 1.75 of the design ([licence](packs/generic/LICENSE-lucide.txt)). The 15 others are drawn
   for Horizon in the same style: a page of 24, a line of 1.75, round ends.
-- `tech`: the shapes and colours of [Simple Icons](https://simpleicons.org). Each name and logo belongs to its owner. The white versions are
+- `interface`: all of Lucide except the icons it will remove, made by `pnpm kit:import:interface` at the version of `lucide-react` in
+  `package.json`. The names it had before, its tags and its categories are words of the search, not names: an agent that writes "storage" does
+  not get one of these icons.
+- `tech`: made by `pnpm kit:import` from `coverage.json` and two npm packages with a fixed version: [Simple Icons](https://simpleicons.org),
+  then [gilbarbara/logos](https://github.com/gilbarbara/logos) for the few it does not have. What is written by hand in `pack.json` is kept:
+  `dark`, `background`, `terms_url`, `renamed_from`. Each name and logo belongs to its owner. The white versions are
   those of [GitHub](https://brand.github.com/foundations/logo) and [Next.js](https://vercel.com/geist/brands).

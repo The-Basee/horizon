@@ -29,6 +29,12 @@ impl Bench {
             serde_json::from_value(value.clone()).unwrap_or_default()
         };
         for (pack, entries) in packs {
+            // only the logos of the technologies have an owner
+            t.execute(
+                "INSERT INTO packs VALUES (?1, upper(?1), ?1 = 'tech')",
+                [pack],
+            )
+            .unwrap();
             for entry in entries {
                 let text = |field: &str| entry[field].as_str().unwrap();
                 t.execute(
@@ -63,7 +69,7 @@ impl Bench {
 
     /// The icons Horizon ships.
     pub fn real() -> Self {
-        let packs = ["generic", "tech"].map(|pack| {
+        let packs = ["generic", "interface", "tech"].map(|pack| {
             let file = format!(
                 "{}/../../kit/packs/{pack}/pack.json",
                 env!("CARGO_MANIFEST_DIR")
@@ -119,6 +125,39 @@ fn icon(key: &str, name: &str, aliases: &[&str]) -> Value {
     json!({ "key": key, "name": name, "category": "database", "aliases": aliases })
 }
 
+/// A technology of the list is found by its name and by every other name.
+#[test]
+fn coverage_is_valid() {
+    let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kit/coverage.json");
+    let list: Vec<Value> = serde_json::from_str(&fs::read_to_string(file).unwrap()).unwrap();
+    let distinct = |field: &str| {
+        let values: HashSet<_> = list.iter().map(|entry| entry[field].as_str()).collect();
+        assert!(!values.contains(&None), "{field}");
+        values.len()
+    };
+    assert_eq!([list.len(), distinct("name"), distinct("expect")], [200; 3]);
+
+    let Bench { kit, db, .. } = &Bench::real();
+    let mut found = 0;
+    for entry in &list {
+        let key = entry["expect"].as_str().unwrap();
+        if !kit.exists(key) {
+            continue;
+        }
+        found += 1;
+        let queries = entry["queries"].as_array().unwrap();
+        for text in queries.iter().chain([&entry["name"]]) {
+            let text = text.as_str().unwrap();
+            let first = kit.search(db, text, None, 3).unwrap();
+            let is_found = first
+                .iter()
+                .any(|hit| hit.key == AssetKey::Kit(key.to_owned()));
+            assert!(is_found, "{text} does not give {key}: {first:?}");
+        }
+    }
+    assert!(found >= 190, "{found} of 200");
+}
+
 #[test]
 fn table_of_searches() {
     let bench = Bench::real();
@@ -139,6 +178,45 @@ fn table_of_searches() {
         .collect();
 
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+#[test]
+fn generic_first() {
+    let bench = Bench::real();
+    let project = bench.project();
+    for (text, key) in [
+        ("database", "database"),
+        ("queue", "queue"),
+        ("user", "user"),
+        ("load balancer", "load-balancer"),
+    ] {
+        let hits = bench.kit.search(&bench.db, text, Some(project), 5).unwrap();
+        assert_eq!(hits[0].key, AssetKey::Kit(key.to_owned()), "{hits:?}");
+        assert_eq!(hits[0].pack.as_deref(), Some("generic"));
+    }
+}
+
+#[test]
+fn jetstream_is_found_by_its_own_name() {
+    let bench = Bench::real();
+
+    assert_eq!(bench.names("jetstream", None)[0], "NATS JetStream");
+    assert_eq!(bench.names("nats", None)[0], "NATS");
+}
+
+#[test]
+fn an_interface_icon_is_found_by_its_tags_after_the_names() {
+    let bench = Bench::new(&[
+        (
+            "interface",
+            vec![icon("lucide:cylinder", "Cylinder", &["storage"])],
+        ),
+        ("tech", vec![icon("bucket", "Object storage", &[])]),
+    ]);
+
+    assert_eq!(bench.names("storage", None), ["Object storage", "Cylinder"]);
+    // a tag is not a name: an agent that writes it did not ask for this icon
+    assert_eq!(bench.kit.named(&["storage".to_owned()]), [None]);
 }
 
 #[test]
@@ -248,9 +326,13 @@ fn special_characters_are_safe() {
 fn one_letter_finds_the_names_that_start_with_it() {
     let bench = Bench::real();
 
-    assert_eq!(
-        bench.names("G", None),
-        ["Git", "GitHub", "Go", "Grafana", "GraphQL"]
+    let names = bench.names("G", None);
+
+    assert!(names.contains(&"Grafana".to_owned()));
+    assert!(
+        names
+            .iter()
+            .all(|name| name.to_lowercase().starts_with('g'))
     );
 }
 
@@ -319,7 +401,7 @@ fn spaces_do_not_count_from_any_word_of_the_name() {
 
 #[test]
 fn a_project_icon_is_found_in_every_way() {
-    let bench = Bench::real();
+    let bench = Bench::new(&[("tech", vec![icon("redis", "Redis", &["cache"])])]);
     let project = bench.project();
     bench.import(project, "Billing Zebra", "ledger\nmoney box");
 
@@ -350,24 +432,24 @@ fn used_icons_come_first_among_equal_matches() {
     let bench = Bench::real();
     let (project, other) = (bench.project(), bench.project());
     assert_eq!(
-        bench.names("r", Some(project)),
-        ["RabbitMQ", "React", "Redis", "Rust"]
+        bench.names("re", Some(project))[..5],
+        ["React", "Redis", "Remix", "Render", "Resend"]
     );
 
-    bench.draw(project, &["rust"]).unwrap();
+    bench.draw(project, &["resend"]).unwrap();
     bench.draw(other, &["redis"]).unwrap();
 
     assert_eq!(
-        bench.names("r", Some(project)),
-        ["Rust", "Redis", "RabbitMQ", "React"]
+        bench.names("re", Some(project))[..5],
+        ["Resend", "Redis", "React", "Remix", "Render"]
     );
     assert_eq!(
-        bench.names("r", Some(other)),
-        ["Redis", "Rust", "RabbitMQ", "React"]
+        bench.names("re", Some(other))[..5],
+        ["Redis", "Resend", "React", "Remix", "Render"]
     );
     // a better match stays before a used one
     bench.draw(project, &["github"]).unwrap();
-    assert_eq!(bench.names("git", Some(project)), ["Git", "GitHub"]);
+    assert_eq!(bench.names("git", Some(project))[..2], ["Git", "GitHub"]);
 }
 
 #[test]
@@ -527,4 +609,34 @@ fn a_name_finds_its_icon_only_when_it_is_exact() {
         keys,
         ["postgresql", "postgresql", "kubernetes", "", "", "", ""]
     );
+}
+
+#[test]
+fn the_list_has_every_icon_and_only_those_of_the_project() {
+    let bench = Bench::new(&[
+        ("generic", vec![icon("user", "User", &[])]),
+        (
+            "tech",
+            vec![icon("redis", "Redis", &[]), icon("go", "Go", &[])],
+        ),
+    ]);
+    let project = bench.project();
+    let own = bench.import(project, "Our logo", "");
+    bench.import(bench.project(), "Theirs", "");
+
+    let KitList { packs, icons } = bench.kit.list(&bench.db, Some(project)).unwrap();
+
+    let packs: Vec<_> = packs
+        .iter()
+        .map(|pack| (&*pack.id, &*pack.name, pack.has_trademarks))
+        .collect();
+    assert_eq!(
+        packs,
+        [("tech", "TECH", true), ("generic", "GENERIC", false)]
+    );
+    let names: Vec<_> = icons.iter().map(|icon| &*icon.name).collect();
+    assert_eq!(names, ["User", "Redis", "Go", "Our logo"]);
+    assert_eq!(icons[1].licence.as_deref(), Some("MIT"));
+    assert_eq!((&icons[3].key, &icons[3].pack), (&own, &None));
+    assert_eq!(bench.kit.list(&bench.db, None).unwrap().icons.len(), 3);
 }

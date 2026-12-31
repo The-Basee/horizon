@@ -34,14 +34,28 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - A change here is measured on the 20 diagrams of `benchmarks/` before and after. Zero defects is the target
   ([domain-rules](../general/domain-rules.md#layout)).
 - ELK (`elkjs`) places a whole diagram, its arrows and its labels: [decision](../../docs/decisions/layout-engine.md), proposed to the
-  team. libavoid is only a candidate for the pins (L2.2). The engines are used unmodified, as separate files: their licences ask for it.
+  team. ELK cannot keep a component at a place: `pins.ts` puts back what the person placed, and `router.ts` draws the arrows around it.
+  The engine is used unmodified, as a separate file: its licence asks for it.
 - `pnpm bench` lays out the 20 diagrams in both directions and fails on a defect. `pnpm bench m9` runs one.
 
 ## React Flow
 
 - Import `@xyflow/react/style.css`. Our node and edge types draw `src/scene/`, and are declared outside components.
-- Positions come from the geometry through one pure function. A drag ends in a `pin` operation, not in local state.
+- Positions come from the geometry through one pure function. A drag ends in a batch, not in local state: from the
+  first one every component is pinned, so nothing moves by itself. **Tidy up** gives all places back to the layout.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
+
+## Drawing over a diagram
+
+- What a person draws (`src/features/editor/draw/`) is a layer over the diagram, with places of its own. The layout never reads or moves it.
+- It is saved whole with `save_drawing`, in the table `drawings`: it is not a batch, so it has its own undo, and agents and `diagram.json` do not have it.
+- `src/scene/mark-shape.tsx` draws a mark, for the canvas and for the export.
+- An arrow from one component or group to another is not a drawing: it becomes a connection (`connect`), and the layout routes it. This is the only way to link by hand. Any other arrow stays a drawing.
+- An end of a drawn arrow can hold on to a shape, a component or a group (`from`, `to`). `src/scene/attach.ts` finds where that place is now each time
+  the picture is drawn, on the canvas and in an export: nothing is saved when the target moves.
+- Only the canvas zooms, never the page. On Linux, WebKitGTK zooms the page by itself: `src-tauri/src/pinch.rs` gives the pinch to the canvas.
+- Undo takes back the changes of the diagram that the person made after the last drawing, then the drawing (`use-save.ts`).
+- Only the canvas zooms: `src/lib/keep-app-size.ts` stops the zoom of the page.
 
 Skill `react-flow` for its API. Its Dagre layout and its state examples do not apply here.

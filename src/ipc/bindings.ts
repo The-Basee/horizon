@@ -27,12 +27,16 @@ export const commands = {
 	deleteProjectForever: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project_forever", { id }, options),
 	/** Puts it first in the list. */
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
+	/** Remembers what an open project shows. `document_width` is in percent. */
+	saveView: (id: string, view: View, documentWidth: number, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("save_view", { id, view, documentWidth }, options),
 	/** The text of `arch.md`, or `null` when the project has none. */
 	getDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document | null>("get_document", { projectId }, options),
 	/** `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now. */
 	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
 	/** Writes an outline with the name of the project. A document that is there stays as it is. */
 	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** Opens the address of a link in the browser or the mail app of the system. */
+	openLink: (address: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("open_link", { address }, options),
 	/** Writes everything in one file of the Downloads folder. */
 	backUp: (options?: InvokeOptions) => __TAURI_INVOKE<Backup>("back_up", undefined, options),
 	/** The backups of the Downloads folder and the ones kept by a restore, the newest first. */
@@ -50,14 +54,46 @@ export const commands = {
 	redo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("redo", { diagramId }, options),
 	/** Ignored when the diagram has another revision by now. */
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
+	/** What the person drew over a diagram. */
+	getDrawing: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<Mark[]>("get_drawing", { diagramId }, options),
+	/** Replaces the whole drawing. */
+	saveDrawing: (diagramId: string, marks: Mark[], options?: InvokeOptions) => __TAURI_INVOKE<null>("save_drawing", { diagramId, marks }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
+	/** Every icon of the kit and of the project, with where it comes from. Without the pictures. */
+	listKit: (projectId: string | null, options?: InvokeOptions) => __TAURI_INVOKE<KitList>("list_kit", { projectId }, options),
 	/** The icon that has each of these names, in the same order. `null` when none has it exactly. */
 	matchIcons: (names: string[], options?: InvokeOptions) => __TAURI_INVOKE<(AssetKey | null)[]>("match_icons", { names }, options),
 	/** The pictures of these icons, each one once. A key that does not exist is left out. */
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
 	/** Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG. */
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
+	/** Adds an image to a project, under a name made from the one of its file. */
+	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
+	readDropped: (id: number, options?: InvokeOptions) => __TAURI_INVOKE<number[]>("read_dropped", { id }, options),
+	/** The images a person added to a project, the last one first. */
+	listImages: (projectId: ItemId, options?: InvokeOptions) => __TAURI_INVOKE<ProjectImage[]>("list_images", { projectId }, options),
+	/** `aliases` are the other names it is found by. */
+	renameImage: (key: AssetKey, name: string, aliases: string[], options?: InvokeOptions) => __TAURI_INVOKE<null>("rename_image", { key, name, aliases }, options),
+	/** The picture for the dark theme. `null` takes it away. */
+	setDarkVersion: (key: AssetKey, data: number[] | null, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_dark_version", { key, data }, options),
+	/** What had it as its icon gets the generic look. */
+	deleteImage: (key: AssetKey, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_image", { key }, options),
+	/** Links a project to a folder that the person chooses. `null` when they close the window. */
+	linkFolder: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary | null>("link_folder", { projectId }, options),
+	/** Opens the project of a folder that the person chooses. `null` when they close the window. */
+	openFolder: (options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary | null>("open_folder", undefined, options),
+	/** The files stay in the folder. */
+	unlinkFolder: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("unlink_folder", { projectId }, options),
+	/** Brings the files in step and says which ones are not. `picture` is the diagram as an SVG. `null` without a folder. */
+	syncFolder: (projectId: string, picture: string | null, options?: InvokeOptions) => __TAURI_INVOKE<FolderState | null>("sync_folder", { projectId, picture }, options),
+	/** Answers a file that changed on both sides. The other version is kept with the backups. */
+	resolveFile: (projectId: string, path: string, keep: Keep, options?: InvokeOptions) => __TAURI_INVOKE<null>("resolve_file", { projectId, path, keep }, options),
+	/** Stops the app: the answer to `Quitting`. */
+	quit: (options?: InvokeOptions) => __TAURI_INVOKE<void>("quit", undefined, options),
+	/** The other answer to `Quitting`: a text could not be saved, so the person is asked in the window. */
+	keepOpen: (options?: InvokeOptions) => __TAURI_INVOKE<void>("keep_open", undefined, options),
 };
 
 /** Events */
@@ -65,6 +101,9 @@ export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
+	filesDragged: makeEvent<FilesDragged, FilesDragged>("files-dragged"),
+	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
+	quitting: makeEvent<Quitting, Quitting>("quitting"),
 };
 
 /** Built-in Tauri events */
@@ -131,8 +170,12 @@ export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" |
 "REFUSED" | 
 /**  The document has another text by now: read it again. Nothing was saved. */
 "DOCUMENT_CHANGED" | 
+/**  The image cannot be added. The message says why. */
+"IMAGE_REFUSED" | 
 /**  The picture has too many pixels. The message has the largest size that works. */
 "TOO_LARGE" | 
+/**  A folder cannot be linked or read. The message says why. */
+"FOLDER_REFUSED" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -158,6 +201,13 @@ export type AssetData = {
  *  Any other text is kept as a kit key. The kit says if it exists, and suggests the closest ones.
  */
 export type AssetKey = string;
+
+/**  A place on a figure, a component or a group. */
+export type Attached = {
+	id: string,
+	/**  In thousandths of its size from its top left, before it is turned. */
+	at: Point,
+};
 
 /**  The neutral square an icon needs behind it to be readable. */
 export type Background = "none" | 
@@ -262,7 +312,7 @@ export type Diagram = {
 export type DiagramChanged = {
 	diagram_id: ItemId,
 	revision: number,
-	/**  `user`, or `agent:<name>`. */
+	/**  `user`, `agent:<name>`, or `file` for the linked folder. */
 	actor: string,
 	changed_ids: ItemId[],
 };
@@ -288,8 +338,14 @@ export type Document = {
 export type DocumentChanged = {
 	project_id: ItemId,
 	hash: string,
-	/**  `user`, or `agent:<name>`. */
+	/**  `user`, `agent:<name>`, or `file` for the linked folder. */
 	actor: string,
+};
+
+/**  A file that a person dropped, to read with `read_dropped`. */
+export type DroppedFile = {
+	id: number,
+	name: string,
 };
 
 /**  The stable name of a problem. The interface and the agents test it; people read the message. */
@@ -300,12 +356,49 @@ export type Exported = {
 	name: string,
 	/**  The characters that Horizon cannot draw: an empty box is in their place. */
 	missing: string[],
+	/**  Less than 1 when a PDF had to be made smaller: no page can be so long. */
+	page_scale: number | null,
+};
+
+export type Figure = "rectangle" | "diamond" | "ellipse";
+
+/**  A file that is not in step, and why. */
+export type FileProblem = {
+	path: string,
+	state: FileState,
+	message: string,
+};
+
+export type FileState = 
+/**  Changed here and in the folder: the person chooses. */
+"conflict" | 
+/**  Not written until it can be read again. */
+"invalid" | 
+/**  The folder refuses to be written. */
+"not_saved";
+
+/**  A person drags files over the window. The place is in the pixels of the page. */
+export type FilesDragged = { kind: "over"; x: number; y: number } | 
+/**  The images of a folder are in place of the folder. */
+{ kind: "dropped"; x: number; y: number; files: DroppedFile[] } | { kind: "left" };
+
+/**  The files of a linked folder are in another state: the interface reads it again with `sync_folder`. */
+export type FolderChanged = {
+	project_id: ItemId,
+};
+
+export type FolderState = {
+	folder: string,
+	/**  The folder is not there: a disk that was removed, or another name. */
+	is_missing: boolean,
+	/**  Empty when all is in step. */
+	problems: FileProblem[],
 };
 
 /**  How a component is drawn. */
 export type Form = "card" | "icon" | "illustration";
 
-export type Format = "svg" | "png";
+export type Format = "svg" | "png" | "pdf";
 
 /**  A frame around components and other groups. */
 export type Group = {
@@ -344,8 +437,19 @@ export type HistoryStep = {
 	changed_ids: ItemId[],
 };
 
+export type ImportedAsset = {
+	key: AssetKey,
+	name: string,
+	/**  Its texts use a font that Horizon does not have: they are drawn with ours. */
+	has_other_font: boolean,
+	/**  The project had this image already: its name did not change. */
+	was_there: boolean,
+};
+
 /**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */
 export type ItemId = string;
+
+export type Keep = "mine" | "file";
 
 /**  What a connection means. */
 export type Kind = 
@@ -366,6 +470,44 @@ export type KitHit = {
 	category?: string | null,
 	/**  `null` for an icon the person added. */
 	pack?: string | null,
+};
+
+export type KitIcon = {
+	key: AssetKey,
+	name: string,
+	/**  `null` for an icon the person added. */
+	category?: string | null,
+	/**  The id of its pack. `null` for an icon the person added. */
+	pack?: string | null,
+	/**  Never `null` for an icon of the kit, like `licence`. */
+	source?: string | null,
+	licence?: string | null,
+	/**  The rules of its owner. */
+	terms_url?: string | null,
+};
+
+/**  The whole kit, without its pictures: they are read apart, with `get_assets`. */
+export type KitList = {
+	/**  The logos first, then in the order of their ids. */
+	packs: KitPack[],
+	/**  In the order of the packs, then those the person added to the project. */
+	icons: KitIcon[],
+};
+
+export type KitPack = {
+	id: string,
+	name: string,
+	/**  Each icon is the logo of its owner. */
+	has_trademarks: boolean,
+};
+
+export type Line = "straight" | "elbow" | "curved";
+
+export type Mark = {
+	/**  Made by the interface, only to tell the marks of one drawing apart. */
+	id: string,
+	color: Color,
+	shape: Shape,
 };
 
 /**  One problem of a batch, written for a person and for an agent. */
@@ -428,6 +570,16 @@ export type ProgramPlace = "ready" |
 /**  The app runs from its disk image, so the path will change. */
 "temporary";
 
+export type ProjectImage = {
+	key: AssetKey,
+	name: string,
+	/**  The other names it is found by. */
+	aliases: string[],
+	has_dark: boolean,
+	/**  The names of the components and groups that have it as their icon. */
+	used_by: string[],
+};
+
 /**  What the lists show about a project. */
 export type ProjectSummary = {
 	id: ItemId,
@@ -438,13 +590,39 @@ export type ProjectSummary = {
 	/**  Milliseconds since 1970. */
 	updated_at: number,
 	components: number,
+	/**  How it was last looked at. */
+	view: View,
+	/**  The part of the width that the document takes in `Both`, in percent. */
+	document_width: number,
 };
+
+/**  The person quits: the interface saves what is not saved yet, then calls `quit`. */
+export type Quitting = null;
+
+export type Shape = 
+/**  The way of the pointer. */
+{ type: "pencil"; points: Point[] } | 
+/**  `bend` is the point that pulls the line between its ends. A straight line does not use it. */
+{ type: "arrow"; line: Line; start: Point; bend: Point; end: Point; 
+/**  False: a line. The first drawings did not have it. */
+head?: boolean; 
+/**  What each end holds on to. Without it, the end stays at its point. */
+from?: Attached | null; to?: Attached | null } | 
+/**  Between two opposite corners, then turned around its middle by `angle` degrees. */
+{ type: "figure"; form: Figure; start: Point; end: Point; angle?: number } | 
+/**  `at` is the top left of the first line. */
+{ type: "text"; at: Point; text: string };
 
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;
 
 /**  A diagram and its document to start from. The files have the form of `diagram.json` and of `arch.md` without its title. */
 export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pipeline" | "microservices" | "rag";
+
+/**  What an open project shows. */
+export type View = "document" | 
+/**  The document beside the diagram. */
+"both" | "canvas";
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

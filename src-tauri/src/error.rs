@@ -4,11 +4,14 @@ use horizon_core::{
     agent::AgentError,
     db::{DbError, backup::BackupError},
     document::DocumentError,
+    drawing::DrawingError,
     export::ExportError,
+    import::ImportError,
     kit::KitError,
     model::NotAnId,
     ops::{ApplyError, OpError},
     projects::ProjectError,
+    sync::SyncError,
 };
 use serde::Serialize;
 use specta::Type;
@@ -32,8 +35,12 @@ pub enum AppErrorCode {
     Refused,
     /// The document has another text by now: read it again. Nothing was saved.
     DocumentChanged,
+    /// The image cannot be added. The message says why.
+    ImageRefused,
     /// The picture has too many pixels. The message has the largest size that works.
     TooLarge,
+    /// A folder cannot be linked or read. The message says why.
+    FolderRefused,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -85,10 +92,30 @@ impl From<BackupError> for AppError {
     }
 }
 
+impl From<ImportError> for AppError {
+    fn from(error: ImportError) -> Self {
+        match error {
+            ImportError::Project(error) => error.into(),
+            ImportError::NoImage => Self::new(AppErrorCode::NotFound, error.to_string()),
+            ImportError::Name(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            _ => Self::new(AppErrorCode::ImageRefused, error.to_string()),
+        }
+    }
+}
+
+impl From<SyncError> for AppError {
+    fn from(error: SyncError) -> Self {
+        match error {
+            SyncError::Project(error) => error.into(),
+            _ => Self::new(AppErrorCode::FolderRefused, error.to_string()),
+        }
+    }
+}
+
 impl From<ExportError> for AppError {
     fn from(error: ExportError) -> Self {
         let code = match error {
-            ExportError::Unreadable(_) | ExportError::File(_) => {
+            ExportError::Unreadable(_) | ExportError::Pdf(_) | ExportError::File(_) => {
                 eprintln!("export error: {error:?}");
                 AppErrorCode::Internal
             }
@@ -135,6 +162,16 @@ impl From<DocumentError> for AppError {
             }
             DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
             DocumentError::Project(error) => error.into(),
+        }
+    }
+}
+
+impl From<DrawingError> for AppError {
+    fn from(error: DrawingError) -> Self {
+        match error {
+            DrawingError::NotFound => Self::new(AppErrorCode::NotFound, error.to_string()),
+            DrawingError::Refused(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DrawingError::Db(error) => error.into(),
         }
     }
 }

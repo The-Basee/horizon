@@ -1,7 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { clearMocks } from '@tauri-apps/api/mocks'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach } from 'vitest'
+
+// a page that is loaded when it opens can take more than the usual second on a busy computer
+configure({ asyncUtilTimeout: 4000 })
 
 // jsdom has no layout, and cmdk measures its list and scrolls to the chosen line
 globalThis.ResizeObserver ??= class {
@@ -22,6 +25,8 @@ globalThis.IntersectionObserver ??= class {
   disconnect() {}
 } as never
 Element.prototype.scrollIntoView ??= () => {}
+// the text editor asks where its letters are
+Range.prototype.getClientRects ??= () => [] as never
 
 afterEach(async () => {
   cleanup()

@@ -30,7 +30,7 @@ export function Connection({ connection, route, theme }: ConnectionProps) {
     <g fill="none">
       <path
         d={line}
-        stroke={theme.line.color}
+        stroke={theme.arrow.color}
         strokeWidth={look.width}
         strokeDasharray={look.dash}
       />

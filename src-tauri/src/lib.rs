@@ -5,19 +5,27 @@ mod agents;
 mod app;
 mod background;
 mod commands;
+mod dropped;
 mod error;
 mod events;
+mod folders;
+#[cfg(target_os = "linux")]
+mod pinch;
 mod tray;
 
 use std::path::{Path, PathBuf};
 
 use specta_typescript::{Error, Typescript};
-use tauri::{Manager, WindowEvent, path::BaseDirectory};
+use tauri::{Manager, WebviewWindowBuilder, WindowEvent, path::BaseDirectory};
 use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
 
 use app::App;
 use background::Background;
-use events::{AgentsChanged, DiagramChanged, DocumentChanged, Saved};
+use dropped::Dropped;
+use events::{
+    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, Quitting, Saved,
+};
+use folders::Folders;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
 /// A new one is also added to `build.rs` and to `capabilities/main.json`.
@@ -39,9 +47,11 @@ fn registered() -> Builder<tauri::Wry> {
             commands::restore_project,
             commands::delete_project_forever,
             commands::open_project,
+            commands::save_view,
             commands::get_document,
             commands::save_document,
             commands::create_document,
+            commands::open_link,
             commands::back_up,
             commands::list_backups,
             commands::restore_backup,
@@ -51,15 +61,34 @@ fn registered() -> Builder<tauri::Wry> {
             commands::undo,
             commands::redo,
             commands::save_layout,
+            commands::get_drawing,
+            commands::save_drawing,
             commands::search_kit,
+            commands::list_kit,
             commands::match_icons,
             commands::get_assets,
             commands::export_diagram,
+            commands::import_asset,
+            commands::read_dropped,
+            commands::list_images,
+            commands::rename_image,
+            commands::set_dark_version,
+            commands::delete_image,
+            commands::link_folder,
+            commands::open_folder,
+            commands::unlink_folder,
+            commands::sync_folder,
+            commands::resolve_file,
+            commands::quit,
+            commands::keep_open,
         ])
         .events(collect_events![
             AgentsChanged,
             DiagramChanged,
-            DocumentChanged
+            DocumentChanged,
+            FilesDragged,
+            FolderChanged,
+            Quitting
         ])
         .typ::<error::AppError>()
 }
@@ -97,12 +126,16 @@ pub fn run() -> tauri::Result<()> {
                 background::show(app);
             }
         }))
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
             let handle = app.handle().clone();
             let folder = app.path().app_data_dir()?;
+            let (folders, changes) = Folders::new();
+            let changed = folders.clone();
             let state = App::open(&folder, &kit_file(app)?, move |change| {
+                changed.changed();
                 let sent = match change {
                     Saved::Diagram(change) => change.emit(&handle),
                     Saved::Document(change) => change.emit(&handle),
@@ -117,21 +150,38 @@ pub fn run() -> tauri::Result<()> {
             }
             app.manage(state);
             app.manage(Background::default());
+            app.manage(Dropped::default());
+            if let Some(window) = app.config().app.windows.first() {
+                WebviewWindowBuilder::from_config(app.handle(), window)?
+                    // on Linux, a pasted image can be read in no other way
+                    .enable_clipboard_access()
+                    .build()?;
+            }
             let app = app.handle();
+            app.manage(folders.clone());
+            folders.start(app.clone(), changes);
             tray::start(app);
+            #[cfg(target_os = "macos")]
+            tray::replace_quit(app)?;
             if std::env::args().any(|option| option == background::OPTION) {
                 background::stay(app);
             } else {
                 background::show(app);
             }
             agent_socket::start(app);
+            #[cfg(target_os = "linux")]
+            if let Some(window) = app.get_webview_window("main") {
+                pinch::give_to_canvas(&window);
+            }
             Ok(())
         })
-        .on_window_event(|window, event| {
-            if let WindowEvent::CloseRequested { api, .. } = event {
+        .on_window_event(|window, event| match event {
+            WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
                 background::hide(window.app_handle());
             }
+            WindowEvent::DragDrop(event) => dropped::tell(window, event),
+            _ => {}
         })
         .build(tauri::generate_context!())?;
     app.run(|_app, _event| {

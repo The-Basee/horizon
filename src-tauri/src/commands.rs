@@ -6,26 +6,32 @@ use horizon_core::{
     AppInfo,
     db::backup::{self, Backup},
     document::{self, Document},
+    drawing::{self, Mark},
     export::{self, Format, Picture},
-    kit::{AssetData, KitHit},
+    import::{self, ImportError, ImportedAsset, ProjectImage},
+    kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
     ops::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
         Operation,
     },
-    projects::{self, ProjectSummary, Template},
+    projects::{self, ProjectSummary, Template, View},
+    sync::{self, FolderState, Keep},
 };
 use serde::{Deserialize, Serialize};
 use specta::Type;
 use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking};
+use tauri_plugin_dialog::DialogExt;
 
 use std::path::PathBuf;
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
-use crate::background::Background;
+use crate::background::{self, Background};
+use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
+use crate::folders::{self, Folders};
 
 type Answer<T> = Result<T, AppError>;
 
@@ -122,6 +128,19 @@ pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSumm
     app.run(move |db| projects::open(db, id)).await
 }
 
+/// Remembers what an open project shows. `document_width` is in percent.
+#[tauri::command]
+pub async fn save_view(
+    app: State<'_, App>,
+    id: String,
+    view: View,
+    document_width: u32,
+) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::save_view(db, id, view, document_width))
+        .await
+}
+
 /// The text of `arch.md`, or `null` when the project has none.
 #[tauri::command]
 pub async fn get_document(app: State<'_, App>, project_id: String) -> Answer<Option<Document>> {
@@ -151,6 +170,19 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     let document = app.run(move |db| document::create(db, id)).await?;
     announce_document(&app, id, &document);
     Ok(document)
+}
+
+/// Opens the address of a link in the browser or the mail app of the system.
+#[tauri::command]
+pub async fn open_link(address: String) -> Answer<()> {
+    if !document::may_open(&address) {
+        let message = "only web and mail addresses can be opened";
+        return Err(AppError::new(AppErrorCode::InvalidValue, message));
+    }
+    spawn_blocking(move || tauri_plugin_opener::open_url(address, None::<&str>))
+        .await
+        .map_err(|error| AppError::internal(&error))?
+        .map_err(|error| AppError::internal(&error))
 }
 
 fn announce_document(app: &App, project_id: ItemId, document: &Document) {
@@ -294,6 +326,20 @@ pub async fn save_layout(
         .await
 }
 
+/// What the person drew over a diagram.
+#[tauri::command]
+pub async fn get_drawing(app: State<'_, App>, diagram_id: String) -> Answer<Vec<Mark>> {
+    let id = ItemId::try_from(diagram_id)?;
+    app.run(move |db| drawing::read(db, id)).await
+}
+
+/// Replaces the whole drawing.
+#[tauri::command]
+pub async fn save_drawing(app: State<'_, App>, diagram_id: String, marks: Vec<Mark>) -> Answer<()> {
+    let id = ItemId::try_from(diagram_id)?;
+    app.run(move |db| drawing::save(db, id, &marks)).await
+}
+
 /// The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used.
 #[tauri::command]
 pub async fn search_kit(
@@ -306,6 +352,14 @@ pub async fn search_kit(
     let kit = app.kit()?;
     app.run(move |db| kit.search(db, &text, project, limit as usize))
         .await
+}
+
+/// Every icon of the kit and of the project, with where it comes from. Without the pictures.
+#[tauri::command]
+pub async fn list_kit(app: State<'_, App>, project_id: Option<String>) -> Answer<KitList> {
+    let project = project_id.map(ItemId::try_from).transpose()?;
+    let kit = app.kit()?;
+    app.run(move |db| kit.list(db, project)).await
 }
 
 /// The icon that has each of these names, in the same order. `null` when none has it exactly.
@@ -327,6 +381,8 @@ pub struct Exported {
     name: String,
     /// The characters that Horizon cannot draw: an empty box is in their place.
     missing: Vec<char>,
+    /// Less than 1 when a PDF had to be made smaller: no page can be so long.
+    page_scale: f32,
 }
 
 /// Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG.
@@ -344,12 +400,211 @@ pub async fn export_diagram(
         Ok(Exported {
             name: export::save(&folder, picture.title(), format, &bytes)?,
             missing: picture.missing().to_vec(),
+            page_scale: picture.page_scale(format),
         })
     };
     spawn_blocking(work)
         .await
         .map_err(|error| AppError::internal(&error))?
         .map_err(|error: export::ExportError| error.into())
+}
+
+/// Adds an image to a project, under a name made from the one of its file.
+#[tauri::command]
+pub async fn import_asset(
+    app: State<'_, App>,
+    project_id: ItemId,
+    file_name: String,
+    data: Vec<u8>,
+) -> Answer<ImportedAsset> {
+    app.run(move |db| import::import_asset(db, project_id, &file_name, data))
+        .await
+}
+
+/// The content of a file that was dropped on the window. The event `files-dragged` has its id.
+#[tauri::command]
+pub async fn read_dropped(dropped: State<'_, Dropped>, id: u32) -> Answer<Vec<u8>> {
+    let path = dropped.path(id)?;
+    let data = spawn_blocking(move || import::read_file(&path))
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    Ok(data?)
+}
+
+/// The images a person added to a project, the last one first.
+#[tauri::command]
+pub async fn list_images(app: State<'_, App>, project_id: ItemId) -> Answer<Vec<ProjectImage>> {
+    app.run(move |db| import::list_images(db, project_id)).await
+}
+
+/// `aliases` are the other names it is found by.
+#[tauri::command]
+pub async fn rename_image(
+    app: State<'_, App>,
+    key: AssetKey,
+    name: String,
+    aliases: Vec<String>,
+) -> Answer<()> {
+    let id = image_id(key)?;
+    app.run(move |db| import::rename_image(db, id, &name, &aliases))
+        .await
+}
+
+/// The picture for the dark theme. `null` takes it away.
+#[tauri::command]
+pub async fn set_dark_version(
+    app: State<'_, App>,
+    key: AssetKey,
+    data: Option<Vec<u8>>,
+) -> Answer<()> {
+    let id = image_id(key)?;
+    app.run(move |db| import::set_dark_version(db, id, data))
+        .await
+}
+
+/// What had it as its icon gets the generic look.
+#[tauri::command]
+pub async fn delete_image(app: State<'_, App>, key: AssetKey) -> Answer<()> {
+    let id = image_id(key)?;
+    let changed = app
+        .run_with_icons(move |db, icons| import::delete_image(db, icons, id))
+        .await?;
+    if let Some((diagram_id, result)) = changed {
+        app.notify(Saved::Diagram(DiagramChanged {
+            diagram_id,
+            revision: result.revision,
+            actor: Actor::User.to_string(),
+            changed_ids: result.changed_ids,
+        }));
+    }
+    Ok(())
+}
+
+fn image_id(key: AssetKey) -> Answer<ItemId> {
+    match key {
+        AssetKey::Project(id) => Ok(id),
+        AssetKey::Kit(_) => Err(ImportError::NoImage.into()),
+    }
+}
+
+/// Asks for a folder in the window of the system. The interface never sends a path.
+async fn pick_folder(handle: &AppHandle) -> Answer<Option<PathBuf>> {
+    let dialog = handle.dialog().file();
+    let folder = spawn_blocking(move || dialog.blocking_pick_folder())
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    folder
+        .map(|folder| {
+            folder
+                .into_path()
+                .map_err(|error| AppError::internal(&error))
+        })
+        .transpose()
+}
+
+/// Links a project to a folder that the person chooses. `null` when they close the window.
+#[tauri::command]
+pub async fn link_folder(
+    handle: AppHandle,
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+    project_id: String,
+) -> Answer<Option<ProjectSummary>> {
+    let project_id = ItemId::try_from(project_id)?;
+    let Some(folder) = pick_folder(&handle).await? else {
+        return Ok(None);
+    };
+    app.run(move |db| sync::link(db, project_id, &folder))
+        .await?;
+    folders.changed();
+    app.run(move |db| projects::get(db, project_id))
+        .await
+        .map(Some)
+}
+
+/// Opens the project of a folder that the person chooses. `null` when they close the window.
+#[tauri::command]
+pub async fn open_folder(
+    handle: AppHandle,
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+) -> Answer<Option<ProjectSummary>> {
+    let Some(folder) = pick_folder(&handle).await? else {
+        return Ok(None);
+    };
+    let project = app.run(move |db| sync::open_folder(db, &folder)).await?;
+    let id = project.id;
+    // its files are read before it is shown
+    app.run(move |db| sync::sync(db, id, None)).await?;
+    folders.changed();
+    Ok(Some(project))
+}
+
+/// The files stay in the folder.
+#[tauri::command]
+pub async fn unlink_folder(
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+    project_id: String,
+) -> Answer<()> {
+    let project_id = ItemId::try_from(project_id)?;
+    app.run(move |db| sync::unlink(db, project_id)).await?;
+    folders.changed();
+    Ok(())
+}
+
+/// Brings the files in step and says which ones are not. `picture` is the diagram as an SVG. `null` without a folder.
+#[tauri::command]
+pub async fn sync_folder(
+    app: State<'_, App>,
+    project_id: String,
+    picture: Option<String>,
+) -> Answer<Option<FolderState>> {
+    let project_id = ItemId::try_from(project_id)?;
+    let work = move |db: &_| -> Result<_, AppError> {
+        // the text of the interface becomes shapes, like every SVG that is shared
+        let picture = picture
+            .map(|svg| Picture::read(&svg)?.write(Format::Svg, 1.0))
+            .transpose()?
+            .and_then(|svg| String::from_utf8(svg).ok());
+        Ok(sync::sync(db, project_id, picture.as_deref())?)
+    };
+    Ok(app.run(work).await?.map(|(state, loaded)| {
+        folders::announce(&app, project_id, loaded);
+        state
+    }))
+}
+
+/// Answers a file that changed on both sides. The other version is kept with the backups.
+#[tauri::command]
+pub async fn resolve_file(
+    handle: AppHandle,
+    app: State<'_, App>,
+    folders: State<'_, Folders>,
+    project_id: String,
+    path: String,
+    keep: Keep,
+) -> Answer<()> {
+    let project_id = ItemId::try_from(project_id)?;
+    let backups = backup_folders(&handle)?[1].join("files");
+    let loaded = app
+        .run(move |db| sync::resolve(db, project_id, &path, keep, &backups))
+        .await?;
+    folders::announce(&app, project_id, loaded);
+    folders.changed();
+    Ok(())
+}
+
+/// Stops the app: the answer to `Quitting`.
+#[tauri::command]
+pub fn quit(handle: AppHandle) {
+    handle.exit(0);
+}
+
+/// The other answer to `Quitting`: a text could not be saved, so the person is asked in the window.
+#[tauri::command]
+pub fn keep_open(handle: AppHandle) {
+    background::keep_open(&handle);
 }
 
 #[cfg(test)]
@@ -514,6 +769,14 @@ mod tests {
     }
 
     #[test]
+    fn a_script_or_a_file_is_not_opened() {
+        for address in ["javascript:alert(1)", "file:///etc/passwd"] {
+            let error = block_on(open_link(address.to_owned())).unwrap_err();
+            assert_eq!(error.code, AppErrorCode::InvalidValue);
+        }
+    }
+
+    #[test]
     fn undo_and_redo_are_announced() {
         let bench = Bench::new();
         let (_, diagram) = bench.project();
@@ -555,6 +818,7 @@ mod tests {
         let errors = [
             block_on(search).unwrap_err(),
             block_on(get_assets(bench.state(), Vec::new())).unwrap_err(),
+            block_on(list_kit(bench.state(), None)).unwrap_err(),
         ];
         let icon = json!([{ "op": "add_component", "name": "A", "icon": "redis" }]);
         let refused = bench.send(&diagram, icon).unwrap_err();

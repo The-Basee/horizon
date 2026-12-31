@@ -20,10 +20,11 @@ interface HomeProps {
   onOpen: (id: string) => void
   /** A new project, from a template or empty. */
   onNew: (template?: Template, name?: string) => void
+  onOpenFolder: () => void
 }
 
 /** The first page: where was I, and what has my agent done? */
-export function Home({ onOpen, onNew }: HomeProps) {
+export function Home({ onOpen, onNew, onOpenFolder }: HomeProps) {
   const { status, message, projects, load } = useProjectStore()
 
   if (status === 'loading') return <div aria-busy className="min-h-full" />
@@ -50,7 +51,7 @@ export function Home({ onOpen, onNew }: HomeProps) {
           {latest ? 'Pick up where you left off' : 'Home'}
         </h1>
         <div className="flex gap-2">
-          <Button variant="ghost" disabled title="Comes with the link to code (C4.2)">
+          <Button variant="ghost" onClick={onOpenFolder}>
             <FolderOpen />
             Open folder
           </Button>

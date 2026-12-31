@@ -1,5 +1,6 @@
 //! `arch.md`: one Markdown text for each project, kept byte for byte.
 
+mod link;
 mod sections;
 
 use rusqlite::{Connection, OptionalExtension};
@@ -7,6 +8,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use specta::Type;
 
+pub use link::may_open;
 pub use sections::{Section, SectionError, replace_section, sections};
 
 use crate::db::{Db, DbError};
@@ -36,12 +38,17 @@ pub struct Document {
 
 impl Document {
     fn new(markdown: String) -> Self {
-        let hash = Sha256::digest(&markdown)
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect();
+        let hash = hash(markdown.as_bytes());
         Self { markdown, hash }
     }
+}
+
+/// The SHA-256, in letters.
+pub(crate) fn hash(data: &[u8]) -> String {
+    Sha256::digest(data)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
 #[derive(Debug, thiserror::Error)]

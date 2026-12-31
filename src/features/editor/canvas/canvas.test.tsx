@@ -2,11 +2,15 @@ import { mockIPC } from '@tauri-apps/api/mocks'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { useImportStore } from '@/features/kit'
 import { type Diagram, type DiagramView, events } from '@/ipc'
+import { dropFiles, holdFiles } from '@/test/drag-files'
 import { fakeLayout, lineUp } from '@/test/fake-layout'
-import { Canvas } from './canvas'
+import { fakeProject } from '@/test/fake-projects'
+import { Views } from '../views/views'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
+const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const WEB = { id: 'web', name: 'Web app' }
 const API = { id: 'api', name: 'REST API', subtitle: 'Go' }
 const HTTPS = { id: 'https', from: 'web', to: 'api', label: 'HTTPS' }
@@ -27,6 +31,7 @@ beforeEach(() => {
   mockIPC(
     (command, args) => {
       if (command === 'save_layout') rust.saved.push(args)
+      if (command === 'get_drawing') return []
       if (command !== 'get_diagram') return null
       if (rust.error) throw rust.error
       return structuredClone(rust.view)
@@ -60,7 +65,7 @@ async function agentChanges(diagram: Diagram, revision: number) {
 }
 
 const open = (onLeave = () => {}) =>
-  render(<Canvas projectId={ID} diagramId={ID} onLeave={onLeave} />)
+  render(<Views project={PROJECT} isPanelOpen={false} onLeave={onLeave} />)
 const component = (name: string | RegExp) => screen.findByRole('group', { name })
 const leftOf = (element: HTMLElement) =>
   Number.parseFloat(element.style.transform.split('(')[1] ?? '')
@@ -299,6 +304,7 @@ it('shows the icons of the kit, and a letter for one that does not exist', async
   mockIPC(
     (command, args) => {
       if (command === 'get_diagram') return structuredClone(rust.view)
+      if (command === 'get_drawing') return []
       if (command !== 'get_assets') return null
       asked.push((args as { keys: string[] }).keys)
       return [{ key: 'canvas-go', light: href, dark: null, background: 'none' }]
@@ -317,4 +323,51 @@ it('shows the icons of the kit, and a letter for one that does not exist', async
   await agentChanges({ components: [web, { ...api, name: 'Public API' }] }, 2)
   expect((await component('Public API, Go')).querySelector('image')).toHaveAttribute('href', href)
   expect(asked).toEqual([['canvas-missing', 'canvas-go']])
+})
+
+it('adds an image that is dropped on it, changes the icon of a component, and says a refusal', async () => {
+  holds({ components: [WEB] }, 1)
+  const batches: unknown[] = []
+  mockIPC(
+    (command, args) => {
+      const { fileName, operations } = args as { fileName: string; operations: unknown[] }
+      if (command === 'get_diagram') return structuredClone(rust.view)
+      if (command === 'apply_batch') {
+        batches.push(...operations)
+        return { revision: 2, created: {}, changed_ids: [] }
+      }
+      if (command === 'read_dropped') return []
+      if (command !== 'import_asset') return command.startsWith('get_') ? [] : null
+      if (fileName === 'bad.svg') throw { code: 'IMAGE_REFUSED', message: 'it is not an image' }
+      return { key: `project:${fileName}`, name: fileName, has_other_font: false, was_there: false }
+    },
+    { shouldMockEvents: true },
+  )
+  useImportStore.setState(useImportStore.getInitialState(), true)
+  open()
+  const web = await component('Web app')
+
+  // the system tells it again and again while the files are held
+  await waitFor(async () => {
+    await holdFiles(web)
+    expect(screen.getByText('Drop to change the icon of Web app')).toBeInTheDocument()
+  })
+  await dropFiles(web, 'a.svg')
+  expect(await screen.findByText('1 added to this project.')).toBeInTheDocument()
+  await dropFiles(screen.getByRole('application'), 'b.svg')
+  await waitFor(() => expect(batches).toHaveLength(2))
+  fireEvent.paste(document.body, {
+    clipboardData: { files: [], types: ['text/plain'], getData: () => '<svg/>' },
+  })
+  await waitFor(() => expect(batches).toHaveLength(3))
+  await dropFiles(web, 'bad.svg')
+
+  expect(
+    await screen.findByText('bad.svg could not be added: it is not an image.'),
+  ).toBeInTheDocument()
+  expect(batches).toMatchObject([
+    { op: 'update_component', target: 'web', patch: { icon: 'project:a.svg' } },
+    { op: 'add_component', name: 'b.svg', icon: 'project:b.svg', group: null },
+    { op: 'add_component', icon: 'project:Pasted image.svg' },
+  ])
 })

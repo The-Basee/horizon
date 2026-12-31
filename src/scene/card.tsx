@@ -1,6 +1,7 @@
 import type { Component } from '@/ipc'
 import type { Rect, TextLines } from '@/layout'
 import tokens from '../../docs/design/tokens.json'
+import { nameRect } from './name-rect.ts'
 import { type Icon, Picture } from './picture.tsx'
 import { SceneText } from './scene-text.tsx'
 import type { Theme } from './theme.ts'
@@ -22,14 +23,10 @@ export function Card({ component, rect, text, icon, theme, idPrefix }: Component
   const { card, text: styles } = tokens
   const { x, y, w, h } = rect
   const { inset } = SHADOW
-  const nameHeight = text.name.length * styles.bodyStrong.line
-  const textHeight = nameHeight + text.subtitle.length * styles.caption.line
-  // the padding starts inside the border
-  const left = x + card.border + card.padding
-  const textX = left + card.iconWell + card.gap
-  const textTop = y + (h - textHeight) / 2
+  const name = nameRect('card', rect, text)
   const well = {
-    x: left,
+    // the padding starts inside the border
+    x: x + card.border + card.padding,
     y: y + (h - card.iconWell) / 2,
     w: card.iconWell,
     h: card.iconWell,
@@ -68,15 +65,15 @@ export function Card({ component, rect, text, icon, theme, idPrefix }: Component
       />
       <SceneText
         lines={text.name}
-        x={textX}
-        top={textTop}
+        x={name.x}
+        top={name.y}
         style={styles.bodyStrong}
         paint={theme.name}
       />
       <SceneText
         lines={text.subtitle}
-        x={textX}
-        top={textTop + nameHeight}
+        x={name.x}
+        top={name.y + name.h}
         style={styles.caption}
         paint={theme.subtitle}
       />
