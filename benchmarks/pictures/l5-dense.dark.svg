@@ -63,363 +63,363 @@
 <text x="2444" y="1108" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Diagnosis</text>
 </g>
 <g fill="none">
-<path d="M1480 1702L1480 1537Q1480 1527 1490 1527L1764 1527Q1774 1527 1774 1517L1774 1348Q1774 1338 1784 1338L1821 1338Q1831 1338 1831 1328L1831 1271" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M1480 1703L1480 1539Q1480 1527 1492 1527L1762 1527Q1774 1527 1774 1515L1774 1350Q1774 1338 1786 1338L1819 1338Q1831 1338 1831 1326L1831 1271" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M1476 1697L1480 1702L1484 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1754 2197L1754 2654Q1754 2664 1754 2674L1754 2779" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1750 2774L1754 2779L1758 2774" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1474 1689L1480 1703L1486 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2383 782L2383 787Q2383 792 2378 792L2257.5 792Q2249 792 2249 800.5L2249 809" stroke="#6b7086" stroke-width="1.5">
+<path d="M1754 2197L1754 2652Q1754 2664 1754 2676L1754 2780" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2245 804L2249 809L2253 804" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1266 2286L1266 2113" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1270 2118L1266 2113L1262 2118" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1748 2766L1754 2780L1760 2766" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2362 1271L2362 2370Q2362 2380 2352 2380L2316 2380Q2306 2380 2306 2390L2306 2451Q2306 2461 2296 2461L2102 2461Q2092 2461 2092 2471L2092 2488" stroke="#6b7086" stroke-width="1.5">
+<path d="M2383 782L2383 787Q2383 792 2378 792L2258 792Q2249 792 2249 801L2249 810" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2088 2483L2092 2488L2096 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2061 2568L2061 2551" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M2057 2563L2061 2568L2065 2563" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2243 796L2249 810L2255 796" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1501 2779L1501 2690Q1501 2680 1511 2680L1618 2680Q1626 2680 1626 2672L1626 2672Q1626 2664 1626 2656L1626 1855Q1626 1845 1616 1845L1571 1845Q1561 1845 1561 1835L1561 1765" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M1266 2286L1266 2112" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1497 2774L1501 2779L1505 2774" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1831 1208L1831 979Q1831 969 1821 969L203 969Q193 969 193 979L193 1795Q193 1805 203 1805L781 1805Q791 1805 791 1795L791 1776" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1827 1203L1831 1208L1835 1203" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1272 2126L1266 2112L1260 2126" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1500 1702L1500 1651.5Q1500 1645 1506.5 1645L1506.5 1645Q1513 1645 1513 1638.5L1513 1547Q1513 1537 1523 1537L1836 1537Q1846 1537 1846 1527L1846 1408" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2362 1271L2362 2368Q2362 2380 2350 2380L2318 2380Q2306 2380 2306 2392L2306 2449Q2306 2461 2294 2461L2104 2461Q2092 2461 2092 2473L2092 2489" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1496 1697L1500 1702L1504 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M556 1776L556 1825Q556 1835 566 1835L3277 1835Q3287 1835 3287 1825L3287 989Q3287 979 3277 979L3221 979Q3211 979 3211 989L3211 1040Q3211 1050 3201 1050L3054 1050Q3044 1050 3044 1060L3044 1219Q3044 1229 3034 1229L2844.5 1229Q2841 1229 2841 1232.5L2841 1236" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2837 1231L2841 1236L2845 1231" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2086 2475L2092 2489L2098 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2031 2117L2031 2370Q2031 2380 2021 2380L115 2380Q105 2380 105 2370L105 959Q105 949 115 949L1969 949Q1979 949 1979 959L1979 1425" stroke="#6b7086" stroke-width="1.5">
+<path d="M2061 2569L2061 2551" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M1975 1420L1979 1425L1983 1420" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2466 147L2466 263" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2470 152L2466 147L2462 152M2462 258L2466 263L2470 258" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2055 2555L2061 2569L2067 2555" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1235 2030L1235 2047" stroke="#6b7086" stroke-width="1.5">
+<path d="M1501 2780L1501 2692Q1501 2680 1513 2680L1618 2680Q1626 2680 1626 2672L1626 2672Q1626 2664 1626 2656L1626 1857Q1626 1845 1614 1845L1573 1845Q1561 1845 1561 1833L1561 1765" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M1231 2042L1235 2047L1239 2042" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1724 2134L1724 1825Q1724 1815 1714 1815L1612 1815Q1602 1815 1602 1805L1602 1765" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1720 2129L1724 2134L1728 2129" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1495 2766L1501 2780L1507 2766" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2142 1201L2142 1557Q2142 1567 2132 1567L1562 1567Q1552 1567 1552 1577L1552 1625Q1552 1635 1542 1635L1117 1635Q1107 1635 1107 1645L1107 2380Q1107 2390 1117 2390L2021 2390Q2031 2390 2031 2400L2031 2488" stroke="#6b7086" stroke-width="1.5">
+<path d="M1831 1209L1831 981Q1831 969 1819 969L205 969Q193 969 193 981L193 1793Q193 1805 205 1805L779 1805Q791 1805 791 1793L791 1776" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M2027 2483L2031 2488L2035 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1510 2228L1510 2266Q1510 2276 1500 2276L1330.5 2276Q1327 2276 1327 2279.5L1327 2283" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1323 2278L1327 2283L1331 2278" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1825 1195L1831 1209L1837 1195" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1521 1702L1521 1646.5Q1521 1645 1522.5 1645L1522.5 1645Q1524 1645 1524 1643.5L1524 1557Q1524 1547 1534 1547L1969 1547Q1979 1547 1979 1537L1979 1488" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M1500 1703L1500 1651.5Q1500 1645 1506.5 1645L1506.5 1645Q1513 1645 1513 1638.5L1513 1549Q1513 1537 1525 1537L1834 1537Q1846 1537 1846 1525L1846 1408" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M1517 1697L1521 1702L1525 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2494 596L2494 604Q2494 612 2502 612L3312 612Q3322 612 3322 622L3322 630Q3322 640 3322 650L3322 1909Q3322 1919 3312 1919L2245 1919Q2235 1919 2235 1929L2235 2054" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2231 2049L2235 2054L2239 2049" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1494 1689L1500 1703L1506 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2466 329L2466 429" stroke="#6b7086" stroke-width="1.5">
+<path d="M556 1776L556 1823Q556 1835 568 1835L3275 1835Q3287 1835 3287 1823L3287 991Q3287 979 3275 979L3223 979Q3211 979 3211 991L3211 1038Q3211 1050 3199 1050L3056 1050Q3044 1050 3044 1062L3044 1217Q3044 1229 3032 1229L2845.41 1229Q2841 1229 2841 1233.41L2841 1237.82" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2470 334L2466 329L2462 334M2462 424L2466 429L2470 424" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1796 2117L1796 2122Q1796 2127 1791 2127L1788.5 2127Q1785 2127 1785 2130.5L1785 2134" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1781 2129L1785 2134L1789 2129" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2837.47 1229.59L2841 1237.82L2844.53 1229.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2428 144L2428 152Q2428 160 2420 160L2244 160Q2234 160 2234 170L2234 630Q2234 640 2234 650L2234 719" stroke="#6b7086" stroke-width="1.5">
+<path d="M2031 2117L2031 2368Q2031 2380 2019 2380L117 2380Q105 2380 105 2368L105 961Q105 949 117 949L1967 949Q1979 949 1979 961L1979 1426" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2230 714L2234 719L2238 714" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2270 1271L2270 1567Q2270 1577 2260 1577L1593 1577Q1583 1577 1583 1587L1583 1615Q1583 1625 1573 1625L362 1625Q352 1625 352 1635L352 1713" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M348 1708L352 1713L356 1708" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1973 1412L1979 1426L1985 1412" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2061 782L2061 787Q2061 792 2066 792L2148.5 792Q2157 792 2157 800.5L2157 809" stroke="#6b7086" stroke-width="1.5">
+<path d="M2466 146L2466 264" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2153 804L2157 809L2161 804" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1928 2779L1928 2690Q1928 2680 1938 2680L2781 2680Q2789 2680 2789 2672L2789 2672Q2789 2664 2789 2656L2789 1587Q2789 1577 2779 1577L2513 1577Q2503 1577 2503 1567L2503 1181" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1924 2774L1928 2779L1932 2774" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2472 160L2466 146L2460 160M2460 250L2466 264L2472 250" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1459 1725L1454 1725Q1449 1725 1449 1730L1449 1741.5Q1449 1745 1452.5 1745L1456 1745" stroke="#6b7086" stroke-width="1.5">
+<path d="M1235 2030L1235 2048" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1451 1749L1456 1745L1451 1741" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1561 1702L1561 1645Q1561 1635 1571 1635L1653 1635Q1663 1635 1663 1625L1663 1597Q1663 1587 1673 1587L2306 1587Q2316 1587 2316 1577L2316 1271" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1557 1697L1561 1702L1565 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1229 2034L1235 2048L1241 2034" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1908 1408L1908 1413Q1908 1418 1913 1418L1929.5 1418Q1933 1418 1933 1421.5L1933 1425" stroke="#6b7086" stroke-width="1.5">
+<path d="M1724 2135L1724 1827Q1724 1815 1712 1815L1614 1815Q1602 1815 1602 1803L1602 1765" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M1929 1420L1933 1425L1937 1420" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2493 782L2493 891Q2493 901 2503 901L2520 901Q2530 901 2530 911L2530 959Q2530 969 2520 969L2346 969Q2336 969 2336 979L2336 1060Q2336 1070 2326 1070L2177 1070Q2167 1070 2167 1080L2167 1138" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2163 1133L2167 1138L2171 1133" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1718 2121L1724 2135L1730 2121" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1890 2779L1890 2772.5Q1890 2766 1883.5 2766L245 2766Q235 2766 235 2756L235 1527Q235 1517 245 1517L1753 1517Q1763 1517 1763 1507L1763 1338Q1763 1328 1773 1328L1775 1328Q1785 1328 1785 1318L1785 1271" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2142 1201L2142 1555Q2142 1567 2130 1567L1564 1567Q1552 1567 1552 1579L1552 1623Q1552 1635 1540 1635L1119 1635Q1107 1635 1107 1647L1107 2378Q1107 2390 1119 2390L2019 2390Q2031 2390 2031 2402L2031 2489" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1886 2774L1890 2779L1894 2774" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1582 1768L1582 1815Q1582 1825 1592 1825L1627 1825Q1637 1825 1637 1835L1637 2654Q1637 2664 1637 2674L1637 2732Q1637 2742 1647 2742L2054 2742Q2064 2742 2064 2752L2064 2779" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1586 1773L1582 1768L1578 1773M2060 2774L2064 2779L2068 2774" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2025 2475L2031 2489L2037 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2203 782L2203 809" stroke="#6b7086" stroke-width="1.5">
+<path d="M1510 2228L1510 2264Q1510 2276 1498 2276L1331.41 2276Q1327 2276 1327 2280.41L1327 2284.82" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2199 804L2203 809L2207 804" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1623 1702L1623 1675Q1623 1665 1633 1665L2958 1665Q2968 1665 2968 1655L2968 1527Q2968 1517 2978 1517L3130 1517Q3140 1517 3140 1507L3140 1229" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1619 1697L1623 1702L1627 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1323.47 2276.59L1327 2284.82L1330.53 2276.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2466 596L2466 614Q2466 624 2476 624L2934 624Q2942 624 2942 632L2942 632Q2942 640 2942 648L2942 1118" stroke="#6b7086" stroke-width="1.5">
+<path d="M1521 1703L1521 1646.5Q1521 1645 1522.5 1645L1522.5 1645Q1524 1645 1524 1643.5L1524 1559Q1524 1547 1536 1547L1967 1547Q1979 1547 1979 1535L1979 1488" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M2938 1113L2942 1118L2946 1113" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M3201 1166L3201 949Q3201 939 3211 939L3323 939Q3333 939 3333 929L3333 648Q3333 640 3333 632L3333 632Q3333 624 3341 624L3403 624Q3413 624 3413 634L3413 2682Q3413 2692 3403 2692L2136 2692Q2126 2692 2126 2702L2126 2782" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M3197 1161L3201 1166L3205 1161" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1515 1689L1521 1703L1527 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1439 1967L1439 1855Q1439 1845 1449 1845L1511 1845Q1521 1845 1521 1835L1521 1765" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2494 596L2494 604Q2494 612 2502 612L3310 612Q3322 612 3322 624L3322 628Q3322 640 3322 652L3322 1907Q3322 1919 3310 1919L2247 1919Q2235 1919 2235 1931L2235 2055" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1435 1962L1439 1967L1443 1962" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2093 1138L2093 949Q2093 939 2083 939L65 939Q55 939 55 949L55 1845Q55 1855 65 1855L719 1855Q729 1855 729 1845L729 1776" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M2089 1133L2093 1138L2097 1133" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2229 2041L2235 2055L2241 2041" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2564 1184L2564 1557Q2564 1567 2574 1567L2816 1567Q2826 1567 2826 1577L2826 1635Q2826 1645 2816 1645L1592 1645Q1582 1645 1582 1655L1582 1702" stroke="#6b7086" stroke-width="1.5">
+<path d="M2466 328L2466 430" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2568 1189L2564 1184L2560 1189M1578 1697L1582 1702L1586 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2779 1236L2779 1196.5Q2779 1191 2773.5 1191L2773 1191Q2768 1191 2768 1186L2768 1181" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M2775 1231L2779 1236L2783 1231" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2472 342L2466 328L2460 342M2460 416L2466 430L2472 416" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2265 782L2265 792Q2265 802 2275 802L2295 802Q2305 802 2305 812L2305 891Q2305 901 2315 901L2349 901Q2359 901 2359 911L2359 929Q2359 939 2349 939L2316 939Q2306 939 2306 949L2306 1030Q2306 1040 2316 1040L3130 1040Q3140 1040 3140 1050L3140 1166" stroke="#6b7086" stroke-width="1.5">
+<path d="M1796 2117L1796 2122Q1796 2127 1791 2127L1789.41 2127Q1785 2127 1785 2131.41L1785 2135.82" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M3136 1161L3140 1166L3144 1161" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2841 1299L2841 1527Q2841 1537 2851 1537L2925 1537Q2935 1537 2935 1547L2935 2370Q2935 2380 2925 2380L2500 2380Q2490 2380 2490 2390L2490 2461Q2490 2471 2500 2471L2664.5 2471Q2673 2471 2673 2479.5L2673 2488" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2669 2483L2673 2488L2677 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1781.47 2127.59L1785 2135.82L1788.53 2127.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2439 2488L2439 2479.5Q2439 2471 2430.5 2471L2235 2471Q2225 2471 2225 2461L2225 2380Q2225 2370 2215 2370L2031 2370Q2021 2370 2021 2360L2021 2211" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2428 144L2428 152Q2428 160 2420 160L2246 160Q2234 160 2234 172L2234 628Q2234 640 2234 652L2234 720" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2435 2483L2439 2488L2443 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1235 1967L1235 1825Q1235 1815 1245 1815L1490 1815Q1500 1815 1500 1805L1500 1765" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1231 1962L1235 1967L1239 1962" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2228 706L2234 720L2240 706" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2942 1181L2942 1509.5Q2942 1517 2949.5 1517L2949.5 1517Q2957 1517 2957 1524.5L2957 2390Q2957 2400 2947 2400L2520 2400Q2510 2400 2510 2410L2510 2451Q2510 2461 2520 2461L2709 2461Q2719 2461 2719 2471L2719 2488" stroke="#6b7086" stroke-width="1.5">
+<path d="M2270 1271L2270 1565Q2270 1577 2258 1577L1595 1577Q1583 1577 1583 1589L1583 1613Q1583 1625 1571 1625L364 1625Q352 1625 352 1637L352 1714" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2715 2483L2719 2488L2723 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1480 1768L1480 1795Q1480 1805 1470 1805L1128 1805Q1118 1805 1118 1815L1118 2744Q1118 2754 1128 2754L1682 2754Q1692 2754 1692 2764L1692 2779" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1484 1773L1480 1768L1476 1773M1688 2774L1692 2779L1696 2774" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M346 1700L352 1714L358 1700" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2296 2488L2296 2380Q2296 2370 2306 2370L2341 2370Q2351 2370 2351 2360L2351 1815Q2351 1805 2341 1805L1633 1805Q1623 1805 1623 1795L1623 1765" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2061 782L2061 787Q2061 792 2066 792L2148 792Q2157 792 2157 801L2157 810" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2292 2483L2296 2488L2300 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1857 2117L1857 2360Q1857 2370 1847 2370L234 2370Q224 2370 224 2360L224 989Q224 979 234 979L1811 979Q1821 979 1821 989L1821 1060Q1821 1070 1831 1070L2046 1070Q2056 1070 2056 1080L2056 1138" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2052 1133L2056 1138L2060 1133" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2151 796L2157 810L2163 796" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2235 2117L2235 2488" stroke="#6b7086" stroke-width="1.5">
+<path d="M1928 2780L1928 2692Q1928 2680 1940 2680L2781 2680Q2789 2680 2789 2672L2789 2672Q2789 2664 2789 2656L2789 1589Q2789 1577 2777 1577L2515 1577Q2503 1577 2503 1565L2503 1181" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M2231 2483L2235 2488L2239 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1999 782L1999 891Q1999 901 2009 901L2286 901Q2296 901 2296 911L2296 1030Q2296 1040 2286 1040L2019 1040Q2009 1040 2009 1050L2009 1410Q2009 1418 2017 1418L2021.5 1418Q2025 1418 2025 1421.5L2025 1425" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2021 1420L2025 1425L2029 1420" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1922 2766L1928 2780L1934 2766" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2779 1302L2779 1537Q2779 1547 2789 1547L2889 1547Q2899 1547 2899 1557L2899 1645Q2899 1655 2889 1655L1612 1655Q1602 1655 1602 1665L1602 1702" stroke="#6b7086" stroke-width="1.5">
+<path d="M1459 1725L1454 1725Q1449 1725 1449 1730L1449 1740.59Q1449 1745 1453.41 1745L1457.82 1745" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2783 1307L2779 1302L2775 1307M1598 1697L1602 1702L1606 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2081 1204L2081 1547Q2081 1557 2071 1557L1551 1557Q1541 1557 1541 1567L1541 1702" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2085 1209L2081 1204L2077 1209M1537 1697L1541 1702L1545 1697" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1449.59 1748.53L1457.82 1745L1449.59 1741.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2438 596L2438 630Q2438 640 2438 650L2438 719" stroke="#6b7086" stroke-width="1.5">
+<path d="M1561 1703L1561 1647Q1561 1635 1573 1635L1651 1635Q1663 1635 1663 1623L1663 1599Q1663 1587 1675 1587L2304 1587Q2316 1587 2316 1575L2316 1271" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M2434 714L2438 719L2442 714" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2456 782L2456 891Q2456 901 2466 901L2471 901Q2481 901 2481 911L2481 949Q2481 959 2471 959L2336 959Q2326 959 2326 969L2326 1040Q2326 1050 2316 1050L2140 1050Q2130 1050 2130 1060L2130 1138" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2126 1133L2130 1138L2134 1133" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1555 1689L1561 1703L1567 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M964 1776L964 1835Q964 1845 954 1845L149 1845Q139 1845 139 1835L139 969Q139 959 149 959L1959 959Q1969 959 1969 969L1969 1050Q1969 1060 1979 1060L2524 1060Q2534 1060 2534 1070L2534 1118" stroke="#6b7086" stroke-width="1.5">
+<path d="M1908 1408L1908 1413Q1908 1418 1913 1418L1928.59 1418Q1933 1418 1933 1422.41L1933 1426.82" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2530 1113L2534 1118L2538 1113" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M3201 1229L3201 1517Q3201 1527 3191 1527L3014 1527Q3004 1527 3004 1537L3004 1899Q3004 1909 2994 1909L2041 1909Q2031 1909 2031 1919L2031 2054" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2027 2049L2031 2054L2035 2049" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1929.47 1418.59L1933 1426.82L1936.53 1418.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2500 2488L2500 2400Q2500 2390 2510 2390L2936 2390Q2946 2390 2946 2380L2946 1534Q2946 1527 2939 1527L2939 1527Q2932 1527 2932 1520L2932 1502" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2493 782L2493 889Q2493 901 2505 901L2518 901Q2530 901 2530 913L2530 957Q2530 969 2518 969L2348 969Q2336 969 2336 981L2336 1058Q2336 1070 2324 1070L2179 1070Q2167 1070 2167 1082L2167 1139" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2496 2483L2500 2488L2504 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2707 1181L2707 1547Q2707 1557 2717 1557L2851 1557Q2861 1557 2861 1567L2861 2360Q2861 2370 2851 2370L2490 2370Q2480 2370 2480 2380L2480 2471Q2480 2481 2490 2481L2623.5 2481Q2627 2481 2627 2484.5L2627 2488" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M2623 2483L2627 2488L2631 2483" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2161 1125L2167 1139L2173 1125" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2420 782L2420 939Q2420 949 2410 949L2326 949Q2316 949 2316 959L2316 1208" stroke="#6b7086" stroke-width="1.5">
+<path d="M1890 2780.12L1890 2773.06Q1890 2766 1882.94 2766L247 2766Q235 2766 235 2754L235 1529Q235 1517 247 1517L1751 1517Q1763 1517 1763 1505L1763 1339Q1763 1328 1774 1328L1774 1328Q1785 1328 1785 1317L1785 1271" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M2312 1203L2316 1208L2320 1203" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1480 2165L1480 2161.5Q1480 2158 1476.5 2158L1214 2158Q1204 2158 1204 2148L1204 2110" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1476 2160L1480 2165L1484 2160" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1884.35 2766.94L1890 2780.12L1895.65 2766.94" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1877 1271L1877 1345" stroke="#6b7086" stroke-width="1.5">
+<path d="M1582 1767L1582 1813Q1582 1825 1594 1825L1625 1825Q1637 1825 1637 1837L1637 2652Q1637 2664 1637 2676L1637 2730Q1637 2742 1649 2742L2052 2742Q2064 2742 2064 2754L2064 2780" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1873 1340L1877 1345L1881 1340" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1588 1781L1582 1767L1576 1781M2058 2766L2064 2780L2070 2766" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1541 2165L1541 1765" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M2203 782L2203 810" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1537 2160L1541 2165L1545 2160" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2197 796L2203 810L2209 796" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1623 1703L1623 1677Q1623 1665 1635 1665L2956 1665Q2968 1665 2968 1653L2968 1529Q2968 1517 2980 1517L3128 1517Q3140 1517 3140 1505L3140 1229" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1617 1689L1623 1703L1629 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2466 596L2466 612Q2466 624 2478 624L2934 624Q2942 624 2942 632L2942 632Q2942 640 2942 648L2942 1119" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2936 1105L2942 1119L2948 1105" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M3201 1167L3201 951Q3201 939 3213 939L3321 939Q3333 939 3333 927L3333 648Q3333 640 3333 632L3333 632Q3333 624 3341 624L3401 624Q3413 624 3413 636L3413 2680Q3413 2692 3401 2692L2138 2692Q2126 2692 2126 2704L2126 2782" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M3195 1153L3201 1167L3207 1153" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1439 1968L1439 1857Q1439 1845 1451 1845L1509 1845Q1521 1845 1521 1833L1521 1765" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1433 1954L1439 1968L1445 1954" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2093 1139L2093 951Q2093 939 2081 939L67 939Q55 939 55 951L55 1843Q55 1855 67 1855L717 1855Q729 1855 729 1843L729 1776" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2087 1125L2093 1139L2099 1125" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2564 1183L2564 1555Q2564 1567 2576 1567L2814 1567Q2826 1567 2826 1579L2826 1633Q2826 1645 2814 1645L1594 1645Q1582 1645 1582 1657L1582 1703" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2570 1197L2564 1183L2558 1197M1576 1689L1582 1703L1588 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2779 1237L2779 1196.5Q2779 1191 2773.5 1191L2773 1191Q2768 1191 2768 1186L2768 1181" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2773 1223L2779 1237L2785 1223" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2265 782L2265 792Q2265 802 2275 802L2293 802Q2305 802 2305 814L2305 889Q2305 901 2317 901L2347 901Q2359 901 2359 913L2359 927Q2359 939 2347 939L2318 939Q2306 939 2306 951L2306 1028Q2306 1040 2318 1040L3128 1040Q3140 1040 3140 1052L3140 1167" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3134 1153L3140 1167L3146 1153" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2841 1299L2841 1525Q2841 1537 2853 1537L2923 1537Q2935 1537 2935 1549L2935 2368Q2935 2380 2923 2380L2502 2380Q2490 2380 2490 2392L2490 2459Q2490 2471 2502 2471L2664 2471Q2673 2471 2673 2480L2673 2489" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2667 2475L2673 2489L2679 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2439 2489L2439 2480Q2439 2471 2430 2471L2237 2471Q2225 2471 2225 2459L2225 2382Q2225 2370 2213 2370L2033 2370Q2021 2370 2021 2358L2021 2211" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2433 2475L2439 2489L2445 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1235 1968L1235 1827Q1235 1815 1247 1815L1488 1815Q1500 1815 1500 1803L1500 1765" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1229 1954L1235 1968L1241 1954" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2942 1181L2942 1509.5Q2942 1517 2949.5 1517L2949.5 1517Q2957 1517 2957 1524.5L2957 2388Q2957 2400 2945 2400L2522 2400Q2510 2400 2510 2412L2510 2449Q2510 2461 2522 2461L2707 2461Q2719 2461 2719 2473L2719 2489" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2713 2475L2719 2489L2725 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1480 1767L1480 1793Q1480 1805 1468 1805L1130 1805Q1118 1805 1118 1817L1118 2742Q1118 2754 1130 2754L1680 2754Q1692 2754 1692 2766L1692 2780" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1486 1781L1480 1767L1474 1781M1686 2766L1692 2780L1698 2766" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2296 2489L2296 2382Q2296 2370 2308 2370L2339 2370Q2351 2370 2351 2358L2351 1817Q2351 1805 2339 1805L1635 1805Q1623 1805 1623 1793L1623 1765" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2290 2475L2296 2489L2302 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1857 2117L1857 2358Q1857 2370 1845 2370L236 2370Q224 2370 224 2358L224 991Q224 979 236 979L1809 979Q1821 979 1821 991L1821 1058Q1821 1070 1833 1070L2044 1070Q2056 1070 2056 1082L2056 1139" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2050 1125L2056 1139L2062 1125" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2235 2117L2235 2489" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2229 2475L2235 2489L2241 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1999 782L1999 889Q1999 901 2011 901L2284 901Q2296 901 2296 913L2296 1028Q2296 1040 2284 1040L2021 1040Q2009 1040 2009 1052L2009 1410Q2009 1418 2017 1418L2020.59 1418Q2025 1418 2025 1422.41L2025 1426.82" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2021.47 1418.59L2025 1426.82L2028.53 1418.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2779 1301L2779 1535Q2779 1547 2791 1547L2887 1547Q2899 1547 2899 1559L2899 1643Q2899 1655 2887 1655L1614 1655Q1602 1655 1602 1667L1602 1703" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2785 1315L2779 1301L2773 1315M1596 1689L1602 1703L1608 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2081 1203L2081 1545Q2081 1557 2069 1557L1553 1557Q1541 1557 1541 1569L1541 1703" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2087 1217L2081 1203L2075 1217M1535 1689L1541 1703L1547 1689" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2438 596L2438 628Q2438 640 2438 652L2438 720" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2432 706L2438 720L2444 706" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2456 782L2456 889Q2456 901 2468 901L2469 901Q2481 901 2481 913L2481 947Q2481 959 2469 959L2338 959Q2326 959 2326 971L2326 1038Q2326 1050 2314 1050L2142 1050Q2130 1050 2130 1062L2130 1139" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2124 1125L2130 1139L2136 1125" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M964 1776L964 1833Q964 1845 952 1845L151 1845Q139 1845 139 1833L139 971Q139 959 151 959L1957 959Q1969 959 1969 971L1969 1048Q1969 1060 1981 1060L2522 1060Q2534 1060 2534 1072L2534 1119" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2528 1105L2534 1119L2540 1105" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M3201 1229L3201 1515Q3201 1527 3189 1527L3016 1527Q3004 1527 3004 1539L3004 1897Q3004 1909 2992 1909L2043 1909Q2031 1909 2031 1921L2031 2055" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2025 2041L2031 2055L2037 2041" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2500 2489L2500 2402Q2500 2390 2512 2390L2934 2390Q2946 2390 2946 2378L2946 1534Q2946 1527 2939 1527L2939 1527Q2932 1527 2932 1520L2932 1502" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2494 2475L2500 2489L2506 2475" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2707 1181L2707 1545Q2707 1557 2719 1557L2849 1557Q2861 1557 2861 1569L2861 2358Q2861 2370 2849 2370L2492 2370Q2480 2370 2480 2382L2480 2469Q2480 2481 2492 2481L2622.59 2481Q2627 2481 2627 2485.41L2627 2489.82" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2623.47 2481.59L2627 2489.82L2630.53 2481.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2420 782L2420 937Q2420 949 2408 949L2328 949Q2316 949 2316 961L2316 1209" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2310 1195L2316 1209L2322 1195" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1480 2166.82L1480 2162.41Q1480 2158 1475.59 2158L1216 2158Q1204 2158 1204 2146L1204 2110" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1476.47 2158.59L1480 2166.82L1483.53 2158.59" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1877 1271L1877 1346" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1871 1332L1877 1346L1883 1332" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1541 2166L1541 1765" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1535 2152L1541 2166L1547 2152" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g>

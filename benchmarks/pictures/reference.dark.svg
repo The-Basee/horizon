@@ -44,45 +44,45 @@
 <text x="592" y="319" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">External</text>
 </g>
 <g fill="none">
-<path d="M198 66L299 66" stroke="#6b7086" stroke-width="1.5">
+<path d="M198 66L300 66" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M294 70L299 66L294 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M198 214L213 214Q223 214 223 204L223 76Q223 66 233 66L299 66" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M294 70L299 66L294 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M286 72L300 66L286 60" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M486 66L587 66" stroke="#6b7086" stroke-width="1.5">
+<path d="M198 214L211 214Q223 214 223 202L223 78Q223 66 235 66L300 66" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M582 70L587 66L582 62" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M486 66L501 66Q511 66 511 76L511 204Q511 214 521 214L587 214" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M582 218L587 214L582 210" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M286 72L300 66L286 60" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M394 96L394 181" stroke="#6b7086" stroke-width="1.5">
+<path d="M486 66L588 66" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M390 176L394 181L398 176" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M394 244L394 329" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M390 324L394 329L398 324" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M574 72L588 66L574 60" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M486 362L587 362" stroke="#6b7086" stroke-width="1.5">
+<path d="M486 66L499 66Q511 66 511 78L511 202Q511 214 523 214L588 214" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M582 366L587 362L582 358" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M574 220L588 214L574 208" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M394 96L394 182" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M388 168L394 182L400 168" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M394 244L394 330" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M388 316L394 330L400 316" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M486 362L588 362" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M574 368L588 362L574 356" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g>
