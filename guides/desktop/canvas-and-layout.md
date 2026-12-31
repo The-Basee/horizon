@@ -53,6 +53,13 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - What is dragged goes to the innermost group under the pointer (`src/features/editor/groups/new-groups.ts`), and with the arrow keys to the one
   under its middle. Groups are at most 5 levels deep in the editor: the core does not refuse a deeper file.
 
+## Quick entry
+
+- `src/features/editor/quick-entry/`: `api > postgres: SQL` in the bar of the tools, key `Q`. `parse.ts` reads the text or says where its problem is,
+  and `plan.ts` turns it into one batch. Both are pure.
+- A name is reused when an item has it, then when a component has its icon. With `Group / name`, only an item of that group or of no group is reused.
+- The label is for every connection of its line.
+
 ## Drawing over a diagram
 
 - What a person draws (`src/features/editor/draw/`) is a layer over the diagram, with places of its own. The layout never reads or moves it.

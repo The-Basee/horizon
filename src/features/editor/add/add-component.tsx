@@ -72,8 +72,8 @@ export function AddComponent({
   return (
     <Popover open={isOpen} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <PopoverAnchor virtualRef={anchor} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center px-16">
-        <div className="pointer-events-auto flex flex-wrap justify-center gap-1.5 rounded-xl border bg-popover p-1.5">
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center px-16 @min-[860px]:px-36">
+        <div className="pointer-events-auto relative flex flex-wrap justify-center gap-1.5 rounded-xl border bg-popover p-1.5">
           <PopoverTrigger asChild>
             <Button
               variant="ghost"

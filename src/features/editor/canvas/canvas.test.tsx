@@ -223,7 +223,7 @@ it('fits the diagram with Shift+1 and shows its real size with Shift+0, but not 
 
   await userEvent.keyboard('{Shift>}[Digit0]{/Shift}')
   await waitFor(() => expect(zoom()).toBe('100%'))
-  await userEvent.type(screen.getByRole('textbox'), '{Shift>}[Digit1]{/Shift}')
+  await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), '{Shift>}[Digit1]{/Shift}')
   expect(zoom()).toBe('100%')
   await userEvent.click(document.body)
   await userEvent.keyboard('{Shift>}[Digit1]{/Shift}')
@@ -269,7 +269,10 @@ it('moves with Shift and the arrows, and zooms with + and -, around the middle',
   await waitFor(() => expect(zoom()).toBe('125%'))
   await userEvent.keyboard('--')
   await waitFor(() => expect(zoom()).toBe('80%'))
-  await userEvent.type(screen.getByRole('textbox'), '+-{Shift>}{ArrowRight}{/Shift}')
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Name' }),
+    '+-{Shift>}{ArrowRight}{/Shift}',
+  )
   expect(zoom()).toBe('80%')
   await userEvent.click(document.body)
   await userEvent.keyboard('=')
