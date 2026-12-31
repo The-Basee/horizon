@@ -11,6 +11,7 @@ use super::zip::{Zip, clean_all};
 use super::{ImportError, Refused};
 use crate::db::{Db, DbError};
 use crate::kit::normal::words;
+use crate::model::AssetKey;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "snake_case")]
@@ -87,6 +88,15 @@ pub(super) fn rules(cloud: Cloud) -> Result<Rules, ImportError> {
         Cloud::Gcp => include_str!("../../../../kit/clouds/gcp.json"),
     };
     serde_json::from_str(text).map_err(|error| ImportError::Damaged(error.to_string()))
+}
+
+/// The name of the cloud whose official pack has this icon: `aws:aws-lambda` is "AWS".
+#[must_use]
+pub fn cloud_of(key: &AssetKey) -> Option<String> {
+    let AssetKey::Kit(key) = key else { return None };
+    let (start, _) = key.split_once(':')?;
+    let mut all = CLOUDS.into_iter().filter_map(|cloud| rules(cloud).ok());
+    all.find(|it| it.id == start).map(|it| it.name)
 }
 
 /// Each cloud, with what is there already.

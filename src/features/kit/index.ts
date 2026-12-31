@@ -1,4 +1,5 @@
 export { Kit } from './browser/kit'
+export { CloudDialog } from './cloud/cloud-dialog'
 export { type ImageFile, pastedFiles } from './import/files'
 export { type Under, useDroppedFiles } from './import/hooks/use-dropped-files'
 export { ImportDialog } from './import/import-dialog'
