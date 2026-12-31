@@ -20,9 +20,9 @@ export function WindowButtons() {
           aria-label={label}
           title={label}
           onClick={() => void run()}
-          className="flex size-5 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="flex size-6 items-center justify-center rounded-full outline-hidden bg-muted text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
-          <Icon aria-hidden className={Icon === Square ? 'size-2' : 'size-2.5'} />
+          <Icon aria-hidden strokeWidth={2.5} className={Icon === Square ? 'size-3' : 'size-3.5'} />
         </button>
       ))}
     </div>
