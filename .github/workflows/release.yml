@@ -155,7 +155,8 @@ jobs:
 
   release:
     needs: [kit, installers]
-    runs-on: [self-hosted, Linux]
+    # our own server has no gh
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
@@ -165,8 +166,7 @@ jobs:
           pattern: installers-*
           merge-multiple: true
           path: installers
-      # gh makes the release: a dry run says it when our server does not have it
-      - run: gh --version && sha256sum -- * | tee SHA256SUMS.txt
+      - run: sha256sum -- * | tee SHA256SUMS.txt
         working-directory: installers
       - name: Draft release
         if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
