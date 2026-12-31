@@ -1,11 +1,11 @@
 import type { Diagram, ItemId, Point } from '@/ipc'
-import type { Sizes, Tokens } from './measure.ts'
+import type { Size, Sizes, Tokens } from './measure.ts'
 import { GAP, isFree, type Room } from './room.ts'
 import { contains, enters, grow, overlaps, segmentsOf, union } from './shapes.ts'
 import type { Rect, Route } from './types.ts'
 
-/** The space that the label of an arrow needs around it, between two components. */
-const LABEL_ROOM = 48
+/** The space that the label of an arrow needs around it, between two components: along the arrow, and in its height. */
+const LABEL_ROOM = { wide: 48, high: 28 }
 /** Two places closer than this are the same one. */
 const SAME_PLACE = 48
 /** Further ones give no place: a large diagram has too many. */
@@ -17,8 +17,8 @@ type Link = {
   rect: Rect
   /** The new item comes after it, in the direction of the diagram. */
   isAfter: boolean
-  /** The least space between the two. */
-  gap: number
+  /** The least space between the two, across and down. */
+  gap: Size
 }
 
 type Options = { diagram: Diagram; sizes: Sizes; tokens: Tokens; routes: Route[] }
@@ -46,14 +46,14 @@ export function placesFor(id: ItemId, room: Room, options: Options): Rect[] {
     rects.toSorted((a, b) => near(a) - near(b)).slice(0, MOST_NEIGHBOURS)
   const obstacles = [...nearest(siblings), ...nearest(others), ...(inside ? [corner] : [])]
 
-  const gaps = [...new Set([GAP, ...links.map(({ gap }) => gap)])]
-  const along = (start: number, length: number, own: number) => [
+  const along = (start: number, length: number, own: number, gaps: number[]) => [
     start,
     Math.round(start + (length - own) / 2),
-    ...gaps.flatMap((gap) => [start - own - gap, start + length + gap]),
+    ...[GAP, ...gaps].flatMap((gap) => [start - own - gap, start + length + gap]),
   ]
-  const xs = new Set(obstacles.flatMap(({ x, w }) => along(x, w, size.w)))
-  const ys = new Set(obstacles.flatMap(({ y, h }) => along(y, h, size.h)))
+  const gaps = { w: links.map(({ gap }) => gap.w), h: links.map(({ gap }) => gap.h) }
+  const xs = new Set(obstacles.flatMap(({ x, w }) => along(x, w, size.w, gaps.w)))
+  const ys = new Set(obstacles.flatMap(({ y, h }) => along(y, h, size.h, gaps.h)))
 
   // where a member does not make the frame grow
   const field = inside && {
@@ -104,7 +104,10 @@ function linksOf(id: ItemId, room: Room, { diagram, sizes }: Options): Link[] {
     const rect = room.rects.get(other)
     if (other === id || !rect) return []
     const label = sizes.labels.get(connection.id)
-    const gap = Math.max(GAP * 2, label ? (isDown ? label.h : label.w) + LABEL_ROOM : 0)
+    const least = { w: isDown ? GAP : 2 * GAP, h: isDown ? 2 * GAP : GAP }
+    const gap = label
+      ? { w: label.w + LABEL_ROOM.wide, h: Math.max(least.h, label.h + LABEL_ROOM.high) }
+      : least
     return [{ rect, isAfter: to === id, gap }]
   })
 }
@@ -114,9 +117,13 @@ function linkCost({ rect, isAfter, gap }: Link, place: Rect, isDown: boolean): n
   const turn = ({ x, y, w, h }: Rect): Rect =>
     isDown ? { x: y, y: x, w: h, h: w } : { x, y, w, h }
   const [from, to] = isAfter ? [turn(rect), turn(place)] : [turn(place), turn(rect)]
+  const least = isDown ? { x: gap.h, y: gap.w } : { x: gap.w, y: gap.h }
   const space = to.x - from.x - from.w
   const across = Math.abs(from.y + from.h / 2 - to.y - to.h / 2)
-  const side = space < 0 ? COST.wrongSide : space < gap ? COST.tooClose : 0
+  const isAhead = space >= 0
+  const beside = Math.max(to.y - from.y - from.h, from.y - to.y - to.h)
+  const isClose = isAhead ? space < least.x : beside < least.y
+  const side = (isAhead ? 0 : COST.wrongSide) + (isClose ? COST.tooClose : 0)
   return apart(from, to) + across + side
 }
 

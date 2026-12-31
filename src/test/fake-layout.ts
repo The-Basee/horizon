@@ -39,15 +39,20 @@ export function lineUp(
   }
 }
 
-/** Replaces the worker of the layout. `asked` holds the revisions, and `isBroken` makes it fail. */
+/** Replaces the worker of the layout. `asked` holds the revisions, `previous` what the last one stays close to, and `isBroken` makes it fail. */
 export function fakeLayout() {
-  const layout = { asked: [] as number[], isBroken: false }
+  const layout = {
+    asked: [] as number[],
+    previous: null as LayoutQuestion['previous'],
+    isBroken: false,
+  }
   class FakeWorker {
     onmessage: ((event: MessageEvent<LayoutAnswer>) => void) | null = null
     onerror = null
     terminate() {}
-    postMessage({ request, diagram, revision }: LayoutQuestion) {
+    postMessage({ request, diagram, revision, previous }: LayoutQuestion) {
       layout.asked.push(revision)
+      layout.previous = previous
       const result = layout.isBroken
         ? ({ ok: false, code: 'LAYOUT_FAILED', detail: 'why' } as const)
         : ({ ok: true, geometry: lineUp(diagram, revision) } as const)
