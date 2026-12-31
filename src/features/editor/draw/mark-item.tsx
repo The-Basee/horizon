@@ -3,7 +3,7 @@ import { memo, type PointerEvent } from 'react'
 import type { Mark } from '@/ipc'
 import { markTextWidth } from '@/lib/mark-text-width'
 import { boundsOf } from '@/scene/mark-bounds'
-import { markArrowPath, pencilPath } from '@/scene/mark-path'
+import { markPath } from '@/scene/mark-path'
 import { MarkShape } from '@/scene/mark-shape'
 import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
@@ -11,7 +11,13 @@ import { moved, put } from './edit'
 import { followPointer } from './follow-pointer'
 import { selectMark, useToolStore } from './tool-store'
 
-const NAMES = { pencil: 'Drawing', arrow: 'Arrow', text: 'Text' }
+/** The name of a mark, for a screen reader. */
+function nameOf(shape: Mark['shape']): string {
+  if (shape.type === 'text') return `Text: ${shape.text}`
+  if (shape.type === 'pencil') return 'Drawing'
+  if (shape.type === 'arrow') return shape.head === false ? 'Line' : 'Arrow'
+  return { rectangle: 'Rectangle', diamond: 'Diamond', ellipse: 'Circle' }[shape.form]
+}
 
 interface MarkItemProps {
   mark: Mark
@@ -56,7 +62,7 @@ export const MarkItem = memo(function MarkItem({ mark, touch, onDraft, onTake }:
     <g
       role="button"
       tabIndex={0}
-      aria-label={shape.type === 'text' ? `Text: ${shape.text}` : NAMES[shape.type]}
+      aria-label={nameOf(shape)}
       onPointerDown={handlePointerDown}
       onFocus={take}
       onClick={(event) => event.stopPropagation()}
@@ -75,7 +81,7 @@ export const MarkItem = memo(function MarkItem({ mark, touch, onDraft, onTake }:
         <rect x={x} y={y} width={w} height={h} fill="transparent" />
       ) : (
         <path
-          d={shape.type === 'arrow' ? markArrowPath(shape).line : pencilPath(shape.points)}
+          d={markPath(shape)}
           fill="none"
           stroke="transparent"
           strokeWidth={touch}

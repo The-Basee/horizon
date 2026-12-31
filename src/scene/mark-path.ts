@@ -1,9 +1,47 @@
 import type { Mark, Point } from '@/ipc'
 
 type Arrow = Extract<Mark['shape'], { type: 'arrow' }>
+type Figure = Extract<Mark['shape'], { type: 'figure' }>
+type Drawn = Exclude<Mark['shape'], { type: 'text' }>
 
 const HEAD = { length: 14, halfWidth: 6 }
 const RADIUS = 12
+
+/** Everything that is drawn as one line. */
+export function markPath(shape: Drawn): string {
+  if (shape.type === 'pencil') return pencilPath(shape.points)
+  if (shape.type === 'figure') return figurePath(shape)
+  const { line, head } = markArrowPath(shape)
+  return shape.head === false ? line : line + head
+}
+
+export function figurePath({ form, start, end }: Figure): string {
+  const [left, right] = [Math.min(start.x, end.x), Math.max(start.x, end.x)]
+  const [top, bottom] = [Math.min(start.y, end.y), Math.max(start.y, end.y)]
+  const { x, y } = middle(start, end)
+  if (form === 'ellipse') {
+    const radii = `${(right - left) / 2} ${(bottom - top) / 2}`
+    return `M${at({ x: left, y })}A${radii} 0 1 1 ${at({ x: right, y })}A${radii} 0 1 1 ${at({ x: left, y })}Z`
+  }
+  const corners =
+    form === 'diamond'
+      ? [
+          { x, y: top },
+          { x: right, y },
+          { x, y: bottom },
+          { x: left, y },
+        ]
+      : [
+          { x: left, y: top },
+          { x: right, y: top },
+          { x: right, y: bottom },
+          { x: left, y: bottom },
+        ]
+  const turns = corners.map((corner, index) =>
+    rounded(corners.at(index - 1) ?? corner, corner, corners[(index + 1) % 4] ?? corner),
+  )
+  return `M${turns.join('').slice(1)}Z`
+}
 
 /** A smooth line through the way of the pointer: each point pulls the line, which goes through the middles. */
 export function pencilPath(points: Point[]): string {

@@ -36,6 +36,15 @@ pub enum Shape {
         start: Point,
         bend: Point,
         end: Point,
+        /// False: a line. The first drawings did not have it.
+        #[serde(default = "with_head")]
+        head: bool,
+    },
+    /// Between two opposite corners.
+    Figure {
+        form: Figure,
+        start: Point,
+        end: Point,
     },
     /// `at` is the top left of the first line.
     Text { at: Point, text: String },
@@ -47,6 +56,18 @@ pub enum Line {
     Straight,
     Elbow,
     Curved,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum Figure {
+    Rectangle,
+    Diamond,
+    Ellipse,
+}
+
+fn with_head() -> bool {
+    true
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -131,6 +152,7 @@ fn check(marks: &[Mark]) -> Result<(), DrawingError> {
             Shape::Arrow {
                 start, bend, end, ..
             } => &[*start, *bend, *end],
+            Shape::Figure { start, end, .. } => &[*start, *end],
             Shape::Text { at, text } => {
                 if text.chars().count() > MAX_TEXT {
                     return Err(DrawingError::Refused("a text has at most 2,000 letters"));
@@ -181,6 +203,15 @@ mod tests {
                     start: at(0, 0),
                     bend: at(50, 20),
                     end: at(100, 40),
+                    head: false,
+                },
+            ),
+            mark(
+                "d",
+                Shape::Figure {
+                    form: Figure::Ellipse,
+                    start: at(0, 0),
+                    end: at(60, -60),
                 },
             ),
             mark(
@@ -210,6 +241,13 @@ mod tests {
         projects::delete(&db, copy.id).unwrap();
         let gone = read(&db, copy.diagram_id);
         assert!(matches!(gone, Err(DrawingError::NotFound)));
+    }
+
+    #[test]
+    fn an_arrow_of_the_first_drawings_has_its_head() {
+        let arrow = r#"{"type":"arrow","line":"straight","start":{"x":0,"y":0},"bend":{"x":1,"y":1},"end":{"x":2,"y":2}}"#;
+        let shape: Shape = serde_json::from_str(arrow).unwrap();
+        assert!(matches!(shape, Shape::Arrow { head: true, .. }));
     }
 
     #[test]

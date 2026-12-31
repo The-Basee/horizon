@@ -1,13 +1,11 @@
-import tokens from '../../../../docs/design/tokens.json'
-
 interface SelectedOutlineProps {
   size: { w: number; h: number }
   radius: number
 }
 
-/** What the person selected, in Dawn. Over the drawing and not part of it: an export never shows it. */
+/** What the person selected. Over the drawing and not part of it: an export never shows it. */
 export function SelectedOutline({ size: { w, h }, radius }: SelectedOutlineProps) {
-  const width = tokens.card.activeBorder
+  const width = 1.5
   return (
     <rect
       x={width / 2}
@@ -16,7 +14,7 @@ export function SelectedOutline({ size: { w, h }, radius }: SelectedOutlineProps
       height={h - width}
       rx={radius - width / 2}
       strokeWidth={width}
-      className="fill-none stroke-dawn"
+      className="fill-none stroke-foreground/50"
     />
   )
 }

@@ -17,9 +17,11 @@ import tokens from '../../../../docs/design/tokens.json'
 import { DrawLayer } from '../draw/draw-layer'
 import { selectMark, takeTool } from '../draw/tool-store'
 import type { Link, Save } from '../panel/hooks/use-save'
+import { tidyUp } from './arrange'
 import { ComponentNode } from './component-node'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
+import { useArrange } from './hooks/use-arrange'
 import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
 import { RenameInPlace } from './rename-in-place'
@@ -56,7 +58,7 @@ interface FlowCanvasProps {
  * hides an arrow when its two ends are out of view, even if its path is not.
  */
 export function FlowCanvas({
-  picture,
+  picture: saved,
   pane,
   selection,
   onSelect,
@@ -73,7 +75,8 @@ export function FlowCanvas({
     },
     [pane],
   )
-  const flow = useMovement(picture)
+  const { shown: picture, isMoving, handlers } = useArrange({ picture: saved, selection, save })
+  const flow = useMovement(picture, isMoving)
   const nodes = useMemo(
     () =>
       flow.nodes.map(
@@ -97,6 +100,7 @@ export function FlowCanvas({
   const { boxes } = picture.geometry
   const marks = useDrawingStore((state) => state.marks)
   const { bounds } = useMemo(() => drawnPicture(picture, marks).geometry, [picture, marks])
+  const arranged = tidyUp(saved.diagram)
   const newBox = newId ? boxes[newId] : undefined
   const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
@@ -159,7 +163,8 @@ export function FlowCanvas({
       panOnScroll
       panOnScrollSpeed={1}
       zoomOnDoubleClick={false}
-      nodesDraggable={false}
+      nodeDragThreshold={4}
+      {...handlers}
       nodesConnectable={false}
       edgesFocusable={false}
       deleteKeyCode={null}
@@ -184,7 +189,11 @@ export function FlowCanvas({
         onLink={handleLink}
         onWriteOn={setRenaming}
       />
-      <ViewControls bounds={bounds} openedAt={opening.size} />
+      <ViewControls
+        bounds={bounds}
+        openedAt={opening.size}
+        onTidyUp={arranged.length > 0 ? () => void save(arranged) : null}
+      />
       {renaming ? (
         <RenameInPlace
           key={renaming}

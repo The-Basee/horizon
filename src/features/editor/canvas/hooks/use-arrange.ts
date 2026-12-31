@@ -1,0 +1,116 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ItemId, Point } from '@/ipc'
+import { moveItems } from '@/layout/pins'
+import { takesKeys } from '@/lib/takes-keys'
+import { useToolStore } from '../../draw/tool-store'
+import type { Save } from '../../panel/hooks/use-save'
+import { arrange } from '../arrange'
+import type { FlowNode, Picture } from '../to-flow'
+
+/** What is moved by hand stops at each 8 px, so that things line up. */
+const onGrid = (value: number) => Math.round(value / 8) * 8
+const STEPS: Record<string, Point> = {
+  ArrowLeft: { x: -8, y: 0 },
+  ArrowRight: { x: 8, y: 0 },
+  ArrowUp: { x: 0, y: -8 },
+  ArrowDown: { x: 0, y: 8 },
+}
+
+/** What the person moves now. It is shown until the picture with the saved places arrives. */
+type Move = {
+  /** The picture it started on: a newer one ends it. */
+  of: Picture
+  from: Picture
+  ids: ItemId[]
+  by: Point
+}
+
+interface ArrangeOptions {
+  picture: Picture
+  selection: ItemId[]
+  save: Save
+}
+
+/** Moves components and groups, with the pointer or the arrow keys. */
+export function useArrange({ picture, selection, save }: ArrangeOptions) {
+  const [move, setMove] = useState<Move | null>(null)
+  const isCancelled = useRef(false)
+  const current = move?.of === picture ? move : null
+  const shown = useMemo(
+    (): Picture =>
+      current
+        ? { ...current.from, geometry: moveItems(current.from, current.ids, current.by) }
+        : picture,
+    [current, picture],
+  )
+
+  const drop = async (dropped: ItemId[]) => {
+    const operations = arrange(shown, dropped)
+    if (operations.length === 0 || !(await save(operations))) setMove(null)
+  }
+  // the listeners of the window keep the last ones
+  const latest = useRef({ picture, shown, current, selection, drop })
+  useEffect(() => {
+    latest.current = { picture, shown, current, selection, drop }
+  })
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const { picture, shown, current, selection } = latest.current
+      if (event.key === 'Escape') {
+        isCancelled.current = true
+        return setMove(null)
+      }
+      const step = STEPS[event.key]
+      const isOther = event.shiftKey || event.ctrlKey || event.metaKey || event.altKey
+      if (!step || isOther || event.defaultPrevented || takesKeys(event.target)) return
+      const { boxes, groups } = picture.geometry
+      const ids = selection.filter((id) => boxes[id] || groups[id])
+      if (ids.length === 0 || useToolStore.getState().selectedId) return
+      event.preventDefault()
+      const isSame = current?.ids.join() === ids.join()
+      const { from, by } = isSame && current ? current : { from: shown, by: { x: 0, y: 0 } }
+      setMove({ of: picture, from, ids, by: { x: by.x + step.x, y: by.y + step.y } })
+    }
+    // a key that is held is one move
+    const handleKeyUp = (event: KeyboardEvent) => {
+      const { current, drop } = latest.current
+      if (STEPS[event.key] && current && !takesKeys(event.target)) void drop(current.ids)
+    }
+    window.addEventListener('keydown', handleKeyDown, { capture: true })
+    window.addEventListener('keyup', handleKeyUp)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown, { capture: true })
+      window.removeEventListener('keyup', handleKeyUp)
+    }
+  }, [])
+
+  const start = useRef(shown)
+  return {
+    shown,
+    isMoving: current !== null,
+    handlers: {
+      onNodeDragStart: () => {
+        isCancelled.current = false
+        start.current = shown
+      },
+      onNodeDrag: (_: unknown, node: FlowNode, nodes: FlowNode[]) => {
+        if (isCancelled.current) return
+        // a picture that arrived meanwhile has other places
+        const from = !current && shown !== start.current ? picture : start.current
+        start.current = from
+        const { boxes, groups } = from.geometry
+        const place = boxes[node.id] ?? groups[node.id]?.frame
+        if (!place) return
+        const by = {
+          x: onGrid(node.position.x) - place.x,
+          y: onGrid(node.position.y) - place.y,
+        }
+        setMove({ of: picture, from, ids: nodes.map(({ id }) => id), by })
+      },
+      onNodeDragStop: () => {
+        if (!isCancelled.current && current) void drop(current.ids)
+      },
+    },
+  }
+}

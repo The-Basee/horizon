@@ -59,7 +59,8 @@ ELK placed everything again.
 | `m7-clinic-arabic` | 0 | 1 ms | 6 of 11 | 123 / 128 px |
 | `m9-kubernetes` | 0 | 10 ms | 19 of 19 | 202 / 247 px |
 
-- **Pins (L2.2) need a router that accepts fixed places.** libavoid is the candidate: fast, and nearly clean on these five.
+- **Pins (L2.2) need a router that accepts fixed places.** libavoid was the candidate: fast, and nearly clean on these five.
+  L2.2 uses our own `src/layout/router.ts` instead: it knows the labels, and has no defect on the 20 with every component pinned.
 - **A new full layout is not stable.** L2.1 must place a new component by itself, as it plans to.
 
 ## In the app
