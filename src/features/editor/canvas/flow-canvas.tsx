@@ -11,6 +11,7 @@ import {
 import type { ItemId } from '@/ipc'
 import { drawnPicture } from '@/lib/drawn-picture'
 import { SceneDefs } from '@/scene/scene-defs'
+import { wholeBounds } from '@/scene/scene-file'
 import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
@@ -29,6 +30,7 @@ import { useMovement } from './hooks/use-movement'
 import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
+import { Surroundings } from './surroundings'
 import type { ConnectionEdge as FlowEdge, FlowNode, Picture } from './to-flow'
 import { ViewControls } from './view-controls'
 import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
@@ -109,7 +111,8 @@ export function FlowCanvas({
     [flow.edges, selection],
   )
   const marks = useDrawingStore((state) => state.marks)
-  const { bounds } = useMemo(() => drawnPicture(picture, marks).geometry, [picture, marks])
+  const drawn = useMemo(() => drawnPicture(picture, marks), [picture, marks])
+  const bounds = useMemo(() => wholeBounds(drawn), [drawn])
   const arranged = tidyUp(saved.diagram)
   const targetRect = target ? rectOf(picture.geometry, target) : undefined
   const newBox = newId ? rectOf(picture.geometry, newId) : undefined
@@ -194,6 +197,7 @@ export function FlowCanvas({
         color="var(--grid-dot)"
         bgColor="transparent"
       />
+      <Surroundings {...drawn} />
       <DrawLayer
         picture={picture}
         onTake={leaveSelection}

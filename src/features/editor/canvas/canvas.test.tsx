@@ -80,6 +80,17 @@ it('shows the components and the connections', async () => {
   expect(screen.getByRole('img', { name: 'Web app to REST API: HTTPS' })).toBeInTheDocument()
 })
 
+it('shows the title over the diagram and the legend under it, without a new layout', async () => {
+  const diagram = { title: 'Shop', components: [WEB, API], connections: [HTTPS], show_legend: true }
+  holds(diagram, 3, JSON.stringify(lineUp(diagram, 3)))
+  open()
+
+  expect(await screen.findByRole('img', { name: 'Shop' })).toBeInTheDocument()
+  expect(screen.getByText('Shop')).toBeInTheDocument()
+  expect(screen.getByText('Request')).toBeInTheDocument()
+  expect(layout.asked).toEqual([])
+})
+
 it('shows a batch applied from outside the interface, without a reload', async () => {
   holds({ components: [WEB] }, 1)
   open()
