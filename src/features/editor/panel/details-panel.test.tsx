@@ -83,6 +83,11 @@ function applied(diagram: Diagram, operation: Operation): Diagram {
         ...diagram,
         components: patched(components, operation.target, { group: operation.group }),
       }
+    case 'pin':
+    case 'unpin': {
+      const pin = operation.op === 'pin' ? operation.position : null
+      return { ...diagram, components: patched(components, operation.target, { pin }) }
+    }
     case 'set_diagram': {
       const { op: _, ...fields } = operation
       return { ...diagram, ...fields }
@@ -488,10 +493,20 @@ it('moves a component to a group and out of it', async () => {
   ])
 })
 
-it('hides the pin until a component can be pinned', async () => {
+it('keeps a component in place, and gives it back to the layout', async () => {
   await open({ components: [DB] }, 'Main store')
 
-  expect(details().queryByText('Keep in place')).not.toBeInTheDocument()
+  await userEvent.click(details().getByRole('switch', { name: 'Keep in place' }))
+  await waitFor(() =>
+    expect(details().getByRole('switch', { name: 'Keep in place' })).toBeChecked(),
+  )
+  await userEvent.click(details().getByRole('switch', { name: 'Keep in place' }))
+
+  await waitFor(() => expect(rust.batches).toHaveLength(2))
+  expect(rust.batches).toEqual([
+    [{ op: 'pin', target: 'db', position: { x: 0, y: 0 } }],
+    [{ op: 'unpin', target: 'db' }],
+  ])
 })
 
 it('lists the connections, and a click selects one to change it', async () => {

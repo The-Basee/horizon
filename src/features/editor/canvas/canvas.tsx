@@ -1,12 +1,14 @@
 import { Plus, X } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { CanvasGrid } from '@/components/canvas-grid'
 import { IconButton } from '@/components/icon-button'
 import { Button } from '@/components/ui/button'
 import type { ItemId } from '@/ipc'
+import { pinConflict } from '@/layout/pin-conflicts'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { useDrawingStore } from '@/stores/drawing-store'
+import tokens from '../../../../docs/design/tokens.json'
 import { AddComponent } from '../add/add-component'
 import { DrawBar } from '../draw/draw-bar'
 import { useToolStore } from '../draw/tool-store'
@@ -15,6 +17,7 @@ import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { QuickEntry } from '../quick-entry/quick-entry'
 import { useShownStore } from '../shown-store'
+import { ConflictNotice } from './conflict-notice'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
@@ -64,6 +67,10 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const isBlank =
     useToolStore(({ tool, writing }) => tool === 'select' && !writing) && drawing.marks.length === 0
   const picture = state.kind === 'empty' ? EMPTY : state.kind === 'shown' ? state.picture : null
+  const conflict = useMemo(
+    () => (picture ? pinConflict(picture.diagram, picture.geometry, tokens) : null),
+    [picture],
+  )
   // the first view shows the drawing too
   const isLoading = state.kind === 'loading' || (picture !== null && drawing.status === 'loading')
   const handleAdded = (ids: ItemId[]) => {
@@ -124,6 +131,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             picture={picture}
             pane={pane}
             selection={selection}
+            conflicting={conflict?.items ?? []}
             onSelect={setSelection}
             newId={newId}
             onRevealed={forgetNew}
@@ -181,6 +189,14 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
                 Retry
               </Button>
             </Notice>
+          ) : null}
+          {picture && conflict ? (
+            <ConflictNotice
+              picture={picture}
+              conflict={conflict}
+              save={save}
+              onDone={focusCanvas}
+            />
           ) : null}
           {repeated && selection.includes(repeated) ? (
             <Notice>

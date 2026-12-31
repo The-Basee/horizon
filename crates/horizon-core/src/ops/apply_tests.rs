@@ -354,6 +354,38 @@ fn a_diagram_has_at_most_500_components() {
 }
 
 #[test]
+fn another_group_removes_the_pin() {
+    let bench = Bench::new();
+    let ids = bench.send(sample()).unwrap().created;
+    let pin = || {
+        let (diagram, _) = bench.read();
+        let web = diagram.components.iter().find(|c| c.name == "Web");
+        web.unwrap().pin.map(|pin| (pin.x, pin.y))
+    };
+
+    bench
+        .send(json!([{ "op": "move_to_group", "target": ids["web"], "group": ids["outer"] }]))
+        .unwrap();
+    assert_eq!(pin(), Some((-4, 12)), "it did not leave its group");
+
+    bench
+        .send(json!([{ "op": "move_to_group", "target": ids["web"], "group": ids["inner"] }]))
+        .unwrap();
+    assert_eq!(pin(), None);
+    bench.undo().unwrap();
+    assert_eq!(pin(), Some((-4, 12)));
+
+    // the person can choose the place in the same step
+    bench
+        .send(json!([
+            { "op": "move_to_group", "target": ids["web"], "group": ids["inner"] },
+            { "op": "pin", "target": ids["web"], "position": { "x": 8, "y": 16 } },
+        ]))
+        .unwrap();
+    assert_eq!(pin(), Some((8, 16)));
+}
+
+#[test]
 fn an_agent_never_places_anything() {
     let bench = Bench::new();
     let ids = bench.send(sample()).unwrap().created;

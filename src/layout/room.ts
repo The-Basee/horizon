@@ -87,28 +87,46 @@ export class Room {
 
   /**
    * Moves away what these items touch, by the missing distance only: to the right or down, whichever is less.
-   * Each frame grows with what it holds, then pushes too. `false` when something pinned is in the way.
+   * Each frame grows with what it holds, then pushes too. What cannot move, because the person placed it, pushes
+   * back. `false` when two of those touch.
    */
   push(from: ItemId[]): boolean {
     const waiting = [...from]
+    let isDone = true
     for (let count = 0; waiting.length > 0; count++) {
       if (count > MOST_PUSHES) return false
       const id = waiting.shift() ?? ''
-      const rect = this.rects.get(id)
-      if (!rect) continue
       const holder = this.holderOf(id)
       for (const other of this.membersOf(holder)) {
-        const place = this.rects.get(other)
-        if (other === id || !place || !overlaps(rect, place)) continue
-        if (this.#isFixed(other)) return false
-        const right = rect.x + rect.w + GAP - place.x
-        const down = rect.y + rect.h + GAP - place.y
-        this.#shift(other, right <= down ? { x: right, y: 0 } : { x: 0, y: down })
-        waiting.push(other)
+        const [rect, place] = [this.rects.get(id), this.rects.get(other)]
+        if (other === id || !rect || !place || !overlaps(rect, place)) continue
+        if (!this.#isFixed(other)) {
+          this.#shift(other, away(rect, place))
+          waiting.push(other)
+        } else if (!this.#isFixed(id)) {
+          this.#shift(id, away(place, rect))
+          waiting.push(id)
+        } else isDone = false
       }
-      if (holder !== ROOT && this.fit(holder, false)) waiting.push(holder)
+      if (holder !== ROOT && this.rects.has(id) && this.fit(holder, false)) waiting.push(holder)
     }
-    return true
+    return isDone
+  }
+
+  /** The components that could make room, in the frames that touch something else and cannot move. */
+  stuck(): ItemId[] {
+    const groups = [...this.rects.keys()].filter(
+      (id) =>
+        this.isGroup(id) &&
+        this.#isFixed(id) &&
+        this.othersOf(id).some((other) => overlaps(this.rects.get(id) ?? other, other)),
+    )
+    return [...this.rects.keys()].filter(
+      (id) =>
+        !this.isGroup(id) &&
+        !this.#isFixed(id) &&
+        this.parents.get(id)?.some((group) => groups.includes(group)),
+    )
   }
 
   /** The components that are where the person put them stay there, so their frames do too. */
@@ -135,6 +153,13 @@ export class Room {
     }
     return { boxes, groups }
   }
+}
+
+/** The shortest way to the right or down for an item that touches another one. */
+function away(from: Rect, item: Rect): Point {
+  const right = from.x + from.w + GAP - item.x
+  const down = from.y + from.h + GAP - item.y
+  return right <= down ? { x: right, y: 0 } : { x: 0, y: down }
 }
 
 /** With the space that an item keeps from its neighbours. */

@@ -61,6 +61,11 @@ Node for both.
 their ids. `pnpm bench --changes` lays out each one from the picture before it, and prints how many of the components moved more than 8 px.
 It fails with a defect, or when fewer than 80 % of the changes move fewer than 20 % of the components.
 
+## Pins
+
+`pnpm bench --pins` moves three components of five diagrams by 80 px or more and pins them ([`pins.ts`](pins.ts)), then lays each one out
+from the picture before it, and from nothing as Tidy up does. It fails with a defect.
+
 ## Pictures
 
 [`pictures/`](pictures/) holds, for each file, the places the layout gave (`.geometry.json`) and the drawing of `src/scene/` on them, one SVG

@@ -22,11 +22,13 @@ import { GroupOutline } from '../groups/group-outline'
 import type { Link, Save } from '../panel/hooks/use-save'
 import { tidyUp } from './arrange'
 import { ComponentNode } from './component-node'
+import { ConflictOutline } from './conflict-outline'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
 import { useArrange } from './hooks/use-arrange'
 import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
+import { usePinKey } from './hooks/use-pin-key'
 import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
@@ -49,6 +51,8 @@ interface FlowCanvasProps {
   /** What the canvas fills, already on the screen: its size decides the first view. */
   pane: RefObject<HTMLDivElement | null>
   selection: ItemId[]
+  /** What touches because of the pins. */
+  conflicting: ItemId[]
   onSelect: Dispatch<SetStateAction<ItemId[]>>
   /** A new item, to bring into view when it has its place. */
   newId: ItemId | null
@@ -68,6 +72,7 @@ export function FlowCanvas({
   picture: saved,
   pane,
   selection,
+  conflicting,
   onSelect,
   newId,
   onRevealed,
@@ -90,6 +95,7 @@ export function FlowCanvas({
     handlers,
   } = useArrange({ picture: saved, selection, save })
   const flow = useMovement(picture, isMoving)
+  usePinKey(saved, selection, save)
   const nodes = useMemo(
     () =>
       flow.nodes.map(
@@ -207,7 +213,13 @@ export function FlowCanvas({
         bounds={bounds}
         openedAt={opening.size}
         onTidyUp={saved.diagram.components?.length ? () => void save(tidyUp(saved.diagram)) : null}
+        onRelease={
+          saved.diagram.components?.some(({ pin }) => pin)
+            ? () => void save(tidyUp(saved.diagram, true))
+            : null
+        }
       />
+      {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
       {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       {renaming ? (
         <RenameInPlace

@@ -3,9 +3,10 @@ import type { Connection, Diagram, ItemId, Point } from '@/ipc'
 import type { Placed as Drawn } from './changes.ts'
 import { checkLayout } from './check/check-layout.ts'
 import type { Elk } from './elk.ts'
-import { overlay, placeChange } from './incremental.ts'
+import { type Attempt, overlay, placeChange } from './incremental.ts'
 import type { MeasureText, Size, Sizes, Tokens } from './measure.ts'
 import { measureDiagram } from './measure.ts'
+import { isImpossible } from './pin-conflicts.ts'
 import { placePins } from './pins.ts'
 import { packInRows } from './rows.ts'
 import { enters, segmentsOf, union } from './shapes.ts'
@@ -40,6 +41,8 @@ export async function placeDiagram(diagram: Diagram, options: EngineOptions): Pr
   const before = measureDiagram(previous.diagram, measure, tokens)
   const kept = placeChange(previous, diagram, { revision, tokens, sizes: { before, next } })
   if (kept?.defects === 0) return kept.geometry
+  // a whole layout cannot do better, and would move everything
+  if (kept && isImpossible(diagram, kept.geometry, tokens)) return kept.geometry
   const placed = await placeAll(diagram, next, options)
   const isFree = !diagram.components?.some(({ pin }) => pin)
   const whole = isFree ? overlay(previous.geometry, placed) : placed
@@ -60,9 +63,42 @@ async function placeAll(
     const placed = graph.children?.length ? await elk.layout(graph) : graph
     const geometry = geometryOf(diagram, { placed, blocks, sizes, tokens, revision })
     const crossed = titlesCrossed(geometry).filter((id) => !besideTitle.has(id))
-    if (crossed.length === 0) return placePins(diagram, geometry, tokens)
+    if (crossed.length === 0) return placeAround(diagram, geometry, sizes, tokens)
     for (const id of crossed) besideTitle.add(id)
   }
+}
+
+/**
+ * Puts back what the person placed, and only pushes what is in the way. First with the rest moved with the pins as a
+ * whole, then with the rest where ELK put it, then with each one beside what it is connected to: the first way
+ * without a defect, or the best one.
+ */
+function placeAround(
+  diagram: Diagram,
+  automatic: Geometry,
+  sizes: Sizes,
+  tokens: Tokens,
+): Geometry {
+  const pins = (diagram.components ?? []).flatMap(({ id, pin }) => {
+    const box = automatic.boxes[id]
+    return pin && box ? [[id, { ...box, ...pin }] as const] : []
+  })
+  if (pins.length === 0) return automatic
+  const options = {
+    revision: automatic.revision,
+    tokens,
+    sizes: { before: sizes, next: sizes },
+  }
+  const together = overlay({ ...automatic, boxes: Object.fromEntries(pins) }, automatic)
+  let best: Attempt | null = null
+  for (const geometry of [together, automatic]) {
+    const pushed = placeChange({ diagram, geometry }, diagram, options)
+    if (pushed?.defects === 0) return pushed.geometry
+    if (pushed && (!best || pushed.defects < best.defects)) best = pushed
+  }
+  const beside = placePins(diagram, automatic, tokens)
+  const isBetter = !best || checkLayout(diagram, beside).defects.length < best.defects
+  return best && !isBetter ? best.geometry : beside
 }
 
 /** Items without a connection, placed in rows. ELK sees them as one node. */
