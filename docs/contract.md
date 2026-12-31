@@ -146,7 +146,7 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
 | `set_diagram` | optional `title`, `subtitle`, `direction`, `show_legend` | |
 | `pin` | `target`, `position` | not offered to agents |
 | `unpin` | `target` | not offered to agents |
-| `relayout` | none | not offered to agents; changes nothing, makes Tidy up undoable |
+| `relayout` | none | not offered to agents; changes no item: the next layout starts from nothing, and undo brings the places back |
 
 - **Pointing to an item:** `target`, `group`, `from` and `to` are one text. A UUID is an id. Anything else is a `ref` created by an earlier
   operation of the same batch.
