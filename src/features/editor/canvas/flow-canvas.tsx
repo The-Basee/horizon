@@ -16,7 +16,9 @@ import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
 import { DrawLayer } from '../draw/draw-layer'
+import { rectOf } from '../draw/item-at'
 import { selectMark, takeTool } from '../draw/tool-store'
+import { GroupOutline } from '../groups/group-outline'
 import type { Link, Save } from '../panel/hooks/use-save'
 import { tidyUp } from './arrange'
 import { ComponentNode } from './component-node'
@@ -51,6 +53,9 @@ interface FlowCanvasProps {
   /** A new item, to bring into view when it has its place. */
   newId: ItemId | null
   onRevealed: () => void
+  /** The item whose name or label is written on the canvas. */
+  renaming: ItemId | null
+  onRename: (id: ItemId | null) => void
   save: Save
   link: Link
 }
@@ -66,18 +71,24 @@ export function FlowCanvas({
   onSelect,
   newId,
   onRevealed,
+  renaming,
+  onRename,
   save,
   link,
 }: FlowCanvasProps) {
-  const [renaming, setRenaming] = useState<ItemId | null>(null)
   const endRenaming = useCallback(
     (isWithKey: boolean) => {
-      setRenaming(null)
+      onRename(null)
       if (isWithKey) pane.current?.focus()
     },
-    [pane],
+    [pane, onRename],
   )
-  const { shown: picture, isMoving, handlers } = useArrange({ picture: saved, selection, save })
+  const {
+    shown: picture,
+    isMoving,
+    target,
+    handlers,
+  } = useArrange({ picture: saved, selection, save })
   const flow = useMovement(picture, isMoving)
   const nodes = useMemo(
     () =>
@@ -99,12 +110,12 @@ export function FlowCanvas({
       ),
     [flow.edges, selection],
   )
-  const { boxes } = picture.geometry
   const marks = useDrawingStore((state) => state.marks)
   const drawn = useMemo(() => drawnPicture(picture, marks), [picture, marks])
   const bounds = useMemo(() => wholeBounds(drawn), [drawn])
   const arranged = tidyUp(saved.diagram)
-  const newBox = newId ? boxes[newId] : undefined
+  const targetRect = target ? rectOf(picture.geometry, target) : undefined
+  const newBox = newId ? rectOf(picture.geometry, newId) : undefined
   const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
     const size = { width, height }
@@ -118,7 +129,7 @@ export function FlowCanvas({
     if (!id) return
     onSelect([id])
     // its label comes first, and can stay empty
-    setRenaming(id)
+    onRename(id)
   }
   const handleKeyDown = useLinkKeys({
     diagram: picture.diagram,
@@ -154,8 +165,8 @@ export function FlowCanvas({
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
       onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
       onPaneClick={() => selectMark(null)}
-      onNodeDoubleClick={(_, { id }) => setRenaming(id)}
-      onEdgeDoubleClick={(_, { id }) => setRenaming(id)}
+      onNodeDoubleClick={(_, { id }) => onRename(id)}
+      onEdgeDoubleClick={(_, { id }) => onRename(id)}
       onKeyDownCapture={handleKeyDown}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
@@ -191,13 +202,14 @@ export function FlowCanvas({
         picture={picture}
         onTake={leaveSelection}
         onLink={handleLink}
-        onWriteOn={setRenaming}
+        onWriteOn={onRename}
       />
       <ViewControls
         bounds={bounds}
         openedAt={opening.size}
         onTidyUp={arranged.length > 0 ? () => void save(arranged) : null}
       />
+      {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       {renaming ? (
         <RenameInPlace
           key={renaming}

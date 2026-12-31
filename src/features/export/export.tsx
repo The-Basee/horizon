@@ -99,7 +99,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
     <>
       <Button disabled={!isReady} onClick={open}>
         <Download />
-        Export
+        <span className="max-md:sr-only">Export</span>
       </Button>
       {isOpen && whole ? (
         <ExportDialog

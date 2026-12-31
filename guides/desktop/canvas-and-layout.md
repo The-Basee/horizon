@@ -50,6 +50,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
   first one every component is pinned, so nothing moves by itself. **Tidy up** gives all places back to the layout.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
+- What is dragged goes to the innermost group under the pointer (`src/features/editor/groups/new-groups.ts`), and with the arrow keys to the one
+  under its middle. Groups are at most 5 levels deep in the editor: the core does not refuse a deeper file.
 
 ## Drawing over a diagram
 

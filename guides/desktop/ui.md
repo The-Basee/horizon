@@ -11,7 +11,7 @@
   colour overrides (**checked**). The design is night only; a light theme will be other values for the same tokens.
 - Fonts and pictures ship inside the app (Inter for the interface, Geist Mono for commands and file names). Nothing is loaded from the internet.
 - The diagram itself is not styled with Tailwind: see [canvas-and-layout](canvas-and-layout.md).
-- It is a desktop app: it works from 960×600 upwards, and with the keyboard alone.
+- It is a desktop app: it works from 640×480 upwards, fills a large window, and with the keyboard alone.
   Shortcuts use Cmd on macOS and Ctrl elsewhere.
 - Use logical properties (`ps-`, `me-`, `start-`), so right-to-left works without changes.
 - Every control has a name a screen reader can say, a visible focus and enough contrast. Motion respects
