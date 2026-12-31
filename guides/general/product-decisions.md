@@ -17,6 +17,7 @@ The decisions are kept in the PRDs, with their reasons: [PRD V0 §13](../../PRD-
 | D-V8 | Our code is under the MIT licence |
 | D-V9 | V0 is released without a paid signature; [install](../../docs/install.md) explains the warnings |
 | D-V10 | The identifier of the app is `io.github.the-basee.horizon`. It names the data folder, so it never changes |
+| D-V11 | The AppImage may take 100 MB, because it carries its own web view. The other installers keep 60 MB |
 | D-15, D-V1, D-V2 | V0 is an installable desktop app with Tauri and SQLite |
 
 ## Proposed, followed until the team says otherwise

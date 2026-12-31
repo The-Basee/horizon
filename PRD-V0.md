@@ -343,7 +343,7 @@ Example of a batch. `ref` is a temporary name, valid only inside the call. There
 |---|---|---|
 | NFR-APP-001 | Performance | From click to usable Home in ≤ 2 s on a typical developer laptop |
 | NFR-APP-002 | Performance | An agent's first call while the app is closed is answered in ≤ 10 s; later calls in ≤ 2 s, layout included |
-| NFR-APP-003 | Size | Installer ≤ 60 MB, full kit included |
+| NFR-APP-003 | Size | Installer ≤ 60 MB, full kit included. AppImage ≤ 100 MB (D-V11) |
 | NFR-APP-004 | Security | Strict content security policy. The web view loads nothing from the network. Only the needed Tauri permissions are enabled |
 | NFR-APP-005 | Reliability | After a forced stop, the database opens with every confirmed change |
 
@@ -388,6 +388,7 @@ V0 keeps **SC-001 to SC-006** of `PRD.md` §4.2, and adds:
 | D-V8 | Team | Our code is under the MIT licence | Short, well known, and other teams can use Horizon freely |
 | D-V9 | Team | V0 is released without a paid signature, with instructions for the warning of each system | Apple's account costs $99 per year and Windows needs its own certificate. First feedback comes first |
 | D-V10 | Team | The identifier of the app is `io.github.the-basee.horizon` | It names the data folder, so it can never change after a release. It follows our GitHub organisation, and needs no domain |
+| D-V11 | Team | The AppImage may take 100 MB. The other installers keep 60 MB | An AppImage carries its own web view and system libraries. The first one built took 91 MB, about 13 MB of it Horizon |
 
 ---
 

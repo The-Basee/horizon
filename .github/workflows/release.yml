@@ -175,10 +175,13 @@ jobs:
           sudo apt-get remove -y horizon
           test -f ~/.local/share/io.github.the-basee.horizon/horizon.db
 
-      - name: At most 60 MB each
+      # an AppImage carries its own web view
+      - name: At most 60 MB each, 100 MB for the AppImage
         if: "!cancelled()"
         shell: bash
-        run: test -z "$(find installers -type f -size +60000000c)"
+        run: |
+          test -z "$(find installers -type f -size +100000000c)"
+          test -z "$(find installers -type f -size +60000000c ! -name '*.AppImage')"
 
   release:
     needs: [kit, installers]
