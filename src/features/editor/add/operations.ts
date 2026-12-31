@@ -1,5 +1,6 @@
 import type { Diagram, ItemId, KitHit, Operation } from '@/ipc'
 import { parentsOf } from '@/layout/tree'
+import { formOfPack } from '@/lib/form-of-pack'
 
 /** The `ref` of the new component inside its batch. */
 export const NEW = 'new'
@@ -54,7 +55,15 @@ interface Addition {
 export function addOperations({ text, hit, group, from }: Addition): Operation[] {
   const { name, subtitle } = readText(text)
   return [
-    { op: 'add_component', ref: NEW, name: nameOf(name, hit), subtitle, icon: hit?.key, group },
+    {
+      op: 'add_component',
+      ref: NEW,
+      name: nameOf(name, hit),
+      subtitle,
+      icon: hit?.key,
+      form: formOfPack(hit?.pack),
+      group,
+    },
     ...from.map((id): Operation => ({ op: 'connect', from: id, to: NEW })),
   ]
 }
