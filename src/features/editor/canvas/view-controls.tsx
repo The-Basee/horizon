@@ -51,12 +51,13 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { target, code, key, shiftKey, metaKey, ctrlKey, altKey } = event
+      if (altKey || takesKeys(target)) return
+      const isWithCtrl = metaKey || ctrlKey
       // an open menu has already used its arrows
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey || takesKeys(target)) return
-      const step = shiftKey ? PAN[key] : undefined
+      const step = shiftKey && !isWithCtrl && !event.defaultPrevented ? PAN[key] : undefined
       // the key and not its character, which changes from one keyboard to another
-      if (shiftKey && code === 'Digit1') actions.fit()
-      else if (shiftKey && code === 'Digit0') actions.realSize()
+      if (shiftKey && !isWithCtrl && code === 'Digit1') actions.fit()
+      else if (isWithCtrl ? key === '0' : shiftKey && code === 'Digit0') actions.realSize()
       // here the character: "+" is on another key on each keyboard, and is "=" without Shift on many
       else if (key === '+' || key === '=') actions.zoomIn()
       else if (key === '-') actions.zoomOut()
@@ -110,7 +111,9 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
       variant="ghost"
       size="sm"
       aria-label={`Zoom ${zoom}%, go to 100%`}
-      title={'Zoom to 100% (Shift+0)\nZoom in and out: + and -\nMove: Shift+arrows'}
+      title={
+        'Zoom to 100% (Shift+0)\nZoom in and out: + and -, or Ctrl and the wheel\nMove: Shift+arrows'
+      }
       onClick={actions.realSize}
       className="absolute end-3 bottom-6 z-10 px-3 text-xs"
     >
