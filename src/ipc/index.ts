@@ -16,6 +16,7 @@ export {
   type CloudPack,
   type Component,
   type ComponentPatch,
+  type ComponentsTable,
   type Connection,
   type ConnectionPatch,
   type Copied,

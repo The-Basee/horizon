@@ -62,12 +62,13 @@ function AgentOutline({ outlined, geometry, isLast }: AgentOutlineProps) {
   const tagged = isLast ? rects.at(-1)?.shape : undefined
   return (
     <ViewportPortal>
+      {/* over the arrows, and under their labels */}
       <svg
         aria-hidden
         width={1}
         height={1}
         className="fade-in pointer-events-none absolute start-0 top-0 animate-in overflow-visible"
-        style={{ zIndex: LAYERS.component + 1 }}
+        style={{ zIndex: LAYERS.arrow }}
       >
         {lines.map(({ id, shape }) => (
           <path
@@ -78,6 +79,14 @@ function AgentOutline({ outlined, geometry, isLast }: AgentOutlineProps) {
             className="fill-none stroke-sky"
           />
         ))}
+      </svg>
+      <svg
+        aria-hidden
+        width={1}
+        height={1}
+        className="fade-in pointer-events-none absolute start-0 top-0 animate-in overflow-visible"
+        style={{ zIndex: LAYERS.component + 1 }}
+      >
         {rects.map(({ id, shape: { x, y, w, h } }) => (
           <rect
             key={id}

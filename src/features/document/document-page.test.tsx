@@ -12,6 +12,7 @@ import { DocumentPage } from '.'
 /** A new one for each test: a text that was not saved waits for its project. */
 let ID = ''
 let count = 0
+const shown: string[] = []
 const hash = (markdown: string) => `hash of ${markdown}`
 const make = (markdown: string): Document => ({ markdown, hash: hash(markdown) })
 
@@ -67,7 +68,16 @@ afterEach(async () => {
   stop()
 })
 
-const open = () => render(<DocumentPage projectId={ID} live={null} />)
+const open = () =>
+  render(
+    <DocumentPage
+      projectId={ID}
+      live={null}
+      onShow={(id) => shown.push(id)}
+      wanted={null}
+      onWanted={() => {}}
+    />,
+  )
 
 async function edit() {
   await userEvent.click(await screen.findByRole('radio', { name: 'Edit' }))

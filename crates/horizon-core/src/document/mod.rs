@@ -2,6 +2,7 @@
 
 mod link;
 mod sections;
+mod table;
 
 use std::collections::HashMap;
 
@@ -12,6 +13,7 @@ use specta::Type;
 
 pub use link::may_open;
 pub use sections::{Section, SectionError, add_section, find_section, replace_section, sections};
+pub use table::{ComponentsTable, MarkError, components_table};
 
 use crate::db::{Db, DbError};
 use crate::model::ItemId;
@@ -59,6 +61,8 @@ pub enum DocumentError {
     Changed { current: Option<Document> },
     #[error("a document has at most 1 MB")]
     TooLarge,
+    #[error(transparent)]
+    Marks(#[from] MarkError),
     #[error(transparent)]
     Project(#[from] ProjectError),
 }
@@ -181,7 +185,7 @@ pub(crate) fn store(
     Ok(())
 }
 
-fn load(db: &Connection, project: ItemId) -> Result<Option<Document>, DbError> {
+pub(crate) fn load(db: &Connection, project: ItemId) -> Result<Option<Document>, DbError> {
     let markdown = db
         .prepare_cached("SELECT markdown FROM documents WHERE project_id = ?1")?
         .query_row([project.to_string()], |row| row.get(0))

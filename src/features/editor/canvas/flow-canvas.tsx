@@ -40,6 +40,7 @@ import { Surroundings } from './surroundings'
 import type { ConnectionEdge as FlowEdge, FlowNode, Picture } from './to-flow'
 import { ViewControls } from './view-controls'
 import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
+import { WantedItem } from './wanted-item'
 
 const nodeTypes = { component: ComponentNode, frame: FrameNode }
 const edgeTypes = { connection: ConnectionEdge }
@@ -241,6 +242,7 @@ export function FlowCanvas({
         onRelease={pinned.length > 0 ? () => onTidyUp(pinned) : null}
       />
       <AgentOutlines geometry={picture.geometry} />
+      <WantedItem geometry={picture.geometry} onSelect={onSelect} />
       {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
       {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       {renaming ? (

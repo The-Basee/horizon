@@ -29,12 +29,16 @@ export const commands = {
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
 	/** Remembers what an open project shows. `document_width` is in percent. */
 	saveView: (id: string, view: View, documentWidth: number, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("save_view", { id, view, documentWidth }, options),
+	/** Whether the table of the components in `arch.md` follows the diagram by itself. */
+	setTableRefresh: (id: string, isOn: boolean, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("set_table_refresh", { id, isOn }, options),
 	/** The text of `arch.md`, or `null` when the project has none. */
 	getDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document | null>("get_document", { projectId }, options),
 	/** `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now. */
 	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
 	/** Writes an outline with the name of the project. A document that is there stays as it is. */
 	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** The text with its table of the components made again. Nothing is saved: the interface puts it in what is typed. */
+	componentsTable: (projectId: string, markdown: string, options?: InvokeOptions) => __TAURI_INVOKE<ComponentsTable>("components_table", { projectId, markdown }, options),
 	/** Whether the person has written something that is not saved yet: agents wait before they change the text. */
 	documentTyping: (projectId: string, isTyping: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("document_typing", { projectId, isTyping }, options),
 	/** Opens the address of a link in the browser or the mail app of the system. */
@@ -333,6 +337,13 @@ export type ComponentPatch = {
 	icon?: AssetKey | null,
 	form?: Form,
 	note?: string | null,
+};
+
+export type ComponentsTable = {
+	/**  The table with its marks, for a text that has none yet. */
+	block: string,
+	/**  The text with its table made again. `null` when it has no marks. */
+	markdown?: string | null,
 };
 
 /**  An arrow between two items, each a component or a group. */
@@ -711,6 +722,8 @@ export type ProjectSummary = {
 	view: View,
 	/**  The part of the width that the document takes in `Both`, in percent. */
 	document_width: number,
+	/**  The table of the components in its document follows the diagram by itself. */
+	refreshes_table: boolean,
 };
 
 /**  The person quits: the interface saves what is not saved yet, then calls `quit`. */

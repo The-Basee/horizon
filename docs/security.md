@@ -17,6 +17,7 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | PNG, JPG, WebP | a wrong type, a cut file, a place in the photo, a file of 50 KB with 268 million pixels | Only the pixels are kept. **Corrected:** at most 100 million pixels |
 | `diagram.json` | damaged, too large, a newer format, unknown keys, loops of groups, 45,000 groups, 32,000 connections | Refused with a reason, and the file stays as it is (`model/file.rs`). A layout stops after 5 seconds |
 | `diagram.json` | a file just under 5 MB without its spaces | **Corrected:** Horizon wrote it larger than what it reads. Refused now |
+| the names of a diagram, in the table of `arch.md` | Markdown signs, HTML, a line end, the sign between two cells | Each sign is escaped, and the text stays in its cell (`document/table.rs`, `links.test.ts`) |
 | `arch.md` | scripts, HTML, remote pictures, `javascript:` and `file:` links, a link whose text lies | HTML is left out, nothing is loaded, and the address is shown before it opens (`preview.test.tsx`, `document/link.rs`) |
 | Linked folder | links to other files, marks of a git conflict, a change on both sides | Links are never followed, nothing is written over (`sync/tests.rs`) |
 | Backup | a cut or changed file, another database, a newer version | Refused, and the data stays (`db/backup.rs`) |

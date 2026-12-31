@@ -83,6 +83,8 @@ struct Entry {
 
 /// The pack of the icons that name nothing in particular. Their aliases are subjects, not other names.
 const INTERFACE: &str = "interface";
+/// The pack of the logos.
+const TECHNOLOGIES: &str = "tech";
 
 impl Entry {
     /// `aliases` has one on each line.
@@ -329,6 +331,21 @@ impl Kit {
                     .map(|entry| entry.hit.key.clone())
             })
             .collect()
+    }
+
+    /// The name of the technology that an icon stands for. `None` when it is generic, or a picture of the person.
+    #[must_use]
+    pub fn technology(&self, key: &AssetKey) -> Option<String> {
+        let AssetKey::Kit(name) = key else {
+            return None;
+        };
+        if let Some(&at) = self.by_key.get(name) {
+            let hit = &self.entries[at].hit;
+            return (hit.pack.as_deref() == Some(TECHNOLOGIES)).then(|| hit.name.clone());
+        }
+        let clouds = self.clouds();
+        let entry = clouds.iter().find(|entry| entry.hit.key == *key)?;
+        Some(entry.hit.name.clone())
     }
 
     fn picture(&self, key: &AssetKey, name: &str) -> rusqlite::Result<Option<AssetData>> {

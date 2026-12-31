@@ -2,6 +2,9 @@ import { cn } from 'cn'
 import { createContext, memo, useContext, useMemo, useRef, useState } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import type { ItemId } from '@/ipc'
+import { useDiagramStore } from '@/stores/diagram-store'
+import { componentOf, MISSING } from '../links'
 import { isOutside } from './address'
 import { directions } from './directions'
 import { OpenLink } from './open-link'
@@ -29,25 +32,45 @@ const LOOK = [
 interface PreviewProps {
   text: string
   live: LivePicture | null
+  /** Shows a component on the canvas. */
+  onShow: (id: ItemId) => void
   className?: string
 }
 
-type Around = { live: LivePicture | null; onOpen: (address: string, link: HTMLElement) => void }
+type Around = {
+  live: LivePicture | null
+  /** The components of the diagram. `null` until it is there. */
+  components: Set<ItemId> | null
+  onOpen: (address: string, link: HTMLElement) => void
+}
 
 /** What links and pictures need. Through a context, a new diagram does not make each of them again. */
-const AroundContext = createContext<Around>({ live: null, onOpen: () => {} })
+const AroundContext = createContext<Around>({ live: null, components: null, onOpen: () => {} })
 
 const COMPONENTS: Components = {
   a: function Link({ href = '', children }) {
-    const { onOpen } = useContext(AroundContext)
-    if (!isOutside(href)) return <span title={href}>{children}</span>
+    const { components, onOpen } = useContext(AroundContext)
+    const component = componentOf(href)
+    if (component && components && !components.has(component)) {
+      return (
+        <span
+          title={MISSING}
+          className="underline decoration-destructive decoration-wavy underline-offset-2"
+        >
+          {children}
+          <span className="sr-only"> ({MISSING})</span>
+        </span>
+      )
+    }
+    if (!component && !isOutside(href)) return <span title={href}>{children}</span>
     return (
       // not a real link: the window of the app must never go to another page. A button would not break between lines
       // biome-ignore lint/a11y/useSemanticElements: see above
       <span
         role="link"
         tabIndex={0}
-        title={href}
+        title={component ? 'Show on the canvas' : href}
+        data-component={component ?? undefined}
         onClick={({ currentTarget }) => onOpen(href, currentTarget)}
         onKeyDown={(event) => {
           if (event.key !== 'Enter') return
@@ -73,18 +96,22 @@ const COMPONENTS: Components = {
 }
 
 /** The document as GitHub shows it. HTML is left out, so nothing in the text can run. */
-export function Preview({ text, live, className }: PreviewProps) {
+export function Preview({ text, live, onShow, className }: PreviewProps) {
+  const diagram = useDiagramStore((state) => state.diagram)
   const [address, setAddress] = useState<string | null>(null)
   const opener = useRef<HTMLElement>(null)
   const around = useMemo<Around>(
     () => ({
       live,
+      components: diagram && new Set(diagram.components?.map(({ id }) => id)),
       onOpen: (next, link) => {
+        const component = componentOf(next)
+        if (component) return onShow(component)
         opener.current = link
         setAddress(next)
       },
     }),
-    [live],
+    [live, diagram, onShow],
   )
 
   return (

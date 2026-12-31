@@ -165,7 +165,9 @@ impl From<DocumentError> for AppError {
             DocumentError::Changed { .. } => {
                 Self::new(AppErrorCode::DocumentChanged, error.to_string())
             }
-            DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DocumentError::TooLarge | DocumentError::Marks(_) => {
+                Self::new(AppErrorCode::InvalidValue, error.to_string())
+            }
             DocumentError::Project(error) => error.into(),
         }
     }

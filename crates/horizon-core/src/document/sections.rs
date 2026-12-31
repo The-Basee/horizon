@@ -180,7 +180,7 @@ pub fn add_section(text: &str, title: &str, body: &str) -> String {
     new
 }
 
-fn line_end(text: &str) -> &'static str {
+pub(super) fn line_end(text: &str) -> &'static str {
     if text.contains("\r\n") { "\r\n" } else { "\n" }
 }
 

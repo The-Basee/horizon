@@ -7,7 +7,7 @@ use horizon_core::{
     agent::Drawn,
     db::Db,
     db::backup::{self, Backup},
-    document::{self, Document},
+    document::{self, ComponentsTable, Document},
     drawing::{self, Mark},
     export::{self, Choices, ExportError, Format, Picture},
     import::{
@@ -182,6 +182,31 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     let document = app.run(move |db| document::create(db, id)).await?;
     announce_document(&app, id, &document);
     Ok(document)
+}
+
+/// The text with its table of the components made again. Nothing is saved: the interface puts it in what is typed.
+#[tauri::command]
+pub async fn components_table(
+    app: State<'_, App>,
+    project_id: String,
+    markdown: String,
+) -> Answer<ComponentsTable> {
+    let id = ItemId::try_from(project_id)?;
+    let kit = app.kit()?;
+    app.run(move |db| document::components_table(db, &kit, id, &markdown))
+        .await
+}
+
+/// Whether the table of the components in `arch.md` follows the diagram by itself.
+#[tauri::command]
+pub async fn set_table_refresh(
+    app: State<'_, App>,
+    id: String,
+    is_on: bool,
+) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::set_table_refresh(db, id, is_on))
+        .await
 }
 
 /// Whether the person has written something that is not saved yet: agents wait before they change the text.

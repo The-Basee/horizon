@@ -453,6 +453,7 @@ mod tests {
             PRAGMA user_version = 1;
              ALTER TABLE projects DROP COLUMN view;
              ALTER TABLE projects DROP COLUMN document_width;
+             ALTER TABLE projects DROP COLUMN refreshes_table;
              DROP INDEX document_versions_project;
              CREATE INDEX document_versions_project ON document_versions (project_id, created_at);",
         );
