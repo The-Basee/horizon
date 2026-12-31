@@ -170,8 +170,9 @@
 /* What moves when the sidebar folds, all of it together. */
 @utility transition-fold {
   transition-property: width, height, padding, margin, inset, opacity, visibility;
-  transition-duration: 260ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 340ms;
+  /* slow at both ends: a faster start is a jump of 100 px in one frame */
+  transition-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
 }
 
 /* Sky/Window: a fixed size, so the text of the sidebar always lies on the part of the sky it was checked against. */
