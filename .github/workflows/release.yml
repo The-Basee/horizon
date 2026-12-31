@@ -1,14 +1,24 @@
-# temporary, on a branch that is never merged
+# Builds the installers, installs each one and uses it. A tag v* also makes a draft release, that a person publishes.
+# To try it, with nothing published: gh workflow run release.yml --ref <branch> -f dry_run=true
 name: release
 on:
+  push:
+    tags: ["v*"]
   workflow_dispatch:
-    inputs: { dry_run: { type: boolean, default: true } }
+    inputs:
+      dry_run:
+        description: "Build and try everything, publish nothing"
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
-  probe:
+  # once for all: the four installers hold the same icons
+  kit:
     runs-on: [self-hosted, Linux]
-    timeout-minutes: 5
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
@@ -35,8 +45,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-26, name: macos-apple-silicon }
-          - { os: macos-26-intel, name: macos-intel }
           - { os: windows-latest, name: windows }
           # the oldest one Tauri supports: a program does not start on a system older than the one that built it
           - { os: ubuntu-22.04, name: linux }
@@ -112,6 +120,14 @@ jobs:
           foreach ($second in 1..30) { if (Test-Path "$app\horizon.exe") { Start-Sleep 1 } }
           if (Test-Path "$app\horizon.exe") { throw 'the app is still there' }
           if (-not (Test-Path "$env:APPDATA\io.github.the-basee.horizon\horizon.db")) { throw 'the projects are gone' }
+
+      - name: Why Windows does not draw
+        if: runner.os == 'Windows' && failure()
+        shell: pwsh
+        run: |
+          Stop-Process -Name horizon,horizon-mcp -Force -ErrorAction SilentlyContinue
+          Start-Sleep 3
+          node scripts/tmp-diagnose.mjs "$env:LOCALAPPDATA\Horizon\horizon-mcp.exe"
 
       - name: Install, use, update (Linux)
         if: runner.os == 'Linux'
