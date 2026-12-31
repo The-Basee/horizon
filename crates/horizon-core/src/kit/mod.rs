@@ -79,6 +79,8 @@ struct Entry {
 
 /// The pack of the icons that name nothing in particular. Their aliases are subjects, not other names.
 const INTERFACE: &str = "interface";
+/// The pack of the large drawings, which are too small to be read on a card.
+const ILLUSTRATIONS: &str = "illustrations";
 
 impl Entry {
     /// `aliases` has one on each line.
@@ -103,10 +105,11 @@ impl Entry {
         }
     }
 
-    /// Among equal matches: a generic component or a technology goes before an interface icon.
+    /// Among equal matches: a generic component or a technology goes before an interface icon, and an illustration is last.
     fn place(&self) -> u8 {
         match self.hit.pack.as_deref() {
             Some(INTERFACE) => 1,
+            Some(ILLUSTRATIONS) => 2,
             _ => 0,
         }
     }
@@ -269,7 +272,8 @@ impl Kit {
         Ok(found)
     }
 
-    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed.
+    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed,
+    /// and an illustration is never given: the name becomes a card.
     #[must_use]
     pub fn named(&self, names: &[String]) -> Vec<Option<AssetKey>> {
         names
@@ -282,6 +286,7 @@ impl Kit {
                 }
                 self.entries
                     .iter()
+                    .filter(|entry| entry.hit.pack.as_deref() != Some(ILLUSTRATIONS))
                     .find(|entry| entry.points(&text) == Some(EXACT))
                     .map(|entry| entry.hit.key.clone())
             })

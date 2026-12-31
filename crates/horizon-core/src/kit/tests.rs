@@ -69,7 +69,7 @@ impl Bench {
 
     /// The icons Horizon ships.
     pub fn real() -> Self {
-        let packs = ["generic", "interface", "tech"].map(|pack| {
+        let packs = ["generic", "illustrations", "interface", "tech"].map(|pack| {
             let file = format!(
                 "{}/../../kit/packs/{pack}/pack.json",
                 env!("CARGO_MANIFEST_DIR")
@@ -209,6 +209,17 @@ fn an_interface_icon_is_found_by_its_tags_after_the_names() {
     assert_eq!(bench.names("storage", None), ["Object storage", "Cylinder"]);
     // a tag is not a name: an agent that writes it did not ask for this icon
     assert_eq!(bench.kit.named(&["storage".to_owned()]), [None]);
+}
+
+#[test]
+fn an_illustration_is_last_and_never_goes_on_a_card() {
+    let bench = Bench::real();
+
+    let hits = bench.kit.search(&bench.db, "laptop", None, 2).unwrap();
+    let keys: Vec<String> = hits.into_iter().map(|hit| hit.key.into()).collect();
+    assert_eq!(keys, ["lucide:laptop", "illustration:laptop"]);
+    assert_eq!(bench.names("doctor", None)[0], "Doctor");
+    assert_eq!(bench.kit.named(&["doctor".to_owned()]), [None]);
 }
 
 #[test]

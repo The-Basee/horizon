@@ -73,6 +73,11 @@ icon.
 - `interface`: all of Lucide except the icons it will remove, made by `pnpm kit:import:interface` at the version of `lucide-react` in
   `package.json`. The names it had before, its tags and its categories are words of the search, not names: an agent that writes "storage" does
   not get one of these icons.
+- `illustrations`: 30 drawings made for Horizon: people, devices, buildings and places. A page of 160 by 120, a line of 2.5 with round ends, a
+  pale circle behind, the ground from 12 to 148 at 107, one accent, and people without a face. The ground gives them all the same scale. They
+  are drawn because no open source had one family with all of these: [Open Peeps](https://www.openpeeps.com) (CC0) has only people, and
+  [OpenMoji](https://openmoji.org/faq/) (CC BY-SA 4.0) has the look of emoji and asks to share changes under the same terms. A new
+  component with one of them has the form `illustration`.
 - `tech`: made by `pnpm kit:import` from `coverage.json` and two npm packages with a fixed version: [Simple Icons](https://simpleicons.org),
   then [gilbarbara/logos](https://github.com/gilbarbara/logos) for the few it does not have. What is written by hand in `pack.json` is kept:
   `dark`, `background`, `terms_url`, `renamed_from`. Each name and logo belongs to its owner. The white versions are
