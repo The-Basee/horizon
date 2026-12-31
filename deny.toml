@@ -1,0 +1,42 @@
+# The rules of the crates that ship. `cargo deny check` runs in CI
+[graph]
+targets = [
+  "x86_64-unknown-linux-gnu",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "x86_64-pc-windows-msvc",
+]
+
+[advisories]
+# a vulnerability always fails. "Unmaintained" only for what we chose ourselves
+unmaintained = "workspace"
+ignore = [
+  # resvg and svg2pdf, which draw every picture, read the fonts with it too: it leaves with them. Look again before 2027-07
+  { id = "RUSTSEC-2026-0192", reason = "ttf-parser has no owner any more, and no known fault" },
+]
+
+[licenses]
+# all of them let Horizon be sold and keep its own licence. MPL-2.0 asks to share the changes of its files only
+allow = [
+  "0BSD",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "CC0-1.0",
+  "ISC",
+  "MIT",
+  "MPL-2.0",
+  "NCSA",
+  "Unicode-3.0",
+  "Zlib",
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
