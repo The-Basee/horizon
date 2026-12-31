@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { Bot, LayoutTemplate, PanelLeft, Shapes, Trash2 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { IconButton } from '@/components/icon-button'
@@ -71,11 +72,14 @@ export function Sidebar({
     <aside
       data-tauri-drag-region
       data-folded={isFolded || undefined}
-      className="group/sidebar flex w-64 shrink-0 flex-col px-2.5 py-3.5 data-folded:w-21"
+      className="group/sidebar flex w-64 shrink-0 flex-col px-2.5 py-3.5 transition-fold data-folded:w-21"
     >
       <div
         data-tauri-drag-region
-        className="flex shrink-0 items-center justify-between px-1.5 py-1 group-data-folded/sidebar:flex-col group-data-folded/sidebar:gap-3"
+        className={cn(
+          'relative h-6 shrink-0 px-1.5 py-1 transition-fold',
+          isMac ? 'group-data-folded/sidebar:h-16' : 'group-data-folded/sidebar:h-10',
+        )}
       >
         <WindowControls />
         <IconButton
@@ -83,7 +87,11 @@ export function Sidebar({
           label={isFolded ? 'Unfold the sidebar' : 'Fold the sidebar'}
           aria-expanded={!isFolded}
           onClick={() => setIsFolded(!isFolded)}
-          className="-my-2 -me-2 ms-auto aria-expanded:not-hover:bg-transparent aria-expanded:not-hover:text-muted-foreground group-data-folded/sidebar:m-0"
+          className={cn(
+            // folded, it is in the middle, on macOS under the buttons of the window
+            'absolute -end-0.5 -top-1 transition-fold aria-expanded:not-hover:bg-transparent aria-expanded:not-hover:text-muted-foreground group-data-folded/sidebar:end-4',
+            isMac ? 'group-data-folded/sidebar:top-7' : 'group-data-folded/sidebar:top-1',
+          )}
         />
       </div>
 
@@ -92,11 +100,16 @@ export function Sidebar({
         title="Search or run"
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         onClick={onSearch}
-        className="mt-2.5 mb-2 flex h-8.5 shrink-0 items-center gap-2.5 rounded-lg bg-muted px-2.5 text-start outline-hidden hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-folded/sidebar:justify-center"
+        className="mt-2.5 mb-2 flex h-8.5 shrink-0 items-center gap-2.5 overflow-hidden rounded-lg bg-muted px-2.5 text-start outline-hidden transition-fold hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset group-data-folded/sidebar:ps-[23.5px]"
       >
         <LogoMark className="size-[17px]" />
-        <span className="flex-1 truncate group-data-folded/sidebar:sr-only">Search or run</span>
-        <span aria-hidden className="font-medium text-xs group-data-folded/sidebar:hidden">
+        <span className="min-w-0 flex-1 truncate transition-fold group-data-folded/sidebar:opacity-0">
+          Search or run
+        </span>
+        <span
+          aria-hidden
+          className="shrink-0 font-medium text-xs transition-fold group-data-folded/sidebar:opacity-0"
+        >
           {shortcut('K')}
         </span>
       </button>
