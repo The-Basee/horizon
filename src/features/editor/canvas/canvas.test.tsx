@@ -337,7 +337,7 @@ it('adds an image that is dropped on it, changes the icon of a component, and sa
         return { revision: 2, created: {}, changed_ids: [] }
       }
       if (command === 'read_dropped') return []
-      if (command !== 'import_asset') return command === 'get_assets' ? [] : null
+      if (command !== 'import_asset') return command.startsWith('get_') ? [] : null
       if (fileName === 'bad.svg') throw { code: 'IMAGE_REFUSED', message: 'it is not an image' }
       return { key: `project:${fileName}`, name: fileName, has_other_font: false, was_there: false }
     },
