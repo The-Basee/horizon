@@ -23,6 +23,8 @@
     "kit:build": "cargo run --quiet --package kit-build",
     "test": "vitest run && cargo test --workspace",
     "bench": "node scripts/bench.mjs",
+    "e2e:build": "vite build && cargo build --package horizon --package horizon-mcp --features horizon/e2e,tauri/custom-protocol",
+    "e2e": "vitest run --config e2e/vitest.config.ts",
     "format": "biome check --write . && cargo fmt --all",
     "format:check": "biome check --error-on-warnings . && cargo fmt --all --check",
     "prepare": "test -e .git && git config core.hooksPath .githooks || true",
@@ -76,7 +78,8 @@
     "simple-icons": "16.42.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "webdriverio": "10.2.0"
   },
   "packageManager": "pnpm@12.30.1",
   "engines": {

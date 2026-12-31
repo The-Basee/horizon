@@ -1,0 +1,49 @@
+import { expect, it } from 'vitest'
+import { openAgent } from './lib/agent.ts'
+import { newPlace } from './lib/app.ts'
+import { expectPicture, exportPng, item, press } from './lib/hands.ts'
+
+it('lets an agent start the app and draw, and the person sees it', async () => {
+  const place = await newPlace('agent')
+  const agent = await openAgent(place)
+
+  expect(await agent.tools()).toEqual([
+    'edit_diagram',
+    'get_diagram',
+    'import_asset',
+    'list_projects',
+    'open_project',
+    'search_kit',
+  ])
+  // nobody opened the app
+  const opened = await agent.call('open_project', { name: 'Online store', create: true })
+  const [project_id] = /[0-9a-f]{8}-[0-9a-f-]{27}/.exec(opened) ?? []
+  const page = await place.drive()
+
+  expect(await agent.call('search_kit', { project_id, texts: ['golang', 'postgres'] })).toMatch(
+    /go "Go"[\s\S]*postgresql "PostgreSQL"/,
+  )
+  const edited = await agent.call('edit_diagram', {
+    project_id,
+    operations: [
+      { op: 'add_group', ref: 'server', name: 'Server' },
+      { op: 'add_component', ref: 'api', name: 'REST API', icon: 'go', group: 'server' },
+      { op: 'add_component', ref: 'db', name: 'Orders', icon: 'postgresql', group: 'server' },
+      { op: 'connect', from: 'api', to: 'db', label: 'SQL' },
+    ],
+  })
+  expect(edited).toContain('revision')
+  expect(await agent.call('get_diagram', { project_id })).toMatch(
+    /"REST API" icon=go[\s\S]*"Orders" icon=postgresql[\s\S]*"SQL"/,
+  )
+
+  await press(page, 'Online store')
+  await item(page, 'REST API to Orders: SQL').waitForExist()
+  // it arrives while the person looks
+  await agent.call('edit_diagram', {
+    project_id,
+    operations: [{ op: 'add_component', name: 'Cache', icon: 'redis' }],
+  })
+  await item(page, 'Cache').waitForExist()
+  await expectPicture(page, await exportPng(page, place), 'agent.png')
+})

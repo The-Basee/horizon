@@ -33,6 +33,7 @@ use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
 use crate::folders::{self, Folders};
+use crate::places;
 
 type Answer<T> = Result<T, AppError>;
 
@@ -49,10 +50,7 @@ pub fn app_info() -> AppInfo {
 /// What to paste in an AI client.
 #[tauri::command]
 pub fn agent_setup(handle: AppHandle) -> Answer<AgentSetup> {
-    let data = handle
-        .path()
-        .app_data_dir()
-        .map_err(|error| AppError::internal(&error))?;
+    let data = places::data(&handle).map_err(|error| AppError::internal(&error))?;
     agents::setup(&data).map_err(|error| AppError::internal(&error))
 }
 
@@ -218,20 +216,12 @@ pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String
 
 /// The Downloads folder, then the one of the app.
 fn backup_folders(handle: &AppHandle) -> Answer<[PathBuf; 2]> {
-    let data = handle
-        .path()
-        .app_data_dir()
-        .map_err(|error| AppError::internal(&error))?;
+    let data = places::data(handle).map_err(|error| AppError::internal(&error))?;
     Ok([downloads(handle)?, data.join("backups")])
 }
 
 fn downloads(handle: &AppHandle) -> Answer<PathBuf> {
-    let paths = handle.path();
-    // some Linux systems have no Downloads folder
-    paths
-        .download_dir()
-        .or_else(|_| paths.home_dir())
-        .map_err(|error| AppError::internal(&error))
+    places::downloads(handle).map_err(|error| AppError::internal(&error))
 }
 
 #[tauri::command]
@@ -529,6 +519,9 @@ fn image_id(key: AssetKey) -> Answer<ItemId> {
 
 /// Asks for a folder in the window of the system. The interface never sends a path.
 async fn pick_folder(handle: &AppHandle) -> Answer<Option<PathBuf>> {
+    if let Some(folder) = places::picked() {
+        return Ok(Some(folder));
+    }
     let dialog = handle.dialog().file();
     let folder = spawn_blocking(move || dialog.blocking_pick_folder())
         .await

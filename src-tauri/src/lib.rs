@@ -11,6 +11,7 @@ mod events;
 mod folders;
 #[cfg(target_os = "linux")]
 mod pinch;
+mod places;
 mod tray;
 
 use std::path::{Path, PathBuf};
@@ -122,21 +123,26 @@ fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
 /// When the window cannot be created, or the system gives no folder for the data.
 pub fn run() -> tauri::Result<()> {
     let registered = registered();
-    let app = tauri::Builder::default()
-        // first, so that a second copy stops before it does anything
-        .plugin(tauri_plugin_single_instance::init(|app, options, _| {
-            // two agents may start the app at the same moment: that is not a person who opens it
-            if !options.iter().any(|option| option == background::OPTION) {
-                background::show(app);
-            }
-        }))
+    let builder = tauri::Builder::default();
+    // first, so that a second copy stops before it does anything
+    #[cfg(not(feature = "e2e"))]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, options, _| {
+        // two agents may start the app at the same moment: that is not a person who opens it
+        if !options.iter().any(|option| option == background::OPTION) {
+            background::show(app);
+        }
+    }));
+    // the tests run several copies at the same time, each with its own data
+    #[cfg(feature = "e2e")]
+    let builder = builder.plugin(tauri_plugin_wdio_webdriver::init());
+    let app = builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
             let handle = app.handle().clone();
-            let folder = app.path().app_data_dir()?;
+            let folder = places::data(app)?;
             let (folders, changes) = Folders::new();
             let changed = folders.clone();
             let state = App::open(&folder, &kit_file(app)?, move |change| {

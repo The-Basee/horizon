@@ -1,5 +1,5 @@
 {
-  "include": ["src", "site", "benchmarks", "vite.config.ts"],
+  "include": ["src", "site", "benchmarks", "e2e", "vite.config.ts"],
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
