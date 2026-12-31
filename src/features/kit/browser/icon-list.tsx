@@ -1,6 +1,5 @@
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef } from 'react'
 import type { AssetKey, KitIcon } from '@/ipc'
-import { formOfPack } from '@/lib/form-of-pack'
 import { iconOf } from '@/scene/picture'
 import { themes } from '@/scene/theme'
 import { loadAssets, useAssetStore } from '@/stores/asset-store'
@@ -110,7 +109,6 @@ export function IconList({ sections, selected, onSelect, onAdd }: IconListProps)
                   name={icon.name}
                   icon={iconOf(assets, icon.key, themes.dark)}
                   isSelected={icon.key === selected}
-                  isLarge={formOfPack(icon.pack) !== undefined}
                   onClick={() => onSelect(icon.key)}
                   onDoubleClick={() => onAdd(icon)}
                 />

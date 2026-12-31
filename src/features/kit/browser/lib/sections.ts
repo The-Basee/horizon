@@ -10,10 +10,6 @@ const TOGETHER: [title: string, categories: string[]][] = [
   ['Languages and frameworks', ['language', 'framework']],
   ['Infrastructure', ['infrastructure', 'platform', 'monitoring', 'code']],
   ['Tools', ['service', 'authentication']],
-  ['People', ['people']],
-  ['Devices', ['device']],
-  ['Buildings', ['building']],
-  ['Places', ['place']],
 ]
 
 /** The icons under the titles of the page. */

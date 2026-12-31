@@ -34,7 +34,6 @@ For a new diagram: `open_project`, `search_kit`, `edit_diagram`. For a change: `
 ```
 
 The first word is the key to write in `icon`. The pictures the person added to the project are found too.
-A component with a key that starts with `illustration:` also needs `"form": "illustration"`: the drawing is too small to read on a card.
 
 ## The diagram
 

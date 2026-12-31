@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { commands, errorMessage, type KitIcon, type ProjectSummary } from '@/ipc'
 import { categoryName } from '@/lib/category-name'
-import { formOfPack } from '@/lib/form-of-pack'
 
 /** What the last addition did, for the icon it was about. */
 export type Added = { key: string; text: string; hasFailed: boolean }
@@ -13,7 +12,7 @@ export function useAdd(project: ProjectSummary | null, onAdded: () => void) {
   // at once, where the state waits for the next drawing: a double click adds one component
   const isBusy = useRef(false)
 
-  const add = async ({ key, name, category, pack }: KitIcon) => {
+  const add = async ({ key, name, category }: KitIcon) => {
     if (!project || isBusy.current) return
     isBusy.current = true
     setIsAdding(true)
@@ -22,7 +21,7 @@ export function useAdd(project: ProjectSummary | null, onAdded: () => void) {
     try {
       await commands.applyBatch(
         project.diagram_id,
-        [{ op: 'add_component', name, subtitle, icon: key, form: formOfPack(pack) }],
+        [{ op: 'add_component', name, subtitle, icon: key }],
         null,
       )
       setAdded({ key, text: `${name} is in ${project.name}.`, hasFailed: false })

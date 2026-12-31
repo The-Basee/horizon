@@ -24,7 +24,6 @@ const ICONS = [
   icon('redis', 'Redis', 'database'),
   icon('nginx', 'Nginx', 'network'),
   icon('user', 'User', 'people', { pack: 'generic' }),
-  icon('illustration:doctor', 'Doctor', 'people', { pack: 'illustrations' }),
 ]
 const project = fakeProject({ name: 'payments' })
 
@@ -46,7 +45,6 @@ beforeEach(() => {
         packs: [
           { id: 'tech', name: 'Technologies', has_trademarks: true },
           { id: 'generic', name: 'Generic', has_trademarks: false },
-          { id: 'illustrations', name: 'Illustrations', has_trademarks: false },
         ],
         icons,
       }
@@ -114,19 +112,6 @@ it('adds an icon with the keyboard alone', async () => {
       operations: [{ op: 'add_component', name: 'Redis', subtitle: 'Database', icon: 'redis' }],
       expectedRevision: null,
     },
-  ])
-})
-
-it('adds an illustration in its own form, without showing a card', async () => {
-  await open()
-
-  await userEvent.click(tab('Illustrations'))
-  expect(details().queryByText('Shown as')).not.toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: 'Add to payments' }))
-
-  expect(await screen.findByText('Doctor is in payments.')).toBeInTheDocument()
-  expect(sent).toMatchObject([
-    { operations: [{ icon: 'illustration:doctor', form: 'illustration' }] },
   ])
 })
 
