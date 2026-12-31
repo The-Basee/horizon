@@ -13,6 +13,7 @@ import { useToolStore } from '../draw/tool-store'
 import { useGrouping } from '../groups/use-grouping'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
+import { useShownStore } from '../shown-store'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
@@ -20,20 +21,7 @@ import type { CanvasState } from './hooks/use-picture'
 import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { Notice } from './notice'
-import type { Picture } from './to-flow'
-
-/** What can be drawn on before there is a component. */
-const EMPTY: Picture = {
-  diagram: {},
-  geometry: {
-    revision: 0,
-    bounds: { x: 0, y: 0, w: 0, h: 0 },
-    boxes: {},
-    groups: {},
-    routes: {},
-    text: {},
-  },
-}
+import { EMPTY } from './to-flow'
 
 interface CanvasProps {
   projectId: string
@@ -49,6 +37,10 @@ interface CanvasProps {
 export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: CanvasProps) {
   const pane = useRef<HTMLDivElement>(null)
   const [selection, setSelection] = useState<ItemId[]>([])
+  useEffect(() => {
+    useShownStore.setState({ selection })
+    return () => useShownStore.setState({ selection: [] })
+  }, [selection])
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])

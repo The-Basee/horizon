@@ -101,6 +101,29 @@ fn transparent_background() {
 }
 
 #[test]
+fn pixels_are_not_darkened_by_their_opacity() {
+    let half = r##"<rect width="10" height="5" fill="#ff8040" fill-opacity="0.5"/>"##;
+
+    let Pixels {
+        width,
+        height,
+        rgba,
+    } = read(&page(10, 10, half)).pixels(2.0).unwrap();
+
+    assert_eq!((width, height, rgba.len()), (20, 20, 1600));
+    let near = |found: u8, wanted: u8| found.abs_diff(wanted) <= 1;
+    assert!(
+        rgba[..4]
+            .iter()
+            .zip([255, 128, 64, 128])
+            .all(|(&found, wanted)| near(found, wanted)),
+        "{:?}",
+        &rgba[..4]
+    );
+    assert_eq!(rgba[1596..], [0, 0, 0, 0]);
+}
+
+#[test]
 fn too_large_gives_max_scale() {
     let max = |width, height| match read(&page(width, height, "")).write(Format::Png, 4.0) {
         Err(ExportError::TooLarge { max }) => max,
