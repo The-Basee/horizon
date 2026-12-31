@@ -37,9 +37,14 @@ export function unpin(diagram: Diagram, ids: ItemId[]): Operation[] {
 }
 
 /** The layout starts again from nothing. What is pinned stays, unless it is released too. */
-export function tidyUp(diagram: Diagram, isReleasing = false): Operation[] {
-  const ids = (diagram.components ?? []).map(({ id }) => id)
-  return [...(isReleasing ? unpin(diagram, ids) : []), { op: 'relayout' }]
+export function tidyUp(diagram: Diagram, released: ItemId[] = []): Operation[] {
+  return [...unpin(diagram, released), { op: 'relayout' }]
+}
+
+/** What is pinned in a group, or in the whole diagram. */
+export function pinnedIn(diagram: Diagram, group: ItemId | null = null): ItemId[] {
+  const components = group ? componentsIn(diagram, [group]) : (diagram.components ?? [])
+  return components.flatMap(({ id, pin }) => (pin ? [id] : []))
 }
 
 /** These components, and those that these groups hold. */

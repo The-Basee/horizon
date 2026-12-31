@@ -3,13 +3,15 @@ import type { Connection, Diagram, ItemId, Point } from '@/ipc'
 import type { Placed as Drawn } from './changes.ts'
 import { checkLayout } from './check/check-layout.ts'
 import type { Elk } from './elk.ts'
-import { type Attempt, overlay, placeChange } from './incremental.ts'
+import { type Attempt, overlay, placeChange, shiftedRoute } from './incremental.ts'
 import type { MeasureText, Size, Sizes, Tokens } from './measure.ts'
 import { measureDiagram } from './measure.ts'
 import { isImpossible } from './pin-conflicts.ts'
 import { placePins } from './pins.ts'
+import { reroute } from './reroute.ts'
 import { packInRows } from './rows.ts'
 import { enters, segmentsOf, union } from './shapes.ts'
+import { directionIn, parentsOf } from './tree.ts'
 import type { Geometry, Rect, Route } from './types.ts'
 
 /** The space between an arrow and what it passes, and between two arrows. */
@@ -58,10 +60,10 @@ async function placeAll(
   // From top to bottom, an arrow can enter a group through its title. The members of that group move
   // to the right of the title. Each turn adds a group, so this ends.
   const besideTitle = new Set<ItemId>()
+  const parts = partsOf(diagram)
   while (true) {
-    const { graph, blocks } = graphOf(diagram, sizes, tokens, besideTitle)
-    const placed = graph.children?.length ? await elk.layout(graph) : graph
-    const geometry = geometryOf(diagram, { placed, blocks, sizes, tokens, revision })
+    const part = await placePart(ROOT, parts, { diagram, sizes, tokens, elk, besideTitle })
+    const geometry = geometryOf(diagram, part, { sizes, tokens, revision })
     const crossed = titlesCrossed(geometry).filter((id) => !besideTitle.has(id))
     if (crossed.length === 0) return placeAround(diagram, geometry, sizes, tokens)
     for (const id of crossed) besideTitle.add(id)
@@ -101,10 +103,95 @@ function placeAround(
   return best && !isBetter ? best.geometry : beside
 }
 
+/**
+ * ELK gives one direction to a whole graph. So a group with another direction than what is around it is a part of its
+ * own: it is placed alone, and is one node of the part around it.
+ */
+type Parts = {
+  /** The parts that hold an item, the closest first. The last one is `root`. */
+  holding: (id: ItemId) => ItemId[]
+  /** The groups that are the next parts in this one. */
+  inside: (part: ItemId) => ItemId[]
+}
+
+function partsOf(diagram: Diagram): Parts {
+  const parents = parentsOf(diagram)
+  const turned = (diagram.groups ?? [])
+    .filter(({ id, group }) => directionIn(diagram, id) !== directionIn(diagram, group ?? ROOT))
+    .map(({ id }) => id)
+    .sort()
+  const holding = (id: ItemId) => [
+    ...(parents.get(id) ?? []).filter((group) => turned.includes(group)),
+    ROOT,
+  ]
+  return { holding, inside: (part) => turned.filter((id) => holding(id)[0] === part) }
+}
+
+/** What a part holds, from its own corner. An arrow that goes into another part has no points yet. */
+type Part = { size: Size; rects: Map<ItemId, Rect>; routes: Map<ItemId, Route> }
+
+type Work = {
+  diagram: Diagram
+  sizes: Sizes
+  tokens: Tokens
+  elk: Elk
+  besideTitle: Set<ItemId>
+}
+
+async function placePart(id: ItemId, parts: Parts, work: Work): Promise<Part> {
+  const { sizes, elk } = work
+  const inner = new Map<ItemId, Part>()
+  for (const group of parts.inside(id)) inner.set(group, await placePart(group, parts, work))
+  const { graph, blocks, crossing } = graphOf(id, { parts, inner, work })
+  const placed = graph.children?.length ? await elk.layout(graph) : graph
+
+  const rects = new Map<ItemId, Rect>()
+  const collect = (node: ElkNode) => {
+    for (const child of node.children ?? []) {
+      rects.set(child.id, wholePixels(child))
+      collect(child)
+    }
+  }
+  collect(placed)
+  const routes = new Map<ItemId, Route>()
+  for (const edge of placed.edges ?? []) {
+    const label = sizes.labels.get(edge.id)
+    const later = {
+      points: [],
+      ...(label && { label: { ...label, rect: { x: 0, y: 0, ...label } } }),
+    }
+    routes.set(edge.id, crossing.has(edge.id) ? later : routeOf(edge, sizes))
+  }
+  const put = (held: Map<ItemId, Rect>, { x, y }: Point) => {
+    for (const [item, rect] of held) rects.set(item, { ...rect, x: rect.x + x, y: rect.y + y })
+  }
+  for (const [holder, block] of blocks) {
+    const corner = rects.get(`${holder}:rows`)
+    if (!corner) throw new Error(`no place for the items of ${holder}`)
+    put(block.rects, corner)
+  }
+  for (const [group, part] of inner) {
+    const corner = rects.get(group)
+    // nothing is connected in it: it is in the rows, with all it holds
+    const isInRows = [...blocks.values()].some(({ rects }) => rects.has(group))
+    if (!corner || isInRows) continue
+    put(part.rects, corner)
+    for (const [edge, route] of part.routes) routes.set(edge, shiftedRoute(route, corner))
+  }
+  return {
+    size: { w: Math.ceil(placed.width ?? 0), h: Math.ceil(placed.height ?? 0) },
+    rects,
+    routes,
+  }
+}
+
 /** Items without a connection, placed in rows. ELK sees them as one node. */
 type Block = { size: Size; rects: Map<ItemId, Rect> }
 
-function graphOf(diagram: Diagram, sizes: Sizes, tokens: Tokens, besideTitle: Set<ItemId>) {
+type PartOptions = { parts: Parts; inner: Map<ItemId, Part>; work: Work }
+
+function graphOf(part: ItemId, { parts, inner, work }: PartOptions) {
+  const { diagram, sizes, tokens, besideTitle } = work
   const { group: frame, spacing } = tokens
   const members = membersOf(diagram)
   const connections = [...(diagram.connections ?? [])].sort(byId)
@@ -153,22 +240,28 @@ function graphOf(diagram: Diagram, sizes: Sizes, tokens: Tokens, besideTitle: Se
     return { size, rects }
   }
 
+  const paddingOf = (id: ItemId) => {
+    const left = besideTitle.has(id) ? smallest(id).w : frame.padding
+    return `[top=${frame.header},left=${left},bottom=${frame.padding},right=${frame.padding}]`
+  }
+
   const childrenOf = (holder: ItemId): ElkNode[] => {
     const ids = members.get(holder) ?? []
     const nodes = ids.filter(isConnected).map((id): ElkNode => {
       const box = sizes.boxes.get(id)
       if (box) return { id, width: box.w, height: box.h, layoutOptions: atLeast(box) }
       const { w, h } = smallest(id)
-      const left = besideTitle.has(id) ? w : frame.padding
+      const own = inner.get(id)?.size
+      if (own) {
+        const size = { w: Math.max(w, own.w), h: Math.max(h, own.h) }
+        return { id, width: size.w, height: size.h, layoutOptions: atLeast(size) }
+      }
       return {
         id,
         width: w,
         height: h,
         children: childrenOf(id),
-        layoutOptions: {
-          'elk.padding': `[top=${frame.header},left=${left},bottom=${frame.padding},right=${frame.padding}]`,
-          ...atLeast({ w, h }),
-        },
+        layoutOptions: { 'elk.padding': paddingOf(id), ...atLeast({ w, h }) },
       }
     })
     const alone = ids.filter((id) => !isConnected(id))
@@ -188,20 +281,31 @@ function graphOf(diagram: Diagram, sizes: Sizes, tokens: Tokens, besideTitle: Se
     ]
   }
 
+  // each arrow is in the smallest part that holds its two ends. A part inside it stands for what it holds
+  const crossing = new Set<ItemId>()
+  const edges = connections.flatMap((connection) => {
+    const [from, to] = [parts.holding(connection.from), parts.holding(connection.to)]
+    if (from.find((it) => to.includes(it)) !== part) return []
+    const [start, end] = [from[from.indexOf(part) - 1], to[to.indexOf(part) - 1]]
+    if (start || end) crossing.add(connection.id)
+    const ends = { from: start ?? connection.from, to: end ?? connection.to }
+    return [edgeOf({ ...connection, ...ends }, sizes)]
+  })
+
   const graph: ElkNode = {
-    id: ROOT,
-    children: childrenOf(ROOT),
-    edges: connections.map((connection) => edgeOf(connection, sizes)),
+    id: part,
+    children: childrenOf(part),
+    edges,
     layoutOptions: {
       'elk.algorithm': 'layered',
-      'elk.direction': diagram.direction === 'TB' ? 'DOWN' : 'RIGHT',
+      'elk.direction': directionIn(diagram, part) === 'TB' ? 'DOWN' : 'RIGHT',
       'elk.edgeRouting': 'ORTHOGONAL',
       'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
       'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
       'elk.randomSeed': '1',
       'elk.json.shapeCoords': 'ROOT',
       'elk.json.edgeCoords': 'ROOT',
-      'elk.padding': '[top=0,left=0,bottom=0,right=0]',
+      'elk.padding': part === ROOT ? '[top=0,left=0,bottom=0,right=0]' : paddingOf(part),
       'elk.spacing.nodeNode': `${spacing.groupsDown}`,
       // the space is there twice when a label sits between two components
       'elk.layered.spacing.nodeNodeBetweenLayers': `${spacing.cardsInGroup / 2}`,
@@ -213,7 +317,7 @@ function graphOf(diagram: Diagram, sizes: Sizes, tokens: Tokens, besideTitle: Se
       'elk.spacing.portPort': `${END_GAP}`,
     },
   }
-  return { graph, blocks }
+  return { graph, blocks, crossing }
 }
 
 /** The size, and more when the arrows of one side need it. */
@@ -260,33 +364,11 @@ function edgeOf({ id, from, to }: Connection, { labels }: Sizes): ElkExtendedEdg
   }
 }
 
-type Placed = {
-  placed: ElkNode
-  blocks: Map<ItemId, Block>
-  sizes: Sizes
-  tokens: Tokens
-  revision: number
-}
-
 function geometryOf(
   diagram: Diagram,
-  { placed, blocks, sizes, tokens, revision }: Placed,
+  { rects, routes }: Part,
+  { sizes, tokens, revision }: { sizes: Sizes; tokens: Tokens; revision: number },
 ): Geometry {
-  const rects = new Map<ItemId, Rect>()
-  const collect = (node: ElkNode) => {
-    for (const child of node.children ?? []) {
-      rects.set(child.id, wholePixels(child))
-      collect(child)
-    }
-  }
-  collect(placed)
-  for (const [holder, block] of blocks) {
-    const corner = rects.get(`${holder}:rows`)
-    if (!corner) throw new Error(`no place for the items of ${holder}`)
-    for (const [id, rect] of block.rects)
-      rects.set(id, { ...rect, x: rect.x + corner.x, y: rect.y + corner.y })
-  }
-
   const rectOf = (id: ItemId): Rect => {
     const rect = rects.get(id)
     if (!rect) throw new Error(`no place for ${id}`)
@@ -307,18 +389,24 @@ function geometryOf(
       return [id, { frame, title }]
     }),
   )
-  const routes = Object.fromEntries(
-    (placed.edges ?? []).map((edge) => [edge.id, routeOf(edge, sizes)]),
-  )
   const bounds = union([
     ...Object.values(boxes),
     ...Object.values(groups).map(({ frame }) => frame),
-    ...Object.values(routes).flatMap(({ points, label }) => [
+    ...[...routes.values()].flatMap(({ points, label }) => [
       ...points.map((point) => ({ ...point, w: 0, h: 0 })),
       ...(label ? [label.rect] : []),
     ]),
   ])
-  return { revision, bounds, boxes, groups, routes, text: sizes.text }
+  const geometry = {
+    revision,
+    bounds,
+    boxes,
+    groups,
+    routes: Object.fromEntries(routes),
+    text: sizes.text,
+  }
+  const isWhole = [...routes.values()].every(({ points }) => points.length > 0)
+  return isWhole ? geometry : reroute(diagram, geometry, new Set())
 }
 
 function routeOf(edge: ElkExtendedEdge, { labels }: Sizes): Route {

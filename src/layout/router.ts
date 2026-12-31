@@ -10,6 +10,8 @@ const TRIES = [
   { clearance: 12, reach: 160 },
   { clearance: 12, reach: 480 },
   { clearance: 12, reach: Number.POSITIVE_INFINITY },
+  // what the checker asks for, then as close as it can be
+  { clearance: 8, reach: Number.POSITIVE_INFINITY },
   { clearance: 4, reach: Number.POSITIVE_INFINITY },
 ]
 /** Between the ends of two arrows on one side, and the least from its corner. */

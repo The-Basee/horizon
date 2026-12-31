@@ -17,6 +17,8 @@ import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { QuickEntry } from '../quick-entry/quick-entry'
 import { useShownStore } from '../shown-store'
+import { AlreadyTidy, PinQuestion } from '../tidy/tidy-notices'
+import { useTidy } from '../tidy/use-tidy'
 import { ConflictNotice } from './conflict-notice'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
@@ -71,6 +73,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
     () => (picture ? pinConflict(picture.diagram, picture.geometry, tokens) : null),
     [picture],
   )
+  const tidying = useTidy(picture, state.kind === 'shown' && state.hasFailed, save)
   // the first view shows the drawing too
   const isLoading = state.kind === 'loading' || (picture !== null && drawing.status === 'loading')
   const handleAdded = (ids: ItemId[]) => {
@@ -139,6 +142,9 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             onRename={setRenaming}
             save={save}
             link={link}
+            onTidyUp={tidying.tidy}
+            isTidying={tidying.isTidying}
+            isTidied={tidying.hasMoved}
           />
         ) : (
           <CanvasGrid />
@@ -189,6 +195,21 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
                 Retry
               </Button>
             </Notice>
+          ) : null}
+          {tidying.isAlreadyTidy ? <AlreadyTidy /> : null}
+          {tidying.heldBack.length > 0 ? (
+            <PinQuestion
+              pinned={tidying.heldBack}
+              onKeep={() => {
+                tidying.keepPins()
+                focusCanvas()
+              }}
+              onUnpin={() => {
+                tidying.keepPins()
+                focusCanvas()
+                tidying.tidy(tidying.heldBack)
+              }}
+            />
           ) : null}
           {picture && conflict ? (
             <ConflictNotice
@@ -264,7 +285,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           geometry={state.kind === 'shown' ? (state.picture?.geometry ?? null) : null}
           selection={selection}
           onSelect={setSelection}
-          save={save}
+          save={tidying.saveTurn}
           onGroup={group}
         />
       ) : null}

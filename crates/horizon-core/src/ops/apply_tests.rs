@@ -539,6 +539,27 @@ fn undo_restores_geometry() {
 }
 
 #[test]
+fn unpin_all_then_undo() {
+    let bench = Bench::new();
+    let view = || read_diagram(&bench.db, bench.id).unwrap().unwrap();
+    let ids = bench.send(sample()).unwrap().created;
+    let pin = |x: i32| json!({ "op": "pin", "target": ids["db"], "position": { "x": x, "y": 16 } });
+    bench.send(json!([pin(-8)])).unwrap();
+    save_layout(&bench.db, bench.id, 2, "\"pinned\"").unwrap();
+    let before = view();
+
+    bench
+        .send(json!([{ "op": "unpin", "target": ids["db"] }, { "op": "relayout" }]))
+        .unwrap();
+    assert_ne!(view().diagram, before.diagram);
+    assert_eq!(view().geometry, None);
+
+    bench.undo().unwrap();
+    assert_eq!(view().diagram, before.diagram);
+    assert_eq!(view().geometry, before.geometry);
+}
+
+#[test]
 fn only_the_last_layouts_are_kept() {
     let bench = Bench::new();
     for revision in 0..60 {

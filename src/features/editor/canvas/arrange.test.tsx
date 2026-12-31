@@ -106,17 +106,22 @@ it('brings everything back when it is not saved', async () => {
   await waitFor(() => expect(place()).toBe('translate(0px)'))
 })
 
-it('pin_survives_tidy: Tidy up keeps what is pinned, and can release it', async () => {
+it('pin_survives_tidy: Tidy up keeps what is pinned', async () => {
   rust.diagram = pinned({ web: { x: 8, y: 8 } })
   await open('Web app, pinned')
 
   await userEvent.click(screen.getByRole('button', { name: 'Tidy up' }))
   await waitFor(() => expect(rust.batches).toEqual([[{ op: 'relayout' }]]))
+})
+
+it('can release what is pinned when it tidies up', async () => {
+  rust.diagram = pinned({ web: { x: 8, y: 8 } })
+  await open('Web app, pinned')
 
   await userEvent.click(screen.getByRole('button', { name: 'More ways to tidy up' }))
   await userEvent.click(await screen.findByRole('menuitem', { name: 'Tidy up and unpin all' }))
-  await waitFor(() => expect(rust.batches).toHaveLength(2))
-  expect(rust.batches[1]).toEqual([{ op: 'unpin', target: 'web' }, { op: 'relayout' }])
+  await waitFor(() => expect(rust.batches).toHaveLength(1))
+  expect(rust.batches[0]).toEqual([{ op: 'unpin', target: 'web' }, { op: 'relayout' }])
 })
 
 it('has one way to tidy up when nothing is pinned', async () => {

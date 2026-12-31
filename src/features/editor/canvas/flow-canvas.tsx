@@ -20,7 +20,8 @@ import { rectOf } from '../draw/item-at'
 import { selectMark, takeTool } from '../draw/tool-store'
 import { GroupOutline } from '../groups/group-outline'
 import type { Link, Save } from '../panel/hooks/use-save'
-import { tidyUp } from './arrange'
+import { FitAfterTidy } from '../tidy/fit-after-tidy'
+import { pinnedIn } from './arrange'
 import { ComponentNode } from './component-node'
 import { ConflictOutline } from './conflict-outline'
 import { ConnectionEdge } from './connection-edge'
@@ -62,6 +63,11 @@ interface FlowCanvasProps {
   onRename: (id: ItemId | null) => void
   save: Save
   link: Link
+  /** Places everything again, and releases these. */
+  onTidyUp: (released?: ItemId[]) => void
+  isTidying: boolean
+  /** The picture is a new one, that Tidy up or a new direction made. */
+  isTidied: boolean
 }
 
 /**
@@ -80,6 +86,9 @@ export function FlowCanvas({
   onRename,
   save,
   link,
+  onTidyUp,
+  isTidying,
+  isTidied,
 }: FlowCanvasProps) {
   const endRenaming = useCallback(
     (isWithKey: boolean) => {
@@ -94,7 +103,7 @@ export function FlowCanvas({
     target,
     handlers,
   } = useArrange({ picture: saved, selection, save })
-  const flow = useMovement(picture, isMoving)
+  const flow = useMovement(picture, isMoving, isTidying)
   usePinKey(saved, selection, save)
   const nodes = useMemo(
     () =>
@@ -119,6 +128,7 @@ export function FlowCanvas({
   const marks = useDrawingStore((state) => state.marks)
   const drawn = useMemo(() => drawnPicture(picture, marks), [picture, marks])
   const bounds = useMemo(() => wholeBounds(drawn), [drawn])
+  const pinned = pinnedIn(saved.diagram)
   const targetRect = target ? rectOf(picture.geometry, target) : undefined
   const newBox = newId ? rectOf(picture.geometry, newId) : undefined
   const [opening] = useState(() => {
@@ -212,12 +222,8 @@ export function FlowCanvas({
       <ViewControls
         bounds={bounds}
         openedAt={opening.size}
-        onTidyUp={saved.diagram.components?.length ? () => void save(tidyUp(saved.diagram)) : null}
-        onRelease={
-          saved.diagram.components?.some(({ pin }) => pin)
-            ? () => void save(tidyUp(saved.diagram, true))
-            : null
-        }
+        onTidyUp={saved.diagram.components?.length ? () => onTidyUp() : null}
+        onRelease={pinned.length > 0 ? () => onTidyUp(pinned) : null}
       />
       {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
       {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
@@ -230,6 +236,7 @@ export function FlowCanvas({
           onDone={endRenaming}
         />
       ) : null}
+      {isTidied ? <FitAfterTidy bounds={bounds} /> : null}
       {newBox ? <Reveal rect={newBox} onDone={onRevealed} /> : null}
     </ReactFlow>
   )

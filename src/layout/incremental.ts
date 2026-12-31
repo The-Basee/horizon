@@ -222,7 +222,7 @@ const shifted = <T extends Point>(place: T, { x, y }: Point): T => ({
   y: place.y + y,
 })
 
-function shiftedRoute({ points, label }: Route, by: Point): Route {
+export function shiftedRoute({ points, label }: Route, by: Point): Route {
   return {
     points: points.map((point) => shifted(point, by)),
     ...(label && { label: { ...label, rect: shifted(label.rect, by) } }),

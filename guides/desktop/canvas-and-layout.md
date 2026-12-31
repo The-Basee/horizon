@@ -57,7 +57,10 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
   loses its pin (in Rust), unless the same batch pins it again.
 - `Shift+P` and "Keep in place" in the panel pin and unpin (`canvas/arrange.ts`). `P` alone is the pencil.
 - A drag step that takes more than 12 ms draws the arrows as simple lines until the drop.
-- **Tidy up** starts again from nothing (`relayout`), around what is pinned. "Tidy up and unpin all" releases the pins too.
+- **Tidy up** (`Shift+T`, `src/features/editor/tidy/`) starts again from nothing (`relayout`), around what is pinned. "Tidy up and unpin
+  all" releases the pins too. One that is asked for during another one waits for it. `T` alone is the text.
+- After a new direction, of the diagram or of a group, the pins stay and the canvas asks: "Keep pins" or "Unpin all".
+- A group without a direction has the one of the diagram, also inside a group that has its own (`directionIn` in `src/layout/tree.ts`).
 - When pins leave something on top of something else, `src/layout/pin-conflicts.ts` finds it, and the canvas outlines it
   and offers "Fix" (moves the fewest pins) and "Unpin". The pins never move by themselves.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
