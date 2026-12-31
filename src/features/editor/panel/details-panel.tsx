@@ -35,6 +35,12 @@ export function DetailsPanel({
   const group = diagram.groups?.find((item) => item.id === id)
   const connection = diagram.connections?.find((item) => item.id === id)
 
+  /** What had the focus is about to leave. */
+  const selectAndFocus = (next: ItemId[]) => {
+    onSelect(next)
+    panel.current?.focus()
+  }
+
   return (
     <aside
       ref={panel}
@@ -52,16 +58,18 @@ export function DetailsPanel({
           component={component}
           geometry={geometry}
           save={save}
-          onOpen={(next) => {
-            onSelect([next])
-            // the line that had the focus is about to leave
-            panel.current?.focus()
-          }}
+          onOpen={(next) => selectAndFocus([next])}
         />
       ) : group ? (
         <GroupPanel key={id} projectId={projectId} group={group} save={save} />
       ) : connection ? (
-        <ConnectionPanel key={id} diagram={diagram} connection={connection} save={save} />
+        <ConnectionPanel
+          key={id}
+          diagram={diagram}
+          connection={connection}
+          save={save}
+          onDeleted={() => selectAndFocus([])}
+        />
       ) : (
         <DiagramPanel diagram={diagram} save={save} />
       )}
