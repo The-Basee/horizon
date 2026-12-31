@@ -30,8 +30,8 @@ export function CloudDialog({ projectId, onClose }: CloudDialogProps) {
       <DialogContent className="flex max-h-[calc(100%-2rem)] flex-col sm:max-w-xl">
         <DialogTitle>Official cloud icons</DialogTitle>
         <DialogDescription>
-          Their owners do not let Horizon include them. Download a pack from its official page, then
-          choose the ZIP here. The icons are then in all your projects.
+          Horizon may not include these icons. Download a pack from its official page, then choose
+          the ZIP here. The icons are then in all your projects.
         </DialogDescription>
         <ul aria-label="Clouds" className="-mx-4 min-h-0 overflow-auto px-4">
           {clouds.map((cloud) => (
