@@ -28,6 +28,30 @@ pub struct FolderChanged {
     pub project_id: ItemId,
 }
 
+/// A file that a person dropped, to read with `read_dropped`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub struct DroppedFile {
+    pub id: u32,
+    pub name: String,
+}
+
+/// A person drags files over the window. The place is in the pixels of the page.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum FilesDragged {
+    Over {
+        x: i32,
+        y: i32,
+    },
+    /// The images of a folder are in place of the folder.
+    Dropped {
+        x: i32,
+        y: i32,
+        files: Vec<DroppedFile>,
+    },
+    Left,
+}
+
 /// The person quits: the interface saves what is not saved yet, then calls `quit`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
 pub struct Quitting;

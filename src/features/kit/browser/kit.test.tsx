@@ -4,7 +4,9 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 import type { AppError, KitIcon, ProjectSummary } from '@/ipc'
 import { loadKit, useKitStore } from '@/stores/kit-store'
+import { dropFiles } from '@/test/drag-files'
 import { fakeProject } from '@/test/fake-projects'
+import { useImportStore } from '..'
 import { Kit } from './kit'
 
 const icon = (key: string, name: string, category: string | null, more = {}): KitIcon => ({
@@ -30,37 +32,44 @@ const project = fakeProject({ name: 'payments' })
 let icons: KitIcon[]
 let recent: string[]
 let sent: unknown[]
+let imported: string[]
 let refused: AppError | null
 
 beforeEach(() => {
   icons = ICONS
   recent = []
   sent = []
+  imported = []
+  useImportStore.setState(useImportStore.getInitialState(), true)
   refused = null
   useKitStore.setState({ list: null, failure: null })
-  mockIPC((command, args) => {
-    if (refused) throw refused
-    if (command === 'list_kit') {
-      return {
-        packs: [
-          { id: 'tech', name: 'Technologies', has_trademarks: true },
-          { id: 'generic', name: 'Generic', has_trademarks: false },
-        ],
-        icons,
+  mockIPC(
+    (command, args) => {
+      if (refused) throw refused
+      if (command === 'list_kit') {
+        return {
+          packs: [
+            { id: 'tech', name: 'Technologies', has_trademarks: true },
+            { id: 'generic', name: 'Generic', has_trademarks: false },
+          ],
+          icons,
+        }
       }
-    }
-    if (command === 'search_kit') {
-      const { text } = args as { text: string }
-      return icons.filter(({ key, name }) =>
-        text ? name.toLowerCase().includes(text) : recent.includes(key),
-      )
-    }
-    if (command === 'apply_batch') {
-      sent.push(args)
-      return { created: {} }
-    }
-    return []
-  })
+      if (command === 'search_kit') {
+        const { text } = args as { text: string }
+        return icons.filter(({ key, name }) =>
+          text ? name.toLowerCase().includes(text) : recent.includes(key),
+        )
+      }
+      if (command === 'apply_batch') {
+        sent.push(args)
+        return { created: {} }
+      }
+      if (command === 'import_asset') imported.push((args as { fileName: string }).fileName)
+      return []
+    },
+    { shouldMockEvents: true },
+  )
 })
 
 async function open(shown: ProjectSummary | null = project) {
@@ -128,6 +137,7 @@ it('cannot add without a project', async () => {
   await open(null)
 
   expect(screen.getByRole('button', { name: 'Add to a diagram' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Import' })).toBeDisabled()
   await userEvent.dblClick(screen.getByRole('option', { name: 'Redis' }))
   expect(sent).toEqual([])
 })
@@ -157,6 +167,18 @@ it('lists the icons of the project, and the last ones used', async () => {
 
   await userEvent.click(await screen.findByRole('radio', { name: 'Recent' }))
   expect(names()).toEqual(['Redis'])
+})
+
+it('opens the images of the project, with the button or with files that are dropped', async () => {
+  await open()
+
+  await userEvent.click(screen.getByRole('button', { name: 'Import' }))
+  expect(useImportStore.getState().openId).toBe('p')
+
+  useImportStore.setState({ openId: null })
+  await dropFiles(screen.getByRole('listbox'), 'logo.svg')
+  expect(useImportStore.getState().openId).toBe('p')
+  await waitFor(() => expect(imported).toEqual(['logo.svg']))
 })
 
 it('draws only a part of a large pack', async () => {

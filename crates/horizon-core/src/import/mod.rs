@@ -1,6 +1,8 @@
 //! Files that a person or an agent adds to a project. None of them is trusted.
 
+mod dropped;
 mod image;
+mod images;
 mod svg;
 #[cfg(test)]
 mod tests;
@@ -17,6 +19,9 @@ use unicode_segmentation::UnicodeSegmentation;
 use crate::db::{Db, DbError};
 use crate::model::{AssetKey, ItemId};
 use crate::projects::{ProjectError, find};
+
+pub use dropped::{dropped_files, read_file};
+pub use images::{ProjectImage, delete_image, list_images, rename_image, set_dark_version};
 
 /// The largest file, in bytes.
 pub(crate) const MAX_BYTES: usize = 5 * 1024 * 1024;
@@ -37,8 +42,18 @@ pub enum ImportError {
     Damaged(String),
     #[error("this image was refused because it is not safe: {0}")]
     Unsafe(&'static str),
+    #[error("this file cannot be read")]
+    Unreadable,
     #[error("reading this image takes too long")]
     Timeout,
+    #[error(
+        "the dark version must be the same type of file as the first one: two SVG, or two images"
+    )]
+    OtherType,
+    #[error("this image does not exist any more")]
+    NoImage,
+    #[error("{0}")]
+    Name(String),
     #[error(transparent)]
     Project(#[from] ProjectError),
 }
@@ -63,6 +78,8 @@ pub struct ImportedAsset {
     pub name: String,
     /// Its texts use a font that Horizon does not have: they are drawn with ours.
     pub has_other_font: bool,
+    /// The project had this image already: its name did not change.
+    pub was_there: bool,
 }
 
 /// Adds an image to a project. The same image twice gives the one that is there.
@@ -99,10 +116,7 @@ fn save(
     file_name: &str,
     data: Vec<u8>,
 ) -> Result<ImportedAsset, ImportError> {
-    if data.len() > MAX_BYTES {
-        return Err(ImportError::TooLarge);
-    }
-    let image = in_time(TIME, move || clean(&data))?;
+    let image = read(data)?;
     let hash = crate::document::hash(&image.data);
     db.write(|db| {
         find(db, project)?;
@@ -114,6 +128,7 @@ fn save(
             })
             .optional()
             .map_err(DbError::from)?;
+        let was_there = saved.is_some();
         let (id, name) = match saved {
             Some(saved) => saved,
             None => {
@@ -138,8 +153,16 @@ fn save(
             key: AssetKey::Project(id),
             name,
             has_other_font: image.has_other_font,
+            was_there,
         })
     })
+}
+
+fn read(data: Vec<u8>) -> Result<Clean, ImportError> {
+    if data.len() > MAX_BYTES {
+        return Err(ImportError::TooLarge);
+    }
+    in_time(TIME, move || clean(&data))
 }
 
 /// The type is read from the content: a name can say anything.
