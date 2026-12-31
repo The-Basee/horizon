@@ -16,7 +16,7 @@ export function ItemOutline({ rect: { x, y, w, h } }: { rect: Rect }) {
       height={h + 2 * padding}
       rx={12}
       strokeWidth={2 / zoom}
-      className="pointer-events-none fill-none stroke-dawn"
+      className="pointer-events-none fill-none stroke-foreground/50"
     />
   )
 }

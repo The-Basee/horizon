@@ -1,10 +1,15 @@
 import {
+  Circle,
   CornerDownRight,
+  Diamond,
+  Hand,
   type LucideIcon,
+  Minus,
   MousePointer2,
   MoveUpRight,
   Pencil,
   Spline,
+  Square,
   Type,
 } from 'lucide-react'
 import { IconButton } from '@/components/icon-button'
@@ -17,15 +22,20 @@ import { useDrawKeys } from './hooks/use-draw-keys'
 import { type ArrowLine, type Tool, takeTool, useToolStore } from './tool-store'
 
 const TOOLS: { tool: Tool; label: string; icon: LucideIcon }[] = [
+  { tool: 'hand', label: 'Move the board (H)', icon: Hand },
   { tool: 'select', label: 'Select (V)', icon: MousePointer2 },
-  { tool: 'pencil', label: 'Draw (P)', icon: Pencil },
+  { tool: 'rectangle', label: 'Rectangle (S)', icon: Square },
+  { tool: 'diamond', label: 'Diamond (D)', icon: Diamond },
+  { tool: 'ellipse', label: 'Circle (O)', icon: Circle },
   { tool: 'arrow', label: 'Arrow (R)', icon: MoveUpRight },
+  { tool: 'line', label: 'Line (L)', icon: Minus },
+  { tool: 'pencil', label: 'Draw (P)', icon: Pencil },
   { tool: 'text', label: 'Text (T)', icon: Type },
 ]
 const LINES: { line: ArrowLine; label: string; icon: LucideIcon }[] = [
-  { line: 'straight', label: 'Straight arrow', icon: MoveUpRight },
-  { line: 'elbow', label: 'Elbow arrow', icon: CornerDownRight },
-  { line: 'curved', label: 'Curved arrow', icon: Spline },
+  { line: 'straight', label: 'Straight', icon: MoveUpRight },
+  { line: 'elbow', label: 'Elbow', icon: CornerDownRight },
+  { line: 'curved', label: 'Curved', icon: Spline },
 ]
 const COLORS: { color: Mark['color']; label: string }[] = [
   { color: 'slate', label: 'White' },
@@ -47,8 +57,9 @@ export function DrawBar({ undoChange }: DrawBarProps) {
   const { status, marks, change } = useDrawingStore()
   const { tool, line, color, selectedId } = useToolStore()
   const selected = marks.find(({ id }) => id === selectedId)
-  const isDrawing = tool !== 'select' || selected !== undefined
-  const selectedLine = selected?.shape.type === 'arrow' ? selected.shape.line : null
+  const isDrawing = (tool !== 'select' && tool !== 'hand') || selected !== undefined
+  const selectedArrow = selected?.shape.type === 'arrow' ? selected.shape : null
+  const isLine = tool === 'line' || selectedArrow?.head === false
 
   return (
     <>
@@ -65,14 +76,14 @@ export function DrawBar({ undoChange }: DrawBarProps) {
           />
         ))}
       </fieldset>
-      {tool === 'arrow' || selectedLine ? (
-        <fieldset aria-label="Arrow" className="flex gap-0.5 border-s ps-1.5">
+      {tool === 'arrow' || tool === 'line' || selectedArrow ? (
+        <fieldset aria-label={isLine ? 'Line' : 'Arrow'} className="flex gap-0.5 border-s ps-1.5">
           {LINES.map(({ line: other, label, icon }) => (
             <IconButton
               key={other}
               icon={icon}
-              label={label}
-              isActive={(selectedLine ?? line) === other}
+              label={`${label} ${isLine ? 'line' : 'arrow'}`}
+              isActive={(selectedArrow?.line ?? line) === other}
               onClick={() => {
                 useToolStore.setState({ line: other })
                 if (selected) change(put(marks, withLine(selected, other)))

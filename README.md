@@ -88,7 +88,7 @@ flowchart LR
   core --> folder[Your repository: arch.md, SVG, JSON]
 ```
 
-**Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow, ELK and libavoid. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
+**Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow and ELK. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
 
 ## Download
 

@@ -95,6 +95,60 @@ it.each(['Straight', 'Elbow', 'Curved'])('draws an arrow: %s', async (name) => {
   expect(document.querySelectorAll('[data-handle]')).toHaveLength(3)
 })
 
+it.each([
+  ['s', 'rectangle', 'Rectangle'],
+  ['d', 'diamond', 'Diamond'],
+  ['o', 'ellipse', 'Circle'],
+])('draws a shape with %s, and changes it by a corner', async (key, form, name) => {
+  await open()
+  press(key)
+  drag(sketch(), [100, 100], [300, 200])
+
+  const mark = await saved()
+  expect(mark?.shape).toMatchObject({ type: 'figure', form })
+  if (mark?.shape.type !== 'figure') throw new Error('not a figure')
+  const { start, end } = mark.shape
+  expect({ x: end.x - start.x, y: end.y - start.y }).toEqual({ x: 200, y: 100 })
+  expect(screen.getByRole('button', { name })).toBeVisible()
+
+  const corner = document.querySelector('[data-handle=right]')
+  if (!corner) throw new Error('no handle')
+  drag(corner, [300, 100], [340, 60])
+  await waitFor(() =>
+    expect(rust.marks[0]?.shape).toMatchObject({
+      start: { x: start.x, y: start.y - 40 },
+      end: { x: end.x + 40, y: end.y },
+    }),
+  )
+})
+
+it('draws nothing for a click with a shape', async () => {
+  await open()
+  press('s')
+  drag(sketch(), [100, 100], [101, 101])
+
+  expect(rust.marks).toEqual([])
+})
+
+it('draws a line without a head', async () => {
+  await open()
+  press('l')
+  drag(sketch(), [100, 100], [300, 200])
+
+  expect((await saved())?.shape).toMatchObject({ type: 'arrow', head: false })
+  expect(screen.getByRole('button', { name: 'Line' })).toBeVisible()
+})
+
+it('holds the board with the hand, and draws nothing', async () => {
+  await open()
+  press('h')
+
+  expect(screen.getByTestId('hand')).toBeInTheDocument()
+  expect(screen.queryByTestId('sketch')).toBeNull()
+  press('v')
+  expect(screen.queryByTestId('hand')).toBeNull()
+})
+
 it('bends a straight arrow by its middle, and undoes it', async () => {
   await open()
   press('r')

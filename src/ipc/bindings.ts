@@ -336,6 +336,8 @@ export type Exported = {
 	page_scale: number | null,
 };
 
+export type Figure = "rectangle" | "diamond" | "ellipse";
+
 /**  A file that is not in step, and why. */
 export type FileProblem = {
 	path: string,
@@ -560,7 +562,11 @@ export type Shape =
 /**  The way of the pointer. */
 { type: "pencil"; points: Point[] } | 
 /**  `bend` is the point that pulls the line between its ends. A straight line does not use it. */
-{ type: "arrow"; line: Line; start: Point; bend: Point; end: Point } | 
+{ type: "arrow"; line: Line; start: Point; bend: Point; end: Point; 
+/**  False: a line. The first drawings did not have it. */
+head?: boolean } | 
+/**  Between two opposite corners. */
+{ type: "figure"; form: Figure; start: Point; end: Point } | 
 /**  `at` is the top left of the first line. */
 { type: "text"; at: Point; text: string };
 

@@ -1,9 +1,10 @@
 import type { Mark, Point } from '@/ipc'
-import { distance, middle } from '@/scene/mark-path'
+import { bendOf, distance, middle } from '@/scene/mark-path'
 import type { ArrowLine } from './tool-store'
 
 export type Arrow = Extract<Mark['shape'], { type: 'arrow' }>
-export type Handle = 'start' | 'bend' | 'end'
+export type Figure = Extract<Mark['shape'], { type: 'figure' }>
+export type Handle = 'start' | 'bend' | 'end' | 'left' | 'right'
 
 /** How far a new curve goes from the straight line, for a length of 1. */
 const CURVE = 0.2
@@ -17,17 +18,53 @@ export function newMark(shape: Mark['shape'], color: Mark['color']): Mark {
   return { id: crypto.randomUUID(), color, shape }
 }
 
-export function arrow(line: ArrowLine, start: Point, end: Point): Arrow {
+export function arrow(line: ArrowLine, start: Point, end: Point, head = true): Arrow {
   const { x, y } = middle(start, end)
   const bend =
     line === 'curved'
       ? { x: x + (end.y - start.y) * CURVE, y: y - (end.x - start.x) * CURVE }
       : { x, y }
-  return { type: 'arrow', line, start: round(start), bend: round(bend), end: round(end) }
+  return { type: 'arrow', line, start: round(start), bend: round(bend), end: round(end), head }
 }
 
-/** Moves one point of an arrow. The bend follows an end by half, so the line keeps its form. */
-export function withHandle(shape: Arrow, handle: Handle, to: Point): Arrow {
+/** With equal sides, a square or a circle. */
+export function figure(form: Figure['form'], start: Point, to: Point, isEqual: boolean): Figure {
+  const size = Math.max(Math.abs(to.x - start.x), Math.abs(to.y - start.y))
+  const side = (from: number, end: number) => from + (end < from ? -size : size)
+  const end = isEqual ? { x: side(start.x, to.x), y: side(start.y, to.y) } : to
+  return { type: 'figure', form, start: round(start), end: round(end) }
+}
+
+/** The points of a mark that can be dragged. */
+export function handlesOf(shape: Mark['shape']): { handle: Handle; at: Point }[] {
+  if (shape.type !== 'arrow' && shape.type !== 'figure') return []
+  const { start, end } = shape
+  const ends = [
+    { handle: 'start' as const, at: start },
+    { handle: 'end' as const, at: end },
+  ]
+  if (shape.type === 'arrow') return [...ends, { handle: 'bend', at: bendOf(shape) }]
+  return [
+    ...ends,
+    { handle: 'left', at: { x: start.x, y: end.y } },
+    { handle: 'right', at: { x: end.x, y: start.y } },
+  ]
+}
+
+/** Moves one corner of a figure: the opposite one stays. */
+function withCorner(shape: Figure, handle: Handle, to: Point): Figure {
+  const { x, y } = round(to)
+  const { start, end } = shape
+  if (handle === 'start') return { ...shape, start: { x, y } }
+  if (handle === 'left') return { ...shape, start: { ...start, x }, end: { ...end, y } }
+  if (handle === 'right') return { ...shape, start: { ...start, y }, end: { ...end, x } }
+  return { ...shape, end: { x, y } }
+}
+
+/** Moves one point of a mark. The bend of an arrow follows an end by half, so the line keeps its form. */
+export function withHandle(shape: Mark['shape'], handle: Handle, to: Point): Mark['shape'] {
+  if (shape.type === 'figure') return withCorner(shape, handle, to)
+  if (shape.type !== 'arrow' || handle === 'left' || handle === 'right') return shape
   if (handle === 'bend') {
     // a straight line that is pulled is a curve
     const line = shape.line === 'straight' ? 'curved' : shape.line
@@ -46,6 +83,8 @@ export function moved(mark: Mark, by: Point): Mark {
       return { ...mark, shape: { ...shape, points: shape.points.map(move) } }
     case 'text':
       return { ...mark, shape: { ...shape, at: move(shape.at) } }
+    case 'figure':
+      return { ...mark, shape: { ...shape, start: move(shape.start), end: move(shape.end) } }
     case 'arrow': {
       const { start, bend, end } = shape
       return { ...mark, shape: { ...shape, start: move(start), bend: move(bend), end: move(end) } }
@@ -58,7 +97,9 @@ export function moved(mark: Mark, by: Point): Mark {
 /** Another form for an arrow that is there: its ends stay. */
 export function withLine(mark: Mark, line: ArrowLine): Mark {
   const { shape } = mark
-  return shape.type === 'arrow' ? { ...mark, shape: arrow(line, shape.start, shape.end) } : mark
+  return shape.type === 'arrow'
+    ? { ...mark, shape: arrow(line, shape.start, shape.end, shape.head) }
+    : mark
 }
 
 /** In the place of the one with its id, or over the others. */
@@ -68,6 +109,7 @@ export function put(marks: Mark[], mark: Mark): Mark[] {
     : [...marks, mark]
 }
 
-export function isTooShort(shape: Arrow, zoom: number): boolean {
+/** A click, and not a drawing. */
+export function isTooShort(shape: Arrow | Figure, zoom: number): boolean {
   return distance(shape.start, shape.end) * zoom < 8
 }

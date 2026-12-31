@@ -4,6 +4,7 @@ import type { ItemId, Mark } from '@/ipc'
 import { useDrawingStore } from '@/stores/drawing-store'
 import type { Picture } from '../canvas/to-flow'
 import { put } from './edit'
+import { HandArea } from './hand-area'
 import { rectOf } from './item-at'
 import { ItemOutline } from './item-outline'
 import { MarkItem } from './mark-item'
@@ -56,7 +57,8 @@ export function DrawLayer({ picture, onTake, onLink, onWriteOn }: DrawLayerProps
           <MarkItem key={mark.id} mark={mark} touch={touch} onDraft={setDraft} onTake={onTake} />
         ))}
         {selected ? <SelectedMark mark={selected} onDraft={setDraft} /> : null}
-        {tool === 'select' ? null : (
+        {tool === 'hand' ? <HandArea /> : null}
+        {tool === 'select' || tool === 'hand' ? null : (
           <Sketch
             tool={tool}
             picture={picture}
