@@ -15,17 +15,25 @@ hidden web view. An answer must arrive in 2 s or less after 10 minutes hidden.
 In milliseconds, from the call to the answer. The computation in the Web Worker takes about 190 ms by itself. "First" is the first call
 in the situation, "next" the slowest of the calls after it.
 
-| Situation | Linux, X11: first / next | Linux, Wayland: first / next | macOS | Windows |
-| --- | --- | --- | --- | --- |
-| Visible | 247 / 195 | 219 / 196 | not measured | not measured |
-| Covered | 247 / 190 | 231 / 190 | not measured | not measured |
-| Minimised | 265 / 186 | not proven (1) | not measured | not measured |
-| Hidden | 194 / 196 | 194 / 193 | not measured | not measured |
-| **Hidden for 10 minutes** | **273 / 197** | **259 / 188** | not measured | not measured |
-| Never shown, for 10 minutes | 196 / 200 | 196 / 201 | not measured | not measured |
-| App closed, with its start (slowest of 3) | 455 | 460 | not measured | not measured |
+| Situation | Linux, X11: first / next | Linux, Wayland: first / next | macOS: first / next | macOS, throttling off: first / next | Windows |
+| --- | --- | --- | --- | --- | --- |
+| Visible | 247 / 195 | 219 / 196 | 203 / 203 | 211 / 183 | not measured |
+| Covered | 247 / 190 | 231 / 190 | 207 / 202 | 215 / 182 | not measured |
+| Minimised | 265 / 186 | not proven (1) | not proven (2) | not proven (2) | not measured |
+| Hidden | 194 / 196 | 194 / 193 | 270 / 195 | 1937 / 1718 | not measured |
+| **Hidden for 10 minutes** | **273 / 197** | **259 / 188** | **525 / 670** | **522 / 1586** | not measured |
+| Never shown, for 10 minutes | 196 / 200 | 196 / 201 | 459 / 648 | 418 / 1522 | not measured |
+| App closed, with its start (slowest of 3) | 455 | 460 | 1037 | 1098 | not measured |
 
 (1) The calls were answered in 264 / 193 ms, but Wayland did not confirm that the window was minimised.
+(2) macOS did not confirm that the window was minimised either. Default: 203 / 194. Throttling off: 209 / 1827.
+
+- **macOS:** macOS 27.2.1, WebKit 22625.2.8.11.9, Apple M4, **on battery**, a real desktop with other apps open, `caffeinate -i`
+  so that it does not sleep. One run of each, on 2026-12-31.
+- **Every call answered in 2 s or less**, but after 10 minutes hidden the computation in the Web Worker takes about 500 ms instead of 190:
+  macOS slows the hidden web view down without stopping it.
+- **Throttling off did not help.** The Web Worker took the same time, but the answer took about 1 s more to come back while the window was
+  minimised or hidden: 1.94 s at worst, close to the limit.
 
 - **Where:** Debian 12 in a container, WebKitGTK 2.50.6, on a virtual screen: Xvfb with Openbox, and Weston without a display. The computer
   was plugged in. A real desktop, a battery and a computer that sleeps were not tested.
