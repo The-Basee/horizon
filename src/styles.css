@@ -260,6 +260,11 @@
     auto;
   background-position: center;
 }
+/* Behind a picture that has no background. */
+@utility bg-chequer {
+  background-image: repeating-conic-gradient(var(--raised) 0 25%, var(--night) 0 50%);
+  background-size: 20px 20px;
+}
 @utility bg-splash-glow {
   background-image: radial-gradient(
     closest-side,
