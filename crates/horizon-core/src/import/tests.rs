@@ -181,6 +181,16 @@ fn small_files_that_cost_a_lot_are_refused_at_once() {
         ))
     };
     let many = |count: usize, write: &dyn Fn(usize) -> String| (0..count).map(write).collect();
+    let cut_out = |shapes: usize| {
+        let chain: String = many(80, &|i| {
+            let next = i + 1;
+            format!(
+                r##"<clipPath id="c{i}" clip-path="url(#c{next})"><path d="M0 0h9v9z"/></clipPath>"##
+            )
+        });
+        let shape = r##"<rect width="9" height="9" clip-path="url(#c0)"/>"##;
+        page(&format!("{chain}{}", shape.repeat(shapes)))
+    };
     let attributes: String = many(400_000, &|i| format!(" a{i}=''"));
     let rules: String = many(50_000, &|i| format!(".a{i}{{fill:red}}"));
     for (name, file) in [
@@ -208,9 +218,12 @@ fn small_files_that_cost_a_lot_are_refused_at_once() {
                 "1 ".repeat(1_000_000)
             )),
         ),
+        // each rectangle draws 80 layers. Found by random input
+        ("cut out", cut_out(200)),
     ] {
         assert_eq!(answer(file.as_bytes()), Err("complex"), "{name}");
     }
+    assert!(answer(cut_out(2).as_bytes()).is_ok());
     assert!(answer(marked(100).as_bytes()).is_ok());
     assert!(
         answer(filter(r#"<feTurbulence baseFrequency="1" numOctaves="3"/>"#).as_bytes()).is_ok()

@@ -20,6 +20,8 @@ const MAX_DEPTH: usize = 200;
 const MAX_ATTRIBUTES: usize = 1000;
 /// An icon with 200 shadows still fits.
 const MAX_EFFECTS: usize = 2000;
+/// A drawing program can cut out each shape. 6400 took 3 seconds.
+const MAX_LAYERS: usize = 5000;
 /// The shapes that markers add: one for each point of a line.
 const MAX_MARKS: usize = 200_000;
 /// Each part of the styles is compared with each element and with all that hold it.
@@ -218,6 +220,8 @@ struct Cost {
     points: usize,
     /// The steps of the filters.
     effects: usize,
+    /// Each time that something is cut out or filtered: it is drawn apart first.
+    layers: usize,
 }
 
 impl Cost {
@@ -240,6 +244,7 @@ impl Cost {
                 _ if tag.starts_with("fe") => 1 + number("kernelMatrix"),
                 _ => 0,
             },
+            layers: 0,
         }
     }
 
@@ -250,8 +255,12 @@ impl Cost {
             bytes: self.bytes.saturating_add(other.bytes),
             points: self.points.saturating_add(other.points),
             effects: self.effects.saturating_add(other.effects),
+            layers: self.layers.saturating_add(other.layers),
         };
-        (sum.elements <= MAX_ELEMENTS && sum.bytes <= MAX_GROWN_BYTES && sum.effects <= MAX_EFFECTS)
+        (sum.elements <= MAX_ELEMENTS
+            && sum.bytes <= MAX_GROWN_BYTES
+            && sum.effects <= MAX_EFFECTS
+            && sum.layers <= MAX_LAYERS)
             .then_some(sum)
     }
 }
@@ -362,8 +371,16 @@ impl<'a, 'i> Growth<'a, 'i> {
             .flatten()
             .copied()
             .collect();
-        for next in node.children().filter(Node::is_element).chain(named) {
-            let more = self.count(next, depth + 1)?;
+        let children = node.children().filter(Node::is_element);
+        for (next, is_named) in children
+            .map(|next| (next, false))
+            .chain(named.into_iter().map(|next| (next, true)))
+        {
+            let mut more = self.count(next, depth + 1)?;
+            if matches!(next.tag_name().name(), "clipPath" | "mask" | "filter") {
+                // it draws where it is named, and not where it is written
+                more.layers = if is_named { more.layers + 1 } else { 0 };
+            }
             cost = cost.plus(more).ok_or(ImportError::TooComplex)?;
         }
         self.seen.insert(node.id(), Some(cost));
