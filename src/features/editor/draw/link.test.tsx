@@ -156,10 +156,12 @@ it('keeps an arrow that does not link two items as a drawing', async () => {
   await open()
 
   drag([90, 30], [90, 400])
-  expect(screen.queryByTestId('link-end')).toBeNull()
+  // only the one that it starts from
+  expect(screen.getAllByTestId('link-end')).toHaveLength(1)
   release()
 
   await waitFor(() => expect(rust.marks).toHaveLength(1))
+  expect(rust.marks[0]?.shape).toMatchObject({ from: { id: 'web' }, to: null })
   expect(now().connections).toBeUndefined()
 })
 
