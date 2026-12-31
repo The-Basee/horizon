@@ -80,6 +80,9 @@ struct Entry {
     keys: Vec<String>,
 }
 
+/// The pack of the icons that name nothing in particular. Their aliases are subjects, not other names.
+const INTERFACE: &str = "interface";
+
 impl Entry {
     /// `aliases` has one on each line.
     fn new(hit: KitHit, aliases: &str) -> Self {
@@ -92,10 +95,20 @@ impl Entry {
             name: name.concat(),
             ends: (1..name.len()).map(|at| name[at..].concat()).collect(),
             words: name.into_iter().chain(words(aliases)).collect(),
-            aliases: aliases.lines().map(normal).collect(),
+            // those of an interface icon are still among its words
+            aliases: if hit.pack.as_deref() == Some(INTERFACE) {
+                Vec::new()
+            } else {
+                aliases.lines().map(normal).collect()
+            },
             keys,
             hit,
         }
+    }
+
+    /// Among equal matches, a generic component or a technology goes before these.
+    fn is_interface(&self) -> bool {
+        self.hit.pack.as_deref() == Some(INTERFACE)
     }
 
     fn points(&self, text: &str) -> Option<usize> {
@@ -175,6 +188,8 @@ impl Kit {
                 Ok(Entry::new(hit, &row.get::<_, String>("aliases")?))
             })?
             .collect::<Result<Vec<_>, _>>()?;
+        // among equal matches, the first one is taken
+        entries.sort_by_key(Entry::is_interface);
         let mut by_key: HashMap<String, usize> = entries
             .iter()
             .enumerate()
@@ -402,7 +417,12 @@ impl Kit {
         found.sort_by_cached_key(|(points, entry)| {
             let points = points + bonus.get(&entry.hit.key).unwrap_or(&0);
             let is_shipped = matches!(entry.hit.key, AssetKey::Kit(_));
-            (Reverse(points), is_shipped, entry.name.clone())
+            (
+                Reverse(points),
+                is_shipped,
+                entry.is_interface(),
+                entry.name.clone(),
+            )
         });
         Ok(found
             .into_iter()

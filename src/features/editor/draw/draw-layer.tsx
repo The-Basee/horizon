@@ -32,14 +32,15 @@ interface DrawLayerProps {
 /** What the person draws and writes. Inside React Flow, so that it moves and zooms with the diagram. */
 export function DrawLayer({ picture, onTake, onLink, onWriteOn }: DrawLayerProps) {
   const marks = useDrawingStore((state) => state.marks)
-  const { tool, selectedId, linkFrom, writing } = useToolStore()
+  const { tool, selectedId, linkFrom, writing, dropped } = useToolStore()
   /** What the pointer draws, moves or bends now. Saved when it is released. */
   const [draft, setDraft] = useState<Mark | null>(null)
   // by powers of 2: every drawing would be made again at each step of a zoom
   const touch = useViewportStore(
     ({ transform }) => TOUCH / 2 ** Math.round(Math.log2(transform[2])),
   )
-  const drawn = draft ? put(marks, draft) : marks
+  const kept = dropped?.mark ? put(marks, dropped.mark) : marks
+  const drawn = draft ? put(kept, draft) : kept
   const targets = useMemo(() => targetsOf(drawn, picture.geometry), [drawn, picture.geometry])
   const shown = followTargets(drawn, targets).filter(({ id }) => id !== writing?.id)
   const linkRect = linkFrom ? rectOf(picture.geometry, linkFrom) : undefined

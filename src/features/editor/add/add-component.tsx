@@ -4,12 +4,16 @@ import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { ItemId } from '@/ipc'
 import { takesKeys } from '@/lib/takes-keys'
+import { endDrop } from '../draw/drop'
+import { useToolStore } from '../draw/tool-store'
+import type { Apply } from '../panel/hooks/use-save'
 import { AddBox } from './add-box'
 import { frameOf, placeBox } from './place'
 
 interface AddComponentProps {
   projectId: string
   selection: ItemId[]
+  apply: Apply
   /** The canvas: the box stays inside it, and gives it the focus back. */
   pane: RefObject<HTMLDivElement | null>
   isOpen: boolean
@@ -19,23 +23,31 @@ interface AddComponentProps {
   children?: ReactNode
 }
 
-/** The Add button of the canvas, its keys, and the box they open. */
+/** The Add button of the canvas, its keys, and the box that they or an arrow without a target open. */
 export function AddComponent({
   projectId,
   selection,
+  apply,
   pane,
-  isOpen,
+  isOpen: isAsked,
   onOpenChange,
   onAdded,
   children,
 }: AddComponentProps) {
+  const isOpen = useToolStore(({ dropped }) => dropped !== null) || isAsked
+  const close = () => {
+    endDrop()
+    onOpenChange(false)
+  }
   // measured when the box opens, then kept: adding several components does not move it
   const place = useRef<{ x: number; y: number } | null>(null)
   const anchor = useRef({
     getBoundingClientRect: () => {
       const canvas = frameOf(pane.current ? [pane.current] : [])
       const selected = pane.current?.querySelectorAll('.react-flow__node.selected') ?? []
-      place.current ??= canvas && placeBox(frameOf(selected), canvas)
+      const { dropped } = useToolStore.getState()
+      const beside = dropped ? { ...dropped.at, w: 0, h: 0 } : frameOf(selected)
+      place.current ??= canvas && placeBox(beside, canvas)
       return new DOMRect(place.current?.x, place.current?.y)
     },
   })
@@ -58,7 +70,7 @@ export function AddComponent({
   }, [onOpenChange])
 
   return (
-    <Popover open={isOpen} onOpenChange={onOpenChange}>
+    <Popover open={isOpen} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
       <PopoverAnchor virtualRef={anchor} />
       <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center px-16">
         <div className="pointer-events-auto flex flex-wrap justify-center gap-1.5 rounded-xl border bg-popover p-1.5">
@@ -94,8 +106,9 @@ export function AddComponent({
         <AddBox
           projectId={projectId}
           selection={selection}
+          apply={apply}
           onAdded={onAdded}
-          onClose={() => onOpenChange(false)}
+          onClose={close}
         />
       </PopoverContent>
     </Popover>

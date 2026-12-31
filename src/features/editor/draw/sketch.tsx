@@ -1,6 +1,7 @@
 import { useReactFlow } from '@xyflow/react'
 import { type MouseEvent, type PointerEvent, useState } from 'react'
 import type { ItemId, Mark, Point } from '@/ipc'
+import { parentsOf } from '@/layout/tree'
 import type { Target } from '@/scene/attach'
 import { distance } from '@/scene/mark-path'
 import { MARK_TEXT } from '@/scene/mark-shape'
@@ -52,6 +53,9 @@ export function Sketch({ tool, picture, targets, onDraft, onLink, onWriteOn }: S
       hit ? (rectOf(geometry, hit.target.id) ? hit.target.id : null) : itemAt(geometry, place)
     const from = tool === 'arrow' ? itemOf(hold, start) : null
     let to: ItemId | null = null
+    /** Where the arrow ends when nothing is there: an item can be added, in this group. */
+    let empty: { group: ItemId | null; at: Point } | null = null
+    let hasLeft = false
     const shapeTo = (to: Point, isEqual: boolean): Mark['shape'] => {
       if (tool === 'pencil') return { type: 'pencil', points: [...points] }
       if (tool === 'arrow' || tool === 'line') {
@@ -70,7 +74,12 @@ export function Sketch({ tool, picture, targets, onDraft, onLink, onWriteOn }: S
         if (isArrow) {
           held = targetAt(targets, place, getZoom(), hold?.target.id)
           const under = itemOf(held, place)
-          to = canLink(diagram, from, under) ? under : null
+          // back on the item where it starts, only an arrow that went out of it is meant
+          hasLeft ||= under !== from
+          to = hasLeft && canLink(diagram, from, under) ? under : null
+          const isInOwnGroup = from && under && parentsOf(diagram).get(from)?.includes(under)
+          const isEmpty = under ? isInOwnGroup : !held
+          empty = isEmpty ? { group: under, at: { x: move.clientX, y: move.clientY } } : null
           setEnds([hold, held].flatMap((hit) => hit ?? []))
         } else if (tool === 'pencil') {
           const last = points.at(-1) ?? start
@@ -88,6 +97,10 @@ export function Sketch({ tool, picture, targets, onDraft, onLink, onWriteOn }: S
         const isNothing =
           (shape.type === 'arrow' || shape.type === 'figure') && isTooShort(shape, getZoom())
         if (isCancelled || isNothing) return
+        if (from && empty) {
+          const dropped = { mark, from, ...empty }
+          return useToolStore.setState({ tool: 'select', selectedId: mark.id, dropped })
+        }
         const { marks, change } = useDrawingStore.getState()
         change(put(marks, mark))
         // the pencil stays: a drawing has several lines

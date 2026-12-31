@@ -526,7 +526,7 @@ export type KitIcon = {
 
 /**  The whole kit, without its pictures: they are read apart, with `get_assets`. */
 export type KitList = {
-	/**  The one with the most icons first, then the clouds, which can be empty. */
+	/**  The logos first, then in the order of their ids. The clouds are last, and can be empty. */
 	packs: KitPack[],
 	/**  In the order of the packs, then those the person added to the project. */
 	icons: KitIcon[],
