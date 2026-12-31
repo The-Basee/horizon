@@ -1,5 +1,5 @@
 import { Columns2, FileText, type LucideIcon, Workflow } from 'lucide-react'
-import { useEffect, useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { ViewSwitch as Switch, VIEWS } from '@/components/view-switch'
 import type { View } from '@/ipc'
 import { isShortcut } from '@/lib/shortcuts'
@@ -15,7 +15,7 @@ interface ViewSwitchProps {
 
 /** Chooses the view in the title bar, with its keys and from "Search or run". */
 export function ViewSwitch({ selected, onSelect }: ViewSwitchProps) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { target } = event
       if (event.defaultPrevented) return

@@ -9,7 +9,7 @@ import {
   Trash2,
   Undo2,
 } from 'lucide-react'
-import { type RefObject, useEffect, useMemo, useRef } from 'react'
+import { type RefObject, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type { ItemId } from '@/ipc'
 import { asksFor, SHORTCUTS } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
@@ -115,7 +115,7 @@ export function useEditing(options: EditingOptions) {
   useEffect(() => {
     latest.current = { actions, hasSelection, selectNearest }
   })
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { actions, hasSelection, selectNearest } = latest.current
       if (asksFor(event, 'nearest')) {

@@ -1,9 +1,9 @@
 import {
   type KeyboardEvent,
   type Ref,
-  useEffect,
   useId,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
@@ -50,7 +50,7 @@ export function QuickEntry({ ref, projectId, apply, onAdded, onLeave }: QuickEnt
     },
   }))
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (!asksFor(event, 'quickEntry')) return
       // or the letter is typed in the field

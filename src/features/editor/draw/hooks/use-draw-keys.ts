@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import type { Mark, Point } from '@/ipc'
 import { isShortcut } from '@/lib/shortcuts'
 import { takesKeys } from '@/lib/takes-keys'
@@ -16,7 +16,7 @@ const STEPS: Record<string, Point> = {
 
 /** The keys of the tools, and those that move or turn the selected drawings. */
 export function useDrawKeys() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || takesKeys(event.target)) return
       const { status, marks, change } = useDrawingStore.getState()

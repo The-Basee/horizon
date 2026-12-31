@@ -1,5 +1,5 @@
 import { Group } from 'lucide-react'
-import { useCallback, useEffect, useMemo } from 'react'
+import { useCallback, useLayoutEffect, useMemo } from 'react'
 import type { ItemId } from '@/ipc'
 import { asksFor } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
@@ -33,7 +33,7 @@ export function useGrouping({ selection, send, refuse, onGrouped }: GroupingOpti
   }, [diagram, selection, operations, send, refuse, onGrouped])
   const canGroup = operations.length > 0
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!canGroup) return
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.repeat || !asksFor(event, 'group')) return

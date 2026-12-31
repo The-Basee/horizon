@@ -1,5 +1,5 @@
 import { PanelRight } from 'lucide-react'
-import { useEffect, useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { IconButton } from '@/components/icon-button'
 import { asksFor, withKeys } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
@@ -12,7 +12,7 @@ interface PanelButtonProps {
 
 /** Opens and closes the details, also with its key and from "Search or run". */
 export function PanelButton({ isOpen, onToggle, className }: PanelButtonProps) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!event.repeat && asksFor(event, 'details')) onToggle()
     }

@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
+import { type ReactNode, type RefObject, useLayoutEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import type { ItemId } from '@/ipc'
@@ -55,7 +55,7 @@ export function AddComponent({
     if (isOpen) place.current = null
   }, [isOpen])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!asksFor(event, 'add')) return
       // or the letter is typed in the box

@@ -1,5 +1,5 @@
 import type { ReactFlowInstance } from '@xyflow/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ItemId, Mark, Point } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { moveItems } from '@/layout/pins'
@@ -91,7 +91,7 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
     latest.current = { picture, shown, current, selection, drop }
   })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { picture, shown, current, selection } = latest.current
       if (event.key === 'Escape') {

@@ -1,6 +1,6 @@
 import { useReactFlow, useShallow, useViewportStore } from '@xyflow/react'
 import { ChevronDown, Maximize, Scan, ZoomIn, ZoomOut } from 'lucide-react'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -76,7 +76,7 @@ export function ViewControls({ bounds, openedAt, onTidyUp, onRelease }: ViewCont
     }
   }, [bounds, pane, getViewport, setViewport, zoomTo])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       // not `asksFor`: with Ctrl, these keys are already kept from the page
       if (takesKeys(event.target)) return
