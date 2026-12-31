@@ -18,7 +18,6 @@ export type Choice = {
   text: string
   /** `null`: a generic component, or no icon. */
   hit: KitHit | null
-  /** With Shift. */
   isConnected: boolean
 }
 
@@ -28,7 +27,8 @@ interface SearchBoxProps {
   label: string
   placeholder: string
   projectId: string
-  canConnect?: boolean
+  /** Whether what is added is connected to something. */
+  connects?: 'never' | 'with-shift' | 'always'
   /** What it throws is shown in the box, which stays open. */
   onChoose: (choice: Choice) => Promise<void>
   onClose: () => void
@@ -40,7 +40,7 @@ export function SearchBox({
   label,
   placeholder,
   projectId,
-  canConnect = false,
+  connects = 'never',
   onChoose,
   onClose,
 }: SearchBoxProps) {
@@ -81,7 +81,7 @@ export function SearchBox({
     setIsSending(true)
     setFailure(null)
     try {
-      await onChoose({ text, hit, isConnected })
+      await onChoose({ text, hit, isConnected: isConnected || connects === 'always' })
       if (isAdd && isKeptOpen) setText('')
       else onClose()
     } catch (error) {
@@ -172,10 +172,15 @@ export function SearchBox({
       </p>
       {/* not the C, G and T of the design: here a letter is typed, and what they start does not exist yet */}
       <p className="flex items-center gap-1.5 px-2.5 py-1.5 font-medium text-muted-foreground text-xs">
-        <Kbd>↵</Kbd> {isAdd ? 'Add' : 'Choose'}
-        {canConnect ? (
+        <Kbd>↵</Kbd> {connects === 'always' ? 'Add and connect' : isAdd ? 'Add' : 'Choose'}
+        {connects === 'with-shift' ? (
           <>
             <Kbd>⇧↵</Kbd> Add and connect
+          </>
+        ) : null}
+        {connects === 'always' ? (
+          <>
+            <Kbd>Esc</Kbd> Keep the arrow alone
           </>
         ) : null}
       </p>

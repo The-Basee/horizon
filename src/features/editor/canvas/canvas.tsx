@@ -49,7 +49,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { save, link, undo, undoChange, failure, forgetFailure } = useSave()
+  const { apply, save, link, repeated, undo, undoChange, failure, forgetFailure } = useSave()
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
   const drawing = useDrawingStore()
@@ -130,6 +130,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           <AddComponent
             projectId={projectId}
             selection={selection}
+            apply={apply}
             pane={pane}
             isOpen={isAdding}
             onOpenChange={setIsAdding}
@@ -152,6 +153,11 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
               <Button variant="secondary" onClick={retry}>
                 Retry
               </Button>
+            </Notice>
+          ) : null}
+          {repeated && selection.includes(repeated) ? (
+            <Notice>
+              <span className="pe-2.5">Already connected: one more arrow was added.</span>
             </Notice>
           ) : null}
           {deletion ? (
