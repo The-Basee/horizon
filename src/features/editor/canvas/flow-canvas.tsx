@@ -9,9 +9,14 @@ import {
   useState,
 } from 'react'
 import type { ItemId } from '@/ipc'
+import { markTextWidth } from '@/lib/mark-text-width'
+import { boundsOf, union } from '@/scene/mark-bounds'
 import { SceneDefs } from '@/scene/scene-defs'
 import { themes } from '@/scene/theme'
+import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
+import { DrawLayer } from '../draw/draw-layer'
+import { selectMark } from '../draw/tool-store'
 import type { Save } from '../panel/hooks/use-save'
 import { ComponentNode } from './component-node'
 import { ConnectionEdge } from './connection-edge'
@@ -87,16 +92,25 @@ export function FlowCanvas({
       ),
     [flow.edges, selection],
   )
-  const { bounds, boxes } = picture.geometry
+  const { boxes } = picture.geometry
+  const marks = useDrawingStore((state) => state.marks)
+  const bounds = useMemo(() => {
+    const { bounds } = picture.geometry
+    const drawn = marks.map((mark) => boundsOf(mark, markTextWidth))
+    // an empty diagram has no size
+    return union(bounds.w > 0 ? [bounds, ...drawn] : drawn) ?? bounds
+  }, [picture, marks])
   const newBox = newId ? boxes[newId] : undefined
   const [firstView] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
     return fitTo(bounds, { width, height }, SMALLEST_AT_OPENING)
   })
 
+  const leaveSelection = useCallback(() => onSelect([]), [onSelect])
   const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
     const { nodes, edges } = flow
+    if (selects.some(({ selected }) => selected)) selectMark(null)
     // from the last selection and not from this drawing: one click tells the nodes, then the arrows
     onSelect((selection) => {
       // an item that was removed does not come back selected
@@ -118,6 +132,7 @@ export function FlowCanvas({
       edges={edges}
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
       onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
+      onPaneClick={() => selectMark(null)}
       onNodeDoubleClick={(_, { id }) => setRenaming(id)}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
@@ -147,6 +162,7 @@ export function FlowCanvas({
         color="var(--grid-dot)"
         bgColor="transparent"
       />
+      <DrawLayer onTake={leaveSelection} />
       <ViewControls bounds={bounds} />
       {renaming ? (
         <RenameInPlace
