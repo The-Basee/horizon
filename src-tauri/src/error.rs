@@ -121,7 +121,7 @@ impl From<ExportError> for AppError {
             }
             ExportError::Scale => AppErrorCode::InvalidValue,
             ExportError::TooLarge { .. } => AppErrorCode::TooLarge,
-            ExportError::NoFolder => AppErrorCode::NotFound,
+            ExportError::NoFolder | ExportError::Gone => AppErrorCode::NotFound,
             ExportError::DiskFull => AppErrorCode::DiskFull,
             ExportError::ReadOnly => AppErrorCode::ReadOnly,
         };

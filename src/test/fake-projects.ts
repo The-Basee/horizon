@@ -74,6 +74,8 @@ export function fakeProjects(...names: string[]) {
               at: Date.now(),
             },
           ]
+        case 'export_choices':
+          return { format: 'png', size: 2, has_sky: true }
         case 'get_drawing':
           return []
         case 'get_diagram':

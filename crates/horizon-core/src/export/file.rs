@@ -1,7 +1,7 @@
 //! Writing the file, whole or not at all.
 
 use std::io::{self, ErrorKind, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use unicode_segmentation::UnicodeSegmentation;
 
@@ -43,6 +43,20 @@ pub fn save(
             }
             Err(error) => return Err(refused(error.error)),
         }
+    }
+}
+
+/// Where a file that `save` wrote is.
+///
+/// # Errors
+/// `Gone` when it is not there, or when `name` is a path.
+pub fn saved(folder: &Path, name: &str) -> Result<PathBuf, ExportError> {
+    let path = folder.join(name);
+    let is_name = Path::new(name).file_name().is_some_and(|last| last == name);
+    if is_name && path.is_file() {
+        Ok(path)
+    } else {
+        Err(ExportError::Gone)
     }
 }
 
@@ -117,6 +131,24 @@ mod tests {
         let read = |name: &str| fs::read_to_string(folder.path().join(name)).unwrap();
         assert_eq!([read("a.svg"), read("a-3.svg")], ["1", "3"]);
         assert_eq!(fs::read_dir(folder.path()).unwrap().count(), 3);
+    }
+
+    #[test]
+    fn only_a_file_of_the_folder_is_shown() {
+        let folder = tempfile::tempdir().unwrap();
+        let inside = folder.path().join("inside");
+        fs::create_dir(&inside).unwrap();
+        fs::write(folder.path().join("secret"), "").unwrap();
+        let name = save(&inside, "A", Format::Svg, b"").unwrap();
+
+        assert_eq!(saved(&inside, &name).unwrap(), inside.join("a.svg"));
+        let outside = folder.path().join("secret");
+        for name in ["gone.svg", "", ".", "../secret", outside.to_str().unwrap()] {
+            assert!(
+                matches!(saved(&inside, name), Err(ExportError::Gone)),
+                "{name}"
+            );
+        }
     }
 
     #[test]
