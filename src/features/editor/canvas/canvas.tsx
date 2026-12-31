@@ -49,7 +49,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { save, undo, failure, forgetFailure } = useSave()
+  const { save, link, undo, undoChange, failure, forgetFailure } = useSave()
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
   const drawing = useDrawingStore()
@@ -108,6 +108,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             newId={newId}
             onRevealed={forgetNew}
             save={save}
+            link={link}
           />
         ) : (
           <CanvasGrid />
@@ -135,7 +136,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
               setNewId(id)
             }}
           >
-            <DrawBar />
+            <DrawBar undoChange={undoChange} />
           </AddComponent>
         )}
         {/* always there, so that a screen reader says the text when it arrives */}

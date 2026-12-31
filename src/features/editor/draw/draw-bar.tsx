@@ -36,9 +36,14 @@ const COLORS: { color: Mark['color']; label: string }[] = [
 ]
 const ACTIVE = 'aria-pressed:bg-accent aria-pressed:text-foreground'
 
+interface DrawBarProps {
+  /** Takes back the last change of the diagram, when it came after the last drawing. Answers whether it did. */
+  undoChange: () => boolean
+}
+
 /** The tools to draw and write on the canvas. The line and the colour are those of what is selected, or of the next mark. */
-export function DrawBar() {
-  useDrawKeys()
+export function DrawBar({ undoChange }: DrawBarProps) {
+  useDrawKeys(undoChange)
   const { status, marks, change } = useDrawingStore()
   const { tool, line, color, selectedId } = useToolStore()
   const selected = marks.find(({ id }) => id === selectedId)

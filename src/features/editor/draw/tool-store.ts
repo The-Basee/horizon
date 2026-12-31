@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { Mark } from '@/ipc'
+import type { ItemId, Mark } from '@/ipc'
 
 export type Tool = 'select' | 'pencil' | 'arrow' | 'text'
 export type ArrowLine = Extract<Mark['shape'], { type: 'arrow' }>['line']
@@ -10,6 +10,8 @@ type ToolState = {
   color: Mark['color']
   line: ArrowLine
   selectedId: string | null
+  /** The first end of a link made with the keyboard. */
+  linkFrom: ItemId | null
   /** The text that is written now. It may not be in the drawing yet. */
   writing: Mark | null
 }
@@ -19,14 +21,15 @@ export const useToolStore = create<ToolState>()(() => ({
   color: 'slate',
   line: 'straight',
   selectedId: null,
+  linkFrom: null,
   writing: null,
 }))
 
 /** Another tool leaves the selection, which only Select has. */
 export function takeTool(tool: Tool) {
-  useToolStore.setState({ tool, selectedId: null })
+  useToolStore.setState({ tool, selectedId: null, linkFrom: null })
 }
 
 export function selectMark(selectedId: string | null) {
-  useToolStore.setState({ tool: 'select', selectedId })
+  useToolStore.setState({ tool: 'select', selectedId, linkFrom: null })
 }
