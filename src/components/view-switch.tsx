@@ -1,6 +1,6 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { View } from '@/ipc'
-import { shortcut } from '@/lib/platform'
+import { withKeys } from '@/lib/shortcuts'
 
 export const VIEWS: { value: View; label: string }[] = [
   { value: 'document', label: 'Document' },
@@ -27,11 +27,11 @@ export function ViewSwitch({ selected, onSelect }: ViewSwitchProps) {
       }}
       className="gap-0.5 bg-muted p-[3px]"
     >
-      {VIEWS.map(({ value, label }, index) => (
+      {VIEWS.map(({ value, label }) => (
         <ToggleGroupItem
           key={value}
           value={value}
-          title={`${label} (${shortcut(String(index + 1))})`}
+          title={withKeys(label, value)}
           size="sm"
           className="rounded-md px-3.5 text-muted-foreground text-sm data-[state=on]:bg-accent data-[state=on]:text-foreground"
         >

@@ -6,7 +6,8 @@ use serde::{Serialize, de::IgnoredAny};
 use specta::Type;
 
 use super::apply::{Applied, apply};
-use super::{IconLookup, OpError, Operation, Patch};
+use super::changes::describe;
+use super::{Change, IconLookup, OpError, Operation, Patch};
 use crate::db::{Db, DbError, diagram};
 use crate::model::{Diagram, ErrorCode, Field, ItemId, Problem};
 use crate::projects::now;
@@ -71,6 +72,8 @@ pub struct BatchResult {
 pub struct HistoryStep {
     pub revision: u32,
     pub changed_ids: Vec<ItemId>,
+    /// The batch that was taken back or done again, and who made it.
+    pub change: Change,
 }
 
 /// Why nothing was applied.
@@ -192,7 +195,8 @@ pub fn undo(db: &Db, diagram_id: ItemId) -> Result<Option<HistoryStep>, DbError>
     step(
         db,
         diagram_id,
-        "SELECT id, inverse FROM batches WHERE diagram_id = ?1 AND undone = 0 ORDER BY revision DESC LIMIT 1",
+        "SELECT id, actor, created_at, forward, inverse FROM batches
+         WHERE diagram_id = ?1 AND undone = 0 ORDER BY revision DESC LIMIT 1",
         true,
     )
 }
@@ -205,7 +209,8 @@ pub fn redo(db: &Db, diagram_id: ItemId) -> Result<Option<HistoryStep>, DbError>
     step(
         db,
         diagram_id,
-        "SELECT id, forward FROM batches WHERE diagram_id = ?1 AND undone = 1 ORDER BY revision LIMIT 1",
+        "SELECT id, actor, created_at, forward, inverse FROM batches
+         WHERE diagram_id = ?1 AND undone = 1 ORDER BY revision LIMIT 1",
         false,
     )
 }
@@ -217,27 +222,38 @@ fn step(
     undone: bool,
 ) -> Result<Option<HistoryStep>, DbError> {
     db.write(|db| {
-        let Some((_, revision)) = diagram::load(db, diagram_id)? else {
+        let Some((now_shown, revision)) = diagram::load(db, diagram_id)? else {
             return Ok(None);
         };
-        let found: Option<(String, String)> = db
+        let found = db
             .prepare_cached(next)?
             .query_row([diagram_id.to_string()], |row| {
-                Ok((row.get(0)?, row.get(1)?))
+                let change = Change {
+                    id: diagram::word(row, "id")?,
+                    text: String::new(),
+                    actor: row.get("actor")?,
+                    at: row.get("created_at")?,
+                };
+                let patches: (String, String) = (row.get("forward")?, row.get("inverse")?);
+                Ok((change, patches))
             })
             .optional()?;
-        let Some((batch, patch)) = found else {
+        let Some((mut change, (forward, inverse))) = found else {
             return Ok(None);
         };
+        let read = |text: &str| serde_json::from_str::<Patch>(text).map_err(|_| DbError::Damaged);
+        let (forward, inverse) = (read(&forward)?, read(&inverse)?);
+        change.text = describe(&forward, &inverse, &now_shown);
+        let patch = if undone { inverse } else { forward };
         let revision = revision + 1;
-        let patch: Patch = serde_json::from_str(&patch).map_err(|_| DbError::Damaged)?;
         diagram::save(db, diagram_id, &patch, revision)?;
         db.prepare_cached("UPDATE batches SET undone = ?2 WHERE id = ?1")?
-            .execute((batch, undone))?;
+            .execute((change.id.to_string(), undone))?;
         touch(db, diagram_id, now())?;
         Ok(Some(HistoryStep {
             revision,
             changed_ids: patch.changed_ids(),
+            change,
         }))
     })
 }

@@ -106,6 +106,13 @@ export function moved(mark: Mark, by: Point): Mark {
   }
 }
 
+/** Moved together with other things: an arrow still holds on to what it held on to. */
+export function carried(mark: Mark, by: Point): Mark {
+  const next = moved(mark, by)
+  if (mark.shape.type !== 'arrow' || next.shape.type !== 'arrow') return next
+  return { ...next, shape: { ...next.shape, from: mark.shape.from, to: mark.shape.to } }
+}
+
 /** Another form for an arrow that is there: its ends stay. */
 export function withLine(mark: Mark, line: ArrowLine): Mark {
   const { shape } = mark

@@ -13,11 +13,13 @@ import { useToolStore } from '../draw/tool-store'
 import { useGrouping } from '../groups/use-grouping'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
+import { useEditing } from '../selection/hooks/use-editing'
 import { useShownStore } from '../shown-store'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
 import type { CanvasState } from './hooks/use-picture'
+import { useSaid } from './hooks/use-said'
 import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { Notice } from './notice'
@@ -45,8 +47,8 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
   const [renaming, setRenaming] = useState<ItemId | null>(null)
-  const { apply, save, send, link, repeated, undo, undoChange, failure, refuse, forgetFailure } =
-    useSave()
+  const { apply, save, savedAt, send, link, repeated, failure, refuse, forgetFailure } = useSave()
+  const { said, say, forget } = useSaid()
   const group = useGrouping({
     selection,
     send,
@@ -69,6 +71,18 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
     setSelection(ids)
     setNewId(ids[0] ?? null)
   }
+  const { undo } = useEditing({
+    projectId,
+    picture,
+    pane,
+    selection,
+    onSelect: setSelection,
+    onPasted: handleAdded,
+    send,
+    savedAt,
+    say,
+    refuse,
+  })
   const hint = useAddImages({
     pane,
     projectId,
@@ -157,7 +171,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             onOpenChange={setIsAdding}
             onAdded={(id) => handleAdded([id])}
           >
-            <DrawBar undoChange={undoChange} />
+            <DrawBar />
           </AddComponent>
         )}
         {/* always there, so that a screen reader says the text when it arrives */}
@@ -177,6 +191,24 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           {repeated && selection.includes(repeated) ? (
             <Notice>
               <span className="pe-2.5">Already connected: one more arrow was added.</span>
+            </Notice>
+          ) : null}
+          {said ? (
+            <Notice>
+              <span className="min-w-0 truncate pe-2.5">{said.text}</span>
+              {/* later, an undo would take back something else */}
+              {said.revision !== undefined && revision <= said.revision ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    forget()
+                    focusCanvas()
+                    void undo()
+                  }}
+                >
+                  Undo
+                </Button>
+              ) : null}
             </Notice>
           ) : null}
           {deletion ? (

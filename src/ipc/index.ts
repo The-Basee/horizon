@@ -33,6 +33,7 @@ export {
   type Format,
   type Group,
   type GroupPatch,
+  type HistoryStep,
   type ImportedAsset,
   type ItemId,
   type Keep,

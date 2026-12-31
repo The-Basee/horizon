@@ -545,6 +545,33 @@ fn the_last_changes_are_told_in_words() {
     assert_eq!(changes[0].actor, "user");
 }
 
+#[test]
+fn undo_and_redo_name_what_they_change_and_who_made_it() {
+    let bench = Bench::new();
+    bench
+        .send(json!([{ "op": "add_component", "name": "API" }]))
+        .unwrap();
+    let request = BatchRequest {
+        diagram_id: bench.id,
+        actor: Actor::agent("Claude Code").unwrap(),
+        operations: serde_json::from_value(json!([
+            { "op": "add_component", "name": "Redis" },
+            { "op": "add_component", "name": "Worker" }
+        ]))
+        .unwrap(),
+        expected_revision: None,
+    };
+    apply_batch(&bench.db, &Kit, request).unwrap();
+
+    let undone = bench.undo().unwrap();
+    assert_eq!(undone.change.actor, "agent:Claude Code");
+    assert_eq!(undone.change.text, "Added Redis and 1 more");
+    assert_eq!(undone.changed_ids.len(), 2);
+    assert_eq!(bench.undo().unwrap().change.actor, "user");
+    assert_eq!(bench.redo().unwrap().change.text, "Added API");
+    assert_eq!(bench.redo().unwrap().change, undone.change);
+}
+
 /// Turns numbers into an operation on items that exist, or on the ones this batch creates.
 fn operation(index: usize, [op, a, b, c]: [usize; 4], diagram: &Diagram) -> Value {
     let pick = |ids: Vec<ItemId>, n: usize| ids.get(n % ids.len().max(1)).copied();

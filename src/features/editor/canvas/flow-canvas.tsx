@@ -16,7 +16,7 @@ import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
 import { DrawLayer } from '../draw/draw-layer'
 import { rectOf } from '../draw/item-at'
-import { selectMark, takeTool } from '../draw/tool-store'
+import { selectMark, takeTool, useToolStore } from '../draw/tool-store'
 import { GroupOutline } from '../groups/group-outline'
 import type { Link, Save } from '../panel/hooks/use-save'
 import { tidyUp } from './arrange'
@@ -24,6 +24,7 @@ import { ComponentNode } from './component-node'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
 import { useArrange } from './hooks/use-arrange'
+import { useFrame } from './hooks/use-frame'
 import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
 import { RenameInPlace } from './rename-in-place'
@@ -36,7 +37,7 @@ import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
 const nodeTypes = { component: ComponentNode, frame: FrameNode }
 const edgeTypes = { connection: ConnectionEdge }
 
-/** The texts of React Flow also speak of deleting, which comes with E2.6. */
+/** The texts of React Flow also speak of keys that Horizon does not have. */
 const TEXTS = {
   'node.a11yDescription.default': 'Press Enter to select it.',
   'edge.a11yDescription.default': '',
@@ -85,6 +86,8 @@ export function FlowCanvas({
     shown: picture,
     isMoving,
     target,
+    marksBy,
+    flow: flowRef,
     handlers,
   } = useArrange({ picture: saved, selection, save })
   const flow = useMovement(picture, isMoving)
@@ -119,6 +122,9 @@ export function FlowCanvas({
     return { size, view: fitTo(bounds, size, SMALLEST_AT_OPENING) }
   })
 
+  const isHand = useToolStore(({ tool }) => tool === 'hand')
+  const { isFraming, ...frame } = useFrame(flowRef)
+
   const leaveSelection = useCallback(() => onSelect([]), [onSelect])
   const handleLink = async (from: ItemId, to: ItemId) => {
     takeTool('select')
@@ -128,13 +134,7 @@ export function FlowCanvas({
     // its label comes first, and can stay empty
     onRename(id)
   }
-  const handleKeyDown = useLinkKeys({
-    diagram: picture.diagram,
-    selection,
-    save,
-    onDeleted: leaveSelection,
-    onLink: handleLink,
-  })
+  const handleKeyDown = useLinkKeys(handleLink)
   const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
     const { nodes, edges } = flow
@@ -160,8 +160,11 @@ export function FlowCanvas({
       nodes={nodes}
       edges={edges}
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
-      onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
+      onEdgesChange={(changes) => {
+        if (!isFraming()) handleSelects(changes.getByType('select'))
+      }}
       onPaneClick={() => selectMark(null)}
+      {...frame}
       onNodeDoubleClick={(_, { id }) => onRename(id)}
       onEdgeDoubleClick={(_, { id }) => onRename(id)}
       onKeyDownCapture={handleKeyDown}
@@ -171,6 +174,9 @@ export function FlowCanvas({
       defaultViewport={opening.view}
       minZoom={ZOOM.smallest}
       maxZoom={ZOOM.largest}
+      selectionOnDrag
+      // the hand moves the board, and the middle button at any time
+      panOnDrag={isHand ? true : [1]}
       panOnScroll
       panOnScrollSpeed={1}
       zoomOnDoubleClick={false}
@@ -196,6 +202,7 @@ export function FlowCanvas({
       />
       <DrawLayer
         picture={picture}
+        movedBy={marksBy}
         onTake={leaveSelection}
         onLink={handleLink}
         onWriteOn={onRename}
