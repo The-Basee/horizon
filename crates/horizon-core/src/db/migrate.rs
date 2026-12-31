@@ -14,6 +14,7 @@ pub(super) const MIGRATIONS: &[&str] = &[
     include_str!("../../migrations/0003_batches_from_a_file.sql"),
     include_str!("../../migrations/0004_view_of_a_project.sql"),
     include_str!("../../migrations/0005_drawings.sql"),
+    include_str!("../../migrations/0006_layouts_of_the_history.sql"),
 ];
 
 const BACKUPS: &str = "backups";
