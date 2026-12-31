@@ -1,7 +1,13 @@
 import { useReactFlow, useShallow, useViewportStore } from '@xyflow/react'
-import { Maximize, Scan, ZoomIn, ZoomOut } from 'lucide-react'
+import { ChevronDown, Maximize, Scan, ZoomIn, ZoomOut } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import type { Rect } from '@/layout'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { takesKeys } from '@/lib/takes-keys'
@@ -21,12 +27,14 @@ interface ViewControlsProps {
   bounds: Rect
   /** The size that the first view was made for. */
   openedAt: { width: number; height: number }
-  /** Gives the places back to the layout. `null` when there is nothing to place. */
+  /** Places everything again around what is pinned. `null` when there is nothing to place. */
   onTidyUp: (() => void) | null
+  /** The same, and releases what is pinned. `null` when nothing is. */
+  onRelease: (() => void) | null
 }
 
 /** The zoom at the bottom, its shortcuts and its commands. Inside React Flow, whose view it moves. */
-export function ViewControls({ bounds, openedAt, onTidyUp }: ViewControlsProps) {
+export function ViewControls({ bounds, openedAt, onTidyUp, onRelease }: ViewControlsProps) {
   const { setViewport, getViewport, zoomTo } = useReactFlow()
   const zoom = useViewportStore(({ transform }) => Math.round(transform[2] * 100))
   const pane = useViewportStore(useShallow(({ width, height }) => ({ width, height })))
@@ -131,12 +139,24 @@ export function ViewControls({ bounds, openedAt, onTidyUp }: ViewControlsProps) 
         <Button
           variant="ghost"
           size="sm"
-          title="Let Horizon place everything again"
+          title="Let Horizon place everything again, around what is pinned"
           onClick={onTidyUp}
           className="px-3 text-xs"
         >
           Tidy up
         </Button>
+      ) : null}
+      {onRelease ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon-sm" aria-label="More ways to tidy up">
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" side="top" className="w-auto">
+            <DropdownMenuItem onSelect={onRelease}>Tidy up and unpin all</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       ) : null}
       <Button
         variant="ghost"

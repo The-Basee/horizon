@@ -1,6 +1,7 @@
 import type { ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ItemId, Point } from '@/ipc'
+import type { Geometry } from '@/layout'
 import { moveItems } from '@/layout/pins'
 import { takesKeys } from '@/lib/takes-keys'
 import { useToolStore } from '../../draw/tool-store'
@@ -11,6 +12,8 @@ import type { ConnectionEdge, FlowNode, Picture } from '../to-flow'
 
 /** What is moved by hand stops at each 8 px, so that things line up. */
 const onGrid = (value: number) => Math.round(value / 8) * 8
+/** A step of a drag that takes longer is seen, in milliseconds: the arrows are then simple lines until the drop. */
+const SLOW_MS = 12
 const STEPS: Record<string, Point> = {
   ArrowLeft: { x: -8, y: 0 },
   ArrowRight: { x: 8, y: 0 },
@@ -28,6 +31,21 @@ type Move = {
   by: Point
   /** On the canvas. `null` with the keys. */
   pointer: Point | null
+  geometry: Geometry
+  /** One step was slow. */
+  isQuick: boolean
+}
+
+type Step = Omit<Move, 'geometry' | 'isQuick'>
+
+/** Draws the next step. The same place again, for a pointer that moved less than the grid, is not drawn again. */
+function stepTo(step: Step, last: Move | null): Move {
+  const isSame = last?.from === step.from && last.ids.join() === step.ids.join()
+  if (isSame && last.by.x === step.by.x && last.by.y === step.by.y) return { ...last, ...step }
+  const isQuick = isSame && last.isQuick
+  const start = performance.now()
+  const geometry = moveItems(step.from, step.ids, step.by, isQuick)
+  return { ...step, geometry, isQuick: isQuick || performance.now() - start > SLOW_MS }
 }
 
 interface ArrangeOptions {
@@ -43,10 +61,7 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
   const flow = useRef<ReactFlowInstance<FlowNode, ConnectionEdge>>(null)
   const current = move?.of === picture.geometry.revision ? move : null
   const shown = useMemo(
-    (): Picture =>
-      current
-        ? { ...current.from, geometry: moveItems(current.from, current.ids, current.by) }
-        : picture,
+    (): Picture => (current ? { ...current.from, geometry: current.geometry } : picture),
     [current, picture],
   )
 
@@ -76,13 +91,18 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
       event.preventDefault()
       const isSame = current?.ids.join() === ids.join()
       const { from, by } = isSame && current ? current : { from: shown, by: { x: 0, y: 0 } }
-      setMove({
-        of: picture.geometry.revision,
-        from,
-        ids,
-        by: { x: by.x + step.x, y: by.y + step.y },
-        pointer: null,
-      })
+      setMove(
+        stepTo(
+          {
+            of: picture.geometry.revision,
+            from,
+            ids,
+            by: { x: by.x + step.x, y: by.y + step.y },
+            pointer: null,
+          },
+          current,
+        ),
+      )
     }
     // a key that is held is one move
     const handleKeyUp = (event: KeyboardEvent) => {
@@ -126,14 +146,20 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
         }
         const on = 'touches' in event ? event.touches[0] : event
         const others = nodes.flatMap(({ id }) => (id === node.id ? [] : id))
-        setMove({
-          of: picture.geometry.revision,
-          from,
-          ids: [node.id, ...others],
-          by,
-          pointer:
-            (on && flow.current?.screenToFlowPosition({ x: on.clientX, y: on.clientY })) ?? null,
-        })
+        setMove(
+          stepTo(
+            {
+              of: picture.geometry.revision,
+              from,
+              ids: [node.id, ...others],
+              by,
+              pointer:
+                (on && flow.current?.screenToFlowPosition({ x: on.clientX, y: on.clientY })) ??
+                null,
+            },
+            current,
+          ),
+        )
       },
       onNodeDragStop: () => {
         if (!isCancelled.current && current) void drop(current)

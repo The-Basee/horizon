@@ -1,10 +1,17 @@
 // Lays out the 20 benchmarks in both directions and prints one table. Fails when there is a defect.
-// Run from the root: pnpm bench [part of a name], or pnpm bench --changes for the small changes of benchmarks/changes/
+// Run from the root: pnpm bench [part of a name], pnpm bench --changes for the small changes of benchmarks/changes/,
+// or pnpm bench --pins for components moved by hand
 import { changeNames, layOutChange } from '../benchmarks/changes.ts'
 import { benchmarkNames, check, layoutInNode, readBenchmark } from '../benchmarks/layout.ts'
+import { layOutPins, PINNED } from '../benchmarks/pins.ts'
 
 if (process.argv.includes('--changes')) {
   await benchChanges()
+  process.exit()
+}
+
+if (process.argv.includes('--pins')) {
+  await benchPins()
   process.exit()
 }
 
@@ -53,4 +60,15 @@ async function benchChanges() {
   const calm = rows.filter((row) => row['%'] < 20).length
   console.log(`${defects} defects, ${calm} of ${rows.length} move fewer than 20 % of the components, slowest ${Math.max(...rows.map((row) => row.ms))} ms`)
   process.exitCode = defects > 0 || calm < rows.length * 0.8 ? 1 : 0
+}
+
+async function benchPins() {
+  const rows = []
+  for (const name of Object.keys(PINNED)) {
+    const { diagram, dropped, tidied, ms } = await layOutPins(name)
+    const [drop, tidy] = [dropped, tidied].map((geometry) => check(diagram, geometry).defects.length)
+    rows.push({ name, 'defects after the drop': drop, 'defects after Tidy up': tidy, ms: Math.round(ms) })
+  }
+  console.table(rows)
+  process.exitCode = rows.some((row) => row['defects after the drop'] + row['defects after Tidy up'] > 0) ? 1 : 0
 }

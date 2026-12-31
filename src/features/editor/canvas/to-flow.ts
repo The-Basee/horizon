@@ -84,7 +84,9 @@ export function toFlow({ diagram, geometry }: Picture, fade?: Fade, previous?: F
         ...placed(component.id, rect),
         type: 'component',
         zIndex: LAYERS.component,
-        ariaLabel: [component.name, component.subtitle].filter(Boolean).join(', '),
+        ariaLabel: [component.name, component.subtitle, component.pin && 'pinned']
+          .filter(Boolean)
+          .join(', '),
         data: { component, size: { ...rect, x: 0, y: 0 }, text: lines },
       },
     ]

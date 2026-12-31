@@ -139,7 +139,7 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
 | `add_group` | `name`, and optional `ref`, `icon`, `group`, `color`, `border`, `direction` | `group` is the group that holds the new one |
 | `update_group` | `target`, `patch`: `name`, `icon`, `color`, `border`, `direction` | |
 | `remove_group` | `target`, optional `content` | `keep_members` (default) or `with_content` |
-| `move_to_group` | `target`, `group` | `group` is always written; `null` is the top level |
+| `move_to_group` | `target`, `group` | `group` is always written; `null` is the top level. A component that changes its group loses its pin |
 | `connect` | `from`, `to`, and optional `ref`, `kind`, `label` | |
 | `update_connection` | `target`, `patch`: `from`, `to`, `kind`, `label` | |
 | `disconnect` | `target` | |

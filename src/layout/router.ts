@@ -263,7 +263,7 @@ function doorsOf(rect: Rect, other: Rect, ends: Point[], clearance: number): Doo
 }
 
 /** When there is no way: from side to side, over what is there. */
-function throughEverything(from: Rect, to: Rect): Point[] {
+export function throughEverything(from: Rect, to: Rect): Point[] {
   const middle = ({ x, y, w, h }: Rect) => ({
     x: Math.round(x + w / 2),
     y: Math.round(y + h / 2),
