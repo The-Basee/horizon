@@ -39,6 +39,7 @@ export {
   type Point,
   type ProjectSummary,
   type Template,
+  type View,
 } from './bindings'
 
 /** Whether a command refused, with a `code` to test and a `message` to show. */

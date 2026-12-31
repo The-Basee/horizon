@@ -4,9 +4,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { type Diagram, events, type KitHit, type Operation } from '@/ipc'
 import { fakeLayout } from '@/test/fake-layout'
-import { Canvas } from '../canvas/canvas'
+import { fakeProject } from '@/test/fake-projects'
+import { Views } from '../views/views'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
+const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const KIT: KitHit[] = [
   { key: 'postgresql', name: 'PostgreSQL', category: 'database' },
   { key: 'redis', name: 'Redis', category: 'database' },
@@ -132,7 +134,7 @@ async function press(name: string, how: 'click' | 'doubleClick' = 'click') {
 }
 
 const canvas = (isPanelOpen: boolean) => (
-  <Canvas projectId={ID} diagramId={ID} isPanelOpen={isPanelOpen} onLeave={() => {}} />
+  <Views project={PROJECT} isPanelOpen={isPanelOpen} onLeave={() => {}} />
 )
 
 /** Opens the diagram, with this item selected. */

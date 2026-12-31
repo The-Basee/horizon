@@ -14,6 +14,12 @@ const QUIT: &str = "quit";
 
 /// Without a tray, opening the app again shows the window.
 pub fn start(app: &AppHandle) {
+    // not on the icon: the menu bar needs it too, also when there is no icon
+    app.on_menu_event(|app, event| match event.id().as_ref() {
+        OPEN => background::show(app),
+        QUIT => background::quit(app),
+        _ => {}
+    });
     // on Linux, the library of the tray panics when the system does not have it
     match catch_unwind(AssertUnwindSafe(|| build(app))) {
         Ok(Ok(())) => {}
@@ -25,16 +31,32 @@ pub fn start(app: &AppHandle) {
 fn build(app: &AppHandle) -> tauri::Result<()> {
     let mut tray = TrayIconBuilder::with_id(ID)
         .tooltip("Horizon")
-        .menu(&menu(app)?)
-        .on_menu_event(|app, event| match event.id().as_ref() {
-            OPEN => background::show(app),
-            QUIT => app.exit(0),
-            _ => {}
-        });
+        .menu(&menu(app)?);
     if let Some(icon) = app.default_window_icon() {
         tray = tray.icon(icon.clone());
     }
     tray.build(app)?;
+    Ok(())
+}
+
+/// Quit of the menu bar, and its keys. The one of the system stops the app at once, without a last save.
+#[cfg(target_os = "macos")]
+pub fn replace_quit(app: &AppHandle) -> tauri::Result<()> {
+    let menu = Menu::default(app)?;
+    if let Some(first) = menu.items()?.first().and_then(|item| item.as_submenu()) {
+        // the last line of the menu of the app
+        if let Some(line) = first.items()?.len().checked_sub(1) {
+            first.remove_at(line)?;
+        }
+        first.append(&MenuItem::with_id(
+            app,
+            QUIT,
+            "Quit Horizon",
+            true,
+            Some("Cmd+Q"),
+        )?)?;
+    }
+    app.set_menu(menu)?;
     Ok(())
 }
 

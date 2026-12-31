@@ -1,0 +1,2 @@
+# Windows would write other line ends, and the checks would not give the same result
+* text=auto eol=lf

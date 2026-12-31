@@ -1,6 +1,7 @@
 //! The projects: each one holds a diagram, a document and its own pictures.
 
 use std::collections::{HashMap, HashSet};
+use std::ops::RangeInclusive;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use rusqlite::{Connection, OptionalExtension, Row};
@@ -12,6 +13,19 @@ use crate::db::{Db, DbError, diagram};
 use crate::document;
 use crate::model::{AssetKey, Diagram, Field, FileError, ItemId, Problem, read_file};
 use crate::ops::Patch;
+
+/// What an open project shows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum View {
+    Document,
+    /// The document beside the diagram.
+    Both,
+    Canvas,
+}
+
+/// The part of the width that the document can take beside the diagram, in percent.
+const DOCUMENT_WIDTHS: RangeInclusive<u32> = 25..=75;
 
 /// What the lists show about a project.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -26,6 +40,10 @@ pub struct ProjectSummary {
     #[specta(type = u32)]
     pub updated_at: i64,
     pub components: u32,
+    /// How it was last looked at.
+    pub view: View,
+    /// The part of the width that the document takes in `Both`, in percent.
+    pub document_width: u32,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -96,7 +114,7 @@ impl Template {
     }
 }
 
-const SUMMARY: &str = "SELECT id, name, folder_path, updated_at,
+const SUMMARY: &str = "SELECT id, name, folder_path, updated_at, view, document_width,
     (SELECT d.id FROM diagrams d WHERE d.project_id = projects.id) AS diagram_id,
     (SELECT count(*) FROM components c JOIN diagrams d ON d.id = c.diagram_id WHERE d.project_id = projects.id) AS components
     FROM projects WHERE";
@@ -109,6 +127,8 @@ fn summary(row: &Row) -> rusqlite::Result<ProjectSummary> {
         folder: row.get("folder_path")?,
         updated_at: row.get("updated_at")?,
         components: row.get("components")?,
+        view: diagram::word(row, "view")?,
+        document_width: row.get("document_width")?,
     })
 }
 
@@ -223,6 +243,24 @@ pub fn rename(db: &Db, id: ItemId, name: &str) -> Result<ProjectSummary, Project
         find(db, id)?;
         db.prepare_cached("UPDATE projects SET name = ?2, updated_at = ?3 WHERE id = ?1")?
             .execute((id.to_string(), name, now()))?;
+        find(db, id)
+    })
+}
+
+/// Remembers how a project is looked at. A width out of the limits becomes the nearest one that is allowed.
+///
+/// # Errors
+/// `NotFound`.
+pub fn save_view(
+    db: &Db,
+    id: ItemId,
+    view: View,
+    document_width: u32,
+) -> Result<ProjectSummary, ProjectError> {
+    let width = document_width.clamp(*DOCUMENT_WIDTHS.start(), *DOCUMENT_WIDTHS.end());
+    db.write(|db| {
+        db.prepare_cached("UPDATE projects SET view = ?2, document_width = ?3 WHERE id = ?1")?
+            .execute((id.to_string(), diagram::text(&view), width))?;
         find(db, id)
     })
 }
@@ -537,6 +575,38 @@ mod tests {
         assert_eq!(read_diagram(&db, diagram).unwrap(), None);
         assert_eq!(undo(&db, diagram).unwrap(), None);
         assert!(send(&db, diagram, json!([{ "op": "relayout" }])).is_err());
+    }
+
+    #[test]
+    fn the_view_of_a_project_is_remembered() {
+        let (db, folder) = store();
+        let id = create(&db, "A", None).unwrap().id;
+        let other = create(&db, "B", None).unwrap();
+        assert_eq!((other.view, other.document_width), (View::Canvas, 28));
+
+        let saved = save_view(&db, id, View::Both, 40).unwrap();
+        drop(db);
+
+        let db = Db::open(folder.path()).unwrap();
+        assert_eq!((saved.view, saved.document_width), (View::Both, 40));
+        assert_eq!(get(&db, id).unwrap(), saved);
+        assert_eq!(get(&db, other.id).unwrap(), other);
+        for (asked, kept) in [
+            (0, 25),
+            (24, 25),
+            (25, 25),
+            (75, 75),
+            (76, 75),
+            (u32::MAX, 75),
+        ] {
+            let saved = save_view(&db, id, View::Document, asked).unwrap();
+            assert_eq!(saved.document_width, kept);
+        }
+        delete(&db, id).unwrap();
+        assert!(matches!(
+            save_view(&db, id, View::Both, 50),
+            Err(ProjectError::NotFound)
+        ));
     }
 
     #[test]

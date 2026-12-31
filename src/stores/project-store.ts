@@ -1,5 +1,12 @@
 import { create } from 'zustand'
-import { commands, errorMessage, events, type ProjectSummary, type Template } from '@/ipc'
+import {
+  commands,
+  errorMessage,
+  events,
+  type ProjectSummary,
+  type Template,
+  type View,
+} from '@/ipc'
 
 type ProjectState = {
   status: 'loading' | 'ready' | 'error'
@@ -21,6 +28,8 @@ type ProjectState = {
   linkFolder: (id: string) => Promise<void>
   unlinkFolder: (id: string) => Promise<void>
   renameProject: (id: string, name: string) => Promise<void>
+  /** Remembers what an open project shows. The width of the document is in percent. */
+  saveView: (id: string, view: View, documentWidth: number) => Promise<void>
   duplicateProject: (id: string) => Promise<void>
   deleteProject: (project: ProjectSummary) => Promise<void>
   restoreProject: (id: string) => Promise<void>
@@ -30,6 +39,9 @@ type ProjectState = {
 
 /** The projects, as Rust last sent them. Each action asks Rust, then reads the lists again. */
 export const useProjectStore = create<ProjectState>()((set, get) => {
+  /** The views that Rust is saving: a list that was asked for before still has the old ones. */
+  const saving = new Map<string, Pick<ProjectSummary, 'view' | 'document_width'>>()
+
   async function act<T>(action: () => Promise<T>): Promise<T | null> {
     set({ failure: null, deleted: null })
     try {
@@ -52,7 +64,8 @@ export const useProjectStore = create<ProjectState>()((set, get) => {
     load: async () => {
       try {
         const [projects, trash] = await Promise.all([commands.listProjects(), commands.listTrash()])
-        set({ status: 'ready', message: null, projects, trash })
+        const withViews = projects.map((project) => ({ ...project, ...saving.get(project.id) }))
+        set({ status: 'ready', message: null, projects: withViews, trash })
       } catch (error) {
         set({ status: 'error', message: errorMessage(error) })
       }
@@ -70,6 +83,23 @@ export const useProjectStore = create<ProjectState>()((set, get) => {
     },
     renameProject: async (id, name) => {
       await act(() => commands.renameProject(id, name))
+    },
+    saveView: async (id, view, document_width) => {
+      const change = { view, document_width }
+      saving.set(id, change)
+      // at once: the screen does not wait for the disk
+      set(({ projects }) => ({
+        projects: projects.map((project) =>
+          project.id === id ? { ...project, ...change } : project,
+        ),
+      }))
+      try {
+        await commands.saveView(id, view, document_width)
+        await get().load()
+      } catch (error) {
+        set({ failure: errorMessage(error) })
+      }
+      if (saving.get(id) === change) saving.delete(id)
     },
     duplicateProject: async (id) => {
       await act(() => commands.duplicateProject(id))
