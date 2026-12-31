@@ -91,6 +91,7 @@ function applied(diagram: Diagram, operation: Operation): Diagram {
 }
 
 async function answer(command: string, args: unknown) {
+  if (command === 'get_drawing') return []
   if (command === 'get_diagram') {
     await rust.slow
     return structuredClone({ diagram: rust.diagram, revision: rust.revision, geometry: null })

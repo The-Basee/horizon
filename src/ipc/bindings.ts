@@ -54,6 +54,10 @@ export const commands = {
 	redo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("redo", { diagramId }, options),
 	/** Ignored when the diagram has another revision by now. */
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
+	/** What the person drew over a diagram. */
+	getDrawing: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<Mark[]>("get_drawing", { diagramId }, options),
+	/** Replaces the whole drawing. */
+	saveDrawing: (diagramId: string, marks: Mark[], options?: InvokeOptions) => __TAURI_INVOKE<null>("save_drawing", { diagramId, marks }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
 	/** Every icon of the kit and of the project, with where it comes from. Without the pictures. */
@@ -464,6 +468,15 @@ export type KitPack = {
 	has_trademarks: boolean,
 };
 
+export type Line = "straight" | "elbow" | "curved";
+
+export type Mark = {
+	/**  Made by the interface, only to tell the marks of one drawing apart. */
+	id: string,
+	color: Color,
+	shape: Shape,
+};
+
 /**  One problem of a batch, written for a person and for an agent. */
 export type OpError = {
 	/**  The operation, counted from 0. `null` when the whole batch is refused. */
@@ -542,6 +555,14 @@ export type ProjectSummary = {
 
 /**  The person quits: the interface saves what is not saved yet, then calls `quit`. */
 export type Quitting = null;
+
+export type Shape = 
+/**  The way of the pointer. */
+{ type: "pencil"; points: Point[] } | 
+/**  `bend` is the point that pulls the line between its ends. A straight line does not use it. */
+{ type: "arrow"; line: Line; start: Point; bend: Point; end: Point } | 
+/**  `at` is the top left of the first line. */
+{ type: "text"; at: Point; text: string };
 
 /**  The item an operation points to, as one text: a UUID is an id, anything else is a `ref` of the same batch. */
 export type Target = string;

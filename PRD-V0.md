@@ -283,6 +283,7 @@ Database: `horizon.db` in the app data folder of the system. SQLite in WAL mode,
 | `components` | `id`, `diagram_id`, `group_id`, `name`, `subtitle`, `asset_id`, `form` (`card` / `icon` / `illustration`), `note`, `pinned_x`, `pinned_y` |
 | `connections` | `id`, `diagram_id`, `source_id`, `target_id`, `kind` (`request` / `async` / `two_way` / `relation`), `label` |
 | `layouts` | `diagram_id`, `revision`, `geometry` (JSON). Can be deleted at any time |
+| `drawings` | `diagram_id`, `marks` (JSON): what a person draws over the diagram. User data |
 | `batches` | `id`, `diagram_id`, `revision`, `actor` (`user` / `agent:<name>`), `forward`, `inverse`, `undone`, `created_at` |
 | `documents` | `project_id`, `markdown`, `updated_at` |
 | `document_versions` | `id`, `project_id`, `markdown`, `actor`, `created_at`. The last 20 |

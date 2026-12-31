@@ -29,6 +29,7 @@ beforeEach(() => {
   mockIPC(
     (command, args) => {
       if (command === 'save_layout') rust.saved.push(args)
+      if (command === 'get_drawing') return []
       if (command !== 'get_diagram') return null
       if (rust.error) throw rust.error
       return structuredClone(rust.view)
@@ -301,6 +302,7 @@ it('shows the icons of the kit, and a letter for one that does not exist', async
   mockIPC(
     (command, args) => {
       if (command === 'get_diagram') return structuredClone(rust.view)
+      if (command === 'get_drawing') return []
       if (command !== 'get_assets') return null
       asked.push((args as { keys: string[] }).keys)
       return [{ key: 'canvas-go', light: href, dark: null, background: 'none' }]

@@ -74,6 +74,8 @@ export function fakeProjects(...names: string[]) {
               at: Date.now(),
             },
           ]
+        case 'get_drawing':
+          return []
         case 'get_diagram':
           return { diagram: DIAGRAM, revision: 0, geometry: null }
         case 'get_assets':

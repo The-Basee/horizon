@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ProjectSummary } from '@/ipc'
+import { openDrawing } from '@/stores/drawing-store'
 import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from '../canvas/canvas'
 import { usePicture } from '../canvas/hooks/use-picture'
@@ -25,6 +26,7 @@ export function Views({ project, isPanelOpen, onLeave }: ViewsProps) {
   const saveView = useProjectStore((state) => state.saveView)
   // followed in every view: the document shows the diagram, and a linked folder receives its picture
   const { state, retry } = usePicture(diagram_id)
+  useEffect(() => openDrawing(diagram_id), [diagram_id])
   const picture = state.kind === 'shown' ? state.picture : null
   useFolder(id, folder, picture)
   /** The width while the mouse moves the separator. */
