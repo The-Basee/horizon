@@ -4,8 +4,6 @@ name: release
 on:
   push:
     tags: ["v*"]
-    # temporary: GitHub starts by hand only what is on main
-    branches: ["feat/O5.1-installers"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,7 +15,7 @@ permissions:
 jobs:
   # once for all: the four installers hold the same icons
   kit:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     timeout-minutes: 20
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -28,7 +26,7 @@ jobs:
         id: version
         shell: bash
         run: |
-          version=$(cargo metadata --no-deps --locked --format-version 1 | jq -r '.packages[] | select(.name == "horizon").version')
+          version=$(cargo metadata --no-deps --locked --format-version 1 | node -p 'JSON.parse(fs.readFileSync(0)).packages.find((one) => one.name === "horizon").version')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::The tag is $GITHUB_REF_NAME and Cargo.toml says $version"
@@ -184,7 +182,7 @@ jobs:
 
   release:
     needs: [kit, installers]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     timeout-minutes: 10
     permissions:
       contents: write
@@ -194,7 +192,8 @@ jobs:
           pattern: installers-*
           merge-multiple: true
           path: installers
-      - run: sha256sum -- * | tee SHA256SUMS.txt
+      # gh makes the release: a dry run says it when our server does not have it
+      - run: gh --version && sha256sum -- * | tee SHA256SUMS.txt
         working-directory: installers
       - name: Draft release
         if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
