@@ -34,13 +34,15 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - A change here is measured on the 20 diagrams of `benchmarks/` before and after. Zero defects is the target
   ([domain-rules](../general/domain-rules.md#layout)).
 - ELK (`elkjs`) places a whole diagram, its arrows and its labels: [decision](../../docs/decisions/layout-engine.md), proposed to the
-  team. libavoid is only a candidate for the pins (L2.2). The engines are used unmodified, as separate files: their licences ask for it.
+  team. ELK cannot keep a component at a place: `pins.ts` puts back what the person placed, and `router.ts` draws the arrows around it.
+  The engine is used unmodified, as a separate file: its licence asks for it.
 - `pnpm bench` lays out the 20 diagrams in both directions and fails on a defect. `pnpm bench m9` runs one.
 
 ## React Flow
 
 - Import `@xyflow/react/style.css`. Our node and edge types draw `src/scene/`, and are declared outside components.
-- Positions come from the geometry through one pure function. A drag ends in a `pin` operation, not in local state.
+- Positions come from the geometry through one pure function. A drag ends in a batch, not in local state: from the
+  first one every component is pinned, so nothing moves by itself. **Tidy up** gives all places back to the layout.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
 
