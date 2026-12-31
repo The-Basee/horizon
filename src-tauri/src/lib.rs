@@ -5,6 +5,7 @@ mod agents;
 mod app;
 mod background;
 mod commands;
+mod dropped;
 mod error;
 mod events;
 mod folders;
@@ -15,12 +16,15 @@ mod tray;
 use std::path::{Path, PathBuf};
 
 use specta_typescript::{Error, Typescript};
-use tauri::{Manager, WindowEvent, path::BaseDirectory};
+use tauri::{Manager, WebviewWindowBuilder, WindowEvent, path::BaseDirectory};
 use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
 
 use app::App;
 use background::Background;
-use events::{AgentsChanged, DiagramChanged, DocumentChanged, FolderChanged, Quitting, Saved};
+use dropped::Dropped;
+use events::{
+    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, Quitting, Saved,
+};
 use folders::Folders;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
@@ -65,6 +69,11 @@ fn registered() -> Builder<tauri::Wry> {
             commands::get_assets,
             commands::export_diagram,
             commands::import_asset,
+            commands::read_dropped,
+            commands::list_images,
+            commands::rename_image,
+            commands::set_dark_version,
+            commands::delete_image,
             commands::link_folder,
             commands::open_folder,
             commands::unlink_folder,
@@ -77,6 +86,7 @@ fn registered() -> Builder<tauri::Wry> {
             AgentsChanged,
             DiagramChanged,
             DocumentChanged,
+            FilesDragged,
             FolderChanged,
             Quitting
         ])
@@ -140,6 +150,13 @@ pub fn run() -> tauri::Result<()> {
             }
             app.manage(state);
             app.manage(Background::default());
+            app.manage(Dropped::default());
+            if let Some(window) = app.config().app.windows.first() {
+                WebviewWindowBuilder::from_config(app.handle(), window)?
+                    // on Linux, a pasted image can be read in no other way
+                    .enable_clipboard_access()
+                    .build()?;
+            }
             let app = app.handle();
             app.manage(folders.clone());
             folders.start(app.clone(), changes);
@@ -158,11 +175,13 @@ pub fn run() -> tauri::Result<()> {
             }
             Ok(())
         })
-        .on_window_event(|window, event| {
-            if let WindowEvent::CloseRequested { api, .. } = event {
+        .on_window_event(|window, event| match event {
+            WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
                 background::hide(window.app_handle());
             }
+            WindowEvent::DragDrop(event) => dropped::tell(window, event),
+            _ => {}
         })
         .build(tauri::generate_context!())?;
     app.run(|_app, _event| {

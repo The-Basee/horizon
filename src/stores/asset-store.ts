@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { type AssetKey, commands, type Diagram } from '@/ipc'
 import type { Assets } from '@/scene/picture'
 
-/** The icons already read. They never change, so they stay until the app closes. */
+/** The icons already read. They stay until the app closes: only `reloadAsset` changes one. */
 export const useAssetStore = create<{ assets: Assets }>(() => ({ assets: {} }))
 
 /** The keys already asked for, found or not. */
@@ -27,4 +27,10 @@ export async function loadAssets(icons: AssetKey[]): Promise<void> {
     // the diagram works without its icons: they are asked for again the next time
     for (const key of keys) asked.delete(key)
   }
+}
+
+/** Reads an icon again, after its dark version changed. The old picture stays until then. */
+export function reloadAsset(key: AssetKey): Promise<void> {
+  asked.delete(key)
+  return loadAssets([key])
 }

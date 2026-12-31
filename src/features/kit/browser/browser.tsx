@@ -1,6 +1,11 @@
+import { cn } from 'cn'
+import { Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { SearchField } from '@/components/search-field'
+import { Button } from '@/components/ui/button'
 import type { AssetKey, KitList, ProjectSummary } from '@/ipc'
+import { useDroppedFiles } from '../import/hooks/use-dropped-files'
+import { importFiles, openImport } from '../import/import-store'
 import { useAdd } from './hooks/use-add'
 import { useIcons } from './hooks/use-icons'
 import { IconDetails } from './icon-details'
@@ -21,6 +26,16 @@ export function Browser({ list, project }: BrowserProps) {
   const search = useRef<HTMLInputElement>(null)
   const page = useRef<HTMLDivElement>(null)
 
+  const [isOver, setIsOver] = useState(false)
+  useDroppedFiles(page, {
+    onOver: (under) => setIsOver(under !== null && project !== null),
+    onDrop: (files) => {
+      if (!project) return
+      openImport(project.id)
+      void importFiles(project.id, files)
+    },
+  })
+
   const { sections, searched, tab } = icons
   const shown = sections.flatMap((section) => section.icons)
   const selected = shown.find(({ key }) => key === selectedKey) ?? shown[0]
@@ -40,9 +55,8 @@ export function Browser({ list, project }: BrowserProps) {
   }, [])
 
   return (
-    <div ref={page} className="flex h-full">
+    <div ref={page} className={cn('flex h-full', isOver && 'bg-accent')}>
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* the Import button of K3.5 comes after the search */}
         <header className="flex shrink-0 items-center gap-3 px-9 pt-7">
           <h1 className="flex-1 font-semibold text-2xl">Kit</h1>
           <SearchField
@@ -59,6 +73,15 @@ export function Browser({ list, project }: BrowserProps) {
             }}
             className="h-8 w-60"
           />
+          <Button
+            variant="secondary"
+            disabled={project === null}
+            title={project === null ? 'Open a project first' : undefined}
+            onClick={() => project && openImport(project.id)}
+          >
+            <Upload />
+            Import
+          </Button>
         </header>
         <div className="shrink-0 px-9 pt-5 pb-6">
           <PackSwitch
