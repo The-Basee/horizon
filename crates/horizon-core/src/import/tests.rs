@@ -296,6 +296,17 @@ fn text_becomes_shapes() {
 }
 
 #[test]
+fn an_id_can_have_an_ampersand() {
+    let svg = r##"<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><linearGradient id="R&amp;D"><stop stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><path id="Health-&amp;-Safety" fill="url(#R&amp;D)" d="M0 0h8v8H0z"/></svg>"##;
+    let image = clean(svg.as_bytes()).unwrap();
+    let written = String::from_utf8(image.data).unwrap();
+
+    assert!(written.contains(r#"id="Health-&amp;-Safety""#), "{written}");
+    assert!(written.contains(r#"id="R&amp;D""#), "{written}");
+    assert!(written.contains(r#"fill="url(#R&amp;D)""#), "{written}");
+}
+
+#[test]
 fn an_image_inside_an_svg_is_cleaned_too() {
     let photo = crate::kit::data_uri("image/jpeg", &phone_photo());
     let svg = SVG.replace(
