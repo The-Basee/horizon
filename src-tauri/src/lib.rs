@@ -230,14 +230,17 @@ mod tests {
             .iter()
             .map(|permission| permission.as_str().unwrap())
             .partition(|permission| permission.starts_with("allow-"));
-        // the events, and the title bar that moves the window. One more has its reason in the pull request
+        // the events, and the title bar that moves the window and holds its buttons. One more has its reason in the pull request
         assert_eq!(
             others,
             [
                 "core:event:allow-listen",
                 "core:event:allow-unlisten",
+                "core:window:allow-close",
                 "core:window:allow-internal-toggle-maximize",
+                "core:window:allow-minimize",
                 "core:window:allow-start-dragging",
+                "core:window:allow-toggle-maximize",
             ]
         );
         let mut allowed: Vec<_> = commands

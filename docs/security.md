@@ -22,6 +22,8 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | Backup | a cut or changed file, another database, a newer version | Refused, and the data stays (`db/backup.rs`) |
 | Backup | SQL that runs by itself: a view without end, a trigger | **Corrected:** a file in the Downloads folder was enough to block the list of backups. Refused now |
 | Backup | a list of written images with a path outside the folder of the images | **Corrected:** a file with a known content could be deleted. Only `horizon/assets/` is touched now |
+| Image | 200 shapes that go through 80 cut outs each | **Corrected**, found by random input: 5 seconds of work for 26 KB. The cut outs are counted first now |
+| Backup | a table with a column of another name | **Corrected**, found by random input: it was restored, then no project could be shown. The columns must be ours now |
 | Mermaid | a page with scripts in a label, `click` with a script, loops | Only the text is kept, and a loop is refused (`read-flowchart.test.ts`) |
 | Mermaid | 20,000 fences without an end, 50,000 arrows | **Corrected:** the window was blocked for 8 seconds to minutes. It answers at once now |
 | MCP | orders in a name, a note and a label, quotes and line ends that imitate another item | They stay quoted text on their line. The worst is a batch, and one undo takes it back (`agent/tests.rs`) |
@@ -35,7 +37,7 @@ here with its attacks.
 ## The app
 
 - **Content security policy:** only our files run, and nothing comes from another address.
-- **Permissions of the window:** the commands of Horizon, two for the events, and two for the title bar. The default set of Tauri was
+- **Permissions of the window:** the commands of Horizon, two for the events, and five to move the window and for its three buttons. The default set of Tauri was
   larger and is not used any more. The test `the_window_is_allowed_exactly_the_commands` holds the whole list.
 - **Data:** the folder of the data is `0700` on Linux and macOS. It took the rights of the system before the review. On Windows it is in the
   profile of the person.
