@@ -1,5 +1,5 @@
 import type { Point } from '@/ipc'
-import { boxOf, grow, type Segment, union } from './shapes.ts'
+import { boxOf, contains, grow, type Segment, union } from './shapes.ts'
 import type { Rect } from './types.ts'
 
 /**
@@ -40,8 +40,12 @@ export type Around = {
 /** The path of one arrow with right angles, around the boxes and beside the other arrows. */
 export function findRoute(from: Rect, to: Rect, around: Around): Point[] {
   for (const { clearance, reach } of TRIES) {
-    const points = search(from, to, near(around, grow(union([from, to]), reach)), clearance)
-    if (points) return points
+    const area = grow(union([from, to]), reach)
+    const points = search(from, to, near(around, area), clearance)
+    // outside of the area it did not see what is in the way
+    const isSure = (point: Point) =>
+      reach === Number.POSITIVE_INFINITY || contains(area, { ...point, w: 0, h: 0 })
+    if (points?.every(isSure)) return points
   }
   return throughEverything(from, to)
 }
@@ -99,9 +103,11 @@ function search(from: Rect, to: Rect, around: Around, clearance: number): Point[
   const goal = grow(to, clearance)
   const rest = (state: number) => {
     const [x, y] = [xOf(state), yOf(state)]
-    return (
-      Math.max(goal.x - x, 0, x - goal.x - goal.w) + Math.max(goal.y - y, 0, y - goal.y - goal.h)
-    )
+    const across = Math.max(goal.x - x, 0, x - goal.x - goal.w)
+    const down = Math.max(goal.y - y, 0, y - goal.y - goal.h)
+    // it has to turn to get there
+    const isTurn = (state & 1) === 0 ? down > 0 : across > 0
+    return across + down + (isTurn ? COST.bend : 0)
   }
   const best = new Float64Array(xs.length * ys.length * 4).fill(Number.POSITIVE_INFINITY)
   const before = new Int32Array(best.length).fill(-1)
