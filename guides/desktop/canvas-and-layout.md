@@ -24,6 +24,9 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
   text to Rust, which makes the file or the image of the clipboard: no picture goes back through the interface.
 - Icons are `<image>` with a data URI, so an icon can never run code. Arrow heads are paths, not `<marker>`.
 - Ids inside the SVG start with a prefix given by the caller, so that two pictures on a page do not mix.
+- The title (over the diagram) and the legend (under it, only the kinds in use) are not in the geometry of the layout, so they never move an
+  item. `drawnPicture` measures the title, and `wholeBounds` is the space of everything, for the canvas and for a file.
+- Every text passes 4.5:1 on what is behind it: `contrast.test.ts` checks the saved pictures.
 - The drawing of each benchmark is saved in `benchmarks/pictures/`: a change of `src/scene/` shows there
   ([how to update them](../../benchmarks/README.md#pictures)).
 
@@ -53,6 +56,15 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
   which starts again from nothing (`relayout`).
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
+- What is dragged goes to the innermost group under the pointer (`src/features/editor/groups/new-groups.ts`), and with the arrow keys to the one
+  under its middle. Groups are at most 5 levels deep in the editor: the core does not refuse a deeper file.
+
+## Quick entry
+
+- `src/features/editor/quick-entry/`: `api > postgres: SQL` in the bar of the tools, key `Q`. `parse.ts` reads the text or says where its problem is,
+  and `plan.ts` turns it into one batch. Both are pure.
+- A name is reused when an item has it, then when a component has its icon. With `Group / name`, only an item of that group or of no group is reused.
+- The label is for every connection of its line.
 
 ## Drawing over a diagram
 

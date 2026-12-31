@@ -13,7 +13,7 @@ export function Trash() {
   const [asked, setAsked] = useState<ProjectSummary | null>(null)
 
   return (
-    <div className="mx-auto flex min-h-full max-w-293 flex-col p-9 pt-8">
+    <div className="flex min-h-full flex-col px-4 pt-5 pb-9 sm:px-9 sm:pt-8">
       <h1 className="font-semibold text-2xl">Trash</h1>
       <p className="mt-1 text-muted-foreground">
         {trash.length > 0

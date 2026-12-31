@@ -39,7 +39,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
     if (!isOpen || !whole) return null
     const { leftOut, ...cropped } = crop(whole, chosen)
     if (isBlank(cropped)) return null
-    return { leftOut, picture: { ...drawnPicture(cropped, cropped.marks), hasTitle: false } }
+    return { leftOut, picture: { ...drawnPicture(cropped, cropped.marks), heading: undefined } }
   }, [isOpen, whole, chosen])
   const isReady = whole !== null && !isBlank(whole)
   const wait =
@@ -99,7 +99,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
     <>
       <Button disabled={!isReady} onClick={open}>
         <Download />
-        Export
+        <span className="max-md:sr-only">Export</span>
       </Button>
       {isOpen && whole ? (
         <ExportDialog

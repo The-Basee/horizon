@@ -19,9 +19,9 @@ export function FolderButton({ project: { id, folder } }: FolderButtonProps) {
 
   if (!folder) {
     return (
-      <Button variant="ghost" onClick={() => linkFolder(id)}>
+      <Button variant="ghost" title="Link to a folder" onClick={() => linkFolder(id)}>
         <FolderOpen />
-        Link to a folder
+        <span className="max-[880px]:sr-only">Link to a folder</span>
       </Button>
     )
   }
@@ -30,7 +30,9 @@ export function FolderButton({ project: { id, folder } }: FolderButtonProps) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" title={folder}>
           <FolderCheck />
-          <span className="max-w-40 truncate">{folder.split(/[/\\]/).at(-1)}</span>
+          <span className="max-w-40 truncate max-[880px]:sr-only">
+            {folder.split(/[/\\]/).at(-1)}
+          </span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">

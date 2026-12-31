@@ -6,7 +6,7 @@ import type { Rect } from '@/layout'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { takesKeys } from '@/lib/takes-keys'
 import { type Command, useCommands } from '@/stores/command-store'
-import { DURATION_MS, fitTo, SMALLEST_AT_OPENING } from './viewport'
+import { DURATION_MS, fitTo, isFitted, SMALLEST_AT_OPENING } from './viewport'
 
 const ZOOM_STEP = 1.25
 /** With Shift: the arrows alone are for the selection (E2.6). How far the view goes, on the screen. */
@@ -31,19 +31,20 @@ export function ViewControls({ bounds, openedAt, onTidyUp }: ViewControlsProps) 
   const zoom = useViewportStore(({ transform }) => Math.round(transform[2] * 100))
   const pane = useViewportStore(useShallow(({ width, height }) => ({ width, height })))
 
-  // the middle of the view stays in the middle when the window changes its size
+  // when the window changes its size, a diagram that is whole stays whole, and another view keeps its middle
   const before = useRef(openedAt)
   const isOpening = useRef(true)
   useEffect(() => {
     // not measured yet
     if (pane.width === 0 || pane.height === 0) return
-    const { width, height } = before.current
+    const old = before.current
+    const { width, height } = old
     const isFirst = isOpening.current
     before.current = pane
     isOpening.current = false
     if (width === 0 || height === 0 || (width === pane.width && height === pane.height)) return
-    if (isFirst) {
-      // the details panel arrived together with the canvas, and took a part of its width
+    // at first, the details panel arrived together with the canvas, and took a part of its width
+    if (isFirst || isFitted(getViewport(), bounds, old)) {
       void setViewport(fitTo(bounds, pane, SMALLEST_AT_OPENING))
       return
     }

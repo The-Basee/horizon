@@ -85,5 +85,17 @@ export function useSave() {
     return true
   }, [isLast, undo])
   const forgetFailure = useCallback(() => setFailure(null), [])
-  return { apply, save, send, link, repeated, undo, undoChange, failure, forgetFailure }
+  return {
+    apply,
+    save,
+    send,
+    link,
+    repeated,
+    undo,
+    undoChange,
+    failure,
+    /** Says why a change was not sent. */
+    refuse: setFailure,
+    forgetFailure,
+  }
 }
