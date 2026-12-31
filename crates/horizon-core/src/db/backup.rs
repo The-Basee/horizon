@@ -11,6 +11,9 @@ use specta::Type;
 use super::{Db, DbError, FILE, connect, migrate};
 
 const ENDING: &str = ".horizonbackup";
+/// SQL that runs by itself. Horizon has none in its data: in a file of somebody else, reading it could never end, and a
+/// restore would keep it.
+const FOREIGN: &str = "SELECT EXISTS (SELECT 1 FROM sqlite_schema WHERE type IN ('view', 'trigger') OR sql LIKE '%VIRTUAL%')";
 
 /// A file that is there to be restored.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -150,6 +153,9 @@ fn write(connection: &Connection, folder: &Path, start: &str) -> Result<Backup, 
 /// What a backup says about itself. It is never written to.
 fn read(path: &Path) -> Result<Backup, BackupError> {
     let file = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    if file.query_row(FOREIGN, [], |row| row.get(0))? {
+        return Err(BackupError::NotABackup);
+    }
     let info = file.query_row("SELECT created_at, projects FROM backup_info", [], |row| {
         Ok(Backup {
             name: name(path),
@@ -358,6 +364,39 @@ mod tests {
         let backups = list(&bench.folders).unwrap();
         let text = backups.iter().find(|b| b.name.starts_with("text")).unwrap();
         assert!(text.problem.is_some());
+    }
+
+    #[test]
+    fn sql_of_somebody_else_is_never_run() {
+        let bench = Bench::new();
+        bench.add("Work");
+        let folder = &bench.folders[0];
+        let good = folder.join(bench.make().name);
+        for (name, sql) in [
+            (
+                // to list it would never end
+                "view",
+                "DROP TABLE backup_info; CREATE VIEW backup_info AS
+                 WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x FROM n)
+                 SELECT max(x) AS created_at, 1 AS projects FROM n",
+            ),
+            (
+                "trigger",
+                "CREATE TRIGGER t AFTER INSERT ON projects BEGIN DELETE FROM projects; END",
+            ),
+        ] {
+            let name = format!("{name}.horizonbackup");
+            fs::copy(&good, folder.join(&name)).unwrap();
+            let file = Connection::open(folder.join(&name)).unwrap();
+            file.execute_batch(sql).unwrap();
+            drop(file);
+
+            let backups = list(&bench.folders).unwrap();
+            let listed = backups.iter().find(|b| b.name == name).unwrap();
+            assert!(listed.problem.is_some());
+            assert!(matches!(bench.restore(&name), Err(BackupError::NotABackup)));
+        }
+        assert_eq!(bench.names(), ["Work"]);
     }
 
     #[test]
