@@ -45,6 +45,7 @@ Why, and where each piece goes: [architecture](guides/desktop/architecture.md) Â
 | `guides` | the rules, written once |
 | `docs/contract.md` | the diagram, the operations, the errors and `diagram.json`, with examples |
 | `docs/mcp.md` | the tools of the MCP server: what an agent sends and reads |
+| `docs/security.md` | what can come from outside, what was tried with it, and what is not protected |
 | `docs/issues` | the work plan: every issue, its blockers, its GitHub number |
 
 A folder appears with its first file: the issue that needs it creates it.
