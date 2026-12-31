@@ -1,8 +1,9 @@
 import { create } from 'zustand'
-import { commands, type ImportedAsset } from '@/ipc'
+import { commands, type DroppedFile, type ImportedAsset } from '@/ipc'
 import { reloadAsset } from '@/stores/asset-store'
 import { loadKit } from '@/stores/kit-store'
-import { bytesOf, type ImageFile, pairFiles, reasonOf } from './files'
+import { bytesOf, type ImageFile, isZip, pairFiles, reasonOf } from './files'
+import { withProgress } from './with-progress'
 
 /** Over this, the person confirms first. */
 const MANY = 200
@@ -23,7 +24,7 @@ type ImportState = {
   openId: string | null
   /** The project of the last import. */
   projectId: string | null
-  progress: { done: number; total: number } | null
+  progress: { done: number; total: number; canStop?: boolean } | null
   report: Report | null
   /** Too many files to import without a question. */
   waiting: ImageFile[] | null
@@ -67,6 +68,10 @@ export async function importFiles(
       progress: { done, total: pairs.length },
     })
     try {
+      if (isZip(file)) {
+        await addZip(projectId, file, report)
+        continue
+      }
       const image = await commands.importAsset(projectId, file.name, await bytesOf(file))
       images.push(image)
       if (!image.was_there) report.added += 1
@@ -79,6 +84,39 @@ export async function importFiles(
   setState({ projectId, report, progress: null })
   if (report.added > 0) void loadKit(projectId)
   return images
+}
+
+/** Asks for a ZIP in the window of the system, and adds its images to a project. */
+export async function importZip(projectId: string) {
+  if (getState().progress) return
+  setState({ projectId, report: null, waiting: null, progress: { done: 0, total: 0 } })
+  const report: Report = { added: 0, refused: [], notes: [] }
+  let wasClosed = false
+  try {
+    wasClosed = !(await addZip(projectId, null, report))
+  } catch (error) {
+    report.refused.push({ name: 'ZIP', text: reasonOf(error) })
+  }
+  setState({ projectId, report: wasClosed ? null : report, progress: null })
+  if (report.added > 0) void loadKit(projectId)
+}
+
+/** Answers whether something was read: not when the person closed the window or stopped it. */
+async function addZip(projectId: string, file: DroppedFile | null, report: Report) {
+  const done = await withProgress(
+    (progress) => setState({ progress: { ...progress, canStop: true } }),
+    () => commands.importZip(projectId, file?.id ?? null),
+  )
+  if (!done) {
+    if (file) report.notes.push({ name: file.name, text: 'stopped, nothing was added' })
+    return false
+  }
+  report.added += done.added
+  report.refused.push(...done.refused.map(({ name, reason }) => ({ name, text: reason })))
+  if (done.already > 0) {
+    report.notes.push({ name: `${done.already} images`, text: 'already in this project' })
+  }
+  return true
 }
 
 async function addDark({ key }: ImportedAsset, dark: ImageFile, report: Report) {

@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { Upload } from 'lucide-react'
+import { FileArchive, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import type { ImageFile } from './files'
@@ -8,10 +8,11 @@ import { useDroppedFiles } from './hooks/use-dropped-files'
 interface DropAreaProps {
   isBusy: boolean
   onFiles: (files: ImageFile[]) => void
+  onChooseZip: () => void
 }
 
 /** Drop files here, or choose them in the window of the system. */
-export function DropArea({ isBusy, onFiles }: DropAreaProps) {
+export function DropArea({ isBusy, onFiles, onChooseZip }: DropAreaProps) {
   const input = useRef<HTMLInputElement>(null)
   const area = useRef<HTMLElement>(null)
   const [isOver, setIsOver] = useState(false)
@@ -29,7 +30,7 @@ export function DropArea({ isBusy, onFiles }: DropAreaProps) {
       )}
     >
       <p className="text-center text-muted-foreground">
-        Drop files or a folder here, or paste an image or the text of an SVG.
+        Drop files, a folder or a ZIP here, or paste an image or the text of an SVG.
       </p>
       <input
         ref={input}
@@ -44,10 +45,16 @@ export function DropArea({ isBusy, onFiles }: DropAreaProps) {
           target.value = ''
         }}
       />
-      <Button variant="secondary" disabled={isBusy} onClick={() => input.current?.click()}>
-        <Upload />
-        Choose files
-      </Button>
+      <div className="flex gap-2">
+        <Button variant="secondary" disabled={isBusy} onClick={() => input.current?.click()}>
+          <Upload />
+          Choose files
+        </Button>
+        <Button variant="secondary" disabled={isBusy} onClick={onChooseZip}>
+          <FileArchive />
+          Choose a ZIP
+        </Button>
+      </div>
     </section>
   )
 }

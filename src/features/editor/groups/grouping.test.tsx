@@ -100,9 +100,10 @@ const details = () => within(screen.getByRole('complementary', { name: 'Details'
 async function openWith(names: string[]) {
   render(<Views project={PROJECT} isPanelOpen onLeave={() => {}} />)
   await screen.findByRole('application', { name: 'Diagram' })
-  fireEvent.keyDown(document, { key: 'Shift' })
   for (const name of names) {
     const element = await node(name)
+    // before each click: the canvas can start to listen to the keys after the first one
+    fireEvent.keyDown(document, { key: 'Shift' })
     // the canvas takes a click only after it has measured what it shows
     await waitFor(() => {
       if (!element.getAttribute('aria-label')?.includes('selected')) fireEvent.click(element)
@@ -110,6 +111,7 @@ async function openWith(names: string[]) {
     })
   }
   fireEvent.keyUp(document, { key: 'Shift' })
+  for (const name of names) expect(await node(name)).toHaveAccessibleName(`${name}, selected`)
 }
 const naming = () =>
   waitFor(() => {

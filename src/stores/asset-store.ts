@@ -29,6 +29,13 @@ export async function loadAssets(icons: AssetKey[]): Promise<void> {
   }
 }
 
+/** Reads again the icons that were asked for and whose key starts like this, after an import changed them. */
+export function reloadAssets(start: string): Promise<void> {
+  const keys = [...asked].filter((key) => key.startsWith(start))
+  for (const key of keys) asked.delete(key)
+  return loadAssets(keys)
+}
+
 /** Reads an icon again, after its dark version changed. The old picture stays until then. */
 export function reloadAsset(key: AssetKey): Promise<void> {
   asked.delete(key)
