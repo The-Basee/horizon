@@ -185,8 +185,10 @@ async fn a_bad_message_does_not_close_the_link() {
     let mut answers = BufReader::new(&stream).lines();
 
     let mut codes = Vec::new();
+    let deep = "[".repeat(1_000_000);
     for line in [
         "nonsense",
+        &deep,
         r#"{"id":4}"#,
         r#"{"v":99,"id":5,"method":"echo","client":"a"}"#,
         r#"{"v":1,"id":6,"method":"nothing","client":"a"}"#,
@@ -201,6 +203,7 @@ async fn a_bad_message_does_not_close_the_link() {
     }
 
     let expected = [
+        (0, "INVALID_MESSAGE"),
         (0, "INVALID_MESSAGE"),
         (4, "INVALID_MESSAGE"),
         (5, "VERSION"),
