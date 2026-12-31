@@ -1,5 +1,5 @@
 import type { Point } from '@/ipc'
-import { boxOf, contains, grow, type Segment, union } from './shapes.ts'
+import { boxOf, grow, type Segment, union } from './shapes.ts'
 import type { Rect } from './types.ts'
 
 /**
@@ -41,11 +41,8 @@ export type Around = {
 export function findRoute(from: Rect, to: Rect, around: Around): Point[] {
   for (const { clearance, reach } of TRIES) {
     const area = grow(union([from, to]), reach)
-    const points = search(from, to, near(around, area), clearance)
-    // outside of the area it did not see what is in the way
-    const isSure = (point: Point) =>
-      reach === Number.POSITIVE_INFINITY || contains(area, { ...point, w: 0, h: 0 })
-    if (points?.every(isSure)) return points
+    const points = search(from, to, near(around, area), { clearance, reach })
+    if (points) return points
   }
   return throughEverything(from, to)
 }
@@ -65,7 +62,12 @@ function near({ boxes, labels, segments, ends }: Around, area: Rect): Around {
   }
 }
 
-function search(from: Rect, to: Rect, around: Around, clearance: number): Point[] | null {
+function search(
+  from: Rect,
+  to: Rect,
+  around: Around,
+  { clearance, reach: most }: (typeof TRIES)[number],
+): Point[] | null {
   const walls = [...around.boxes, from, to].map((box) => grow(box, clearance))
   const labels = around.labels.map((label) => grow(label, 4))
   const isFree = ({ out }: Door) => !walls.some((wall) => isInside(out, wall))
@@ -81,16 +83,27 @@ function search(from: Rect, to: Rect, around: Around, clearance: number): Point[
     start + size + END_GAP,
   ]
   const outs = [...starts, ...goals].map(({ out }) => out)
-  const xs = sorted([
-    ...outs.map(({ x }) => x),
-    ...walls.flatMap(({ x, w }) => lanes(x, w)),
-    ...labels.flatMap(({ x, w }) => [x, x + w]),
-  ])
-  const ys = sorted([
-    ...outs.map(({ y }) => y),
-    ...walls.flatMap(({ y, h }) => lanes(y, h)),
-    ...labels.flatMap(({ y, h }) => [y, y + h]),
-  ])
+  // further away, it does not know what is in the way
+  const within = (values: number[], a: number, b: number) =>
+    sorted(values).filter((value) => value >= a - most && value <= b + most)
+  const xs = within(
+    [
+      ...outs.map(({ x }) => x),
+      ...walls.flatMap(({ x, w }) => lanes(x, w)),
+      ...labels.flatMap(({ x, w }) => [x, x + w]),
+    ],
+    Math.min(from.x, to.x),
+    Math.max(from.x + from.w, to.x + to.w),
+  )
+  const ys = within(
+    [
+      ...outs.map(({ y }) => y),
+      ...walls.flatMap(({ y, h }) => lanes(y, h)),
+      ...labels.flatMap(({ y, h }) => [y, y + h]),
+    ],
+    Math.min(from.y, to.y),
+    Math.max(from.y + from.h, to.y + to.h),
+  )
   const prices = pricesOf(xs, ys, [...walls, ...labels], around.segments)
   const column = new Map(xs.map((x, index) => [x, index]))
   const row = new Map(ys.map((y, index) => [y, index]))

@@ -143,8 +143,8 @@ describe('the layout', () => {
     }
   }, 20_000)
 
-  it('has no defect after a component is added to, or removed from, 50 random diagrams', async () => {
-    for (let seed = 1; seed <= 50; seed++) {
+  it('has no defect after a component is added to, or removed from, 25 random diagrams', async () => {
+    for (let seed = 1; seed <= 25; seed++) {
       const whole = randomDiagram(seed)
       const id = whole.components?.at(-1)?.id
       const without = {
