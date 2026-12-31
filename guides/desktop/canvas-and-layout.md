@@ -49,6 +49,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - What a person draws (`src/features/editor/draw/`) is a layer over the diagram, with places of its own. The layout never reads or moves it.
 - It is saved whole with `save_drawing`, in the table `drawings`: it is not a batch, so it has its own undo, and agents and `diagram.json` do not have it.
 - `src/scene/mark-shape.tsx` draws a mark, for the canvas and for the export.
+- An arrow from one component or group to another is not a drawing: it becomes a connection (`connect`), and the layout routes it. This is the only way to link by hand. Any other arrow stays a drawing.
+- Undo takes back the changes of the diagram that the person made after the last drawing, then the drawing (`use-save.ts`).
 - Only the canvas zooms: `src/lib/keep-app-size.ts` stops the zoom of the page.
 
 Skill `react-flow` for its API. Its Dagre layout and its state examples do not apply here.

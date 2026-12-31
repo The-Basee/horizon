@@ -43,7 +43,7 @@ export function useAddImages({
     const operations = operationsFor(target, await importFiles(projectId, files))
     // another diagram can be open by now
     if (operations.length === 0 || !isOpen.current) return
-    const created = Object.values((await send(operations))?.created ?? {})
+    const created = Object.values((await send(operations)) ?? {})
     if (created.length > 0) onAdded(created)
   }
 

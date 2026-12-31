@@ -1,9 +1,12 @@
 import { cn } from 'cn'
-import { LIMITS } from '@/lib/text-limits'
 import { useField } from '../panel/hooks/use-field'
 
 interface NameFieldProps {
+  /** What it is, for a screen reader. */
+  label: string
   name: string
+  limit: number
+  isRequired: boolean
   isCentered: boolean
   onSave: (name: string) => Promise<boolean>
   /** With Enter or Escape, the focus has no place to go to. */
@@ -16,19 +19,27 @@ function focusAndSelect(field: HTMLInputElement | null) {
   field?.select()
 }
 
-/** The name of an item, written on the canvas. It stays open when the new one is refused. */
-export function NameField({ name, isCentered, onSave, onDone }: NameFieldProps) {
+/** The name of an item or the label of a connection, written on the canvas. It stays open when the new one is refused. */
+export function NameField({
+  label,
+  name,
+  limit,
+  isRequired,
+  isCentered,
+  onSave,
+  onDone,
+}: NameFieldProps) {
   const field = useField({
     value: name,
     save: onSave,
-    limit: LIMITS.name,
-    isRequired: true,
+    limit,
+    isRequired,
     onDone: () => onDone(true),
   })
   return (
     <>
       <input
-        aria-label="Name"
+        aria-label={label}
         ref={focusAndSelect}
         {...field.input}
         onBlur={async () => {

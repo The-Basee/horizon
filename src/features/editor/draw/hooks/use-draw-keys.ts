@@ -14,7 +14,7 @@ const STEPS: Record<string, Point> = {
 }
 
 /** The keys of the tools, and those of the drawing that is selected. */
-export function useDrawKeys() {
+export function useDrawKeys(undoChange: () => boolean) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || takesKeys(event.target)) return
@@ -28,7 +28,7 @@ export function useDrawKeys() {
       }
       if (event.ctrlKey || event.metaKey) {
         if (key === 'y' || (key === 'z' && event.shiftKey)) use(drawing.redo)
-        else if (key === 'z') use(drawing.undo)
+        else if (key === 'z') use(() => undoChange() || drawing.undo())
         return
       }
       const next = TOOLS[key]
@@ -48,5 +48,5 @@ export function useDrawKeys() {
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [])
+  }, [undoChange])
 }
