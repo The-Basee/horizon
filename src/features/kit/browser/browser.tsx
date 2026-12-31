@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SearchField } from '@/components/search-field'
 import { Button } from '@/components/ui/button'
 import type { AssetKey, KitList, ProjectSummary } from '@/ipc'
+import { CloudDialog } from '../cloud/cloud-dialog'
 import { useDroppedFiles } from '../import/hooks/use-dropped-files'
 import { importFiles, openImport } from '../import/import-store'
 import { useAdd } from './hooks/use-add'
@@ -12,6 +13,9 @@ import { IconDetails } from './icon-details'
 import { IconList } from './icon-list'
 import { Nothing } from './nothing'
 import { PackSwitch } from './pack-switch'
+
+/** The id that the kit gives to the pack of the clouds. */
+const CLOUDS = 'clouds'
 
 interface BrowserProps {
   list: KitList
@@ -27,6 +31,7 @@ export function Browser({ list, project }: BrowserProps) {
   const page = useRef<HTMLDivElement>(null)
 
   const [isOver, setIsOver] = useState(false)
+  const [isAddingClouds, setIsAddingClouds] = useState(false)
   useDroppedFiles(page, {
     onOver: (under) => setIsOver(under !== null && project !== null),
     onDrop: (files) => {
@@ -39,6 +44,7 @@ export function Browser({ list, project }: BrowserProps) {
   const { sections, searched, tab } = icons
   const shown = sections.flatMap((section) => section.icons)
   const selected = shown.find(({ key }) => key === selectedKey) ?? shown[0]
+  const isCloudTab = tab.id === CLOUDS
   const count = shown.length === 1 ? '1 icon' : `${shown.length} icons`
 
   useEffect(() => {
@@ -83,12 +89,17 @@ export function Browser({ list, project }: BrowserProps) {
             Import
           </Button>
         </header>
-        <div className="shrink-0 px-9 pt-5 pb-6">
+        <div className="flex shrink-0 items-center justify-between gap-3 px-9 pt-5 pb-6">
           <PackSwitch
             tabs={icons.tabs}
             selected={icons.isEverywhere ? null : tab.id}
             onSelect={icons.openTab}
           />
+          {isCloudTab && shown.length > 0 ? (
+            <Button variant="secondary" size="sm" onClick={() => setIsAddingClouds(true)}>
+              Official packs
+            </Button>
+          ) : null}
         </div>
         <p role="status" className="sr-only">
           {searched && !icons.failure ? count : null}
@@ -111,6 +122,7 @@ export function Browser({ list, project }: BrowserProps) {
             searched={searched}
             tabName={tab.name}
             hasProject={project !== null}
+            onOpenClouds={isCloudTab ? () => setIsAddingClouds(true) : undefined}
             onSearchEverywhere={
               icons.isEverywhere
                 ? undefined
@@ -136,6 +148,9 @@ export function Browser({ list, project }: BrowserProps) {
         // the search stays where it is
         <div className="w-72 shrink-0 border-s" />
       )}
+      {isAddingClouds ? (
+        <CloudDialog projectId={project?.id ?? null} onClose={() => setIsAddingClouds(false)} />
+      ) : null}
     </div>
   )
 }

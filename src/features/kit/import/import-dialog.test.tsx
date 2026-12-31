@@ -2,16 +2,16 @@ import { mockIPC } from '@tauri-apps/api/mocks'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
-import type { ProjectImage } from '@/ipc'
+import type { ProjectImage, ZipReport } from '@/ipc'
 import { dropFiles } from '@/test/drag-files'
 import { ImportDialog, openImport, useImportStore } from '..'
 
 /** The Rust side: it refuses what is not an image, and knows a file by its name. */
-let rust: { images: ProjectImage[]; calls: [string, unknown][] }
+let rust: { images: ProjectImage[]; calls: [string, unknown][]; zip: ZipReport | null }
 
 beforeEach(() => {
   useImportStore.setState(useImportStore.getInitialState(), true)
-  rust = { images: [], calls: [] }
+  rust = { images: [], calls: [], zip: null }
   mockIPC(
     (command, args) => {
       rust.calls.push([command, args])
@@ -26,6 +26,8 @@ beforeEach(() => {
       switch (command) {
         case 'list_images':
           return structuredClone(rust.images)
+        case 'import_zip':
+          return rust.zip
         case 'get_assets':
           return []
         case 'import_asset': {
@@ -141,4 +143,23 @@ it('asks before it adds a large folder', async () => {
   await userEvent.click(button('Add 201 images'))
 
   expect(await screen.findByText('201 added to this project')).toBeInTheDocument()
+})
+
+it('adds a ZIP that is dropped or chosen, and says nothing when no ZIP was chosen', async () => {
+  open()
+  const area = await screen.findByRole('region', { name: 'Add images' })
+  const zips = () =>
+    rust.calls.flatMap(([command, args]) => (command === 'import_zip' ? [args] : []))
+
+  await userEvent.click(screen.getByRole('button', { name: 'Choose a ZIP' }))
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Choose a ZIP' })).toBeEnabled())
+  expect(zips()).toEqual([{ projectId: 'p1', droppedId: null }])
+  expect(screen.getByRole('status')).toBeEmptyDOMElement()
+
+  rust.zip = { added: 5, already: 2, refused: [{ name: 'a/b.png', reason: 'not an image' }] }
+  await dropFiles(area, 'Icons.ZIP')
+  expect(await screen.findByText('5 added to this project')).toBeInTheDocument()
+  expect(screen.getByText('a/b.png: not an image')).toBeInTheDocument()
+  expect(screen.getByText('2 images: already in this project')).toBeInTheDocument()
+  expect(zips()[1]).toEqual({ projectId: 'p1', droppedId: 0 })
 })

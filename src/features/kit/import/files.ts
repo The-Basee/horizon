@@ -30,6 +30,10 @@ async function clipboardImages(): Promise<File[]> {
   }
 }
 
+/** Only one that was dropped: Rust reads it from the disk. */
+export const isZip = (file: ImageFile): file is DroppedFile =>
+  !(file instanceof File) && /\.zip$/i.test(file.name)
+
 export type Pair = { file: ImageFile; dark: ImageFile | null }
 
 /** Two files called `logo.svg` and `logo-dark.svg` are one image with two versions. */
