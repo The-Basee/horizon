@@ -18,8 +18,8 @@ const STEPS: Record<string, Point> = {
 
 /** What the person moves now. It is shown until the picture with the saved places arrives. */
 type Move = {
-  /** The picture it started on: a newer one ends it. */
-  of: Picture
+  /** The revision it started on: a newer one ends it, and not the same one drawn again. */
+  of: number
   from: Picture
   ids: ItemId[]
   by: Point
@@ -35,7 +35,7 @@ interface ArrangeOptions {
 export function useArrange({ picture, selection, save }: ArrangeOptions) {
   const [move, setMove] = useState<Move | null>(null)
   const isCancelled = useRef(false)
-  const current = move?.of === picture ? move : null
+  const current = move?.of === picture.geometry.revision ? move : null
   const shown = useMemo(
     (): Picture =>
       current
@@ -70,7 +70,12 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
       event.preventDefault()
       const isSame = current?.ids.join() === ids.join()
       const { from, by } = isSame && current ? current : { from: shown, by: { x: 0, y: 0 } }
-      setMove({ of: picture, from, ids, by: { x: by.x + step.x, y: by.y + step.y } })
+      setMove({
+        of: picture.geometry.revision,
+        from,
+        ids,
+        by: { x: by.x + step.x, y: by.y + step.y },
+      })
     }
     // a key that is held is one move
     const handleKeyUp = (event: KeyboardEvent) => {
@@ -106,7 +111,7 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
           x: onGrid(node.position.x) - place.x,
           y: onGrid(node.position.y) - place.y,
         }
-        setMove({ of: picture, from, ids: nodes.map(({ id }) => id), by })
+        setMove({ of: picture.geometry.revision, from, ids: nodes.map(({ id }) => id), by })
       },
       onNodeDragStop: () => {
         if (!isCancelled.current && current) void drop(current.ids)

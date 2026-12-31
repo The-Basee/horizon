@@ -23,57 +23,57 @@
 </filter>
 </defs>
 <g fill="none">
-<path d="M184 102L192 102Q200 102 200 110L200 110Q200 118 208 118L327 118Q337 118 337 128L337 175Q337 185 347 185L362 185" stroke="#6b7086" stroke-width="1.5">
+<path d="M184 102L192 102Q200 102 200 110L200 110Q200 118 208 118L325 118Q337 118 337 130L337 173Q337 185 349 185L363 185" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M357 189L362 185L357 181" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M549 185L557 185Q565 185 565 177L565 147Q565 137 575 137L1901 137Q1911 137 1911 127L1911 112Q1911 102 1921 102L1936 102" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1931 106L1936 102L1931 98" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M349 191L363 185L349 179" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1812 87L1936 87" stroke="#6b7086" stroke-width="1.5">
+<path d="M549 185L557 185Q565 185 565 177L565 149Q565 137 577 137L1899 137Q1911 137 1911 125L1911 114Q1911 102 1923 102L1937 102" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1931 91L1936 87L1931 83" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M870 87L1012 87" stroke="#6b7086" stroke-width="1.5">
-</path>
-<path d="M1007 91L1012 87L1007 83" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1923 108L1937 102L1923 96" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 87L362 87" stroke="#6b7086" stroke-width="1.5">
+<path d="M1812 87L1937 87" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M357 91L362 87L357 83" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M187 72L193.5 72Q200 72 200 65.5L200 20Q200 10 210 10L1901 10Q1911 10 1911 20L1911 62Q1911 72 1921 72L1939 72" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M192 68L187 72L192 76" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1923 93L1937 87L1923 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1199 87L1387 87" stroke="#6b7086" stroke-width="1.5">
+<path d="M870 87L1013 87" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1382 91L1387 87L1382 83" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1697 87L1574 87" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
-</path>
-<path d="M1692 91L1697 87L1692 83" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M999 93L1013 87L999 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M683 87L549 87" stroke="#6b7086" stroke-width="1.5" stroke-dasharray="6 4">
+<path d="M184 87L363 87" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M678 91L683 87L678 83" stroke="#a2a5b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M349 93L363 87L349 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M185.88 72L192.94 72Q200 72 200 64.94L200 22Q200 10 212 10L1899 10Q1911 10 1911 22L1911 60Q1911 72 1923 72L1939 72" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M199.06 66.35L185.88 72L199.06 77.65" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1199 87L1388 87" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1374 93L1388 87L1374 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1698 87L1574 87" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1684 93L1698 87L1684 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M684 87L549 87" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M670 93L684 87L670 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g>

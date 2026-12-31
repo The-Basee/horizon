@@ -619,6 +619,41 @@
   },
   {
     "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false,
+      "title": "Add a picture"
+    },
+    "description": "Adds a picture to the project, such as an illustration or a logo that you draw as SVG or take from the code of the person. Answers its key, as `key \"Name\"`, to write in \"icon\". Use it only when search_kit has nothing that fits, or when the person asks for a picture. The SVG needs a viewBox and only shapes: no script, no link and no picture inside. The diagram has a dark background. For a detailed drawing, also give the component \"form\": \"illustration\", which shows it larger and without a card.\nExample: {\"project_id\": \"0193...\", \"name\": \"Warehouse robot\", \"svg\": \"<svg xmlns=...\"}",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "What the picture shows, for example \"Warehouse robot\". The person finds it by this name.",
+          "type": "string"
+        },
+        "project_id": {
+          "description": "The id that `open_project` answers.",
+          "type": "string"
+        },
+        "svg": {
+          "description": "The whole SVG file, as text. 5 MB at most.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "name",
+        "svg"
+      ],
+      "type": "object"
+    },
+    "name": "import_asset"
+  },
+  {
+    "annotations": {
       "openWorldHint": false,
       "readOnlyHint": true,
       "title": "List projects"

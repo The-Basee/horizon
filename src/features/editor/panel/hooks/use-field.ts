@@ -101,6 +101,8 @@ export function useField({ value, save, limit, isRequired = false, onDone }: Fie
   const length = lengthOf(text)
   return {
     commit,
+    /** As if it was typed. */
+    write,
     /** Forgets what was typed. */
     reset: () => put(null),
     /** What somebody else wrote while the person was typing. */

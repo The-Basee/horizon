@@ -2,7 +2,7 @@
 
 use std::fmt::Write;
 
-use crate::kit::{Icon, color};
+use crate::kit::{Icon, color, hex};
 use crate::pack::{Background, Pack};
 
 const STYLE: &str = "
@@ -58,7 +58,7 @@ fn item(icon: &Icon, theme: Background) -> String {
     let address = data_uri(svg);
     let image = |size| {
         format!(
-            "<img class=\"{behind}\" width=\"{size}\" height=\"{size}\" alt=\"\" src=\"{address}\">"
+            "<img loading=\"lazy\" class=\"{behind}\" width=\"{size}\" height=\"{size}\" alt=\"\" src=\"{address}\">"
         )
     };
     format!(
@@ -85,8 +85,4 @@ fn data_uri(svg: &str) -> String {
 
 fn escape(text: &str) -> String {
     text.replace('&', "&amp;").replace('<', "&lt;")
-}
-
-fn hex([red, green, blue]: [u8; 3]) -> String {
-    format!("#{red:02x}{green:02x}{blue:02x}")
 }

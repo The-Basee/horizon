@@ -1,9 +1,12 @@
-import { useCallback, useRef, useState } from 'react'
+import { ImagePlus } from 'lucide-react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { ProjectMessage } from '@/components/project-message'
 import { ProjectNameField } from '@/components/project-name-field'
 import { ProjectTile } from '@/components/project-tile'
+import { openImport } from '@/features/kit'
 import type { View } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
+import { type Command, useCommands } from '@/stores/command-store'
 import { useProjectStore } from '@/stores/project-store'
 import { FolderButton } from './link/folder-button'
 import { FolderProblems } from './link/folder-problems'
@@ -42,6 +45,21 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
       void saveView(projectId, next, current.document_width)
     },
     [projectId],
+  )
+
+  useCommands(
+    useMemo<Command[]>(
+      () => [
+        {
+          id: 'import-images',
+          label: 'Import images',
+          group: 'Actions',
+          icon: ImagePlus,
+          run: () => openImport(projectId),
+        },
+      ],
+      [projectId],
+    ),
   )
 
   if (!project) {

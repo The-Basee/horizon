@@ -23,7 +23,6 @@ export type Theme = {
   subtitle: Paint
   /** The name of a group, the label of an arrow and the letter of a missing icon. */
   caption: Paint
-  line: Paint
   arrow: Paint
   groups: Record<GroupColor, { fill: Paint; border: Paint }>
 }
@@ -57,7 +56,6 @@ const dark: Theme = {
   name: paint(colors.starlight),
   subtitle: paint(colors.textTertiary),
   caption: paint(colors.textSecondary),
-  line: paint(colors.line),
   arrow: paint(colors.arrow),
   groups: {
     slate: { fill: paint(colors.glassPanel), border: paint(colors.borderSubtle) },

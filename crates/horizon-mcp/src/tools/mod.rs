@@ -4,7 +4,7 @@
 
 use horizon_mcp::client::Client;
 use horizon_mcp::message::Failure;
-use horizon_mcp::params::{EditDiagram, GetDiagram, OpenProject, SearchKit};
+use horizon_mcp::params::{EditDiagram, GetDiagram, ImportAsset, OpenProject, SearchKit};
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig};
@@ -85,6 +85,30 @@ impl Tools {
         Parameters(params): Parameters<SearchKit>,
     ) -> CallToolResult {
         self.pass(&context, "search_kit", params).await
+    }
+
+    #[tool(
+        description = "Adds a picture to the project, such as an illustration or a logo that you draw as SVG or take from \
+                       the code of the person. Answers its key, as `key \"Name\"`, to write in \"icon\". Use it only \
+                       when search_kit has nothing that fits, or when the person asks for a picture. The SVG needs a \
+                       viewBox and only shapes: no script, no link and no picture inside. The diagram has a dark \
+                       background. For a detailed drawing, also give the component \"form\": \"illustration\", which \
+                       shows it larger and without a card.\n\
+                       Example: {\"project_id\": \"0193...\", \"name\": \"Warehouse robot\", \"svg\": \"<svg xmlns=...\"}",
+        annotations(
+            title = "Add a picture",
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
+    )]
+    async fn import_asset(
+        &self,
+        context: RequestContext<RoleServer>,
+        Parameters(params): Parameters<ImportAsset>,
+    ) -> CallToolResult {
+        self.pass(&context, "import_asset", params).await
     }
 
     #[tool(
@@ -259,7 +283,8 @@ mod tests {
     #[test]
     fn every_tool_says_if_it_only_reads() {
         for tool in listed().as_array().unwrap() {
-            let reads = !["open_project", "edit_diagram"].contains(&tool["name"].as_str().unwrap());
+            let reads = !["open_project", "import_asset", "edit_diagram"]
+                .contains(&tool["name"].as_str().unwrap());
             assert_eq!(tool["annotations"]["readOnlyHint"], reads, "{tool}");
         }
     }
