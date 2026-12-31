@@ -52,6 +52,12 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+/** Whether the message with this text has Undo. That of the agent takes back all its batches. */
+const offersUndo = (message: string) =>
+  within(screen.getByText(message).parentElement as HTMLElement).queryByRole('button', {
+    name: 'Undo',
+  }) !== null
+
 async function change(diagram: Diagram, actor: string) {
   rust.diagram = diagram
   rust.revision += 1
@@ -98,7 +104,8 @@ function applied(diagram: Diagram, operation: Operation): Diagram {
 }
 
 async function answer(command: string, args: unknown) {
-  if (command === 'get_drawing' || command === 'recent_changes') return []
+  if (command === 'get_drawing') return []
+  if (command === 'recent_changes') return [{ id: 'batch', actor: 'agent:claude-code', at: 0 }]
   if (command === 'get_diagram') {
     await rust.slow
     return structuredClone({ diagram: rust.diagram, revision: rust.revision, geometry: null })
@@ -359,7 +366,7 @@ it('says who deleted the item that was being edited, and offers to undo', async 
   expect(details().getByRole('heading', { name: 'Diagram' })).toBeInTheDocument()
   expect(rust.batches).toEqual([])
   await userEvent.click(screen.getByRole('button', { name: 'Undo' }))
-  expect(rust.undone).toBe(1)
+  await waitFor(() => expect(rust.undone).toBe(1))
   expect(screen.queryByText('Deleted by Claude Code.')).not.toBeInTheDocument()
 })
 
@@ -372,7 +379,7 @@ it('does not offer to undo a deletion when something else changed since', async 
 
   await node('Web app')
   expect(screen.getByText('Deleted by Claude Code.')).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument()
+  expect(offersUndo('Deleted by Claude Code.')).toBe(false)
 })
 
 it('does not offer to undo a deletion that was read together with a later change', async () => {
@@ -387,7 +394,7 @@ it('does not offer to undo a deletion that was read together with a later change
   answerNow()
 
   expect(await screen.findByText('Deleted by Claude Code.')).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument()
+  expect(offersUndo('Deleted by Claude Code.')).toBe(false)
 })
 
 it('gives the focus to the canvas when the field that had it leaves', async () => {

@@ -61,7 +61,7 @@ interface EditingOptions {
 export function useEditing(options: EditingOptions) {
   const { projectId, picture, pane, selection, onSelect, onPasted, onText } = options
   const { send, savedAt, say, refuse } = options
-  const { undo, redo } = useHistory({ say, refuse })
+  const { undo, undoBatches, redo } = useHistory({ say, refuse })
   const { copy, duplicate, paste } = useClipboard({
     projectId,
     selection,
@@ -154,5 +154,5 @@ export function useEditing(options: EditingOptions) {
       [hasSelection, hasCopied],
     ),
   )
-  return { undo }
+  return { undo, undoBatches }
 }

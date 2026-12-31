@@ -16,6 +16,7 @@ import { wholeBounds } from '@/scene/scene-file'
 import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
+import { AgentOutlines } from '../agent-changes/agent-outlines'
 import { DrawLayer } from '../draw/draw-layer'
 import { rectOf } from '../draw/item-at'
 import { selectMark, takeTool, useToolStore } from '../draw/tool-store'
@@ -239,6 +240,7 @@ export function FlowCanvas({
         onTidyUp={saved.diagram.components?.length ? () => onTidyUp() : null}
         onRelease={pinned.length > 0 ? () => onTidyUp(pinned) : null}
       />
+      <AgentOutlines geometry={picture.geometry} />
       {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
       {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       {renaming ? (

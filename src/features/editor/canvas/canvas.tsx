@@ -11,6 +11,8 @@ import { useDiagramStore } from '@/stores/diagram-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
 import { AddComponent } from '../add/add-component'
+import { AgentMessages } from '../agent-changes/agent-messages'
+import { followChanges, useChangesStore } from '../agent-changes/stores/changes-store'
 import { DrawBar } from '../draw/draw-bar'
 import { useToolStore } from '../draw/tool-store'
 import { useGrouping } from '../groups/use-grouping'
@@ -69,7 +71,12 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
     }, []),
   })
   const { deletion, forgetDeletion } = useDeletion(selection)
-  const { diagram, revision } = useDiagramStore()
+  // one Undo at a time: the message of the agent has it first
+  const hasAgentUndo = useChangesStore(({ works }) =>
+    works.some((work) => work.isShown && work.canUndo),
+  )
+  const { diagram, diagramId, revision } = useDiagramStore()
+  useEffect(() => (diagramId ? followChanges(diagramId) : undefined), [diagramId])
   const drawing = useDrawingStore()
   const isBlank =
     useToolStore(({ tool, writing }) => tool === 'select' && !writing) && drawing.marks.length === 0
@@ -95,7 +102,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
     send,
     onAdded: handleAdded,
   })
-  const { undo } = useEditing({
+  const { undo, undoBatches } = useEditing({
     projectId,
     picture,
     pane,
@@ -206,131 +213,138 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             />
           </AddComponent>
         )}
-        {/* always there, so that a screen reader says the text when it arrives */}
-        <div
-          role="status"
-          className="pointer-events-none absolute inset-x-0 bottom-30 z-10 flex flex-col items-center gap-2 px-4 @min-[860px]:bottom-20"
-        >
-          <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
-          {state.kind === 'shown' && state.hasFailed ? (
-            <Notice>
-              <span>The layout could not be updated. Your changes are saved.</span>
-              <Button variant="secondary" onClick={retry}>
-                Retry
-              </Button>
-            </Notice>
-          ) : null}
-          {tidying.isAlreadyTidy ? <AlreadyTidy /> : null}
-          {isProposed ? (
-            <TidyProposal
-              onTidyUp={() => {
-                closeProposal()
-                focusCanvas()
-                tidying.tidy()
-              }}
-              onClose={() => {
-                closeProposal()
-                focusCanvas()
-              }}
-            />
-          ) : null}
-          {tidying.heldBack.length > 0 ? (
-            <PinQuestion
-              pinned={tidying.heldBack}
-              onKeep={() => {
-                tidying.keepPins()
-                focusCanvas()
-              }}
-              onUnpin={() => {
-                tidying.keepPins()
-                focusCanvas()
-                tidying.tidy(tidying.heldBack)
-              }}
-            />
-          ) : null}
-          {picture && conflict ? (
-            <ConflictNotice
-              picture={picture}
-              conflict={conflict}
-              save={save}
-              onDone={focusCanvas}
-            />
-          ) : null}
-          {repeated && selection.includes(repeated) ? (
-            <Notice>
-              <span className="pe-2.5">Already connected: one more arrow was added.</span>
-            </Notice>
-          ) : null}
-          {said ? (
-            <Notice>
-              <span className="min-w-0 truncate pe-2.5">{said.text}</span>
-              {/* later, an undo would take back something else */}
-              {said.revision !== undefined && revision <= said.revision ? (
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    forget()
-                    focusCanvas()
-                    void undo()
-                  }}
-                >
-                  Undo
+        <div className="pointer-events-none absolute inset-x-0 bottom-30 z-10 flex flex-col items-center gap-2 px-4 @min-[860px]:bottom-20">
+          <AgentMessages
+            diagram={diagram ?? {}}
+            onUndo={(actor, batches) => {
+              forgetDeletion()
+              focusCanvas()
+              void undoBatches(actor, batches)
+            }}
+          />
+          {/* always there, so that a screen reader says the text when it arrives */}
+          <div role="status" className="flex max-w-full flex-col items-center gap-2">
+            <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
+            {state.kind === 'shown' && state.hasFailed ? (
+              <Notice>
+                <span>The layout could not be updated. Your changes are saved.</span>
+                <Button variant="secondary" onClick={retry}>
+                  Retry
                 </Button>
-              ) : null}
-            </Notice>
-          ) : null}
-          {deletion ? (
-            <Notice>
-              <span className="min-w-0 truncate">Deleted by {deletion.by}.</span>
-              {/* later, an undo would take back something else */}
-              {deletion.revision === revision ? (
-                <Button
-                  variant="secondary"
+              </Notice>
+            ) : null}
+            {tidying.isAlreadyTidy ? <AlreadyTidy /> : null}
+            {isProposed ? (
+              <TidyProposal
+                onTidyUp={() => {
+                  closeProposal()
+                  focusCanvas()
+                  tidying.tidy()
+                }}
+                onClose={() => {
+                  closeProposal()
+                  focusCanvas()
+                }}
+              />
+            ) : null}
+            {tidying.heldBack.length > 0 ? (
+              <PinQuestion
+                pinned={tidying.heldBack}
+                onKeep={() => {
+                  tidying.keepPins()
+                  focusCanvas()
+                }}
+                onUnpin={() => {
+                  tidying.keepPins()
+                  focusCanvas()
+                  tidying.tidy(tidying.heldBack)
+                }}
+              />
+            ) : null}
+            {picture && conflict ? (
+              <ConflictNotice
+                picture={picture}
+                conflict={conflict}
+                save={save}
+                onDone={focusCanvas}
+              />
+            ) : null}
+            {repeated && selection.includes(repeated) ? (
+              <Notice>
+                <span className="pe-2.5">Already connected: one more arrow was added.</span>
+              </Notice>
+            ) : null}
+            {said ? (
+              <Notice>
+                <span className="min-w-0 truncate pe-2.5">{said.text}</span>
+                {/* later, an undo would take back something else */}
+                {said.revision !== undefined && revision <= said.revision ? (
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      forget()
+                      focusCanvas()
+                      void undo()
+                    }}
+                  >
+                    Undo
+                  </Button>
+                ) : null}
+              </Notice>
+            ) : null}
+            {deletion ? (
+              <Notice>
+                <span className="min-w-0 truncate">Deleted by {deletion.by}.</span>
+                {/* later, an undo would take back something else */}
+                {deletion.revision === revision && !hasAgentUndo ? (
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      forgetDeletion()
+                      focusCanvas()
+                      void undo()
+                    }}
+                  >
+                    Undo
+                  </Button>
+                ) : null}
+                <IconButton
+                  icon={X}
+                  label="Close"
                   onClick={() => {
                     forgetDeletion()
                     focusCanvas()
-                    void undo()
                   }}
-                >
-                  Undo
-                </Button>
-              ) : null}
-              <IconButton
-                icon={X}
-                label="Close"
-                onClick={() => {
-                  forgetDeletion()
-                  focusCanvas()
-                }}
-              />
-            </Notice>
-          ) : null}
-          {drawing.failure ? (
-            <Notice>
-              <span className="wrap-anywhere">{drawing.failure}</span>
-              <IconButton
-                icon={X}
-                label="Close"
-                onClick={() => {
-                  drawing.forgetFailure()
-                  focusCanvas()
-                }}
-              />
-            </Notice>
-          ) : null}
-          {failure ? (
-            <Notice>
-              <span className="wrap-anywhere">Not saved: {failure}</span>
-              <IconButton
-                icon={X}
-                label="Close"
-                onClick={() => {
-                  forgetFailure()
-                  focusCanvas()
-                }}
-              />
-            </Notice>
-          ) : null}
+                />
+              </Notice>
+            ) : null}
+            {drawing.failure ? (
+              <Notice>
+                <span className="wrap-anywhere">{drawing.failure}</span>
+                <IconButton
+                  icon={X}
+                  label="Close"
+                  onClick={() => {
+                    drawing.forgetFailure()
+                    focusCanvas()
+                  }}
+                />
+              </Notice>
+            ) : null}
+            {failure ? (
+              <Notice>
+                <span className="wrap-anywhere">Not saved: {failure}</span>
+                <IconButton
+                  icon={X}
+                  label="Close"
+                  onClick={() => {
+                    forgetFailure()
+                    focusCanvas()
+                  }}
+                />
+              </Notice>
+            ) : null}
+          </div>
         </div>
       </div>
       {isPanelOpen && diagram && state.kind !== 'unreadable' ? (

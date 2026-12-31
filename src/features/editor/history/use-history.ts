@@ -1,13 +1,12 @@
 import { useCallback, useRef } from 'react'
-import { commands, errorMessage, type HistoryStep } from '@/ipc'
+import { commands, errorMessage, type HistoryStep, type ItemId } from '@/ipc'
 import { agentOf } from '@/lib/agent-name'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 
 /** "Undone: 8 changes by Claude Code", or what the person did. */
-function textOf(what: string, { change, changed_ids }: HistoryStep): string {
+function textOf(what: string, { change }: HistoryStep, count: number): string {
   const agent = agentOf(change.actor)
-  const count = changed_ids.length
   if (!agent || count === 0) return `${what}: ${change.text}`
   return `${what}: ${count} ${count === 1 ? 'change' : 'changes'} by ${agent}`
 }
@@ -58,7 +57,25 @@ export function useHistory({ say, refuse }: HistoryOptions) {
         const step = await commands.undo(diagramId)
         if (!step) return
         undone.current.push('diagram')
-        say(textOf('Undone', step))
+        say(textOf('Undone', step, step.changed_ids.length))
+      }),
+    [inOrder, say],
+  )
+
+  /** Takes back the last batches, while all of them are of this agent. */
+  const undoBatches = useCallback(
+    (actor: string, batches: number) =>
+      inOrder(async (diagramId) => {
+        const last = await commands.recentChanges(diagramId, batches)
+        if (last.length < batches || last.some((change) => change.actor !== actor)) return
+        const changed = new Set<ItemId>()
+        for (let left = batches; left > 0; left -= 1) {
+          const step = await commands.undo(diagramId)
+          if (!step) return
+          undone.current.push('diagram')
+          for (const id of step.changed_ids) changed.add(id)
+          if (left === 1) say(textOf('Undone', step, changed.size))
+        }
       }),
     [inOrder, say],
   )
@@ -74,10 +91,10 @@ export function useHistory({ say, refuse }: HistoryOptions) {
             return say('Done again: drawing')
           }
           const step = next === 'diagram' ? await commands.redo(diagramId) : null
-          if (step) return say(textOf('Done again', step))
+          if (step) return say(textOf('Done again', step, step.changed_ids.length))
         }
       }),
     [inOrder, say],
   )
-  return { undo, redo }
+  return { undo, undoBatches, redo }
 }
