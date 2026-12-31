@@ -1,11 +1,13 @@
+import type { ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ItemId, Point } from '@/ipc'
 import { moveItems } from '@/layout/pins'
 import { takesKeys } from '@/lib/takes-keys'
 import { useToolStore } from '../../draw/tool-store'
+import { newGroups } from '../../groups/new-groups'
 import type { Save } from '../../panel/hooks/use-save'
 import { arrange } from '../arrange'
-import type { FlowNode, Picture } from '../to-flow'
+import type { ConnectionEdge, FlowNode, Picture } from '../to-flow'
 
 /** What is moved by hand stops at each 8 px, so that things line up. */
 const onGrid = (value: number) => Math.round(value / 8) * 8
@@ -21,8 +23,11 @@ type Move = {
   /** The revision it started on: a newer one ends it, and not the same one drawn again. */
   of: number
   from: Picture
+  /** The one under the pointer first. */
   ids: ItemId[]
   by: Point
+  /** On the canvas. `null` with the keys. */
+  pointer: Point | null
 }
 
 interface ArrangeOptions {
@@ -35,6 +40,7 @@ interface ArrangeOptions {
 export function useArrange({ picture, selection, save }: ArrangeOptions) {
   const [move, setMove] = useState<Move | null>(null)
   const isCancelled = useRef(false)
+  const flow = useRef<ReactFlowInstance<FlowNode, ConnectionEdge>>(null)
   const current = move?.of === picture.geometry.revision ? move : null
   const shown = useMemo(
     (): Picture =>
@@ -44,8 +50,8 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
     [current, picture],
   )
 
-  const drop = async (dropped: ItemId[]) => {
-    const operations = arrange(shown, dropped)
+  const drop = async ({ ids, pointer }: Move) => {
+    const operations = arrange(shown, ids, pointer)
     if (operations.length === 0 || !(await save(operations))) setMove(null)
   }
   // the listeners of the window keep the last ones
@@ -75,12 +81,13 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
         from,
         ids,
         by: { x: by.x + step.x, y: by.y + step.y },
+        pointer: null,
       })
     }
     // a key that is held is one move
     const handleKeyUp = (event: KeyboardEvent) => {
       const { current, drop } = latest.current
-      if (STEPS[event.key] && current && !takesKeys(event.target)) void drop(current.ids)
+      if (STEPS[event.key] && current && !takesKeys(event.target)) void drop(current)
     }
     window.addEventListener('keydown', handleKeyDown, { capture: true })
     window.addEventListener('keyup', handleKeyUp)
@@ -91,15 +98,21 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
   }, [])
 
   const start = useRef(shown)
+  const pointer = current?.pointer
   return {
     shown,
+    /** The group that takes what is dragged, when it is released now. */
+    target: (current && pointer && newGroups(shown, current.ids, pointer)[0]?.group) || null,
     isMoving: current !== null,
     handlers: {
+      onInit: (instance: ReactFlowInstance<FlowNode, ConnectionEdge>) => {
+        flow.current = instance
+      },
       onNodeDragStart: () => {
         isCancelled.current = false
         start.current = shown
       },
-      onNodeDrag: (_: unknown, node: FlowNode, nodes: FlowNode[]) => {
+      onNodeDrag: (event: MouseEvent | TouchEvent, node: FlowNode, nodes: FlowNode[]) => {
         if (isCancelled.current) return
         // a picture that arrived meanwhile has other places
         const from = !current && shown !== start.current ? picture : start.current
@@ -111,10 +124,19 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
           x: onGrid(node.position.x) - place.x,
           y: onGrid(node.position.y) - place.y,
         }
-        setMove({ of: picture.geometry.revision, from, ids: nodes.map(({ id }) => id), by })
+        const on = 'touches' in event ? event.touches[0] : event
+        const others = nodes.flatMap(({ id }) => (id === node.id ? [] : id))
+        setMove({
+          of: picture.geometry.revision,
+          from,
+          ids: [node.id, ...others],
+          by,
+          pointer:
+            (on && flow.current?.screenToFlowPosition({ x: on.clientX, y: on.clientY })) ?? null,
+        })
       },
       onNodeDragStop: () => {
-        if (!isCancelled.current && current) void drop(current.ids)
+        if (!isCancelled.current && current) void drop(current)
       },
     },
   }

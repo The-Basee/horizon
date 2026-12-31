@@ -16,6 +16,8 @@ interface DetailsPanelProps {
   selection: ItemId[]
   onSelect: (selection: ItemId[]) => void
   save: Save
+  /** `null` when the selection cannot be grouped. */
+  onGroup: (() => void) | null
 }
 
 /** What can be changed on the selection, at the side of the canvas. In a narrow window, over it. */
@@ -26,6 +28,7 @@ export function DetailsPanel({
   selection,
   onSelect,
   save,
+  onGroup,
 }: DetailsPanelProps) {
   const panel = useRef<HTMLElement>(null)
   // an item that was removed is not selected any more
@@ -49,7 +52,7 @@ export function DetailsPanel({
       className="flex w-72 shrink-0 flex-col gap-5 overflow-y-auto border-s bg-background p-5 outline-hidden max-[1100px]:absolute max-[1100px]:inset-y-0 max-[1100px]:end-0 max-[1100px]:z-20"
     >
       {present.length > 1 ? (
-        <SeveralPanel diagram={diagram} selection={present} save={save} />
+        <SeveralPanel diagram={diagram} selection={present} save={save} onGroup={onGroup} />
       ) : component ? (
         <ComponentPanel
           key={id}
@@ -61,7 +64,13 @@ export function DetailsPanel({
           onOpen={(next) => selectAndFocus([next])}
         />
       ) : group ? (
-        <GroupPanel key={id} projectId={projectId} group={group} save={save} />
+        <GroupPanel
+          key={id}
+          projectId={projectId}
+          group={group}
+          save={save}
+          onDeleted={() => selectAndFocus([])}
+        />
       ) : connection ? (
         <ConnectionPanel
           key={id}

@@ -1,10 +1,11 @@
 import { ViewportPortal } from '@xyflow/react'
 import { useEffect, useRef } from 'react'
-import type { ItemId, Operation } from '@/ipc'
+import { commands, type ItemId, type Operation } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { LIMITS } from '@/lib/text-limits'
 import { groupNameRect, nameRect } from '@/scene/name-rect'
 import { useDiagramStore } from '@/stores/diagram-store'
+import { NEW_GROUP } from '../groups/make-group'
 import type { Save } from '../panel/hooks/use-save'
 import { labelRect } from './label-rect'
 import { NameField } from './name-field'
@@ -14,6 +15,13 @@ import { LAYERS } from './to-flow'
 /** Narrower than this, on the canvas, a name cannot be typed. */
 const LEAST_WIDTH = 120
 const PADDING = 4
+
+/** Without the kit, the group has its name and no icon. */
+const iconNamed = (name: string) =>
+  commands.matchIcons([name]).then(
+    (icons) => icons?.[0] ?? null,
+    () => null,
+  )
 
 interface RenameInPlaceProps {
   geometry: Geometry
@@ -56,10 +64,14 @@ export function RenameInPlace({ geometry, id, save, onDone }: RenameInPlaceProps
   if (!rect) return null
 
   const { x, y, w, h } = rect
-  const change = (text: string): Operation =>
-    connection
-      ? { op: 'update_connection', target: id, patch: { label: text || null } }
-      : { op: component ? 'update_component' : 'update_group', target: id, patch: { name: text } }
+  const change = async (name: string): Promise<Operation> => {
+    if (connection) return { op: 'update_connection', target: id, patch: { label: name || null } }
+    if (component) return { op: 'update_component', target: id, patch: { name } }
+    // the first name of a new group also gives its icon: "Docker", "Client"
+    const isNew = group?.name === NEW_GROUP.name && !group.icon
+    const icon = isNew ? await iconNamed(name) : null
+    return { op: 'update_group', target: id, patch: { name, ...(icon && { icon }) } }
+  }
   const isCentered = connection !== undefined || form !== 'card'
   const width = Math.max(LEAST_WIDTH, w) + 2 * PADDING
   return (
@@ -80,7 +92,7 @@ export function RenameInPlace({ geometry, id, save, onDone }: RenameInPlaceProps
           isRequired={!connection}
           isCentered={isCentered}
           suggestions={connection && diagram ? suggestLabels(diagram, id) : undefined}
-          onSave={(text) => save([change(text)])}
+          onSave={async (text) => save([await change(text)])}
           onDone={onDone}
         />
       </div>

@@ -128,8 +128,8 @@ it('changes the group of a component that is dropped in or out of it', () => {
   // the layout of this test draws the API out of its group
   expect(arrange({ diagram: DIAGRAM, geometry: inside }, ['web', 'api'])).toEqual([
     { op: 'move_to_group', target: 'web', group: 'server' },
-    { op: 'pin', target: 'web', position: { x: 10, y: 220 } },
     { op: 'move_to_group', target: 'api', group: null },
+    { op: 'pin', target: 'web', position: { x: 10, y: 220 } },
     { op: 'pin', target: 'api', position: { x: 300, y: 0 } },
   ])
   const linked = { ...DIAGRAM, connections: [{ id: 'a', from: 'web', to: 'server' }] }
