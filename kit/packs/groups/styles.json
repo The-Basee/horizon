@@ -1,0 +1,9 @@
+[
+  { "key": "application", "name": "Application", "icon": "lucide:app-window", "color": "violet", "border": "solid" },
+  { "key": "server", "name": "Server", "icon": "server", "color": "green", "border": "solid" },
+  { "key": "cloud", "name": "Cloud", "icon": "lucide:cloud", "color": "blue", "border": "solid" },
+  { "key": "region", "name": "Region", "icon": "lucide:earth", "color": "teal", "border": "solid" },
+  { "key": "private-network", "name": "Private network", "icon": "lucide:lock", "color": "amber", "border": "solid" },
+  { "key": "external-services", "name": "External services", "icon": "lucide:external-link", "color": "pink", "border": "solid" },
+  { "key": "trust-boundary", "name": "Trust boundary", "icon": "lucide:shield", "color": "red", "border": "dashed" }
+]

@@ -10,6 +10,9 @@ export type Save = (operations: Operation[]) => Promise<boolean>
 /** Sends one batch, and answers with the ids of what it created. It throws why it was refused. */
 export type Apply = (operations: Operation[]) => Promise<Record<string, ItemId>>
 
+/** The same, and answers the new ids by their `ref`. `null` when it was not saved. */
+export type Send = (operations: Operation[]) => Promise<Record<string, ItemId> | null>
+/** Connects two items. */
 export type Link = (from: ItemId, to: ItemId) => Promise<ItemId | null>
 
 /** Saves the changes of the person, and keeps why the last one was refused. */
@@ -36,8 +39,13 @@ export function useSave() {
     },
     [isLast],
   )
-  const send = useCallback(
-    async (operations: Operation[]) => {
+  const send = useCallback<Send>(
+    async (operations) => {
+      const { diagram } = useDiagramStore.getState()
+      // deleted while it was being edited: there is nothing left to change, and a message already says it
+      if (operations.some((change) => 'target' in change && !hasItem(diagram, change.target))) {
+        return null
+      }
       try {
         return await apply(operations)
       } catch (error) {
@@ -47,17 +55,7 @@ export function useSave() {
     },
     [apply],
   )
-  const save = useCallback<Save>(
-    async (operations) => {
-      const { diagram } = useDiagramStore.getState()
-      // deleted while it was being edited: there is nothing left to change, and a message already says it
-      if (operations.some((change) => 'target' in change && !hasItem(diagram, change.target))) {
-        return false
-      }
-      return (await send(operations)) !== null
-    },
-    [send],
-  )
+  const save = useCallback<Save>(async (operations) => (await send(operations)) !== null, [send])
   /** Answers with the id of the new connection. */
   const link = useCallback<Link>(
     async (from, to) => {
@@ -87,5 +85,5 @@ export function useSave() {
     return true
   }, [isLast, undo])
   const forgetFailure = useCallback(() => setFailure(null), [])
-  return { apply, save, link, repeated, undo, undoChange, failure, forgetFailure }
+  return { apply, save, send, link, repeated, undo, undoChange, failure, forgetFailure }
 }

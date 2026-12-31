@@ -4,6 +4,18 @@
   "has_trademarks": true,
   "entries": [
     {
+      "key": "nats-jetstream",
+      "name": "NATS JetStream",
+      "aliases": [
+        "jetstream",
+        "nats streaming"
+      ],
+      "category": "messaging",
+      "light": "nats.svg",
+      "source": "npm:@iconify-json/logos@1.2.21#nats-icon",
+      "licence": "CC0-1.0"
+    },
+    {
       "key": "javascript",
       "name": "JavaScript",
       "aliases": [

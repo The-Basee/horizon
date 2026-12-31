@@ -13,8 +13,10 @@ import { useToolStore } from '../draw/tool-store'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { FlowCanvas } from './flow-canvas'
+import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
 import type { CanvasState } from './hooks/use-picture'
+import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { Notice } from './notice'
 import type { Picture } from './to-flow'
@@ -49,7 +51,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { apply, save, link, repeated, undo, undoChange, failure, forgetFailure } = useSave()
+  const { apply, save, send, link, repeated, undo, undoChange, failure, forgetFailure } = useSave()
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
   const drawing = useDrawingStore()
@@ -58,6 +60,18 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const picture = state.kind === 'empty' ? EMPTY : state.kind === 'shown' ? state.picture : null
   // the first view shows the drawing too
   const isLoading = state.kind === 'loading' || (picture !== null && drawing.status === 'loading')
+  const handleAdded = (ids: ItemId[]) => {
+    setSelection(ids)
+    setNewId(ids[0] ?? null)
+  }
+  const hint = useAddImages({
+    pane,
+    projectId,
+    geometry: picture?.geometry ?? null,
+    selection,
+    send,
+    onAdded: handleAdded,
+  })
 
   const focusCanvas = () => pane.current?.focus()
   const hasLost = !isPanelOpen || deletion !== null
@@ -134,10 +148,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             pane={pane}
             isOpen={isAdding}
             onOpenChange={setIsAdding}
-            onAdded={(id) => {
-              setSelection([id])
-              setNewId(id)
-            }}
+            onAdded={(id) => handleAdded([id])}
           >
             <DrawBar undoChange={undoChange} />
           </AddComponent>
@@ -147,6 +158,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           role="status"
           className="pointer-events-none absolute inset-x-0 bottom-20 z-10 flex flex-col items-center gap-2 px-4"
         >
+          <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
           {state.kind === 'shown' && state.hasFailed ? (
             <Notice>
               <span>The layout could not be updated. Your changes are saved.</span>
