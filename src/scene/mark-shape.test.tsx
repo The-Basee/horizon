@@ -1,10 +1,13 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import type { Mark } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { drawnPicture } from '@/lib/drawn-picture'
 import { cornersOf, markArrowPath, pencilPath } from './mark-path.ts'
 import { SceneFile } from './scene-file.tsx'
+
+// jsdom has a real canvas, and its widths come from the fonts of the computer
+vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
 
 const at = (x: number, y: number) => ({ x, y })
 const MARKS: Mark[] = [
