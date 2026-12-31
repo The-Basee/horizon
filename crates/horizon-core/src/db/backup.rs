@@ -378,6 +378,9 @@ mod tests {
         // as the first version of the app made it
         version(
             "DROP TABLE drawings;
+             DROP TABLE cloud_icons;
+             DROP INDEX assets_hash;
+             ALTER TABLE assets DROP COLUMN category;
             PRAGMA user_version = 1;
              ALTER TABLE projects DROP COLUMN view;
              ALTER TABLE projects DROP COLUMN document_width;

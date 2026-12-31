@@ -62,6 +62,19 @@ People find an icon by its key, its name and its aliases; case, accents, spaces 
 accepted. What people type and what must come first is in [searches.txt](../crates/horizon-core/src/kit/searches.txt): add a line with a new
 icon.
 
+## The icons of the clouds
+
+They are in no pack: see [licences.md](licences.md). A person downloads the official ZIP and imports it on the Kit page. `clouds/` has one file
+of rules for each cloud:
+
+| Field | |
+| --- | --- |
+| `packs` | the ZIP files that are known. `take` finds the icons: `*` is any text inside one part of the path, and `category` and `name` say which `*` holds them, from 0 |
+| `names` | names that the files do not write well |
+| `aliases` | the short names people type, by the name of the icon |
+
+The names of the files change between versions. Put the new list in `crates/horizon-core/tests/fixtures/clouds/`, and never the icons.
+
 ## Where the first packs come from
 
 - `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from

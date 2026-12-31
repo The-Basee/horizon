@@ -106,7 +106,7 @@ impl Bench {
     }
 
     /// Adds a component with each of these icons.
-    fn draw(&self, project: ItemId, icons: &[&str]) -> Result<(), ApplyError> {
+    pub fn draw(&self, project: ItemId, icons: &[&str]) -> Result<(), ApplyError> {
         for icon in icons {
             let operation = json!({ "op": "add_component", "name": "A", "icon": icon });
             let request = BatchRequest {
@@ -593,7 +593,11 @@ fn the_list_has_every_icon_and_only_those_of_the_project() {
         .collect();
     assert_eq!(
         packs,
-        [("tech", "TECH", true), ("generic", "GENERIC", false)]
+        [
+            ("tech", "TECH", true),
+            ("generic", "GENERIC", false),
+            ("clouds", "Clouds", true)
+        ]
     );
     let names: Vec<_> = icons.iter().map(|icon| &*icon.name).collect();
     assert_eq!(names, ["User", "Redis", "Go", "Our logo"]);
