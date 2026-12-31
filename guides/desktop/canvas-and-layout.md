@@ -33,7 +33,11 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 ## `src/layout/`: computed, in a worker
 
 - Runs in a Web Worker, never in the interface thread, and in Node for the tests.
-- Same input, same output: items sorted by id, fixed seed, no clock, no randomness.
+- Same input, same output: items sorted by id, fixed seed, no clock, no randomness. The input is the diagram and its last places.
+- A small change stays close to the last places (`incremental.ts`): new arrows only, then a free place near what is connected
+  (`nearby.ts`), then neighbours pushed by the missing distance (`room.ts`). The checker looks at each result. With a defect, a change
+  of more than 30 % of the items (and more than 3), another direction or `relayout`, ELK places everything again.
+- Rust keeps the last 50 layouts, so undo brings back the exact places.
 - Every result carries its revision. A result for an old revision is thrown away.
 - A failure or a timeout keeps the previous geometry and is shown. Never an empty canvas.
 - A change here is measured on the 20 diagrams of `benchmarks/` before and after. Zero defects is the target
@@ -41,13 +45,15 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - ELK (`elkjs`) places a whole diagram, its arrows and its labels: [decision](../../docs/decisions/layout-engine.md), proposed to the
   team. ELK cannot keep a component at a place: `pins.ts` puts back what the person placed, and `router.ts` draws the arrows around it.
   The engine is used unmodified, as a separate file: its licence asks for it.
-- `pnpm bench` lays out the 20 diagrams in both directions and fails on a defect. `pnpm bench m9` runs one.
+- `pnpm bench` lays out the 20 diagrams in both directions and fails on a defect. `pnpm bench m9` runs one, and `pnpm bench --changes`
+  makes the 30 small changes of `benchmarks/changes/`.
 
 ## React Flow
 
 - Import `@xyflow/react/style.css`. Our node and edge types draw `src/scene/`, and are declared outside components.
 - Positions come from the geometry through one pure function. A drag ends in a batch, not in local state: from the
-  first one every component is pinned, so nothing moves by itself. **Tidy up** gives all places back to the layout.
+  first one every component is pinned, so nothing moves by itself. **Tidy up** gives all places back to the layout,
+  which starts again from nothing (`relayout`).
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
 - What is dragged goes to the innermost group under the pointer (`src/features/editor/groups/new-groups.ts`), and with the arrow keys to the one

@@ -1,0 +1,13 @@
+{
+  "direction": "TB",
+  "benchmark": "m1-rag",
+  "operations": [
+    {
+      "op": "update_component",
+      "target": "Vector index",
+      "patch": {
+        "name": "Index of all the vectors of the company"
+      }
+    }
+  ]
+}

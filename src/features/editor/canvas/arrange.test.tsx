@@ -109,14 +109,13 @@ it('gives the places back to the layout with Tidy up', async () => {
 
   await userEvent.click(screen.getByRole('button', { name: 'Tidy up' }))
 
-  await waitFor(() => expect(rust.batches).toEqual([[{ op: 'unpin', target: 'web' }]]))
+  await waitFor(() => expect(rust.batches).toEqual([tidyUp(rust.diagram)]))
+  expect(rust.batches[0]).toEqual([{ op: 'unpin', target: 'web' }, { op: 'relayout' }])
 })
 
-it('has no Tidy up for a board that nobody arranged', async () => {
-  await open()
-
-  expect(screen.queryByRole('button', { name: 'Tidy up' })).toBeNull()
-  expect(tidyUp(DIAGRAM)).toEqual([])
+it('starts again from nothing with Tidy up, also when nothing is pinned', () => {
+  // small changes can leave a board that a whole layout draws better
+  expect(tidyUp(DIAGRAM)).toEqual([{ op: 'relayout' }])
 })
 
 it('changes the group of a component that is dropped in or out of it', () => {

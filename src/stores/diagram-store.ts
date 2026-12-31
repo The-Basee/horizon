@@ -6,6 +6,7 @@ import {
   errorMessage,
   events,
   type Operation,
+  type SavedLayout,
 } from '@/ipc'
 
 type DiagramState = {
@@ -17,6 +18,8 @@ type DiagramState = {
   revision: number
   /** The saved places as JSON text. `null` when the layout must be computed again. */
   geometry: string | null
+  /** Without `geometry`: the last places, which the new ones stay close to. */
+  previous: SavedLayout | null
   /** Who made the last change: `user`, or `agent:<name>`. `null` until something changes. */
   actor: string | null
   /** Sends the changes. The screen follows when Rust says that they are saved. */
@@ -30,6 +33,7 @@ const closed = {
   diagram: null,
   revision: 0,
   geometry: null,
+  previous: null,
   actor: null,
 } as const
 
@@ -62,8 +66,16 @@ export function openDiagram(diagramId: string): () => void {
         const view = await commands.getDiagram(diagramId)
         if (isStopped) return
         if (getState().status !== 'ready' || view.revision >= getState().revision) {
-          const { diagram, revision, geometry = null } = view
-          setState({ status: 'ready', message: null, diagram, revision, geometry, actor })
+          const { diagram, revision, geometry = null, previous = null } = view
+          setState({
+            status: 'ready',
+            message: null,
+            diagram,
+            revision,
+            geometry,
+            previous,
+            actor,
+          })
         }
       } while (newest > asked && newest > getState().revision)
     } catch (error) {

@@ -128,6 +128,19 @@ it('computes a layout that is missing or old, and saves it with its revision', a
   ])
 })
 
+it('gives the last places to the layout, which stays close to them', async () => {
+  const before = { components: [WEB] }
+  holds({ components: [WEB, API] }, 7)
+  const geometry = lineUp(before, 6)
+  const previous = { diagram: before, geometry: JSON.stringify(geometry) }
+  rust.view = { ...rust.view, previous }
+  open()
+
+  await component('Web app')
+
+  expect(layout.previous).toEqual({ diagram: before, geometry })
+})
+
 it('keeps the picture when the layout fails, and tries again', async () => {
   holds({ components: [WEB] }, 1)
   open()

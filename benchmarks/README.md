@@ -55,6 +55,12 @@ A test finds them in the diagrams and compares them with the index, so each list
 each. It fails when there is a defect. `pnpm vitest run benchmarks` checks the same, and more. [`layout.ts`](layout.ts) runs the engine in
 Node for both.
 
+## Small changes
+
+[`changes/`](changes/) holds 30 changes of these diagrams: add, connect, group, remove and rename, with the names of the items in place of
+their ids. `pnpm bench --changes` lays out each one from the picture before it, and prints how many of the components moved more than 8 px.
+It fails with a defect, or when fewer than 80 % of the changes move fewer than 20 % of the components.
+
 ## Pictures
 
 [`pictures/`](pictures/) holds, for each file, the places the layout gave (`.geometry.json`) and the drawing of `src/scene/` on them, one SVG

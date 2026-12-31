@@ -113,7 +113,6 @@ export function FlowCanvas({
   const marks = useDrawingStore((state) => state.marks)
   const drawn = useMemo(() => drawnPicture(picture, marks), [picture, marks])
   const bounds = useMemo(() => wholeBounds(drawn), [drawn])
-  const arranged = tidyUp(saved.diagram)
   const targetRect = target ? rectOf(picture.geometry, target) : undefined
   const newBox = newId ? rectOf(picture.geometry, newId) : undefined
   const [opening] = useState(() => {
@@ -207,7 +206,7 @@ export function FlowCanvas({
       <ViewControls
         bounds={bounds}
         openedAt={opening.size}
-        onTidyUp={arranged.length > 0 ? () => void save(arranged) : null}
+        onTidyUp={saved.diagram.components?.length ? () => void save(tidyUp(saved.diagram)) : null}
       />
       {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       {renaming ? (

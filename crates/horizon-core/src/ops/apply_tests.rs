@@ -473,6 +473,59 @@ fn a_layout_is_kept_for_its_revision_only() {
 }
 
 #[test]
+fn undo_restores_geometry() {
+    let bench = Bench::new();
+    let view = || read_diagram(&bench.db, bench.id).unwrap().unwrap();
+    let save = |places: &str| {
+        save_layout(&bench.db, bench.id, view().revision, places).unwrap();
+    };
+    bench.send(sample()).unwrap();
+    save("1");
+    let first = view().diagram;
+
+    bench
+        .send(json!([{ "op": "add_component", "name": "Cache" }]))
+        .unwrap();
+    // the new layout starts from the last one
+    let previous = view().previous.unwrap();
+    assert_eq!((view().geometry, &previous.diagram), (None, &first));
+    assert_eq!(previous.geometry, "1");
+    save("2");
+    bench.send(json!([{ "op": "relayout" }])).unwrap();
+    // and this one from nothing
+    assert_eq!((view().geometry, view().previous), (None, None));
+    save("3");
+
+    for places in ["2", "1"] {
+        bench.undo().unwrap();
+        assert_eq!(view().geometry.as_deref(), Some(places));
+    }
+    for places in ["2", "3"] {
+        bench.redo().unwrap();
+        assert_eq!(view().geometry.as_deref(), Some(places));
+    }
+}
+
+#[test]
+fn only_the_last_layouts_are_kept() {
+    let bench = Bench::new();
+    for revision in 0..60 {
+        save_layout(&bench.db, bench.id, revision, "{}").unwrap();
+        bench
+            .send(json!([{ "op": "set_diagram", "title": revision.to_string() }]))
+            .unwrap();
+    }
+
+    let count: u32 = (bench.db)
+        .read(|db| {
+            db.query_row("SELECT count(*) FROM layouts", [], |row| row.get(0))
+                .map_err(Into::<crate::db::DbError>::into)
+        })
+        .unwrap();
+    assert_eq!(count, 50);
+}
+
+#[test]
 fn a_layout_has_a_limit_and_is_json() {
     let bench = Bench::new();
     let longest = format!("\"{}\"", "a".repeat(MAX_GEOMETRY_BYTES - 2));
