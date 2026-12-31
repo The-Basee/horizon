@@ -1,5 +1,5 @@
 import type { Point } from '@/ipc'
-import { boxOf, grow, type Segment, union } from './shapes.ts'
+import { boxOf, grow, type Segment, segmentsOf, sharedLength, union } from './shapes.ts'
 import type { Rect } from './types.ts'
 
 /**
@@ -8,6 +8,7 @@ import type { Rect } from './types.ts'
  */
 const TRIES = [
   { clearance: 12, reach: 160 },
+  { clearance: 12, reach: 480 },
   { clearance: 12, reach: Number.POSITIVE_INFINITY },
   { clearance: 4, reach: Number.POSITIVE_INFINITY },
 ]
@@ -42,9 +43,16 @@ export function findRoute(from: Rect, to: Rect, around: Around): Point[] {
   for (const { clearance, reach } of TRIES) {
     const area = grow(union([from, to]), reach)
     const points = search(from, to, near(around, area), { clearance, reach })
-    if (points) return points
+    // on another arrow: a little further away, there can be a way beside it
+    if (points && (reach !== TRIES[0]?.reach || !isOnArrow(points, around))) return points
   }
   return throughEverything(from, to)
+}
+
+function isOnArrow(points: Point[], { segments }: Around): boolean {
+  return segmentsOf(points).some((part) =>
+    segments.some((other) => sharedLength(part, other, 2) > END_GAP),
+  )
 }
 
 function near({ boxes, labels, segments, ends }: Around, area: Rect): Around {
