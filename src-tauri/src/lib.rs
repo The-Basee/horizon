@@ -68,6 +68,10 @@ fn registered() -> Builder<tauri::Wry> {
             commands::match_icons,
             commands::get_assets,
             commands::export_diagram,
+            commands::copy_picture,
+            commands::show_in_folder,
+            commands::export_choices,
+            commands::save_export_choices,
             commands::import_asset,
             commands::read_dropped,
             commands::list_images,
@@ -127,6 +131,7 @@ pub fn run() -> tauri::Result<()> {
             }
         }))
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_clipboard_manager::init())
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
@@ -155,6 +160,8 @@ pub fn run() -> tauri::Result<()> {
                 WebviewWindowBuilder::from_config(app.handle(), window)?
                     // on Linux, a pasted image can be read in no other way
                     .enable_clipboard_access()
+                    // macOS draws its buttons over the interface. Elsewhere the interface has its own, in place of a bar
+                    .decorations(cfg!(target_os = "macos"))
                     .build()?;
             }
             let app = app.handle();

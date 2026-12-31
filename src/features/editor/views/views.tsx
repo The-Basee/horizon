@@ -1,11 +1,14 @@
 import { cn } from 'cn'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ProjectSummary } from '@/ipc'
+import { useDiagramStore } from '@/stores/diagram-store'
 import { openDrawing } from '@/stores/drawing-store'
 import { useProjectStore } from '@/stores/project-store'
 import { Canvas } from '../canvas/canvas'
 import { usePicture } from '../canvas/hooks/use-picture'
+import { EMPTY } from '../canvas/to-flow'
 import { useFolder } from '../link/use-folder'
+import { useShownStore } from '../shown-store'
 import { Separator } from './separator'
 
 /** Read the first time a document is shown: its editor is large. */
@@ -30,6 +33,16 @@ export function Views({ project, isPanelOpen, onLeave }: ViewsProps) {
   useEffect(() => openDrawing(diagram_id), [diagram_id])
   const picture = state.kind === 'shown' ? state.picture : null
   useFolder(id, folder, picture)
+  const diagram = useDiagramStore((store) => store.diagram)
+  useEffect(() => {
+    useShownStore.setState(
+      // it can have a drawing, and a title
+      state.kind === 'empty'
+        ? { picture: { ...EMPTY, diagram: diagram ?? {} }, isCurrent: true }
+        : { picture, isCurrent: picture !== null && picture.diagram === diagram },
+    )
+    return () => useShownStore.setState({ picture: null, isCurrent: false })
+  }, [state.kind, picture, diagram])
   /** The width while the mouse moves the separator. */
   const [moving, setMoving] = useState<number | null>(null)
   const width = moving ?? document_width
