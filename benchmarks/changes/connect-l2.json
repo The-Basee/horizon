@@ -1,0 +1,11 @@
+{
+  "benchmark": "l2-multi-region",
+  "operations": [
+    {
+      "op": "connect",
+      "from": "Primary database",
+      "to": "On-call engineer",
+      "label": "Copies"
+    }
+  ]
+}

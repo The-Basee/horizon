@@ -1,0 +1,9 @@
+{
+  "benchmark": "m8-team-chat",
+  "operations": [
+    {
+      "op": "remove_component",
+      "target": "Messages"
+    }
+  ]
+}

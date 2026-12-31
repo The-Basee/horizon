@@ -1,0 +1,20 @@
+{
+  "benchmark": "s1-web-api-db",
+  "operations": [
+    {
+      "op": "add_group",
+      "ref": "new",
+      "name": "New group"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Reverse proxy",
+      "group": "new"
+    },
+    {
+      "op": "move_to_group",
+      "target": "REST API",
+      "group": "new"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "benchmark": "l1-multi-agent",
+  "operations": [
+    {
+      "op": "add_group",
+      "ref": "new",
+      "name": "New group",
+      "group": "Agents"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Reviewer",
+      "group": "new"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Code writer",
+      "group": "new"
+    }
+  ]
+}

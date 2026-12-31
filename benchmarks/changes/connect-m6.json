@@ -1,0 +1,11 @@
+{
+  "benchmark": "m6-video-platform",
+  "operations": [
+    {
+      "op": "connect",
+      "from": "Review page",
+      "to": "Courses data",
+      "label": "Sends events"
+    }
+  ]
+}

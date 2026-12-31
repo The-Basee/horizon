@@ -1,0 +1,17 @@
+{
+  "benchmark": "m10-machine-learning",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service",
+      "group": "Serving"
+    },
+    {
+      "op": "connect",
+      "from": "Prediction API",
+      "to": "new",
+      "label": "Features"
+    }
+  ]
+}

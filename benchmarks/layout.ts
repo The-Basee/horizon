@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas'
 import tokens from '../docs/design/tokens.json' with { type: 'json' }
 import type { Diagram } from '../src/ipc/index.ts'
+import type { Placed } from '../src/layout/changes.ts'
 import { type CheckOptions, checkLayout } from '../src/layout/check/check-layout.ts'
 import { connectElk, type ElkWorker } from '../src/layout/elk.ts'
 import { placeDiagram } from '../src/layout/engine.ts'
@@ -38,8 +39,8 @@ export function readBenchmark(name: string): Diagram {
   return JSON.parse(readFileSync(join(root, `benchmarks/${name}.json`), 'utf8'))
 }
 
-export function layoutInNode(diagram: Diagram, revision = 1) {
-  return placeDiagram(diagram, { revision, elk, measure, tokens })
+export function layoutInNode(diagram: Diagram, revision = 1, previous?: Placed) {
+  return placeDiagram(diagram, { revision, elk, measure, tokens, previous })
 }
 
 export function check(diagram: Diagram, geometry: Parameters<typeof checkLayout>[1], options: CheckOptions = {}) {

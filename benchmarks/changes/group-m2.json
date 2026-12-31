@@ -1,0 +1,22 @@
+{
+  "direction": "TB",
+  "benchmark": "m2-online-store",
+  "operations": [
+    {
+      "op": "add_group",
+      "ref": "new",
+      "name": "New group",
+      "group": "Services"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Catalog",
+      "group": "new"
+    },
+    {
+      "op": "move_to_group",
+      "target": "API gateway",
+      "group": "new"
+    }
+  ]
+}
