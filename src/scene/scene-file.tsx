@@ -1,11 +1,12 @@
 import type { Diagram, Mark } from '@/ipc'
 import type { Geometry, Rect } from '@/layout'
+import { Legend, legendHeight, legendOf } from './legend.tsx'
 import { MarkShape } from './mark-shape.tsx'
 import type { Assets } from './picture.tsx'
 import { Scene } from './scene.tsx'
 import { Sky } from './sky.tsx'
 import { type ThemeName, themes } from './theme.ts'
-import { titleHeight } from './title.tsx'
+import { type Heading, headingHeight } from './title.tsx'
 
 const MARGIN = 32
 
@@ -18,22 +19,29 @@ interface SceneFileProps {
   marks?: Mark[]
   /** With `none`, what is behind the picture is seen. */
   background?: 'plain' | 'sky' | 'none'
-  /** A part of a diagram has no title: it could be longer than the part. */
-  hasTitle?: boolean
+  /** The title over the diagram. A part of a diagram has none. */
+  heading?: Heading
 }
 
-/** The whole picture: the diagram, its title and the margin. */
-export function pageOf({
-  diagram,
-  geometry: { bounds },
-  hasTitle = true,
-}: Pick<SceneFileProps, 'diagram' | 'geometry' | 'hasTitle'>): Rect {
-  const { x, y, w, h } = bounds
-  const top = (hasTitle ? titleHeight(diagram) : 0) + MARGIN
-  return { x: x - MARGIN, y: y - top, w: w + 2 * MARGIN, h: h + top + MARGIN }
+type Placed = Pick<SceneFileProps, 'diagram' | 'geometry' | 'heading'>
+
+/** The space of the diagram, its title above and its legend under it. */
+export function wholeBounds({ diagram, geometry: { bounds }, heading }: Placed): Rect {
+  const above = heading ? headingHeight(heading) : 0
+  return {
+    ...bounds,
+    y: bounds.y - above,
+    h: bounds.h + above + legendHeight(legendOf(diagram)),
+  }
 }
 
-/** A diagram as a whole SVG, with its title and a margin: what the exported files are made from. */
+/** The whole picture, with its margin. */
+export function pageOf(picture: Placed): Rect {
+  const { x, y, w, h } = wholeBounds(picture)
+  return { x: x - MARGIN, y: y - MARGIN, w: w + 2 * MARGIN, h: h + 2 * MARGIN }
+}
+
+/** A diagram as a whole SVG, with its title, its legend and a margin: what the exported files are made from. */
 export function SceneFile({
   diagram,
   geometry,
@@ -41,9 +49,9 @@ export function SceneFile({
   assets,
   marks = [],
   background = 'plain',
-  hasTitle = true,
+  heading,
 }: SceneFileProps) {
-  const page = pageOf({ diagram, geometry, hasTitle })
+  const page = pageOf({ diagram, geometry, heading })
   const { x, y, w: width, h: height } = page
   const names = (diagram.components ?? []).map(({ name }) => name)
   return (
@@ -59,7 +67,8 @@ export function SceneFile({
         <rect {...{ x, y, width, height }} fill={themes[theme].background.color} />
       )}
       {background === 'sky' ? <Sky page={page} theme={themes[theme]} /> : null}
-      <Scene {...{ diagram, geometry, theme, assets }} idPrefix="p" hasTitle={hasTitle} />
+      <Scene {...{ diagram, geometry, theme, assets }} idPrefix="p" heading={heading} />
+      <Legend kinds={legendOf(diagram)} bounds={geometry.bounds} theme={themes[theme]} />
       {marks.map((mark) => (
         <MarkShape key={mark.id} mark={mark} theme={themes[theme]} />
       ))}

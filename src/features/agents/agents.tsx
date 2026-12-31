@@ -31,12 +31,12 @@ export function Agents() {
   const warning = problem ?? (setup ? WARNINGS[setup.place] : null)
 
   return (
-    <div className="mx-auto max-w-293 px-8.75 pt-7.75 pb-8">
+    <div className="px-4 pt-5 pb-8 sm:px-8.75 sm:pt-7.75">
       <h1 className="font-semibold text-2xl">Connect an AI agent</h1>
       <p className="mt-4 text-muted-foreground">
         Your agent can draw, check and export diagrams in Horizon. Horizon itself never goes online.
       </p>
-      <div className="mt-4 grid items-start gap-x-15 gap-y-4 min-[1152px]:grid-cols-[minmax(0,660px)_380px]">
+      <div className="mt-4 grid items-start gap-x-15 gap-y-4 min-[1152px]:grid-cols-[minmax(0,1fr)_380px]">
         <div className="flex min-w-0 flex-col gap-4">
           {warning ? (
             <p role="alert" className="text-destructive">

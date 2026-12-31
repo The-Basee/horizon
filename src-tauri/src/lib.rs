@@ -160,6 +160,8 @@ pub fn run() -> tauri::Result<()> {
                 WebviewWindowBuilder::from_config(app.handle(), window)?
                     // on Linux, a pasted image can be read in no other way
                     .enable_clipboard_access()
+                    // macOS draws its buttons over the interface. Elsewhere the interface has its own, in place of a bar
+                    .decorations(cfg!(target_os = "macos"))
                     .build()?;
             }
             let app = app.handle();

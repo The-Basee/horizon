@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { fitTo, reveal, SMALLEST_AT_OPENING } from './viewport'
+import { fitTo, isFitted, reveal, SMALLEST_AT_OPENING } from './viewport'
 
 const pane = { width: 1096, height: 696 }
 
@@ -28,4 +28,14 @@ it.each([
   ['far under', { x: 0, y: 5000 }, { x: 0, y: -4412, zoom: 1 }],
 ])('moves only for a new item that is not in view: %s', (_, at, expected) => {
   expect(reveal({ ...at, w: 184, h: 60 }, { x: 0, y: 0, zoom: 1 }, pane)).toEqual(expected)
+})
+
+it('knows a view that still shows the whole diagram', () => {
+  const bounds = { x: 10, y: 20, w: 2000, h: 900 }
+  const pane = { width: 1000, height: 700 }
+  const view = fitTo(bounds, pane)
+
+  expect(isFitted(view, bounds, pane)).toBe(true)
+  expect(isFitted({ ...view, x: view.x + 40 }, bounds, pane)).toBe(false)
+  expect(isFitted(view, bounds, { width: 600, height: 700 })).toBe(false)
 })
