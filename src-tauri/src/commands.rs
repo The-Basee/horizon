@@ -7,7 +7,7 @@ use horizon_core::{
     db::backup::{self, Backup},
     document::{self, Document},
     drawing::{self, Mark},
-    export::{self, Format, Picture},
+    export::{self, Choices, ExportError, Format, Picture},
     import::{self, ImportedAsset},
     kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
@@ -20,7 +20,8 @@ use horizon_core::{
 };
 use serde::{Deserialize, Serialize};
 use specta::Type;
-use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking};
+use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking, image::Image};
+use tauri_plugin_clipboard_manager::ClipboardExt;
 use tauri_plugin_dialog::DialogExt;
 
 use std::path::PathBuf;
@@ -405,7 +406,46 @@ pub async fn export_diagram(
     spawn_blocking(work)
         .await
         .map_err(|error| AppError::internal(&error))?
-        .map_err(|error: export::ExportError| error.into())
+        .map_err(|error: ExportError| error.into())
+}
+
+/// Puts the SVG text of the interface in the clipboard, as an image. Answers the characters that Horizon cannot draw.
+#[tauri::command]
+pub async fn copy_picture(handle: AppHandle, svg: String, scale: f32) -> Answer<Vec<char>> {
+    let work = move || {
+        let picture = Picture::read(&svg)?;
+        let pixels = picture.pixels(scale)?;
+        let image = Image::new_owned(pixels.rgba, pixels.width, pixels.height);
+        handle
+            .clipboard()
+            .write_image(&image)
+            .map_err(|error| AppError::internal(&error))?;
+        Ok(picture.missing().to_vec())
+    };
+    spawn_blocking(work)
+        .await
+        .map_err(|error| AppError::internal(&error))?
+}
+
+/// Shows a file that `export_diagram` wrote, in the file manager of the system. `name` is never a path.
+#[tauri::command]
+pub async fn show_in_folder(handle: AppHandle, name: String) -> Answer<()> {
+    let file = export::saved(&downloads(&handle)?, &name)?;
+    spawn_blocking(move || tauri_plugin_opener::reveal_item_in_dir(file))
+        .await
+        .map_err(|error| AppError::internal(&error))?
+        .map_err(|error| AppError::internal(&error))
+}
+
+/// What was chosen for the last picture.
+#[tauri::command]
+pub async fn export_choices(app: State<'_, App>) -> Answer<Choices> {
+    app.run(export::last).await
+}
+
+#[tauri::command]
+pub async fn save_export_choices(app: State<'_, App>, choices: Choices) -> Answer<()> {
+    app.run(move |db| export::remember(db, &choices)).await
 }
 
 /// Adds an image to a project, under a name made from the one of its file.
