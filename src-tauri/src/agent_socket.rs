@@ -6,7 +6,7 @@ use horizon_core::agent::{self, Wanted};
 use horizon_core::ops::Actor;
 use horizon_mcp::address::{self, Address};
 use horizon_mcp::message::{Failure, Outcome, Request};
-use horizon_mcp::params::{EditDiagram, GetDiagram, OpenProject, SearchKit};
+use horizon_mcp::params::{EditDiagram, GetDiagram, ImportAsset, OpenProject, SearchKit};
 use horizon_mcp::server::{self, Host};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -36,6 +36,7 @@ async fn answer(app: &App, request: Request) -> Outcome {
         "list_projects" => outcome(app.run(agent::list_projects).await),
         "open_project" => outcome(open_project(app, &client, params).await),
         "search_kit" => outcome(search_kit(app, params).await),
+        "import_asset" => outcome(import_asset(app, params).await),
         "get_diagram" => outcome(get_diagram(app, params).await),
         "edit_diagram" => outcome(edit_diagram(app, &client, params).await),
         method => Outcome::Error(Failure::new(
@@ -69,6 +70,16 @@ async fn search_kit(app: &App, params: Value) -> Result<String, AppError> {
     let SearchKit { project_id, texts } = read(params)?;
     let kit = app.kit()?;
     app.run(move |db| agent::search_kit(db, &kit, &project_id.unwrap_or_default(), &texts))
+        .await
+}
+
+async fn import_asset(app: &App, params: Value) -> Result<String, AppError> {
+    let ImportAsset {
+        project_id,
+        name,
+        svg,
+    } = read(params)?;
+    app.run(move |db| agent::import_asset(db, &project_id.unwrap_or_default(), &name, svg))
         .await
 }
 
@@ -246,6 +257,48 @@ mod tests {
                 .as_str()
                 .unwrap()
                 .contains("components=1")
+        );
+    }
+
+    #[test]
+    fn import_then_use() {
+        let bench = Bench::new();
+        let project = bench.open("Shop");
+        let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path fill="red" d="M1 1h7v7z"/></svg>"#;
+        let picture = json!({ "project_id": project, "name": "Robot.js", "svg": svg });
+
+        let answer = bench.ok("import_asset", picture.clone());
+        let (key, name) = answer.as_str().unwrap().split_once(' ').unwrap();
+
+        assert_eq!(name, "\"Robot.js\"");
+        // sent twice, it is still one picture
+        assert_eq!(bench.ok("import_asset", picture), answer);
+        let batch = json!([{ "op": "add_component", "name": "Robot", "icon": key, "form": "illustration" }]);
+        bench.ok(
+            "edit_diagram",
+            json!({ "project_id": project, "operations": batch }),
+        );
+        let text = bench.ok("get_diagram", json!({ "project_id": project }));
+        assert!(text.as_str().unwrap().contains(key), "{text}");
+    }
+
+    #[test]
+    fn a_picture_that_is_refused_says_what_to_do() {
+        let bench = Bench::new();
+        let project = bench.open("Shop");
+        let call = json!({ "project_id": project, "name": "Notes", "svg": "not a picture" });
+
+        let Outcome::Error(failure) = bench.call("import_asset", call) else {
+            panic!("this is not an SVG");
+        };
+
+        assert_eq!(failure.code, "IMAGE_REFUSED");
+        assert!(failure.message.contains("Nothing was added"), "{failure}");
+        let unnamed = json!({ "project_id": project, "name": " ", "svg": "<svg/>" });
+        assert_eq!(bench.code("import_asset", unnamed), "INVALID_VALUE");
+        assert_eq!(
+            bench.code("import_asset", json!({ "name": "A", "svg": "<svg/>" })),
+            "NOT_FOUND"
         );
     }
 
