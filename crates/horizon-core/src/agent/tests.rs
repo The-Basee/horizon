@@ -602,6 +602,8 @@ fn check_names_what_is_wrong_and_what_is_forgotten() {
     // the pack of a cloud that is on another computer
     let data = diagram.components.iter_mut().find(|it| it.name == "Data");
     data.unwrap().asset = Some("aws:gone".to_owned().into());
+    let redis = diagram.components.iter_mut().find(|it| it.name == "Redis");
+    redis.unwrap().asset = Some("gone".to_owned().into());
     let id = |name: &str| {
         diagram
             .components
@@ -639,7 +641,8 @@ fn check_names_what_is_wrong_and_what_is_forgotten() {
             "suggestions": [
                 "\"Redis\" has no connection",
                 "Group \"Workers\" is empty",
-                "\"Data\": its icon aws:gone is missing. Find another one with search_kit"
+                "\"Data\": its icon aws:gone is missing. Keep it: the person can import the official AWS pack on the Kit page",
+                "\"Redis\": its icon gone is missing. Find another one with search_kit"
             ]
         })
     );

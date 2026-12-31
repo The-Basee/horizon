@@ -28,7 +28,7 @@ use crate::db::{Db, DbError};
 use crate::model::{AssetKey, ItemId};
 use crate::projects::{ProjectError, find};
 
-pub use cloud::{Cloud, CloudPack, CloudReport, import_cloud, list_clouds};
+pub use cloud::{Cloud, CloudPack, CloudReport, cloud_of, import_cloud, list_clouds};
 pub use copied::{Copied, CopiedAsset, read_copied};
 pub(crate) use dropped::is_picture;
 pub use dropped::{dropped_files, read_file, read_zip};

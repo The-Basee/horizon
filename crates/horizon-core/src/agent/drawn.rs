@@ -8,6 +8,7 @@ use specta::Type;
 use super::{AgentError, project, read, text};
 use crate::db::Db;
 use crate::export::{Format, Picture};
+use crate::import;
 use crate::kit::{Kit, base64};
 use crate::model::{AssetKey, Diagram, ItemId};
 use crate::ops::{self, Actor, ApplyError, IconLookup};
@@ -202,8 +203,15 @@ fn missing_icons(db: &Db, kit: &Kit, diagram: &Diagram) -> Result<Vec<String>, A
     let gone = used.into_iter().filter(|(_, icon)| !found.contains(icon));
     Ok(text::limited(
         gone.map(|(name, icon)| {
+            let what = match import::cloud_of(icon) {
+                // the diagram is right: another icon would change it for everyone
+                Some(cloud) => format!(
+                    "Keep it: the person can import the official {cloud} pack on the Kit page"
+                ),
+                None => "Find another one with search_kit".to_owned(),
+            };
             format!(
-                "{}: its icon {} is missing. Find another one with search_kit",
+                "{}: its icon {} is missing. {what}",
                 text::quoted(name),
                 text::word(icon)
             )

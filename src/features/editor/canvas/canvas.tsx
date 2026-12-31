@@ -32,6 +32,7 @@ import type { CanvasState } from './hooks/use-picture'
 import { useSaid } from './hooks/use-said'
 import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
+import { MissingPacks } from './missing-packs'
 import { Notice } from './notice'
 import { EMPTY } from './to-flow'
 
@@ -116,7 +117,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
     refuse,
   })
 
-  const focusCanvas = () => pane.current?.focus()
+  const focusCanvas = useCallback(() => pane.current?.focus(), [])
   const hasLost = !isPanelOpen || deletion !== null
   useEffect(() => {
     // the control that had the focus left with the panel, or with its item
@@ -225,6 +226,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           {/* always there, so that a screen reader says the text when it arrives */}
           <div role="status" className="flex max-w-full flex-col items-center gap-2">
             <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
+            <MissingPacks projectId={projectId} diagram={diagram ?? {}} onDone={focusCanvas} />
             {state.kind === 'shown' && state.hasFailed ? (
               <Notice>
                 <span>The layout could not be updated. Your changes are saved.</span>

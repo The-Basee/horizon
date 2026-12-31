@@ -2,8 +2,14 @@ import { create } from 'zustand'
 import { type AssetKey, commands, type Diagram } from '@/ipc'
 import type { Assets } from '@/scene/picture'
 
-/** The icons already read. They stay until the app closes: only `reloadAsset` changes one. */
-export const useAssetStore = create<{ assets: Assets }>(() => ({ assets: {} }))
+type AssetState = {
+  /** The icons already read. They stay until the app closes: only `reloadAsset` changes one. */
+  assets: Assets
+  /** The keys that were asked for and are not on this computer. */
+  missing: AssetKey[]
+}
+
+export const useAssetStore = create<AssetState>(() => ({ assets: {}, missing: [] }))
 
 /** The keys already asked for, found or not. */
 const asked = new Set<string>()
@@ -20,8 +26,13 @@ export async function loadAssets(icons: AssetKey[]): Promise<void> {
   for (const key of keys) asked.add(key)
   try {
     const found = await commands.getAssets(keys)
-    useAssetStore.setState(({ assets }) => ({
-      assets: { ...assets, ...Object.fromEntries(found.map((asset) => [asset.key, asset])) },
+    const read = Object.fromEntries(found.map((asset) => [asset.key, asset]))
+    useAssetStore.setState(({ assets, missing }) => ({
+      assets: { ...assets, ...read },
+      missing: [
+        ...missing.filter((key) => !keys.includes(key)),
+        ...keys.filter((key) => !(key in read)),
+      ],
     }))
   } catch {
     // the diagram works without its icons: they are asked for again the next time
