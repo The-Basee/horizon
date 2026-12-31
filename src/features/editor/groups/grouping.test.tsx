@@ -106,7 +106,9 @@ async function openWith(names: string[]) {
     fireEvent.keyDown(document, { key: 'Shift' })
     // the canvas takes a click only after it has measured what it shows
     await waitFor(() => {
-      if (!element.getAttribute('aria-label')?.includes('selected')) fireEvent.click(element)
+      if (!element.getAttribute('aria-label')?.includes('selected')) {
+        fireEvent.click(element, { shiftKey: true })
+      }
       expect(element).toHaveAccessibleName(`${name}, selected`)
     })
   }

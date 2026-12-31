@@ -21,6 +21,8 @@ const TOUCH = 16
 
 interface DrawLayerProps {
   picture: Picture
+  /** A drag moves the board: the hand, or Space. */
+  isHand: boolean
   /** The selection of components leaves when a drawing is taken. */
   onTake: () => void
   /** An arrow went from one item to another. */
@@ -30,7 +32,7 @@ interface DrawLayerProps {
 }
 
 /** What the person draws and writes. Inside React Flow, so that it moves and zooms with the diagram. */
-export function DrawLayer({ picture, onTake, onLink, onWriteOn }: DrawLayerProps) {
+export function DrawLayer({ picture, isHand, onTake, onLink, onWriteOn }: DrawLayerProps) {
   const marks = useDrawingStore((state) => state.marks)
   const { tool, selectedId, linkFrom, writing, dropped } = useToolStore()
   /** What the pointer draws, moves or bends now. Saved when it is released. */
@@ -61,7 +63,7 @@ export function DrawLayer({ picture, onTake, onLink, onWriteOn }: DrawLayerProps
           <MarkItem key={mark.id} mark={mark} touch={touch} onDraft={setDraft} onTake={onTake} />
         ))}
         {selected ? <SelectedMark mark={selected} targets={targets} onDraft={setDraft} /> : null}
-        {tool === 'hand' ? <HandArea /> : null}
+        {isHand ? <HandArea /> : null}
         {tool === 'select' || tool === 'hand' ? null : (
           <Sketch
             tool={tool}
