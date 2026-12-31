@@ -6,6 +6,19 @@ import { parentsOf } from '@/layout/tree'
 /** A diagram and the places of the same revision. */
 export type Picture = { diagram: Diagram; geometry: Geometry }
 
+/** What can be drawn on before there is a component. */
+export const EMPTY: Picture = {
+  diagram: {},
+  geometry: {
+    revision: 0,
+    bounds: { x: 0, y: 0, w: 0, h: 0 },
+    boxes: {},
+    groups: {},
+    routes: {},
+    text: {},
+  },
+}
+
 /** A path of a connection, and how much of it is seen, from 0 to 1. */
 export type Arrow = { route: Route; opacity: number }
 

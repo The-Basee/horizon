@@ -68,6 +68,13 @@ export const commands = {
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
 	/** Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG. */
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
+	/** Puts the SVG text of the interface in the clipboard, as an image. Answers the characters that Horizon cannot draw. */
+	copyPicture: (svg: string, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<string[]>("copy_picture", { svg, scale }, options),
+	/** Shows a file that `export_diagram` wrote, in the file manager of the system. `name` is never a path. */
+	showInFolder: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("show_in_folder", { name }, options),
+	/** What was chosen for the last picture. */
+	exportChoices: (options?: InvokeOptions) => __TAURI_INVOKE<Choices>("export_choices", undefined, options),
+	saveExportChoices: (choices: Choices, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_export_choices", { choices }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
 	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
@@ -245,6 +252,14 @@ export type Change = {
 	actor: string,
 	/**  Milliseconds since 1970. */
 	at: number,
+};
+
+export type Choices = {
+	format: Format,
+	/**  Of a PNG: 1, 2 or 3 pixels for each one of the canvas. */
+	size: number,
+	/**  The night sky behind the diagram, or nothing. */
+	has_sky: boolean,
 };
 
 /**  A name of the palette. The theme decides the real colour. */

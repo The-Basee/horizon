@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import {
   Archive,
   Bot,
@@ -12,6 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { QuitQuestion } from '@/components/quit-question'
 import { type Place, Sidebar } from '@/components/sidebar'
+import { WindowButtons } from '@/components/window-buttons'
 import { WindowSky } from '@/components/window-sky'
 import { Agents } from '@/features/agents'
 import { EditorPage } from '@/features/editor'
@@ -20,6 +22,7 @@ import { ImportMermaid } from '@/features/import-mermaid'
 import { ImportDialog, Kit } from '@/features/kit'
 import { Backups } from '@/features/settings'
 import type { Template } from '@/ipc'
+import { isMac } from '@/lib/platform'
 import { projectLook } from '@/lib/project-look'
 import { takesKeys } from '@/lib/takes-keys'
 import { followAgents, useAgentStore } from '@/stores/agent-store'
@@ -158,7 +161,8 @@ export function App() {
   )
 
   return (
-    <WindowSky className="flex h-screen overflow-hidden">
+    <WindowSky className="relative flex h-screen overflow-hidden">
+      {isMac ? null : <WindowButtons />}
       <Sidebar
         place={place}
         onOpen={(next) => (typeof next === 'object' ? open(next.projectId) : setPlace(next))}
@@ -176,7 +180,13 @@ export function App() {
         }
         counts={{ kit: kitCount, trash: status === 'ready' ? trash.length : undefined }}
       />
-      <main className="my-2 me-2 ms-1 min-w-0 flex-1 overflow-auto rounded-xl border bg-background">
+      <main
+        className={cn(
+          'me-2 ms-1 mb-2 min-w-0 flex-1 overflow-auto rounded-xl border bg-background',
+          // elsewhere, under the buttons of the window
+          isMac ? 'mt-2' : 'mt-8',
+        )}
+      >
         {/* a new element for each page, so that it arrives */}
         <div
           key={typeof place === 'object' ? place.projectId : place}

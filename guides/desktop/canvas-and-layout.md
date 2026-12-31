@@ -20,6 +20,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - One `<text>` for each line, at the place given by the geometry. Fonts: Inter and Noto Sans Arabic, shipped with the app.
 - A right-to-left text is put between two Unicode marks (U+2067 and U+2069), not under `direction="rtl"`: the marks need no change of
   `text-anchor`. `usvg` loses letters when one text needs two fonts, so the export needs Inter and Noto Sans Arabic in one file (C1.4).
+- `SceneFile` is the whole file, over a plain background, the night sky (`sky.tsx`) or nothing. Copy and export (`src/features/export/`) send its
+  text to Rust, which makes the file or the image of the clipboard: no picture goes back through the interface.
 - Icons are `<image>` with a data URI, so an icon can never run code. Arrow heads are paths, not `<marker>`.
 - Ids inside the SVG start with a prefix given by the caller, so that two pictures on a page do not mix.
 - The drawing of each benchmark is saved in `benchmarks/pictures/`: a change of `src/scene/` shows there
