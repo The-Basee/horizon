@@ -62,6 +62,9 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
   and offers "Fix" (moves the fewest pins) and "Unpin". The pins never move by themselves.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
+- With Select, a drag on the empty canvas draws a selection box (`canvas/selection-box.tsx`). It takes each component it touches, a group
+  only when it holds all of it, and no arrow. Shift adds to the selection. With Cmd/Ctrl the box can start on a group or a component.
+- The board moves with the hand (`H`), Space held, the middle button or the wheel.
 - What is dragged goes to the innermost group under the pointer (`src/features/editor/groups/new-groups.ts`), and with the arrow keys to the one
   under its middle. Groups are at most 5 levels deep in the editor: the core does not refuse a deeper file.
 

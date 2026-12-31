@@ -149,6 +149,18 @@
   .react-flow__attribution a {
     color: var(--text-tertiary);
   }
+  .react-flow__pane.selection,
+  .react-flow__pane.selection::before {
+    cursor: default;
+  }
+  .react-flow__selection {
+    background: color-mix(in srgb, var(--foreground) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--foreground) 50%, transparent);
+  }
+  /* over what a box selected: one item of it could not be clicked */
+  .react-flow__nodesselection {
+    display: none;
+  }
   .react-flow__node:focus-visible {
     @apply rounded-xl;
     outline: 2px solid var(--ring);

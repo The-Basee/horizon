@@ -1,5 +1,5 @@
 import '@xyflow/react/style.css'
-import { Background, ReactFlow } from '@xyflow/react'
+import { Background, ReactFlow, useKeyPress } from '@xyflow/react'
 import {
   type Dispatch,
   type RefObject,
@@ -10,6 +10,7 @@ import {
 } from 'react'
 import type { ItemId } from '@/ipc'
 import { drawnPicture } from '@/lib/drawn-picture'
+import { isMac } from '@/lib/platform'
 import { SceneDefs } from '@/scene/scene-defs'
 import { wholeBounds } from '@/scene/scene-file'
 import { themes } from '@/scene/theme'
@@ -17,7 +18,7 @@ import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
 import { DrawLayer } from '../draw/draw-layer'
 import { rectOf } from '../draw/item-at'
-import { selectMark, takeTool } from '../draw/tool-store'
+import { selectMark, takeTool, useToolStore } from '../draw/tool-store'
 import { GroupOutline } from '../groups/group-outline'
 import type { Link, Save } from '../panel/hooks/use-save'
 import { tidyUp } from './arrange'
@@ -32,6 +33,7 @@ import { usePinKey } from './hooks/use-pin-key'
 import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
+import { SelectionBox } from './selection-box'
 import { Surroundings } from './surroundings'
 import type { ConnectionEdge as FlowEdge, FlowNode, Picture } from './to-flow'
 import { ViewControls } from './view-controls'
@@ -45,6 +47,12 @@ const TEXTS = {
   'node.a11yDescription.default': 'Press Enter to select it.',
   'edge.a11yDescription.default': '',
 }
+
+/** The wheel of the mouse, pressed: it moves the board with any tool. */
+const MIDDLE_BUTTON = [1]
+
+/** Held, a box can start on a group or a component too. */
+const BOX_KEY = isMac ? 'Meta' : 'Control'
 
 interface FlowCanvasProps {
   picture: Picture
@@ -96,6 +104,8 @@ export function FlowCanvas({
   } = useArrange({ picture: saved, selection, save })
   const flow = useMovement(picture, isMoving)
   usePinKey(saved, selection, save)
+  const isSpaceDown = useKeyPress('Space', { target: window, preventDefault: false })
+  const isHand = useToolStore(({ tool }) => tool === 'hand' || (tool === 'select' && isSpaceDown))
   const nodes = useMemo(
     () =>
       flow.nodes.map(
@@ -170,6 +180,10 @@ export function FlowCanvas({
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
       onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
       onPaneClick={() => selectMark(null)}
+      onNodeClick={({ shiftKey }, { id }) => {
+        // React Flow leaves the others selected. The end of a drag is not a click
+        if (!shiftKey && selection.length > 1) onSelect([id])
+      }}
       onNodeDoubleClick={(_, { id }) => onRename(id)}
       onEdgeDoubleClick={(_, { id }) => onRename(id)}
       onKeyDownCapture={handleKeyDown}
@@ -179,6 +193,8 @@ export function FlowCanvas({
       defaultViewport={opening.view}
       minZoom={ZOOM.smallest}
       maxZoom={ZOOM.largest}
+      selectionOnDrag
+      panOnDrag={isHand || MIDDLE_BUTTON}
       panOnScroll
       panOnScrollSpeed={1}
       zoomOnDoubleClick={false}
@@ -187,7 +203,7 @@ export function FlowCanvas({
       nodesConnectable={false}
       edgesFocusable={false}
       deleteKeyCode={null}
-      selectionKeyCode={null}
+      selectionKeyCode={BOX_KEY}
       multiSelectionKeyCode="Shift"
       panActivationKeyCode={null}
       ariaLabelConfig={TEXTS}
@@ -203,8 +219,10 @@ export function FlowCanvas({
         bgColor="transparent"
       />
       <Surroundings {...drawn} />
+      <SelectionBox picture={picture} selection={selection} onSelect={onSelect} />
       <DrawLayer
         picture={picture}
+        isHand={isHand}
         onTake={leaveSelection}
         onLink={handleLink}
         onWriteOn={onRename}
