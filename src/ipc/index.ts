@@ -12,6 +12,7 @@ export {
   type Backup,
   type BatchResult,
   type Change,
+  type Choices,
   type Component,
   type ComponentPatch,
   type Connection,

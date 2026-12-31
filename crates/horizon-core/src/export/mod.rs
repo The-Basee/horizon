@@ -1,5 +1,6 @@
 //! Files made from the picture that the interface draws: one SVG text gives them all.
 
+mod choices;
 mod file;
 pub(crate) mod fonts;
 mod pdf;
@@ -7,18 +8,19 @@ mod pdf;
 use resvg::tiny_skia::{Pixmap, Transform};
 use resvg::usvg::roxmltree::Document;
 use resvg::usvg::{self, ImageHrefResolver, Options, Tree, WriteOptions};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use specta::Type;
 
+pub use choices::{Choices, last, remember};
 pub(crate) use file::file_name;
-pub use file::save;
+pub use file::{save, saved};
 
 /// The longest side of a PNG, in pixels.
 const MAX_SIDE: f32 = 16_000.0;
 /// The most pixels of a PNG: 400 MB of memory while it is made.
 const MAX_PIXELS: f32 = 100_000_000.0;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Type)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum Format {
     Svg,
@@ -51,10 +53,19 @@ pub enum ExportError {
     DiskFull,
     #[error("this folder cannot be written: nothing was saved")]
     ReadOnly,
+    #[error("this file is not in the folder any more")]
+    Gone,
     #[error("the PDF could not be made: {0}")]
     Pdf(svg2pdf::ConversionError),
     #[error("the picture could not be saved")]
     File(#[source] std::io::Error),
+}
+
+/// A picture for the clipboard: four bytes for each pixel, from the top left.
+pub struct Pixels {
+    pub width: u32,
+    pub height: u32,
+    pub rgba: Vec<u8>,
 }
 
 /// A picture that is ready to become a file.
@@ -156,6 +167,28 @@ impl Picture {
     }
 
     fn png(&self, scale: f32) -> Result<Vec<u8>, ExportError> {
+        self.draw(scale)?
+            .encode_png()
+            .map_err(|error| ExportError::File(std::io::Error::other(error)))
+    }
+
+    /// # Errors
+    /// `TooLarge` or `Scale`.
+    pub fn pixels(&self, scale: f32) -> Result<Pixels, ExportError> {
+        let drawn = self.draw(scale)?;
+        Ok(Pixels {
+            width: drawn.width(),
+            height: drawn.height(),
+            rgba: drawn
+                .pixels()
+                .iter()
+                .map(|pixel| pixel.demultiply())
+                .flat_map(|color| [color.red(), color.green(), color.blue(), color.alpha()])
+                .collect(),
+        })
+    }
+
+    fn draw(&self, scale: f32) -> Result<Pixmap, ExportError> {
         if !(scale.is_finite() && scale > 0.0) {
             return Err(ExportError::Scale);
         }
@@ -174,9 +207,7 @@ impl Picture {
             Transform::from_scale(scale, scale),
             &mut pixels.as_mut(),
         );
-        pixels
-            .encode_png()
-            .map_err(|error| ExportError::File(std::io::Error::other(error)))
+        Ok(pixels)
     }
 }
 
