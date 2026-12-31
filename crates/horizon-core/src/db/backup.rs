@@ -104,6 +104,10 @@ pub fn restore(db: &Db, name: &str, folders: &[PathBuf], kept: &Path) -> Result<
     source.execute_batch("DROP TABLE backup_info")?;
 
     let mut live = db.lock();
+    // without one column of ours, the app would open on data that it cannot read
+    if columns(&source)? != columns(&live)? {
+        return Err(BackupError::NotABackup);
+    }
     write(&live, kept, "before-restore")?;
     // one transaction: after a power cut, either the old data or the new one is complete
     backup::Backup::new(&source, &mut live)?.run_to_completion(
@@ -112,6 +116,17 @@ pub fn restore(db: &Db, name: &str, folders: &[PathBuf], kept: &Path) -> Result<
         None,
     )?;
     Ok(())
+}
+
+/// The columns of every table. Not the SQL text: another version of SQLite can write it in another way.
+fn columns(connection: &Connection) -> rusqlite::Result<Vec<String>> {
+    connection
+        .prepare(
+            "SELECT concat_ws(' ', t.name, c.name, c.type, c.\"notnull\", c.pk)
+             FROM sqlite_schema t, pragma_table_info(t.name) c WHERE t.type = 'table' ORDER BY 1",
+        )?
+        .query_map([], |row| row.get(0))?
+        .collect()
 }
 
 /// Written under another name first, so that a stop in the middle never looks like a good backup.
@@ -396,6 +411,21 @@ mod tests {
             assert!(listed.problem.is_some());
             assert!(matches!(bench.restore(&name), Err(BackupError::NotABackup)));
         }
+        assert_eq!(bench.names(), ["Work"]);
+    }
+
+    /// Found by random input.
+    #[test]
+    fn a_backup_without_a_column_of_ours_is_refused() {
+        let bench = Bench::new();
+        bench.add("Work");
+        let name = bench.make().name;
+        Connection::open(bench.folders[0].join(&name))
+            .unwrap()
+            .execute_batch("ALTER TABLE projects RENAME COLUMN last_opened_at TO other")
+            .unwrap();
+
+        assert!(matches!(bench.restore(&name), Err(BackupError::NotABackup)));
         assert_eq!(bench.names(), ["Work"]);
     }
 
