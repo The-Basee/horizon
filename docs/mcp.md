@@ -42,6 +42,7 @@ After an edit: `check_diagram` and `render_diagram`.
 ```
 
 The first word is the key to write in `icon`. The pictures the person added to the project are found too.
+A component with a key that starts with `illustration:` also needs `"form": "illustration"`: the drawing is too small to read on a card.
 
 When nothing fits, `import_asset` adds a picture that the agent draws or takes from the code, as the text of an SVG. It answers the same
 way, `project:0193... "Warehouse robot"`, and the key can be used at once. In place of the text, `path` names an SVG, PNG, JPG or WebP

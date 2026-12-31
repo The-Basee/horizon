@@ -69,7 +69,7 @@ impl Bench {
 
     /// The icons Horizon ships.
     pub fn real() -> Self {
-        let packs = ["generic", "interface", "tech"].map(|pack| {
+        let packs = ["generic", "illustrations", "interface", "tech"].map(|pack| {
             let file = format!(
                 "{}/../../kit/packs/{pack}/pack.json",
                 env!("CARGO_MANIFEST_DIR")
@@ -609,6 +609,47 @@ fn a_name_finds_its_icon_only_when_it_is_exact() {
         keys,
         ["postgresql", "postgresql", "kubernetes", "", "", "", ""]
     );
+}
+
+#[test]
+fn an_agent_sees_each_illustration_by_its_name() {
+    let bench = Bench::real();
+    let KitList { icons, .. } = bench.kit.list(&bench.db, None).unwrap();
+    let mut drawn = icons;
+    drawn.retain(|icon| icon.pack.as_deref() == Some(ILLUSTRATIONS));
+    assert_eq!(drawn.len(), 30);
+
+    // an agent is given 3 icons for a text
+    let hidden: Vec<_> = drawn
+        .iter()
+        .filter(|icon| {
+            let hits = bench.kit.search(&bench.db, &icon.name, None, 3).unwrap();
+            hits.iter().all(|hit| hit.key != icon.key)
+        })
+        .map(|icon| &icon.name)
+        .collect();
+    assert!(hidden.is_empty(), "{hidden:?}");
+}
+
+#[test]
+fn an_illustration_is_found_after_its_equals_and_never_given_to_a_name() {
+    let bench = Bench::new(&[
+        (
+            "illustrations",
+            vec![
+                icon("illustration:phone", "Phone", &[]),
+                icon("illustration:doctor", "Doctor", &[]),
+            ],
+        ),
+        ("interface", vec![icon("lucide:phone", "Phone", &[])]),
+        ("tech", vec![icon("phone", "Phone", &[])]),
+    ]);
+
+    let hits = bench.kit.search(&bench.db, "phone", None, 5).unwrap();
+    let packs: Vec<_> = hits.iter().filter_map(|hit| hit.pack.as_deref()).collect();
+    assert_eq!(packs, ["tech", "interface", "illustrations"]);
+    assert_eq!(bench.names("doctor", None), ["Doctor"]);
+    assert_eq!(bench.kit.named(&["doctor".to_owned()]), [None]);
 }
 
 #[test]

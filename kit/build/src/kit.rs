@@ -128,12 +128,12 @@ fn icon<'a>(pack: &'a Pack, entry: &'a Entry, fonts: &Arc<Database>) -> Result<I
 type ColorNames = [(&'static str, &'static str); 3];
 const LIGHT: ColorNames = [
     ("var-ink", "textOnLight"),
-    ("var-accent", "dawn"),
+    ("var-accent", "line"),
     ("var-surface", "starlight"),
 ];
 const DARK: ColorNames = [
     ("var-ink", "starlight"),
-    ("var-accent", "dawn"),
+    ("var-accent", "line"),
     ("var-surface", "node"),
 ];
 
