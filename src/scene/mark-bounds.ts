@@ -17,7 +17,9 @@ export function boundsOf({ shape }: Mark, measure: (text: string) => number): Re
     }
   }
   const points: Point[] =
-    shape.type === 'pencil' ? shape.points : [shape.start, bendOf(shape), shape.end]
+    shape.type === 'pencil'
+      ? shape.points
+      : [shape.start, ...(shape.type === 'arrow' ? [bendOf(shape)] : []), shape.end]
   const xs = points.map(({ x }) => x)
   const ys = points.map(({ y }) => y)
   const x = xs.reduce((a, b) => Math.min(a, b)) - AROUND

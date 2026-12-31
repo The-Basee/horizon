@@ -1,6 +1,6 @@
 import type { Mark } from '@/ipc'
 import tokens from '../../docs/design/tokens.json'
-import { markArrowPath, pencilPath } from './mark-path.ts'
+import { markPath } from './mark-path.ts'
 import { SceneText } from './scene-text.tsx'
 import type { Theme } from './theme.ts'
 
@@ -22,11 +22,9 @@ export function MarkShape({ mark: { shape, color }, theme }: MarkShapeProps) {
       <SceneText lines={text.split('\n')} x={at.x} top={at.y} style={MARK_TEXT} paint={paint} />
     )
   }
-  const { line, head } =
-    shape.type === 'arrow' ? markArrowPath(shape) : { line: pencilPath(shape.points), head: '' }
   return (
     <path
-      d={line + head}
+      d={markPath(shape)}
       fill="none"
       stroke={paint.color}
       strokeWidth={MARK_WIDTH}
