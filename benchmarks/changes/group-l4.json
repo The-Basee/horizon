@@ -1,0 +1,21 @@
+{
+  "benchmark": "l4-data-pipeline",
+  "operations": [
+    {
+      "op": "add_group",
+      "ref": "new",
+      "name": "New group",
+      "group": "Bronze"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Raw files",
+      "group": "new"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Counts",
+      "group": "new"
+    }
+  ]
+}

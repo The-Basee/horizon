@@ -1,0 +1,17 @@
+{
+  "benchmark": "l5-dense",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service",
+      "group": "Hospital"
+    },
+    {
+      "op": "connect",
+      "from": "Integration hub",
+      "to": "new",
+      "label": "Asks for results"
+    }
+  ]
+}

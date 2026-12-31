@@ -10,8 +10,10 @@ import { useDrawingStore } from '@/stores/drawing-store'
 import { AddComponent } from '../add/add-component'
 import { DrawBar } from '../draw/draw-bar'
 import { useToolStore } from '../draw/tool-store'
+import { useGrouping } from '../groups/use-grouping'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
+import { QuickEntry } from '../quick-entry/quick-entry'
 import { useShownStore } from '../shown-store'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
@@ -43,7 +45,19 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { apply, save, send, link, repeated, undo, undoChange, failure, forgetFailure } = useSave()
+  const [renaming, setRenaming] = useState<ItemId | null>(null)
+  const { apply, save, send, link, repeated, undo, undoChange, failure, refuse, forgetFailure } =
+    useSave()
+  const group = useGrouping({
+    selection,
+    send,
+    refuse,
+    onGrouped: useCallback((id: ItemId) => {
+      setSelection([id])
+      setNewId(id)
+      setRenaming(id)
+    }, []),
+  })
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
   const drawing = useDrawingStore()
@@ -79,7 +93,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
         // the focus comes back here when the box to add closes
         tabIndex={-1}
         aria-busy={isLoading}
-        className="relative min-w-0 flex-1 outline-hidden"
+        className="@container relative min-w-0 flex-1 outline-hidden"
       >
         {isLoading ? (
           <Middle>
@@ -113,6 +127,8 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             onSelect={setSelection}
             newId={newId}
             onRevealed={forgetNew}
+            renaming={renaming}
+            onRename={setRenaming}
             save={save}
             link={link}
           />
@@ -143,12 +159,19 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             onAdded={(id) => handleAdded([id])}
           >
             <DrawBar undoChange={undoChange} />
+            <QuickEntry
+              key={projectId}
+              projectId={projectId}
+              apply={apply}
+              onAdded={handleAdded}
+              onLeave={focusCanvas}
+            />
           </AddComponent>
         )}
         {/* always there, so that a screen reader says the text when it arrives */}
         <div
           role="status"
-          className="pointer-events-none absolute inset-x-0 bottom-20 z-10 flex flex-col items-center gap-2 px-4"
+          className="pointer-events-none absolute inset-x-0 bottom-30 z-10 flex flex-col items-center gap-2 px-4 @min-[860px]:bottom-20"
         >
           <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
           {state.kind === 'shown' && state.hasFailed ? (
@@ -226,6 +249,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           selection={selection}
           onSelect={setSelection}
           save={save}
+          onGroup={group}
         />
       ) : null}
     </div>

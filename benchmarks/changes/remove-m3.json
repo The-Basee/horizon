@@ -1,0 +1,10 @@
+{
+  "direction": "TB",
+  "benchmark": "m3-saas-tenants",
+  "operations": [
+    {
+      "op": "remove_component",
+      "target": "Web app"
+    }
+  ]
+}

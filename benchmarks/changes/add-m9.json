@@ -1,0 +1,17 @@
+{
+  "direction": "TB",
+  "benchmark": "m9-kubernetes",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service",
+      "group": "System"
+    },
+    {
+      "op": "connect",
+      "from": "Ingress",
+      "to": "new"
+    }
+  ]
+}

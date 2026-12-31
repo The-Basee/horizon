@@ -1,0 +1,11 @@
+{
+  "benchmark": "l4-data-pipeline",
+  "operations": [
+    {
+      "op": "connect",
+      "from": "Marts",
+      "to": "Dashboards",
+      "label": "Reads"
+    }
+  ]
+}

@@ -250,12 +250,15 @@ it('keeps nothing of an empty text or of a click with the arrow', async () => {
   await open()
   press('t')
   fireEvent.click(sketch(), { clientX: 200, clientY: 200 })
-  await userEvent.type(await screen.findByRole('textbox'), ' {Escape}')
+  await userEvent.type(
+    await screen.findByRole('textbox', { name: 'Text on the canvas' }),
+    ' {Escape}',
+  )
   press('r')
   drag(sketch(), [100, 100], [102, 100])
 
   expect(rust.marks).toEqual([])
-  expect(screen.queryByRole('textbox')).toBeNull()
+  expect(screen.queryByRole('textbox', { name: 'Text on the canvas' })).toBeNull()
 })
 
 it('moves, changes and deletes what is selected', async () => {
@@ -269,7 +272,7 @@ it('moves, changes and deletes what is selected', async () => {
 
   await userEvent.dblClick(screen.getByRole('button', { name: 'Text: test' }))
   // the old text is selected, so that typing replaces it
-  await screen.findByRole('textbox')
+  await screen.findByRole('textbox', { name: 'Text on the canvas' })
   await userEvent.keyboard('other{Escape}')
   await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ text: 'other' }))
 
