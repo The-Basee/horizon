@@ -28,8 +28,11 @@ it('writes the title, the names and a margin around the diagram', async () => {
 })
 
 it('leaves the background out when it is not wanted', async () => {
-  const rects = async (hasBackground: boolean) =>
-    (await renderSvg({ ...drawing, hasBackground })).split('<rect').length
+  const rects = async (background: 'plain' | 'sky' | 'none') =>
+    (await renderSvg({ ...drawing, background })).split('<rect').length
 
-  expect((await rects(true)) - (await rects(false))).toBe(1)
+  const without = await rects('none')
+  expect((await rects('plain')) - without).toBe(1)
+  // the colours, then what makes them fade
+  expect((await rects('sky')) - without).toBe(3)
 })
