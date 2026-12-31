@@ -1,6 +1,6 @@
 import type { Mark, Point } from '@/ipc'
 import type { Rect } from '@/layout'
-import { bendOf } from './mark-path.ts'
+import { bendOf, cornersOfFigure } from './mark-path.ts'
 import { MARK_TEXT } from './mark-shape.tsx'
 
 /** Half a line, and the side of an arrow head. */
@@ -19,7 +19,9 @@ export function boundsOf({ shape }: Mark, measure: (text: string) => number): Re
   const points: Point[] =
     shape.type === 'pencil'
       ? shape.points
-      : [shape.start, ...(shape.type === 'arrow' ? [bendOf(shape)] : []), shape.end]
+      : shape.type === 'figure'
+        ? cornersOfFigure(shape)
+        : [shape.start, bendOf(shape), shape.end]
   const xs = points.map(({ x }) => x)
   const ys = points.map(({ y }) => y)
   const x = xs.reduce((a, b) => Math.min(a, b)) - AROUND
