@@ -39,6 +39,7 @@ export {
   type Operation,
   type Point,
   type ProjectSummary,
+  type SavedLayout,
   type Template,
   type View,
 } from './bindings'

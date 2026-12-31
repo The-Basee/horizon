@@ -21,7 +21,7 @@ interface ViewControlsProps {
   bounds: Rect
   /** The size that the first view was made for. */
   openedAt: { width: number; height: number }
-  /** Gives the places back to the layout. `null` when the person moved nothing. */
+  /** Gives the places back to the layout. `null` when there is nothing to place. */
   onTidyUp: (() => void) | null
 }
 

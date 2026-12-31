@@ -20,14 +20,14 @@ const context = new OffscreenCanvas(1, 1).getContext('2d')
 
 const fonts = waitForFonts(loadFonts(scope.fonts))
 
-scope.onmessage = async ({ data: { request, diagram, revision } }) => {
+scope.onmessage = async ({ data: { request, diagram, ...options } }) => {
   await fonts.ready
   fonts.onLate(() => scope.postMessage({ kind: 'fonts_ready' }))
   try {
     if (!context) throw new Error('no canvas to measure the texts')
     // a new one each time, so that no width measured without the fonts is kept
     const measure = textMeasure(context, fontFamilies, tokens)
-    const geometry = await placeDiagram(diagram, { revision, elk, measure, tokens })
+    const geometry = await placeDiagram(diagram, { ...options, elk, measure, tokens })
     scope.postMessage({ kind: 'result', request, result: { ok: true, geometry } })
   } catch (error) {
     const detail = error instanceof Error ? error.message : JSON.stringify(error)

@@ -34,7 +34,7 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
   // until the effect above has run, the store can still hold the diagram that was open before
   const isRead = store.diagramId === diagramId && store.status === 'ready'
   const diagram = isRead ? store.diagram : null
-  const { revision, geometry: saved } = store
+  const { revision, geometry: saved, previous } = store
   const isEmpty = diagram !== null && !diagram.components?.length && !diagram.groups?.length
 
   useEffect(() => {
@@ -60,7 +60,8 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
     const fail = () => {
       if (!isOld) setHasFailed(true)
     }
-    layout.current?.layout(diagram, revision).then((result) => {
+    const last = previous && { ...previous, geometry: JSON.parse(previous.geometry) }
+    layout.current?.layout(diagram, revision, last).then((result) => {
       if (isOld) return
       if (!result.ok) return fail()
       show(result.geometry)
@@ -70,7 +71,7 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
     return () => {
       isOld = true
     }
-  }, [diagramId, diagram, isEmpty, revision, saved, attempt])
+  }, [diagramId, diagram, isEmpty, revision, saved, previous, attempt])
 
   if (store.diagramId === diagramId && store.status === 'error') {
     return { state: { kind: 'unreadable', message: store.message }, retry: openAgain }

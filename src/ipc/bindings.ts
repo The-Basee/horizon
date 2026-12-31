@@ -305,6 +305,8 @@ export type DiagramView = {
 	revision: number,
 	/**  The saved places, as the JSON text the layout wrote. `null` when they are missing or older than the diagram. */
 	geometry?: string | null,
+	/**  Without `geometry`: what the new layout stays close to. `null` when everything must be placed again. */
+	previous?: SavedLayout | null,
 };
 
 /**  Where the diagram grows: left to right, or top to bottom. */
@@ -521,7 +523,10 @@ kind?: Kind | null; label?: string | null } | { op: "update_connection"; target:
 { op: "set_diagram"; title?: string; 
 /**  `null` removes it. */
 subtitle?: string | null; direction?: Direction; show_legend?: boolean } | 
-/**  Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents. */
+/**
+ *  Places everything again and not close to the last layout. A step that undo can go back over. Not offered to
+ *  agents.
+ */
 { op: "relayout" };
 
 /**  Operations that are not read yet, so that a wrong one is reported with its index. */
@@ -557,6 +562,12 @@ export type ProjectSummary = {
 
 /**  The person quits: the interface saves what is not saved yet, then calls `quit`. */
 export type Quitting = null;
+
+/**  The last places that were saved, with the diagram they were computed for. */
+export type SavedLayout = {
+	diagram: Diagram,
+	geometry: string,
+};
 
 export type Shape = 
 /**  The way of the pointer. */

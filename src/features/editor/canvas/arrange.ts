@@ -36,9 +36,8 @@ function groupUnder(diagram: Diagram, { boxes, groups }: Geometry, id: ItemId): 
   return isLinked ? own : next
 }
 
-/** Gives every place back to the layout. */
+/** Gives every place back to the layout, which starts again from nothing. */
 export function tidyUp(diagram: Diagram): Operation[] {
-  return (diagram.components ?? [])
-    .filter(({ pin }) => pin)
-    .map(({ id }) => ({ op: 'unpin', target: id }))
+  const pinned = (diagram.components ?? []).filter(({ pin }) => pin)
+  return [...pinned.map(({ id }): Operation => ({ op: 'unpin', target: id })), { op: 'relayout' }]
 }
