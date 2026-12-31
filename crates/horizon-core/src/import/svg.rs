@@ -130,7 +130,10 @@ pub(super) fn clean(data: &[u8]) -> Result<Clean, ImportError> {
     if !is_visible(&tree) {
         return Err(ImportError::Damaged("nothing is visible in it".to_owned()));
     }
-    let written = tree.to_string(&WriteOptions::default());
+    // usvg writes the "&" of an id as it is, and that is not XML
+    let written = tree
+        .to_string(&WriteOptions::default())
+        .replace('&', "&amp;");
     if written.len() > MAX_GROWN_BYTES {
         return Err(ImportError::TooComplex);
     }
