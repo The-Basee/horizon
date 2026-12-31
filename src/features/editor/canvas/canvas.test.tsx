@@ -345,13 +345,18 @@ it('adds an image that is dropped on it, changes the icon of a component, and sa
   open()
   const web = await component('Web app')
 
-  await holdFiles(web)
-  expect(screen.getByText('Drop to change the icon of Web app')).toBeInTheDocument()
+  // the system tells it again and again while the files are held
+  await waitFor(async () => {
+    await holdFiles(web)
+    expect(screen.getByText('Drop to change the icon of Web app')).toBeInTheDocument()
+  })
   await dropFiles(web, 'a.svg')
   expect(await screen.findByText('1 added to this project.')).toBeInTheDocument()
   await dropFiles(screen.getByRole('application'), 'b.svg')
   await waitFor(() => expect(batches).toHaveLength(2))
-  fireEvent.paste(document.body, { clipboardData: { files: [], getData: () => '<svg/>' } })
+  fireEvent.paste(document.body, {
+    clipboardData: { files: [], types: ['text/plain'], getData: () => '<svg/>' },
+  })
   await waitFor(() => expect(batches).toHaveLength(3))
   await dropFiles(web, 'bad.svg')
 

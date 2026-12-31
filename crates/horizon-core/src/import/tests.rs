@@ -434,5 +434,5 @@ fn a_large_file_is_read_only_up_to_its_refusal() {
     let data = read_file(&path).unwrap();
 
     assert_eq!(data.len(), MAX_BYTES + 1);
-    assert_eq!(answer(&data), Err("too large"));
+    assert!(matches!(read(data), Err(ImportError::TooLarge)));
 }
