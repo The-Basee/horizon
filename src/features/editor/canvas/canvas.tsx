@@ -17,7 +17,8 @@ import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { QuickEntry } from '../quick-entry/quick-entry'
 import { useShownStore } from '../shown-store'
-import { AlreadyTidy, PinQuestion } from '../tidy/tidy-notices'
+import { AlreadyTidy, PinQuestion, TidyProposal } from '../tidy/tidy-notices'
+import { useProposal } from '../tidy/use-proposal'
 import { useTidy } from '../tidy/use-tidy'
 import { ConflictNotice } from './conflict-notice'
 import { FlowCanvas } from './flow-canvas'
@@ -74,6 +75,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
     [picture],
   )
   const tidying = useTidy(picture, state.kind === 'shown' && state.hasFailed, save)
+  const { isProposed, closeProposal } = useProposal(picture, tidying.isTidying)
   // the first view shows the drawing too
   const isLoading = state.kind === 'loading' || (picture !== null && drawing.status === 'loading')
   const handleAdded = (ids: ItemId[]) => {
@@ -197,6 +199,19 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             </Notice>
           ) : null}
           {tidying.isAlreadyTidy ? <AlreadyTidy /> : null}
+          {isProposed ? (
+            <TidyProposal
+              onTidyUp={() => {
+                closeProposal()
+                focusCanvas()
+                tidying.tidy()
+              }}
+              onClose={() => {
+                closeProposal()
+                focusCanvas()
+              }}
+            />
+          ) : null}
           {tidying.heldBack.length > 0 ? (
             <PinQuestion
               pinned={tidying.heldBack}

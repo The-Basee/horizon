@@ -59,6 +59,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - A drag step that takes more than 12 ms draws the arrows as simple lines until the drop.
 - **Tidy up** (`Shift+T`, `src/features/editor/tidy/`) starts again from nothing (`relayout`), around what is pinned. "Tidy up and unpin
   all" releases the pins too. One that is asked for during another one waits for it. `T` alone is the text.
+- After a change, when the arrows cross at least 8 times and twice as much as in a whole layout, the canvas proposes Tidy up, once
+  (`tidy/use-proposal.ts`). The whole layout is computed in a worker of its own, and never shown by itself.
 - After a new direction, of the diagram or of a group, the pins stay and the canvas asks: "Keep pins" or "Unpin all".
 - A group without a direction has the one of the diagram, also inside a group that has its own (`directionIn` in `src/layout/tree.ts`).
 - When pins leave something on top of something else, `src/layout/pin-conflicts.ts` finds it, and the canvas outlines it
