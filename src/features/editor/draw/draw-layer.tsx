@@ -1,8 +1,13 @@
 import { useViewportStore, ViewportPortal } from '@xyflow/react'
-import { useState } from 'react'
-import type { Mark } from '@/ipc'
+import { useMemo, useState } from 'react'
+import type { ItemId, Mark } from '@/ipc'
+import { followTargets, targetsOf } from '@/scene/attach'
 import { useDrawingStore } from '@/stores/drawing-store'
+import type { Picture } from '../canvas/to-flow'
 import { put } from './edit'
+import { HandArea } from './hand-area'
+import { rectOf } from './item-at'
+import { ItemOutline } from './item-outline'
 import { MarkItem } from './mark-item'
 import { SelectedMark } from './selected-mark'
 import { Sketch } from './sketch'
@@ -15,21 +20,29 @@ const LAYER = { zIndex: 1100 }
 const TOUCH = 16
 
 interface DrawLayerProps {
+  picture: Picture
   /** The selection of components leaves when a drawing is taken. */
   onTake: () => void
+  /** An arrow went from one item to another. */
+  onLink: (from: ItemId, to: ItemId) => void
+  /** The text tool was used on an item. */
+  onWriteOn: (id: ItemId) => void
 }
 
 /** What the person draws and writes. Inside React Flow, so that it moves and zooms with the diagram. */
-export function DrawLayer({ onTake }: DrawLayerProps) {
+export function DrawLayer({ picture, onTake, onLink, onWriteOn }: DrawLayerProps) {
   const marks = useDrawingStore((state) => state.marks)
-  const { tool, selectedId, writing } = useToolStore()
+  const { tool, selectedId, linkFrom, writing } = useToolStore()
   /** What the pointer draws, moves or bends now. Saved when it is released. */
   const [draft, setDraft] = useState<Mark | null>(null)
   // by powers of 2: every drawing would be made again at each step of a zoom
   const touch = useViewportStore(
     ({ transform }) => TOUCH / 2 ** Math.round(Math.log2(transform[2])),
   )
-  const shown = (draft ? put(marks, draft) : marks).filter(({ id }) => id !== writing?.id)
+  const drawn = draft ? put(marks, draft) : marks
+  const targets = useMemo(() => targetsOf(drawn, picture.geometry), [drawn, picture.geometry])
+  const shown = followTargets(drawn, targets).filter(({ id }) => id !== writing?.id)
+  const linkRect = linkFrom ? rectOf(picture.geometry, linkFrom) : undefined
   const selected = shown.find(({ id }) => id === selectedId)
 
   return (
@@ -46,8 +59,19 @@ export function DrawLayer({ onTake }: DrawLayerProps) {
         {shown.map((mark) => (
           <MarkItem key={mark.id} mark={mark} touch={touch} onDraft={setDraft} onTake={onTake} />
         ))}
-        {selected ? <SelectedMark mark={selected} onDraft={setDraft} /> : null}
-        {tool === 'select' ? null : <Sketch tool={tool} onDraft={setDraft} />}
+        {selected ? <SelectedMark mark={selected} targets={targets} onDraft={setDraft} /> : null}
+        {tool === 'hand' ? <HandArea /> : null}
+        {tool === 'select' || tool === 'hand' ? null : (
+          <Sketch
+            tool={tool}
+            picture={picture}
+            targets={targets}
+            onDraft={setDraft}
+            onLink={onLink}
+            onWriteOn={onWriteOn}
+          />
+        )}
+        {linkRect ? <ItemOutline rect={linkRect} /> : null}
       </svg>
       {writing ? <TextWriter key={writing.id} mark={writing} /> : null}
     </ViewportPortal>

@@ -15,11 +15,14 @@ import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
 import { DrawLayer } from '../draw/draw-layer'
-import { selectMark } from '../draw/tool-store'
-import type { Save } from '../panel/hooks/use-save'
+import { selectMark, takeTool } from '../draw/tool-store'
+import type { Link, Save } from '../panel/hooks/use-save'
+import { tidyUp } from './arrange'
 import { ComponentNode } from './component-node'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
+import { useArrange } from './hooks/use-arrange'
+import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
 import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
@@ -47,6 +50,7 @@ interface FlowCanvasProps {
   newId: ItemId | null
   onRevealed: () => void
   save: Save
+  link: Link
 }
 
 /**
@@ -54,13 +58,14 @@ interface FlowCanvasProps {
  * hides an arrow when its two ends are out of view, even if its path is not.
  */
 export function FlowCanvas({
-  picture,
+  picture: saved,
   pane,
   selection,
   onSelect,
   newId,
   onRevealed,
   save,
+  link,
 }: FlowCanvasProps) {
   const [renaming, setRenaming] = useState<ItemId | null>(null)
   const endRenaming = useCallback(
@@ -70,7 +75,8 @@ export function FlowCanvas({
     },
     [pane],
   )
-  const flow = useMovement(picture)
+  const { shown: picture, isMoving, handlers } = useArrange({ picture: saved, selection, save })
+  const flow = useMovement(picture, isMoving)
   const nodes = useMemo(
     () =>
       flow.nodes.map(
@@ -94,6 +100,7 @@ export function FlowCanvas({
   const { boxes } = picture.geometry
   const marks = useDrawingStore((state) => state.marks)
   const { bounds } = useMemo(() => drawnPicture(picture, marks).geometry, [picture, marks])
+  const arranged = tidyUp(saved.diagram)
   const newBox = newId ? boxes[newId] : undefined
   const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
@@ -102,6 +109,21 @@ export function FlowCanvas({
   })
 
   const leaveSelection = useCallback(() => onSelect([]), [onSelect])
+  const handleLink = async (from: ItemId, to: ItemId) => {
+    takeTool('select')
+    const id = await link(from, to)
+    if (!id) return
+    onSelect([id])
+    // its label comes first, and can stay empty
+    setRenaming(id)
+  }
+  const handleKeyDown = useLinkKeys({
+    diagram: picture.diagram,
+    selection,
+    save,
+    onDeleted: leaveSelection,
+    onLink: handleLink,
+  })
   const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
     const { nodes, edges } = flow
@@ -123,12 +145,15 @@ export function FlowCanvas({
   return (
     <ReactFlow
       aria-label="Diagram"
+      className="fade-in animate-in duration-250 ease-out"
       nodes={nodes}
       edges={edges}
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
       onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
       onPaneClick={() => selectMark(null)}
       onNodeDoubleClick={(_, { id }) => setRenaming(id)}
+      onEdgeDoubleClick={(_, { id }) => setRenaming(id)}
+      onKeyDownCapture={handleKeyDown}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       zIndexMode="manual"
@@ -138,7 +163,8 @@ export function FlowCanvas({
       panOnScroll
       panOnScrollSpeed={1}
       zoomOnDoubleClick={false}
-      nodesDraggable={false}
+      nodeDragThreshold={4}
+      {...handlers}
       nodesConnectable={false}
       edgesFocusable={false}
       deleteKeyCode={null}
@@ -157,8 +183,17 @@ export function FlowCanvas({
         color="var(--grid-dot)"
         bgColor="transparent"
       />
-      <DrawLayer onTake={leaveSelection} />
-      <ViewControls bounds={bounds} openedAt={opening.size} />
+      <DrawLayer
+        picture={picture}
+        onTake={leaveSelection}
+        onLink={handleLink}
+        onWriteOn={setRenaming}
+      />
+      <ViewControls
+        bounds={bounds}
+        openedAt={opening.size}
+        onTidyUp={arranged.length > 0 ? () => void save(arranged) : null}
+      />
       {renaming ? (
         <RenameInPlace
           key={renaming}

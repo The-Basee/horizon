@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ProjectSummary } from '@/ipc'
 import { openDrawing } from '@/stores/drawing-store'
@@ -46,7 +47,10 @@ export function Views({ project, isPanelOpen, onLeave }: ViewsProps) {
       {view === 'canvas' ? null : (
         <div
           style={view === 'both' ? { width: `${width}%` } : undefined}
-          className={view === 'both' ? 'shrink-0' : 'min-w-0 flex-1'}
+          className={cn(
+            'fade-in animate-in duration-250 ease-out',
+            view === 'both' ? 'shrink-0' : 'min-w-0 flex-1',
+          )}
         >
           <Suspense fallback={null}>
             <DocumentPage projectId={id} live={picture} />

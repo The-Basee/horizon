@@ -3,6 +3,7 @@ import type { Connection, Diagram, ItemId, Point } from '@/ipc'
 import type { Elk } from './elk.ts'
 import type { MeasureText, Size, Sizes, Tokens } from './measure.ts'
 import { measureDiagram } from './measure.ts'
+import { placePins } from './pins.ts'
 import { packInRows } from './rows.ts'
 import { enters, segmentsOf, union } from './shapes.ts'
 import type { Geometry, Rect, Route } from './types.ts'
@@ -23,7 +24,7 @@ export type EngineOptions = {
   tokens: Tokens
 }
 
-/** Places a whole diagram. The same diagram gives the same geometry, whatever its order. */
+/** Places a whole diagram around what the person placed. The same diagram gives the same geometry, whatever its order. */
 export async function placeDiagram(
   diagram: Diagram,
   { revision, elk, measure, tokens }: EngineOptions,
@@ -37,7 +38,7 @@ export async function placeDiagram(
     const placed = graph.children?.length ? await elk.layout(graph) : graph
     const geometry = geometryOf(diagram, { placed, blocks, sizes, tokens, revision })
     const crossed = titlesCrossed(geometry).filter((id) => !besideTitle.has(id))
-    if (crossed.length === 0) return geometry
+    if (crossed.length === 0) return placePins(diagram, geometry, tokens)
     for (const id of crossed) besideTitle.add(id)
   }
 }

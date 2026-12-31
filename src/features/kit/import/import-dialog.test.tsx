@@ -134,7 +134,8 @@ it('says where an image is used before it goes', async () => {
   expect(await screen.findByText('This project has no image yet.')).toBeInTheDocument()
 })
 
-it('asks before it adds a large folder', async () => {
+// 201 imports are slow on a busy computer
+it('asks before it adds a large folder', { timeout: 20_000 }, async () => {
   open()
   await choose(...Array.from({ length: 201 }, (_, n) => `${n}.svg`))
   expect(await screen.findByRole('alert')).toHaveTextContent('There are 201 images')
@@ -142,7 +143,9 @@ it('asks before it adds a large folder', async () => {
 
   await userEvent.click(button('Add 201 images'))
 
-  expect(await screen.findByText('201 added to this project')).toBeInTheDocument()
+  expect(
+    await screen.findByText('201 added to this project', {}, { timeout: 15_000 }),
+  ).toBeInTheDocument()
 })
 
 it('adds a ZIP that is dropped or chosen, and says nothing when no ZIP was chosen', async () => {

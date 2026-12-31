@@ -9,6 +9,8 @@ mod dropped;
 mod error;
 mod events;
 mod folders;
+#[cfg(target_os = "linux")]
+mod pinch;
 mod tray;
 
 use std::path::{Path, PathBuf};
@@ -174,6 +176,10 @@ pub fn run() -> tauri::Result<()> {
                 background::show(app);
             }
             agent_socket::start(app);
+            #[cfg(target_os = "linux")]
+            if let Some(window) = app.get_webview_window("main") {
+                pinch::give_to_canvas(&window);
+            }
             Ok(())
         })
         .on_window_event(|window, event| match event {
