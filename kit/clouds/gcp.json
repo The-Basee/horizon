@@ -1,0 +1,226 @@
+{
+  "id": "gcp",
+  "name": "Google Cloud",
+  "page": "https://cloud.google.com/icons",
+  "terms": "The official page gives no terms for these icons. They belong to Google: read its page before you use them.",
+  "packs": [
+    {
+      "take": "Unique Icons/*/SVG/*.svg",
+      "name": 0
+    },
+    {
+      "detect": "google_kubernetes_engine/google_kubernetes_engine.svg",
+      "take": "*/*.svg",
+      "name": 0,
+      "is_old": true
+    }
+  ],
+  "names": {
+    "GKE": "Google Kubernetes Engine",
+    "bigquery": "BigQuery",
+    "pubsub": "Pub/Sub",
+    "vertexai": "Vertex AI",
+    "cloud_data_fusion": "Data Fusion",
+    "identity-aware_proxy": "Identity-Aware Proxy"
+  },
+  "aliases": {
+    "Cloud Storage": [
+      "gcs",
+      "google cloud storage"
+    ],
+    "Compute Engine": [
+      "gce",
+      "google compute engine"
+    ],
+    "Google Kubernetes Engine": [
+      "gke"
+    ],
+    "Cloud Run": [
+      "cloudrun"
+    ],
+    "Cloud Functions": [
+      "gcf",
+      "google cloud functions"
+    ],
+    "App Engine": [
+      "gae"
+    ],
+    "BigQuery": [
+      "bq",
+      "big query"
+    ],
+    "Cloud SQL": [
+      "cloudsql"
+    ],
+    "Cloud Spanner": [
+      "spanner"
+    ],
+    "AlloyDB": [
+      "alloy"
+    ],
+    "Bigtable": [
+      "big table",
+      "cloud bigtable"
+    ],
+    "Firestore": [
+      "cloud firestore"
+    ],
+    "Datastore": [
+      "cloud datastore"
+    ],
+    "Memorystore": [
+      "memory store"
+    ],
+    "Filestore": [
+      "google filestore"
+    ],
+    "Persistent Disk": [
+      "gcp disk"
+    ],
+    "Pub/Sub": [
+      "pubsub",
+      "google pubsub",
+      "cloud pubsub"
+    ],
+    "Eventarc": [
+      "event arc"
+    ],
+    "Workflows": [
+      "google workflows"
+    ],
+    "Cloud Tasks": [
+      "gcp tasks"
+    ],
+    "Cloud Scheduler": [
+      "gcp scheduler"
+    ],
+    "Cloud Composer": [
+      "composer"
+    ],
+    "Dataflow": [
+      "cloud dataflow"
+    ],
+    "Dataproc": [
+      "cloud dataproc"
+    ],
+    "Dataplex": [
+      "data plex"
+    ],
+    "Data Fusion": [
+      "cloud data fusion"
+    ],
+    "Datastream": [
+      "gcp datastream"
+    ],
+    "Looker": [
+      "google looker"
+    ],
+    "Vertex AI": [
+      "vertex"
+    ],
+    "Document AI": [
+      "docai"
+    ],
+    "Dialogflow": [
+      "dialog flow"
+    ],
+    "Cloud Vision API": [
+      "vision api"
+    ],
+    "Cloud Translation API": [
+      "translation api"
+    ],
+    "Speech To Text": [
+      "stt"
+    ],
+    "Text To Speech": [
+      "tts"
+    ],
+    "Cloud Load Balancing": [
+      "gclb",
+      "google load balancer"
+    ],
+    "Cloud CDN": [
+      "google cdn"
+    ],
+    "Cloud DNS": [
+      "google dns"
+    ],
+    "Cloud Armor": [
+      "armor"
+    ],
+    "Cloud NAT": [
+      "gcp nat"
+    ],
+    "Cloud VPN": [
+      "gcp vpn"
+    ],
+    "Cloud Interconnect": [
+      "interconnect"
+    ],
+    "Virtual Private Cloud": [
+      "gcp vpc",
+      "google vpc"
+    ],
+    "Cloud API Gateway": [
+      "gcp api gateway"
+    ],
+    "Cloud Endpoints": [
+      "endpoints"
+    ],
+    "Apigee": [
+      "apigee x"
+    ],
+    "Identity And Access Management": [
+      "gcp iam",
+      "google iam"
+    ],
+    "Identity Platform": [
+      "gcip"
+    ],
+    "Identity-Aware Proxy": [
+      "iap"
+    ],
+    "Key Management Service": [
+      "cloud kms",
+      "gcp kms"
+    ],
+    "Secret Manager": [
+      "gcp secrets"
+    ],
+    "Security Command Center": [
+      "scc"
+    ],
+    "Security Operations": [
+      "secops",
+      "chronicle"
+    ],
+    "Artifact Registry": [
+      "gar"
+    ],
+    "Container Registry": [
+      "gcr"
+    ],
+    "Cloud Build": [
+      "cloudbuild"
+    ],
+    "Cloud Deploy": [
+      "clouddeploy"
+    ],
+    "Cloud Logging": [
+      "google cloud logging"
+    ],
+    "Cloud Monitoring": [
+      "google cloud monitoring"
+    ],
+    "Cloud Shell": [
+      "gcp shell"
+    ],
+    "Distributed Cloud": [
+      "gdc"
+    ],
+    "Anthos Service Mesh": [
+      "asm"
+    ]
+  }
+}

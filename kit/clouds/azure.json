@@ -1,0 +1,274 @@
+{
+  "id": "azure",
+  "name": "Azure",
+  "page": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+  "terms": "Microsoft permits these icons in architectural diagrams, training materials or documentation, and nowhere else.",
+  "packs": [
+    {
+      "take": "Icons/*/*.svg",
+      "category": 0,
+      "name": 1,
+      "after": "-icon-service-"
+    }
+  ],
+  "names": {},
+  "aliases": {
+    "Virtual Machine": [
+      "vm",
+      "azure vm",
+      "virtual machines"
+    ],
+    "VM Scale Sets": [
+      "vmss"
+    ],
+    "Kubernetes Services": [
+      "aks",
+      "azure kubernetes service"
+    ],
+    "Container Registries": [
+      "acr",
+      "azure container registry"
+    ],
+    "Container Instances": [
+      "aci"
+    ],
+    "Container Apps Environments": [
+      "aca",
+      "container apps"
+    ],
+    "Function Apps": [
+      "azure functions",
+      "functions"
+    ],
+    "App Services": [
+      "app service",
+      "azure app service"
+    ],
+    "App Service Plans": [
+      "asp"
+    ],
+    "Static Apps": [
+      "swa",
+      "static web apps"
+    ],
+    "Service Fabric Clusters": [
+      "service fabric"
+    ],
+    "Batch Accounts": [
+      "azure batch"
+    ],
+    "Azure Virtual Desktop": [
+      "avd"
+    ],
+    "Azure Spring Apps": [
+      "spring apps"
+    ],
+    "Azure Red Hat OpenShift": [
+      "aro"
+    ],
+    "Storage Accounts": [
+      "storage account",
+      "azure storage"
+    ],
+    "Blob Block": [
+      "blob",
+      "blob storage",
+      "azure blob storage"
+    ],
+    "Storage Queue": [
+      "queue storage"
+    ],
+    "Storage Azure Files": [
+      "azure files"
+    ],
+    "Azure NetApp Files": [
+      "anf"
+    ],
+    "Data Lake Storage Gen1": [
+      "adls",
+      "data lake storage"
+    ],
+    "Azure Cosmos DB": [
+      "cosmos",
+      "cosmosdb"
+    ],
+    "SQL Database": [
+      "azure sql database"
+    ],
+    "SQL Managed Instance": [
+      "sql mi"
+    ],
+    "SQL Server": [
+      "mssql",
+      "microsoft sql server"
+    ],
+    "Azure Database PostgreSQL Server": [
+      "azure postgres",
+      "azure postgresql"
+    ],
+    "Azure Database MySQL Server": [
+      "azure mysql"
+    ],
+    "Cache Redis": [
+      "azure redis",
+      "azure cache for redis"
+    ],
+    "Azure Synapse Analytics": [
+      "synapse"
+    ],
+    "Azure Databricks": [
+      "databricks"
+    ],
+    "Data Factories": [
+      "adf",
+      "data factory"
+    ],
+    "Azure Data Explorer Clusters": [
+      "adx",
+      "kusto",
+      "data explorer"
+    ],
+    "Stream Analytics Jobs": [
+      "asa",
+      "stream analytics"
+    ],
+    "HD Insight Clusters": [
+      "hdinsight"
+    ],
+    "Azure Purview Accounts": [
+      "purview"
+    ],
+    "Azure Service Bus": [
+      "service bus",
+      "asb"
+    ],
+    "Event Hubs": [
+      "event hub",
+      "eventhub"
+    ],
+    "Event Grid Topics": [
+      "event grid",
+      "eventgrid"
+    ],
+    "Logic Apps": [
+      "logic app"
+    ],
+    "API Management Services": [
+      "apim",
+      "api management"
+    ],
+    "App Configuration": [
+      "azure app configuration"
+    ],
+    "Notification Hubs": [
+      "notification hub"
+    ],
+    "Azure Communication Services": [
+      "acs"
+    ],
+    "Virtual Networks": [
+      "vnet",
+      "virtual network"
+    ],
+    "Load Balancers": [
+      "azure load balancer"
+    ],
+    "Application Gateways": [
+      "application gateway",
+      "app gateway",
+      "agw"
+    ],
+    "Front Door and CDN Profiles": [
+      "front door",
+      "afd",
+      "azure cdn"
+    ],
+    "Traffic Manager Profiles": [
+      "traffic manager"
+    ],
+    "DNS Zones": [
+      "azure dns"
+    ],
+    "ExpressRoute Circuits": [
+      "expressroute"
+    ],
+    "Virtual Network Gateways": [
+      "vpn gateway"
+    ],
+    "Private Link": [
+      "azure private link"
+    ],
+    "Private Endpoints": [
+      "private endpoint"
+    ],
+    "Firewalls": [
+      "azure firewall"
+    ],
+    "Network Security Groups": [
+      "nsg"
+    ],
+    "Bastions": [
+      "bastion",
+      "azure bastion"
+    ],
+    "Key Vaults": [
+      "key vault",
+      "akv"
+    ],
+    "Entra ID Protection": [
+      "entra",
+      "entra id",
+      "azure ad"
+    ],
+    "Entra Managed Identities": [
+      "managed identity",
+      "msi"
+    ],
+    "Azure Sentinel": [
+      "sentinel",
+      "microsoft sentinel"
+    ],
+    "Microsoft Defender for Cloud": [
+      "defender for cloud"
+    ],
+    "Azure Monitor Dashboard": [
+      "azure dashboard"
+    ],
+    "Monitor": [
+      "azure monitor"
+    ],
+    "Log Analytics Workspaces": [
+      "log analytics"
+    ],
+    "Application Insights": [
+      "app insights"
+    ],
+    "Azure DevOps": [
+      "ado"
+    ],
+    "Azure OpenAI": [
+      "aoai",
+      "azure openai service"
+    ],
+    "Cognitive Services": [
+      "azure ai services"
+    ],
+    "Cognitive Search": [
+      "azure ai search",
+      "ai search"
+    ],
+    "Machine Learning": [
+      "aml",
+      "azure machine learning"
+    ],
+    "Bot Services": [
+      "azure bot"
+    ],
+    "IoT Hub": [
+      "iothub"
+    ],
+    "SignalR": [
+      "azure signalr"
+    ]
+  }
+}

@@ -52,6 +52,13 @@ pub enum FilesDragged {
     Left,
 }
 
+/// How far the import of a ZIP is.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct ImportProgress {
+    pub done: u32,
+    pub total: u32,
+}
+
 /// The person quits: the interface saves what is not saved yet, then calls `quit`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
 pub struct Quitting;

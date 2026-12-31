@@ -23,7 +23,8 @@ use app::App;
 use background::Background;
 use dropped::Dropped;
 use events::{
-    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, Quitting, Saved,
+    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, ImportProgress,
+    Quitting, Saved,
 };
 use folders::Folders;
 
@@ -74,6 +75,10 @@ fn registered() -> Builder<tauri::Wry> {
             commands::save_export_choices,
             commands::import_asset,
             commands::read_dropped,
+            commands::import_zip,
+            commands::list_clouds,
+            commands::import_cloud,
+            commands::stop_import,
             commands::list_images,
             commands::rename_image,
             commands::set_dark_version,
@@ -92,6 +97,7 @@ fn registered() -> Builder<tauri::Wry> {
             DocumentChanged,
             FilesDragged,
             FolderChanged,
+            ImportProgress,
             Quitting
         ])
         .typ::<error::AppError>()
@@ -156,6 +162,7 @@ pub fn run() -> tauri::Result<()> {
             app.manage(state);
             app.manage(Background::default());
             app.manage(Dropped::default());
+            app.manage(commands::StopImport::default());
             if let Some(window) = app.config().app.windows.first() {
                 WebviewWindowBuilder::from_config(app.handle(), window)?
                     // on Linux, a pasted image can be read in no other way

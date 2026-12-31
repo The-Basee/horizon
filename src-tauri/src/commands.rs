@@ -4,11 +4,14 @@
 
 use horizon_core::{
     AppInfo,
+    db::Db,
     db::backup::{self, Backup},
     document::{self, Document},
     drawing::{self, Mark},
     export::{self, Choices, ExportError, Format, Picture},
-    import::{self, ImportError, ImportedAsset, ProjectImage},
+    import::{
+        self, Cloud, CloudPack, CloudReport, ImportError, ImportedAsset, ProjectImage, ZipReport,
+    },
     kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
     ops::{
@@ -22,16 +25,21 @@ use serde::{Deserialize, Serialize};
 use specta::Type;
 use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking, image::Image};
 use tauri_plugin_clipboard_manager::ClipboardExt;
-use tauri_plugin_dialog::DialogExt;
+use tauri_plugin_dialog::{DialogExt, FilePath};
+use tauri_specta::Event;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::sync::{
+    Arc,
+    atomic::{AtomicBool, AtomicU32, Ordering},
+};
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
 use crate::background::{self, Background};
 use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
-use crate::events::{DiagramChanged, DocumentChanged, Saved};
+use crate::events::{DiagramChanged, DocumentChanged, ImportProgress, Saved};
 use crate::folders::{self, Folders};
 
 type Answer<T> = Result<T, AppError>;
@@ -213,7 +221,9 @@ pub async fn list_backups(handle: AppHandle, app: State<'_, App>) -> Answer<Vec<
 pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String) -> Answer<()> {
     let folders = backup_folders(&handle)?;
     app.run(move |db| backup::restore(db, &name, &folders, &folders[1]))
-        .await
+        .await?;
+    app.read_clouds();
+    Ok(())
 }
 
 /// The Downloads folder, then the one of the app.
@@ -471,6 +481,94 @@ pub async fn read_dropped(dropped: State<'_, Dropped>, id: u32) -> Answer<Vec<u8
     Ok(data?)
 }
 
+/// Whether the person stopped the import of a ZIP.
+#[derive(Default)]
+pub struct StopImport(Arc<AtomicBool>);
+
+#[tauri::command]
+pub fn stop_import(stop: State<'_, StopImport>) {
+    stop.0.store(true, Ordering::Relaxed);
+}
+
+/// Reads a ZIP and gives it to `work`, with what tells the interface how far it is. `null` when the person stops it.
+async fn open_zip<T: Send + 'static>(
+    handle: &AppHandle,
+    app: &App,
+    file: PathBuf,
+    work: impl FnOnce(&Db, &Path, &[u8], &dyn Fn(u32, u32) -> bool) -> Result<T, ImportError>
+    + Send
+    + 'static,
+) -> Answer<Option<T>> {
+    let stop = handle.state::<StopImport>().0.clone();
+    stop.store(false, Ordering::Relaxed);
+    let handle = handle.clone();
+    let last = AtomicU32::new(u32::MAX);
+    let tell = move |done: u32, total: u32| {
+        let percent = done * 100 / total.max(1);
+        if last.swap(percent, Ordering::Relaxed) != percent
+            && let Err(error) = (ImportProgress { done, total }).emit(&handle)
+        {
+            eprintln!("the interface was not told about an import: {error}");
+        }
+        !stop.load(Ordering::Relaxed)
+    };
+    app.run(move |db| {
+        let data = import::read_zip(&file)?;
+        match work(db, &file, &data, &tell) {
+            Err(ImportError::Stopped) => Ok(None),
+            answer => answer.map(Some),
+        }
+    })
+    .await
+}
+
+/// Adds the images of a ZIP to a project: of a dropped one, or of the one that the person chooses. `null` when they
+/// close the window or stop it.
+#[tauri::command]
+pub async fn import_zip(
+    handle: AppHandle,
+    app: State<'_, App>,
+    dropped: State<'_, Dropped>,
+    project_id: ItemId,
+    dropped_id: Option<u32>,
+) -> Answer<Option<ZipReport>> {
+    let file = match dropped_id {
+        Some(id) => Some(dropped.path(id)?),
+        None => pick_zip(&handle).await?,
+    };
+    let Some(file) = file else { return Ok(None) };
+    open_zip(&handle, &app, file, move |db, _, data, tell| {
+        import::import_zip(db, project_id, data, tell)
+    })
+    .await
+}
+
+/// The clouds whose official icons a person can download, and what is there already.
+#[tauri::command]
+pub async fn list_clouds(app: State<'_, App>) -> Answer<Vec<CloudPack>> {
+    app.run(import::list_clouds).await
+}
+
+/// Adds the icons of the official pack that the person chooses, for every project. `null` when they close the window
+/// or stop it.
+#[tauri::command]
+pub async fn import_cloud(
+    handle: AppHandle,
+    app: State<'_, App>,
+    cloud: Cloud,
+) -> Answer<Option<CloudReport>> {
+    let Some(file) = pick_zip(&handle).await? else {
+        return Ok(None);
+    };
+    let report = open_zip(&handle, &app, file, move |db, file, data, tell| {
+        let name = file.file_stem().unwrap_or_default().to_string_lossy();
+        import::import_cloud(db, cloud, &name, data, tell)
+    })
+    .await?;
+    app.read_clouds();
+    Ok(report)
+}
+
 /// The images a person added to a project, the last one first.
 #[tauri::command]
 pub async fn list_images(app: State<'_, App>, project_id: ItemId) -> Answer<Vec<ProjectImage>> {
@@ -533,9 +631,22 @@ async fn pick_folder(handle: &AppHandle) -> Answer<Option<PathBuf>> {
     let folder = spawn_blocking(move || dialog.blocking_pick_folder())
         .await
         .map_err(|error| AppError::internal(&error))?;
-    folder
-        .map(|folder| {
-            folder
+    path_of(folder)
+}
+
+/// The same, for a ZIP.
+async fn pick_zip(handle: &AppHandle) -> Answer<Option<PathBuf>> {
+    let dialog = handle.dialog().file().add_filter("ZIP", &["zip"]);
+    let file = spawn_blocking(move || dialog.blocking_pick_file())
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    path_of(file)
+}
+
+fn path_of(chosen: Option<FilePath>) -> Answer<Option<PathBuf>> {
+    chosen
+        .map(|chosen| {
+            chosen
                 .into_path()
                 .map_err(|error| AppError::internal(&error))
         })

@@ -1,0 +1,244 @@
+{
+  "id": "aws",
+  "name": "AWS",
+  "page": "https://aws.amazon.com/architecture/icons/",
+  "terms": "AWS lets customers and partners use these icons to create architecture diagrams.",
+  "packs": [
+    {
+      "take": "Architecture-Service-Icons_*/Arch_*/64/Arch_*_64.svg",
+      "category": 1,
+      "name": 2
+    }
+  ],
+  "names": {
+    "AWS-X-Ray": "AWS X-Ray"
+  },
+  "aliases": {
+    "Amazon Simple Storage Service": [
+      "s3",
+      "aws s3",
+      "amazon s3"
+    ],
+    "Amazon Simple Storage Service Glacier": [
+      "glacier",
+      "s3 glacier"
+    ],
+    "Amazon Elastic Block Store": [
+      "ebs"
+    ],
+    "Amazon EFS": [
+      "efs",
+      "elastic file system"
+    ],
+    "Amazon FSx": [
+      "fsx"
+    ],
+    "AWS Backup": [
+      "backup"
+    ],
+    "AWS Lambda": [
+      "lambda"
+    ],
+    "Amazon EC2": [
+      "ec2",
+      "elastic compute cloud"
+    ],
+    "Amazon EC2 Auto Scaling": [
+      "asg",
+      "auto scaling group"
+    ],
+    "AWS Batch": [
+      "batch"
+    ],
+    "AWS Elastic Beanstalk": [
+      "beanstalk"
+    ],
+    "Amazon Elastic Container Service": [
+      "ecs"
+    ],
+    "Amazon Elastic Kubernetes Service": [
+      "eks"
+    ],
+    "Amazon Elastic Container Registry": [
+      "ecr"
+    ],
+    "AWS Fargate": [
+      "fargate"
+    ],
+    "Amazon RDS": [
+      "rds",
+      "relational database service"
+    ],
+    "Amazon Aurora": [
+      "aurora"
+    ],
+    "Amazon DynamoDB": [
+      "dynamodb",
+      "dynamo",
+      "ddb"
+    ],
+    "Amazon ElastiCache": [
+      "elasticache"
+    ],
+    "Amazon MemoryDB": [
+      "memorydb"
+    ],
+    "Amazon Neptune": [
+      "neptune"
+    ],
+    "Amazon DocumentDB": [
+      "documentdb"
+    ],
+    "Amazon Timestream": [
+      "timestream"
+    ],
+    "AWS Database Migration Service": [
+      "dms"
+    ],
+    "Amazon Simple Queue Service": [
+      "sqs"
+    ],
+    "Amazon Simple Notification Service": [
+      "sns"
+    ],
+    "Amazon Simple Email Service": [
+      "ses"
+    ],
+    "Amazon EventBridge": [
+      "eventbridge",
+      "event bus"
+    ],
+    "AWS Step Functions": [
+      "step functions",
+      "sfn"
+    ],
+    "Amazon MQ": [
+      "mq"
+    ],
+    "AWS AppSync": [
+      "appsync"
+    ],
+    "Amazon Managed Workflows for Apache Airflow": [
+      "mwaa"
+    ],
+    "Amazon Managed Streaming for Apache Kafka": [
+      "msk"
+    ],
+    "Amazon Kinesis": [
+      "kinesis"
+    ],
+    "Amazon Data Firehose": [
+      "firehose",
+      "kinesis firehose"
+    ],
+    "Amazon Kinesis Data Streams": [
+      "kds"
+    ],
+    "Amazon Athena": [
+      "athena"
+    ],
+    "Amazon Redshift": [
+      "redshift"
+    ],
+    "Amazon EMR": [
+      "emr"
+    ],
+    "AWS Glue": [
+      "glue"
+    ],
+    "AWS Lake Formation": [
+      "lake formation"
+    ],
+    "Amazon OpenSearch Service": [
+      "aws opensearch"
+    ],
+    "Amazon API Gateway": [
+      "api gateway",
+      "apigw"
+    ],
+    "Amazon CloudFront": [
+      "cloudfront"
+    ],
+    "Amazon Route 53": [
+      "route53",
+      "r53"
+    ],
+    "Elastic Load Balancing": [
+      "elb",
+      "alb",
+      "nlb"
+    ],
+    "Amazon Virtual Private Cloud": [
+      "vpc"
+    ],
+    "AWS Transit Gateway": [
+      "transit gateway",
+      "tgw"
+    ],
+    "AWS Direct Connect": [
+      "direct connect"
+    ],
+    "AWS PrivateLink": [
+      "privatelink"
+    ],
+    "Amazon Cognito": [
+      "cognito"
+    ],
+    "AWS Identity and Access Management": [
+      "iam"
+    ],
+    "AWS Key Management Service": [
+      "kms"
+    ],
+    "AWS Secrets Manager": [
+      "secrets manager"
+    ],
+    "AWS Certificate Manager": [
+      "acm"
+    ],
+    "AWS WAF": [
+      "waf"
+    ],
+    "AWS Shield": [
+      "shield"
+    ],
+    "Amazon GuardDuty": [
+      "guardduty"
+    ],
+    "Amazon CloudWatch": [
+      "cloudwatch"
+    ],
+    "AWS CloudTrail": [
+      "cloudtrail"
+    ],
+    "AWS CloudFormation": [
+      "cloudformation",
+      "cfn"
+    ],
+    "AWS Systems Manager": [
+      "ssm",
+      "parameter store"
+    ],
+    "AWS X-Ray": [
+      "xray"
+    ],
+    "AWS CodePipeline": [
+      "codepipeline"
+    ],
+    "AWS CodeBuild": [
+      "codebuild"
+    ],
+    "AWS Cloud Development Kit": [
+      "cdk"
+    ],
+    "AWS Amplify": [
+      "amplify"
+    ],
+    "Amazon Bedrock": [
+      "bedrock"
+    ],
+    "Amazon SageMaker AI": [
+      "sagemaker"
+    ]
+  }
+}

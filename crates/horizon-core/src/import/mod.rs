@@ -1,17 +1,24 @@
 //! Files that a person or an agent adds to a project. None of them is trusted.
 
+mod cloud;
+#[cfg(test)]
+mod cloud_tests;
 mod dropped;
 mod image;
 mod images;
+mod inflate;
 mod svg;
 #[cfg(test)]
 mod tests;
+mod zip;
+#[cfg(test)]
+mod zip_tests;
 
 use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
 
-use rusqlite::{OptionalExtension, params};
+use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
 use specta::Type;
 use unicode_segmentation::UnicodeSegmentation;
@@ -20,7 +27,8 @@ use crate::db::{Db, DbError};
 use crate::model::{AssetKey, ItemId};
 use crate::projects::{ProjectError, find};
 
-pub use dropped::{dropped_files, read_file};
+pub use cloud::{Cloud, CloudPack, CloudReport, import_cloud, list_clouds};
+pub use dropped::{dropped_files, read_file, read_zip};
 pub use images::{ProjectImage, delete_image, list_images, rename_image, set_dark_version};
 
 /// The largest file, in bytes.
@@ -44,6 +52,12 @@ pub enum ImportError {
     Unsafe(&'static str),
     #[error("this file cannot be read")]
     Unreadable,
+    #[error("this ZIP was refused: {0}")]
+    Zip(&'static str),
+    #[error("this does not look like the {0} icon pack")]
+    OtherPack(String),
+    #[error("the import was stopped")]
+    Stopped,
     #[error("reading this image takes too long")]
     Timeout,
     #[error(
@@ -82,6 +96,57 @@ pub struct ImportedAsset {
     pub was_there: bool,
 }
 
+/// A file of a ZIP that was not added.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct Refused {
+    pub name: String,
+    pub reason: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct ZipReport {
+    pub added: u32,
+    /// How many the project had already.
+    pub already: u32,
+    pub refused: Vec<Refused>,
+}
+
+/// Adds the images of a ZIP to a project. The folder of each one is its category. `tell` hears how many are done and
+/// how many there are, and answers whether to go on.
+///
+/// # Errors
+/// When the ZIP is refused, when `tell` stops it, or when the project does not exist. Nothing is saved then.
+pub fn import_zip(
+    db: &Db,
+    project: ItemId,
+    data: &[u8],
+    tell: &dyn Fn(u32, u32) -> bool,
+) -> Result<ZipReport, ImportError> {
+    let zip = zip::Zip::open(data)?;
+    if zip.images.is_empty() {
+        return Err(ImportError::Zip("there is no image in it"));
+    }
+    let wanted = zip.images.iter().map(|file| (file, &*file.name)).collect();
+    let (images, refused) = zip::clean_all(&zip, wanted, tell)?;
+    let total = images.len();
+    let added = db.write(|db| {
+        find(db, project)?;
+        let mut added = 0;
+        for (path, image) in images {
+            let folder = path.rsplit('/').nth(1).map(title);
+            if !insert(db, project, None, path, folder, image)?.was_there {
+                added += 1;
+            }
+        }
+        Ok::<_, ImportError>(added)
+    })?;
+    Ok(ZipReport {
+        added,
+        already: total as u32 - added,
+        refused,
+    })
+}
+
 /// Adds an image to a project. The same image twice gives the one that is there.
 ///
 /// # Errors
@@ -117,44 +182,67 @@ fn save(
     data: Vec<u8>,
 ) -> Result<ImportedAsset, ImportError> {
     let image = read(data)?;
-    let hash = crate::document::hash(&image.data);
     db.write(|db| {
         find(db, project)?;
-        let saved = db
-            .prepare_cached("SELECT id, name FROM assets WHERE project_id = ?1 AND ((?3 IS NULL AND sha256 = ?2) OR id = ?3)")
-            .map_err(DbError::from)?
-            .query_row(params![project.to_string(), hash, id.map(|id| id.to_string())], |row| {
-                Ok((crate::db::diagram::word(row, "id")?, row.get("name")?))
-            })
-            .optional()
-            .map_err(DbError::from)?;
-        let was_there = saved.is_some();
-        let (id, name) = match saved {
-            Some(saved) => saved,
-            None => {
-                let (id, name) = (id.unwrap_or_else(ItemId::new), nice_name(file_name));
-                db.execute(
-                    "INSERT INTO assets (id, project_id, name, mime, data_light, sha256)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
-                    params![
-                        id.to_string(),
-                        project.to_string(),
-                        name,
-                        image.mime,
-                        image.data,
-                        hash
-                    ],
-                )
-                .map_err(DbError::from)?;
-                (id, name)
-            }
-        };
-        Ok(ImportedAsset {
-            key: AssetKey::Project(id),
-            name,
-            has_other_font: image.has_other_font,
-            was_there,
+        insert(db, project, id, file_name, None, image)
+    })
+}
+
+fn insert(
+    db: &Connection,
+    project: ItemId,
+    id: Option<ItemId>,
+    file_name: &str,
+    category: Option<String>,
+    image: Clean,
+) -> Result<ImportedAsset, ImportError> {
+    let hash = crate::document::hash(&image.data);
+    // one question each: with both in one, SQLite does not use the index
+    let (search, value) = match id {
+        Some(id) => (
+            "SELECT id, name FROM assets WHERE project_id = ?1 AND id = ?2",
+            id.to_string(),
+        ),
+        None => (
+            "SELECT id, name FROM assets WHERE project_id = ?1 AND sha256 = ?2",
+            hash.clone(),
+        ),
+    };
+    let saved = db
+        .prepare_cached(search)
+        .map_err(DbError::from)?
+        .query_row([project.to_string(), value], |row| {
+            Ok((crate::db::diagram::word(row, "id")?, row.get("name")?))
         })
+        .optional()
+        .map_err(DbError::from)?;
+    let was_there = saved.is_some();
+    let (id, name) = match saved {
+        Some(saved) => saved,
+        None => {
+            let (id, name) = (id.unwrap_or_else(ItemId::new), nice_name(file_name));
+            db.execute(
+                "INSERT INTO assets (id, project_id, name, mime, data_light, sha256, category)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+                params![
+                    id.to_string(),
+                    project.to_string(),
+                    name,
+                    image.mime,
+                    image.data,
+                    hash,
+                    category
+                ],
+            )
+            .map_err(DbError::from)?;
+            (id, name)
+        }
+    };
+    Ok(ImportedAsset {
+        key: AssetKey::Project(id),
+        name,
+        has_other_font: image.has_other_font,
+        was_there,
     })
 }
 
@@ -199,7 +287,11 @@ fn nice_name(file: &str) -> String {
         Some((stem, _)) if !stem.is_empty() => stem,
         _ => file,
     };
-    let words: Vec<&str> = stem
+    title(stem)
+}
+
+fn title(text: &str) -> String {
+    let words: Vec<&str> = text
         .split(|c: char| c.is_whitespace() || c.is_control() || matches!(c, '-' | '_'))
         .filter(|word| !word.is_empty())
         .collect();

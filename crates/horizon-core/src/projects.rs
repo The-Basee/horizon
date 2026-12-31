@@ -431,8 +431,8 @@ fn copy_pictures(
     let pictures: HashMap<_, _> = old.into_iter().map(|id| (id, ItemId::new())).collect();
     for (old, new) in &pictures {
         db.prepare_cached(
-            "INSERT INTO assets (id, project_id, name, aliases, mime, data_light, data_dark, source, licence, sha256)
-             SELECT ?2, ?3, name, aliases, mime, data_light, data_dark, source, licence, sha256
+            "INSERT INTO assets (id, project_id, name, aliases, mime, data_light, data_dark, source, licence, sha256, category)
+             SELECT ?2, ?3, name, aliases, mime, data_light, data_dark, source, licence, sha256, category
              FROM assets WHERE id = ?1",
         )?
         .execute((old.to_string(), new.to_string(), to.to_string()))?;
