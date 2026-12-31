@@ -17,6 +17,7 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | PNG, JPG, WebP | a wrong type, a cut file, a place in the photo, a file of 50 KB with 268 million pixels | Only the pixels are kept. **Corrected:** at most 100 million pixels |
 | `diagram.json` | damaged, too large, a newer format, unknown keys, loops of groups, 45,000 groups, 32,000 connections | Refused with a reason, and the file stays as it is (`model/file.rs`). A layout stops after 5 seconds |
 | `diagram.json` | a file just under 5 MB without its spaces | **Corrected:** Horizon wrote it larger than what it reads. Refused now |
+| the names of a diagram, in the table of `arch.md` | Markdown signs, HTML, a line end, the sign between two cells | Each sign is escaped, and the text stays in its cell (`document/table.rs`, `links.test.ts`) |
 | `arch.md` | scripts, HTML, remote pictures, `javascript:` and `file:` links, a link whose text lies | HTML is left out, nothing is loaded, and the address is shown before it opens (`preview.test.tsx`, `document/link.rs`) |
 | Linked folder | links to other files, marks of a git conflict, a change on both sides | Links are never followed, nothing is written over (`sync/tests.rs`) |
 | Backup | a cut or changed file, another database, a newer version | Refused, and the data stays (`db/backup.rs`) |
@@ -28,12 +29,15 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | Mermaid | a page with scripts in a label, `click` with a script, loops | Only the text is kept, and a loop is refused (`read-flowchart.test.ts`) |
 | Mermaid | 20,000 fences without an end, 50,000 arrows | **Corrected:** the window was blocked for 8 seconds to minutes. It answers at once now |
 | MCP | orders in a name, a note and a label, quotes and line ends that imitate another item | They stay quoted text on their line. The worst is a batch, and one undo takes it back (`agent/tests.rs`) |
-| MCP | a picture from an agent | The same reader and limits as an SVG file. The agent sends its text, never a path |
+| MCP | a picture from an agent | The same reader and limits as a file of the person |
+| MCP | the path of a picture: `../`, `/etc/passwd`, a link that leads out, a secret under the name `key.svg` | Only the real path of a file inside the linked folder is read. Every refusal has the same words, so an agent does not learn which files exist or what they hold (`sync/picked.rs`) |
+| MCP | a change of the document from an old text, from another project, while the person writes, or that removes most of it | Nothing is written without the hash of the text as it is now. The person who types is not interrupted, and the text before a large change is kept (`agent/writing.rs`) |
 | MCP | positions, unknown fields, 501 operations, a project without its id | Refused, with what to do. No tool deletes a project, takes a path or uses the network |
+| MCP | a file to export named `../x`, `/etc/x`, `C:x`, `con` or `diagram`, a link in place of `horizon/` or of the file, a file of the person with the same name | Nothing is written. The name is a list of allowed characters, the real path of `horizon/` is compared, and no link is followed (`sync/exported.rs`) |
+| Clipboard | something copied that another program wrote: another format, unknown fields, an address of the web as an image, a script in an SVG, items that do not exist | Rust reads it like a file, with the limits of a diagram and the reader of the images. Nothing is pasted when one part is refused (`import/copied.rs`) |
 | Socket | text that is not JSON, a million levels, a line without an end, another version, a folder open to others, a second app | An error for this message only. The folder is `0700` and the socket `0600` (`horizon-mcp/tests/link.rs`) |
 
-Not in the app yet, so not tested: ZIP files (K3.6), pasted diagrams (E2.6), and the MCP tools for documents (A4.1). Each adds its line
-here with its attacks.
+Not listed here yet: the attacks tried on ZIP files (K3.6), whose tests are in `import/zip_tests.rs`.
 
 ## The app
 

@@ -1,8 +1,9 @@
 import { useReactFlowStoreApi } from '@xyflow/react'
 import { type Dispatch, type SetStateAction, useEffect, useRef } from 'react'
 import type { ItemId } from '@/ipc'
-import { selectMark } from '../draw/tool-store'
-import { itemsIn } from './items-in'
+import { useDrawingStore } from '@/stores/drawing-store'
+import { isMarkSelected, selectMark, selectMarks, useToolStore } from '../draw/tool-store'
+import { itemsIn, marksIn } from './items-in'
 import type { Picture } from './to-flow'
 
 interface SelectionBoxProps {
@@ -25,21 +26,30 @@ export function SelectionBox({ picture, selection, onSelect }: SelectionBoxProps
   useEffect(() => {
     /** With Shift, what was selected before stays. */
     let kept: ItemId[] = []
+    let keptMarks: string[] = []
     return selectionStore.subscribe(({ userSelectionRect: box }, { userSelectionRect: last }) => {
       if (!box) return
       if (!last) {
-        kept = optionsStore.getState().multiSelectionActive ? latest.current.selection : []
-        return selectMark(null)
+        const { marks } = useDrawingStore.getState()
+        const isMore = optionsStore.getState().multiSelectionActive
+        kept = isMore ? latest.current.selection : []
+        keptMarks = isMore
+          ? marks.map(({ id }) => id).filter((id) => isMarkSelected(useToolStore.getState(), id))
+          : []
+        return keptMarks.length > 0 ? selectMarks(keptMarks) : selectMark(null)
       }
       const [x, y, zoom] = viewportStore.getState().transform
-      const found = itemsIn(latest.current.picture, {
+      const area = {
         x: (box.x - x) / zoom,
         y: (box.y - y) / zoom,
         w: box.width / zoom,
         h: box.height / zoom,
-      })
-      const next = [...new Set([...kept, ...found])]
+      }
+      const next = [...new Set([...kept, ...itemsIn(latest.current.picture, area)])]
       onSelect((now) => (now.join() === next.join() ? now : next))
+      const found = marksIn(useDrawingStore.getState().marks, area)
+      const marks = [...new Set([...keptMarks, ...found])]
+      if (marks.join() !== useToolStore.getState().markIds.join()) selectMarks(marks)
     })
   }, [selectionStore, viewportStore, optionsStore, onSelect])
 

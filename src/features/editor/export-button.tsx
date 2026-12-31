@@ -7,6 +7,10 @@ import { useShownStore } from './shown-store'
 export function ExportButton() {
   const { picture, isCurrent, selection } = useShownStore()
   const markId = useToolStore((state) => state.selectedId)
-  const chosen = useMemo(() => (markId ? [...selection, markId] : selection), [selection, markId])
+  const markIds = useToolStore((state) => state.markIds)
+  const chosen = useMemo(
+    () => [...selection, ...markIds, ...(markId ? [markId] : [])],
+    [selection, markIds, markId],
+  )
   return <Export picture={picture} isCurrent={isCurrent} chosen={chosen} />
 }

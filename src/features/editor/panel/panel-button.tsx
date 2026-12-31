@@ -1,7 +1,7 @@
 import { PanelRight } from 'lucide-react'
-import { useEffect, useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { IconButton } from '@/components/icon-button'
-import { takesKeys } from '@/lib/takes-keys'
+import { asksFor, withKeys } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
 
 interface PanelButtonProps {
@@ -12,11 +12,9 @@ interface PanelButtonProps {
 
 /** Opens and closes the details, also with its key and from "Search or run". */
 export function PanelButton({ isOpen, onToggle, className }: PanelButtonProps) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, key, metaKey, ctrlKey, altKey, repeat } = event
-      if (event.defaultPrevented || repeat || metaKey || ctrlKey || altKey) return
-      if (key.toLowerCase() === 'i' && !takesKeys(target)) onToggle()
+      if (!event.repeat && asksFor(event, 'details')) onToggle()
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -30,6 +28,7 @@ export function PanelButton({ isOpen, onToggle, className }: PanelButtonProps) {
           label: 'Show or hide the details',
           group: 'Actions',
           icon: PanelRight,
+          shortcut: 'details',
           run: onToggle,
         },
       ],
@@ -40,7 +39,7 @@ export function PanelButton({ isOpen, onToggle, className }: PanelButtonProps) {
   return (
     <IconButton
       icon={PanelRight}
-      label="Details (I)"
+      label={withKeys('Details', 'details')}
       isActive={isOpen}
       onClick={onToggle}
       className={className}

@@ -9,16 +9,16 @@ use crate::kit::KitHit;
 use crate::model::{Diagram, ItemId};
 use crate::projects::ProjectSummary;
 
-/// More components without a connection than this are counted, not named.
+/// More problems of one kind than this are counted, not named.
 const MAX_WARNINGS: usize = 10;
 
 /// In quotes, with the quotes inside escaped: a name can never look like another part of the line.
-fn quoted(text: &str) -> String {
+pub(super) fn quoted(text: &str) -> String {
     Value::from(text).to_string()
 }
 
 /// The word that JSON uses for this value, which is the one the operations take.
-fn word(value: &impl Serialize) -> String {
+pub(super) fn word(value: &impl Serialize) -> String {
     match serde_json::to_value(value) {
         Ok(Value::String(word)) => word,
         Ok(other) => other.to_string(),
@@ -159,7 +159,7 @@ pub(super) fn warnings(diagram: &Diagram) -> Vec<String> {
         .iter()
         .filter_map(|group| Some((group.id, group.parent_id?)))
         .collect();
-    let alone: Vec<&str> = diagram
+    let alone = diagram
         .components
         .iter()
         .filter(|item| {
@@ -168,18 +168,32 @@ pub(super) fn warnings(diagram: &Diagram) -> Vec<String> {
                 .chain(groups)
                 .any(|id| ends.contains(&id))
         })
-        .map(|item| item.name.as_str())
+        .map(|item| format!("{} has no connection", quoted(&item.name)));
+    limited(alone, "components have no connection")
+}
+
+/// The groups that hold nothing.
+pub(super) fn empty_groups(diagram: &Diagram) -> Vec<String> {
+    let inside = diagram.components.iter().map(|item| item.group_id);
+    let used: HashSet<ItemId> = inside
+        .chain(diagram.groups.iter().map(|group| group.parent_id))
+        .flatten()
         .collect();
-    let mut warnings: Vec<String> = alone
-        .iter()
-        .take(MAX_WARNINGS)
-        .map(|name| format!("{} has no connection", quoted(name)))
-        .collect();
-    if alone.len() > MAX_WARNINGS {
-        let more = alone.len() - MAX_WARNINGS;
-        warnings.push(format!("{more} more components have no connection"));
+    let empty = (diagram.groups.iter())
+        .filter(|group| !used.contains(&group.id))
+        .map(|group| format!("Group {} is empty", quoted(&group.name)));
+    limited(empty, "groups are empty")
+}
+
+/// The first ones, then how many more there are: `3 more groups are empty`.
+pub(super) fn limited(all: impl Iterator<Item = String>, what: &str) -> Vec<String> {
+    let mut lines: Vec<String> = all.collect();
+    if lines.len() > MAX_WARNINGS {
+        let more = lines.len() - MAX_WARNINGS;
+        lines.truncate(MAX_WARNINGS);
+        lines.push(format!("{more} more {what}"));
     }
-    warnings
+    lines
 }
 
 #[cfg(test)]

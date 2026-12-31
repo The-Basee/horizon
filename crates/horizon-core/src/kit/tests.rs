@@ -644,3 +644,15 @@ fn the_list_has_every_icon_and_only_those_of_the_project() {
     assert_eq!((&icons[3].key, &icons[3].pack), (&own, &None));
     assert_eq!(bench.kit.list(&bench.db, None).unwrap().icons.len(), 3);
 }
+
+#[test]
+fn only_a_logo_is_a_technology() {
+    let bench = Bench::real();
+    let technology = |key: &str| bench.kit.technology(&AssetKey::Kit(key.to_owned()));
+    assert_eq!(technology("postgresql").as_deref(), Some("PostgreSQL"));
+    for generic in ["user", "no such icon"] {
+        assert_eq!(technology(generic), None);
+    }
+    let added = bench.import(bench.project(), "Our logo", "");
+    assert_eq!(bench.kit.technology(&added), None);
+}

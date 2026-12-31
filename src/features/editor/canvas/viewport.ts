@@ -39,3 +39,8 @@ export function reveal(item: Rect, { x, y, zoom }: Viewport, pane: Size): Viewpo
   const down = step(item.y * zoom + y, item.h * zoom, pane.height)
   return across === 0 && down === 0 ? null : { x: x + across, y: y + down, zoom }
 }
+
+/** The view with an item in its middle, as large as it is now. */
+export function centre({ x, y, w, h }: Rect, { zoom }: Viewport, pane: Size): Viewport {
+  return { x: pane.width / 2 - (x + w / 2) * zoom, y: pane.height / 2 - (y + h / 2) * zoom, zoom }
+}

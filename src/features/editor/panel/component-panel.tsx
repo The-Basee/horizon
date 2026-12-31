@@ -1,10 +1,14 @@
+import { FileText } from 'lucide-react'
 import { useId, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import type { AssetKey, Component, ComponentPatch, Diagram, ItemId } from '@/ipc'
 import type { Geometry } from '@/layout'
+import { withKeys } from '@/lib/shortcuts'
 import { LIMITS } from '@/lib/text-limits'
 import type { Form } from '@/scene/name-rect'
 import { togglePins } from '../canvas/arrange'
+import { useShownStore } from '../shown-store'
 import { ConnectionList } from './connection-list'
 import { FormField } from './form-field'
 import { GroupChoice } from './group-choice'
@@ -75,7 +79,7 @@ export function ComponentPanel({
         <label htmlFor={pinId}>Keep in place</label>
         <Switch
           id={pinId}
-          title="Pin it where it is, or let Horizon place it (Shift+P)"
+          title={withKeys('Pin it where it is, or let Horizon place it', 'pin')}
           checked={Boolean(pin)}
           disabled={!geometry?.boxes[id]}
           onCheckedChange={() => geometry && void save(togglePins({ diagram, geometry }, [id]))}
@@ -89,6 +93,10 @@ export function ComponentPanel({
         onSave={(text) => update({ note: text || null })}
       />
       <ConnectionList diagram={diagram} id={id} onOpen={onOpen} />
+      <Button variant="secondary" onClick={() => useShownStore.setState({ wantedLink: id })}>
+        <FileText />
+        Show in document
+      </Button>
     </>
   )
 }

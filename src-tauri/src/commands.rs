@@ -4,13 +4,15 @@
 
 use horizon_core::{
     AppInfo,
+    agent::Drawn,
     db::Db,
     db::backup::{self, Backup},
-    document::{self, Document},
+    document::{self, ComponentsTable, Document},
     drawing::{self, Mark},
     export::{self, Choices, ExportError, Format, Picture},
     import::{
-        self, Cloud, CloudPack, CloudReport, ImportError, ImportedAsset, ProjectImage, ZipReport,
+        self, Cloud, CloudPack, CloudReport, Copied, ImportError, ImportedAsset, ProjectImage,
+        ZipReport,
     },
     kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
@@ -41,6 +43,7 @@ use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, ImportProgress, Saved};
 use crate::folders::{self, Folders};
+use crate::layout_bridge::{Bridge, DrawingRequest};
 
 type Answer<T> = Result<T, AppError>;
 
@@ -179,6 +182,42 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     let document = app.run(move |db| document::create(db, id)).await?;
     announce_document(&app, id, &document);
     Ok(document)
+}
+
+/// The text with its table of the components made again. Nothing is saved: the interface puts it in what is typed.
+#[tauri::command]
+pub async fn components_table(
+    app: State<'_, App>,
+    project_id: String,
+    markdown: String,
+) -> Answer<ComponentsTable> {
+    let id = ItemId::try_from(project_id)?;
+    let kit = app.kit()?;
+    app.run(move |db| document::components_table(db, &kit, id, &markdown))
+        .await
+}
+
+/// Whether the table of the components in `arch.md` follows the diagram by itself.
+#[tauri::command]
+pub async fn set_table_refresh(
+    app: State<'_, App>,
+    id: String,
+    is_on: bool,
+) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::set_table_refresh(db, id, is_on))
+        .await
+}
+
+/// Whether the person has written something that is not saved yet: agents wait before they change the text.
+#[tauri::command]
+pub fn document_typing(
+    app: State<'_, App>,
+    project_id: String,
+    is_typing: bool,
+) -> Result<(), AppError> {
+    app.typing.set(ItemId::try_from(project_id)?, is_typing);
+    Ok(())
 }
 
 /// Opens the address of a link in the browser or the mail app of the system.
@@ -337,6 +376,18 @@ pub async fn save_layout(
         .await
 }
 
+/// The diagrams that agents wait for, until each one is answered.
+#[tauri::command]
+pub fn drawing_requests(bridge: State<'_, Bridge>) -> Vec<DrawingRequest> {
+    bridge.requests()
+}
+
+/// `null` when the diagram could not be placed.
+#[tauri::command]
+pub fn answer_drawing(bridge: State<'_, Bridge>, id: u32, drawn: Option<Drawn>) {
+    bridge.answer(id, drawn);
+}
+
 /// What the person drew over a diagram.
 #[tauri::command]
 pub async fn get_drawing(app: State<'_, App>, diagram_id: String) -> Answer<Vec<Mark>> {
@@ -468,6 +519,13 @@ pub async fn import_asset(
     data: Vec<u8>,
 ) -> Answer<ImportedAsset> {
     app.run(move |db| import::import_asset(db, project_id, &file_name, data))
+        .await
+}
+
+/// What was copied, ready to be pasted in this project. Its images are added when the project does not have them.
+#[tauri::command]
+pub async fn read_copied(app: State<'_, App>, project_id: ItemId, text: String) -> Answer<Copied> {
+    app.run(move |db| import::read_copied(db, project_id, &text))
         .await
 }
 

@@ -1,7 +1,7 @@
 import { Group } from 'lucide-react'
-import { useCallback, useEffect, useMemo } from 'react'
+import { useCallback, useLayoutEffect, useMemo } from 'react'
 import type { ItemId } from '@/ipc'
-import { takesKeys } from '@/lib/takes-keys'
+import { asksFor } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
 import { useDiagramStore } from '@/stores/diagram-store'
 import type { Send } from '../panel/hooks/use-save'
@@ -33,12 +33,10 @@ export function useGrouping({ selection, send, refuse, onGrouped }: GroupingOpti
   }, [diagram, selection, operations, send, refuse, onGrouped])
   const canGroup = operations.length > 0
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!canGroup) return
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, key, metaKey, ctrlKey, altKey, repeat } = event
-      if (event.defaultPrevented || repeat || metaKey || ctrlKey || altKey) return
-      if (key.toLowerCase() !== 'g' || takesKeys(target)) return
+      if (event.repeat || !asksFor(event, 'group')) return
       // or the letter is typed in the field that opens
       event.preventDefault()
       void group()
@@ -57,6 +55,7 @@ export function useGrouping({ selection, send, refuse, onGrouped }: GroupingOpti
                 label: 'Group the selection',
                 group: 'Actions',
                 icon: Group,
+                shortcut: 'group',
                 run: () => void group(),
               },
             ]

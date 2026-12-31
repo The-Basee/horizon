@@ -8,11 +8,17 @@ type ShownState = {
   /** False while the layout of a newer diagram runs, or after it failed. */
   isCurrent: boolean
   selection: ItemId[]
+  /** The component of a link of the document, to show on the canvas. */
+  wantedItem: ItemId | null
+  /** The component to find in the document. */
+  wantedLink: ItemId | null
 }
 
-/** What the title bar knows of the canvas under it. */
+/** What the parts of an open project know of the canvas, and ask of it. */
 export const useShownStore = create<ShownState>()(() => ({
   picture: null,
   isCurrent: false,
   selection: [],
+  wantedItem: null,
+  wantedLink: null,
 }))

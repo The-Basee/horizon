@@ -21,8 +21,12 @@ export const fakeProject = (change: Partial<ProjectSummary> = {}): ProjectSummar
   components: 0,
   view: 'canvas',
   document_width: 28,
+  refreshes_table: false,
   ...change,
 })
+
+/** What `arch.md` says. */
+export const documentText = { text: '# Architecture' }
 
 /** A Rust side that keeps projects in memory. The first name is the last opened. */
 export function fakeProjects(...names: string[]) {
@@ -39,6 +43,7 @@ export function fakeProjects(...names: string[]) {
       components: 2,
       view: 'canvas',
       document_width: 28,
+      refreshes_table: false,
     }
   }
   let projects = names.map(make)
@@ -64,7 +69,7 @@ export function fakeProjects(...names: string[]) {
         case 'connected_agents':
           return []
         case 'get_document':
-          return { markdown: '# Architecture', hash: 'a' }
+          return { markdown: documentText.text, hash: 'a' }
         case 'recent_changes':
           return [
             {

@@ -1,6 +1,7 @@
 import { Group } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Diagram, ItemId } from '@/ipc'
+import { withKeys } from '@/lib/shortcuts'
 import { FormField } from './form-field'
 import { GroupChoice } from './group-choice'
 import type { Save } from './hooks/use-save'
@@ -41,7 +42,7 @@ export function SeveralPanel({ diagram, selection, save, onGroup }: SeveralPanel
         <Button
           variant="secondary"
           size="sm"
-          title="Put these items in a new group (G)"
+          title={withKeys('Put these items in a new group', 'group')}
           onClick={onGroup}
           className="self-start"
         >

@@ -78,17 +78,21 @@ pub(crate) fn file_name(title: &str) -> String {
         .collect();
     let name: String = words.join("-").graphemes(true).take(MAX_NAME).collect();
     let name = name.trim_matches(['.', '-']);
-    let stem = name.split('.').next().unwrap_or_default();
-    let is_reserved = matches!(stem, "con" | "prn" | "aux" | "nul")
-        || stem
-            .strip_prefix("com")
-            .or_else(|| stem.strip_prefix("lpt"))
-            .is_some_and(|rest| rest.chars().count() == 1 && rest != "0");
-    match (name.is_empty(), is_reserved) {
+    match (name.is_empty(), is_reserved(name)) {
         (true, _) => "diagram".to_owned(),
         (_, true) => format!("diagram-{name}"),
         _ => name.to_owned(),
     }
+}
+
+/// Whether Windows keeps this name, in lower case, for a device: `con`, `com1.backup`.
+pub(crate) fn is_reserved(name: &str) -> bool {
+    let stem = name.split('.').next().unwrap_or_default().trim_end();
+    matches!(stem, "con" | "prn" | "aux" | "nul")
+        || stem
+            .strip_prefix("com")
+            .or_else(|| stem.strip_prefix("lpt"))
+            .is_some_and(|rest| rest.chars().count() == 1 && rest != "0")
 }
 
 #[cfg(test)]

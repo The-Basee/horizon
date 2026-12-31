@@ -13,7 +13,7 @@ const NAMES = ['Web', 'API', 'Queue', 'Worker']
 const DIAGRAM: Diagram = { components: NAMES.map((name) => ({ id: name.toLowerCase(), name })) }
 
 /** The Rust side: every diagram since the start. */
-let rust: { history: Diagram[]; revision: number; batches: Operation[][] }
+let rust: { history: Diagram[]; savedAt: number; revision: number; batches: Operation[][] }
 const now = () => rust.history.at(-1) ?? {}
 
 function apply(diagram: Diagram, operation: Operation): Diagram {
@@ -49,6 +49,8 @@ async function changed() {
   return revision
 }
 
+const CHANGE = { id: 'batch', text: 'Changed something', actor: 'user' }
+
 beforeEach(() => {
   fakeLayout()
   vi.stubGlobal('matchMedia', () => ({ matches: true }))
@@ -60,7 +62,7 @@ beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, `client${side}`, 'get').mockReturnValue(size)
     vi.spyOn(HTMLElement.prototype, `offset${side}`, 'get').mockReturnValue(size)
   }
-  rust = { history: [DIAGRAM], revision: 1, batches: [] }
+  rust = { history: [DIAGRAM], savedAt: 0, revision: 1, batches: [] }
   mockIPC(
     async (command, args) => {
       if (command === 'get_diagram') {
@@ -72,13 +74,17 @@ beforeEach(() => {
           name === 'Docker' ? 'docker' : null,
         )
       }
+      if (command === 'recent_changes') {
+        return rust.history.length > 1 ? [{ ...CHANGE, at: rust.savedAt }] : []
+      }
       if (command === 'undo') {
         rust.history.pop()
-        return { revision: await changed(), changed_ids: [] }
+        return { revision: await changed(), changed_ids: [], change: { ...CHANGE, at: 0 } }
       }
       if (command !== 'apply_batch') return null
       const { operations } = args as { operations: Operation[] }
       rust.batches.push(operations)
+      rust.savedAt = Date.now()
       rust.history.push(operations.reduce(apply, now()))
       return { revision: await changed(), created: { group: 'group' }, changed_ids: [] }
     },
