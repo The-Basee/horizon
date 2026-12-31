@@ -38,6 +38,18 @@ pub struct SearchKit {
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
+pub struct ImportAsset {
+    /// The id that `open_project` answers.
+    #[schemars(required)]
+    pub project_id: Option<String>,
+    /// What the picture shows, for example "Warehouse robot". The person finds it by this name.
+    pub name: String,
+    /// The whole SVG file, as text. 5 MB at most.
+    pub svg: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct GetDiagram {
     /// The id that `open_project` answers.
     #[schemars(required)]
