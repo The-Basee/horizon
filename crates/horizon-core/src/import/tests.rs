@@ -402,3 +402,37 @@ fn delete_in_use_gives_the_generic_look() {
     assert_eq!(view.diagram.groups[0].asset, None);
     assert_eq!(delete_image(db, kit, id).unwrap(), None);
 }
+
+#[test]
+fn a_dropped_folder_gives_its_images_without_its_subfolders() {
+    let folder = tempfile::tempdir().unwrap();
+    let at = |name: &str| folder.path().join(name);
+    std::fs::create_dir_all(at("icons/old")).unwrap();
+    for name in ["b.PNG", "a.svg", "notes.txt", "old/c.svg"] {
+        std::fs::write(at("icons").join(name), name).unwrap();
+    }
+    std::fs::write(at("alone.txt"), "x").unwrap();
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(at("alone.txt"), at("icons/link.svg")).unwrap();
+
+    let found = dropped_files(&[at("alone.txt"), at("icons"), at("gone.svg")]);
+
+    let icons = ["alone.txt", "icons/a.svg", "icons/b.PNG", "gone.svg"];
+    assert_eq!(found, icons.map(at));
+    assert_eq!(read_file(&found[1]).unwrap(), b"a.svg");
+    for path in [at("gone.svg"), at("icons")] {
+        assert!(matches!(read_file(&path), Err(ImportError::Unreadable)));
+    }
+}
+
+#[test]
+fn a_large_file_is_read_only_up_to_its_refusal() {
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("large.svg");
+    std::fs::write(&path, vec![b' '; MAX_BYTES + 9]).unwrap();
+
+    let data = read_file(&path).unwrap();
+
+    assert_eq!(data.len(), MAX_BYTES + 1);
+    assert_eq!(answer(&data), Err("too large"));
+}

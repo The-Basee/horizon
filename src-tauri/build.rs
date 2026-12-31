@@ -31,6 +31,7 @@ const COMMANDS: &[&str] = &[
     "get_assets",
     "export_diagram",
     "import_asset",
+    "read_dropped",
     "list_images",
     "rename_image",
     "set_dark_version",

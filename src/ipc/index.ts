@@ -21,6 +21,7 @@ export {
   type Direction,
   type Document,
   type DocumentChanged,
+  type DroppedFile,
   type Exported,
   events,
   type FileProblem,

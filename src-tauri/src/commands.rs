@@ -27,6 +27,7 @@ use std::path::PathBuf;
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
 use crate::background::Background;
+use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
 use crate::folders::{self, Folders};
@@ -369,6 +370,16 @@ pub async fn import_asset(
 ) -> Answer<ImportedAsset> {
     app.run(move |db| import::import_asset(db, project_id, &file_name, data))
         .await
+}
+
+/// The content of a file that was dropped on the window. The event `files-dragged` has its id.
+#[tauri::command]
+pub async fn read_dropped(dropped: State<'_, Dropped>, id: u32) -> Answer<Vec<u8>> {
+    let path = dropped.path(id)?;
+    let data = spawn_blocking(move || import::read_file(&path))
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    Ok(data?)
 }
 
 /// The images a person added to a project, the last one first.

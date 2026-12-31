@@ -60,6 +60,8 @@ export const commands = {
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
+	readDropped: (id: number, options?: InvokeOptions) => __TAURI_INVOKE<number[]>("read_dropped", { id }, options),
 	/** The images a person added to a project, the last one first. */
 	listImages: (projectId: ItemId, options?: InvokeOptions) => __TAURI_INVOKE<ProjectImage[]>("list_images", { projectId }, options),
 	/** `aliases` are the other names it is found by. */
@@ -85,6 +87,7 @@ export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
+	filesDragged: makeEvent<FilesDragged, FilesDragged>("files-dragged"),
 	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
 };
 
@@ -317,6 +320,12 @@ export type DocumentChanged = {
 	actor: string,
 };
 
+/**  A file that a person dropped, to read with `read_dropped`. */
+export type DroppedFile = {
+	id: number,
+	name: string,
+};
+
 /**  The stable name of a problem. The interface and the agents test it; people read the message. */
 export type ErrorCode = "UNKNOWN_ITEM" | "UNKNOWN_ICON" | "UNKNOWN_REF" | "DUPLICATE_REF" | "GROUP_CYCLE" | "INVALID_VALUE" | "TOO_LONG" | "REVISION_CHANGED";
 
@@ -343,6 +352,11 @@ export type FileState =
 "invalid" | 
 /**  The folder refuses to be written. */
 "not_saved";
+
+/**  A person drags files over the window. The place is in the pixels of the page. */
+export type FilesDragged = { kind: "over"; x: number; y: number } | 
+/**  The images of a folder are in place of the folder. */
+{ kind: "dropped"; x: number; y: number; files: DroppedFile[] } | { kind: "left" };
 
 /**  The files of a linked folder are in another state: the interface reads it again with `sync_folder`. */
 export type FolderChanged = {

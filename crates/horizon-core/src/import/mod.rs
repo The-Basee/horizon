@@ -1,5 +1,6 @@
 //! Files that a person or an agent adds to a project. None of them is trusted.
 
+mod dropped;
 mod image;
 mod images;
 mod svg;
@@ -19,6 +20,7 @@ use crate::db::{Db, DbError};
 use crate::model::{AssetKey, ItemId};
 use crate::projects::{ProjectError, find};
 
+pub use dropped::{dropped_files, read_file};
 pub use images::{ProjectImage, delete_image, list_images, rename_image, set_dark_version};
 
 /// The largest file, in bytes.
@@ -40,6 +42,8 @@ pub enum ImportError {
     Damaged(String),
     #[error("this image was refused because it is not safe: {0}")]
     Unsafe(&'static str),
+    #[error("this file cannot be read")]
+    Unreadable,
     #[error("reading this image takes too long")]
     Timeout,
     #[error(

@@ -14,7 +14,6 @@
         "title": "Horizon",
         "visible": false,
         "backgroundThrottling": "disabled",
-        "dragDropEnabled": false,
         "width": 1280,
         "height": 800,
         "minWidth": 960,

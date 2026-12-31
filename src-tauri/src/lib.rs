@@ -5,6 +5,7 @@ mod agents;
 mod app;
 mod background;
 mod commands;
+mod dropped;
 mod error;
 mod events;
 mod folders;
@@ -18,7 +19,8 @@ use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_
 
 use app::App;
 use background::Background;
-use events::{AgentsChanged, DiagramChanged, DocumentChanged, FolderChanged, Saved};
+use dropped::Dropped;
+use events::{AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, Saved};
 use folders::Folders;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
@@ -58,6 +60,7 @@ fn registered() -> Builder<tauri::Wry> {
             commands::get_assets,
             commands::export_diagram,
             commands::import_asset,
+            commands::read_dropped,
             commands::list_images,
             commands::rename_image,
             commands::set_dark_version,
@@ -72,6 +75,7 @@ fn registered() -> Builder<tauri::Wry> {
             AgentsChanged,
             DiagramChanged,
             DocumentChanged,
+            FilesDragged,
             FolderChanged
         ])
         .typ::<error::AppError>()
@@ -134,6 +138,7 @@ pub fn run() -> tauri::Result<()> {
             }
             app.manage(state);
             app.manage(Background::default());
+            app.manage(Dropped::default());
             let app = app.handle();
             app.manage(folders.clone());
             folders.start(app.clone(), changes);
@@ -146,11 +151,13 @@ pub fn run() -> tauri::Result<()> {
             agent_socket::start(app);
             Ok(())
         })
-        .on_window_event(|window, event| {
-            if let WindowEvent::CloseRequested { api, .. } = event {
+        .on_window_event(|window, event| match event {
+            WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
                 background::hide(window.app_handle());
             }
+            WindowEvent::DragDrop(event) => dropped::tell(window, event),
+            _ => {}
         })
         .build(tauri::generate_context!())?;
     app.run(|_app, _event| {
