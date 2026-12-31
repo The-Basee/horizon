@@ -4,6 +4,8 @@ name: release
 on:
   push:
     tags: ["v*"]
+    # temporary: GitHub starts by hand only what is on main
+    branches: ["feat/O5.1-installers"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -86,6 +88,25 @@ jobs:
           sleep 2
           install
           node scripts/try-installed.mjs /Applications/Horizon.app/Contents/MacOS/horizon-mcp --kept
+
+      - name: Temporary, pictures of the macOS warning
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          mkdir pictures
+          app=/Applications/Horizon.app
+          pkill -x horizon || true
+          xattr -r -w com.apple.quarantine "0181;00000000;Safari;" "$app"
+          spctl --assess --verbose "$app" || true
+          open "$app" & sleep 12
+          screencapture -x pictures/macos-${{ matrix.name }}.png
+          xattr -dr com.apple.quarantine "$app"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        with:
+          name: pictures-${{ matrix.name }}
+          path: pictures
 
       - name: Install, use, update, uninstall (Windows)
         if: runner.os == 'Windows'
