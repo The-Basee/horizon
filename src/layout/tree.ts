@@ -1,4 +1,4 @@
-import type { Diagram, ItemId } from '@/ipc'
+import type { Diagram, Direction, ItemId } from '@/ipc'
 
 /** The groups that hold each component and group, the closest first. */
 export function parentsOf(diagram: Diagram): Map<ItemId, ItemId[]> {
@@ -16,4 +16,9 @@ export function parentsOf(diagram: Diagram): Map<ItemId, ItemId[]> {
       return [item.id, chain]
     }),
   )
+}
+
+/** The direction of what a group holds. A group without its own has the one of the diagram, also in another group. */
+export function directionIn({ groups, direction }: Diagram, holder?: ItemId): Direction {
+  return groups?.find(({ id }) => id === holder)?.direction ?? direction ?? 'LR'
 }

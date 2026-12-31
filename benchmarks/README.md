@@ -66,6 +66,11 @@ It fails with a defect, or when fewer than 80 % of the changes move fewer than 2
 `pnpm bench --pins` moves three components of five diagrams by 80 px or more and pins them ([`pins.ts`](pins.ts)), then lays each one out
 from the picture before it, and from nothing as Tidy up does. It fails with a defect.
 
+## Directions
+
+[`directions.ts`](directions.ts) turns some groups, or all of them, in five diagrams. `pnpm vitest run benchmarks` lays them out in both
+directions: no defect, and the arrows inside a group go its way.
+
 ## Pictures
 
 [`pictures/`](pictures/) holds, for each file, the places the layout gave (`.geometry.json`) and the drawing of `src/scene/` on them, one SVG

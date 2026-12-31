@@ -84,7 +84,10 @@ export function ViewControls({ bounds, openedAt, onTidyUp, onRelease }: ViewCont
       const step = shiftKey && !isWithCtrl && !event.defaultPrevented ? PAN[key] : undefined
       // the key and not its character, which changes from one keyboard to another
       if (shiftKey && !isWithCtrl && code === 'Digit1') actions.fit()
-      else if (isWithCtrl ? key === '0' : shiftKey && code === 'Digit0') actions.realSize()
+      // T alone is the text
+      else if (shiftKey && !isWithCtrl && key.toLowerCase() === 't') {
+        if (!event.repeat) onTidyUp?.()
+      } else if (isWithCtrl ? key === '0' : shiftKey && code === 'Digit0') actions.realSize()
       // here the character: "+" is on another key on each keyboard, and is "=" without Shift on many
       else if (key === '+' || key === '=') actions.zoomIn()
       else if (key === '-') actions.zoomOut()
@@ -95,7 +98,7 @@ export function ViewControls({ bounds, openedAt, onTidyUp, onRelease }: ViewCont
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [actions])
+  }, [actions, onTidyUp])
 
   useCommands(
     useMemo<Command[]>(
@@ -135,17 +138,16 @@ export function ViewControls({ bounds, openedAt, onTidyUp, onRelease }: ViewCont
 
   return (
     <div className="absolute end-3 bottom-6 z-10 flex">
-      {onTidyUp ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          title="Let Horizon place everything again, around what is pinned"
-          onClick={onTidyUp}
-          className="px-3 text-xs"
-        >
-          Tidy up
-        </Button>
-      ) : null}
+      <Button
+        variant="ghost"
+        size="sm"
+        title="Let Horizon place everything again, around what is pinned (Shift+T)"
+        disabled={!onTidyUp}
+        onClick={() => onTidyUp?.()}
+        className="px-3 text-xs"
+      >
+        Tidy up
+      </Button>
       {onRelease ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

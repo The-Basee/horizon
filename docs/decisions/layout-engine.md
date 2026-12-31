@@ -89,5 +89,6 @@ ELK placed everything again.
   them.
 - A change during a layout waits for the end of that layout, whose result is dropped. Starting a worker again would take longer.
 - Items without a connection are in the last column (or row) of the diagram or of their group, beside the last connected ones.
-- The direction of a single group is ignored until L2.3.
+- A group with another direction than what is around it is a graph of its own (L2.3): ELK places it alone, then as one box in the graph
+  around it. `SEPARATE_CHILDREN` was not needed for this. The arrows that go into it are drawn by `router.ts`, once everything has its place.
 - The checker also runs in the app, after a small change: with a defect, the diagram is placed whole.
