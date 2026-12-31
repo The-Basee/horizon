@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import type { ItemId, Mark } from '@/ipc'
 
-export type Tool = 'select' | 'pencil' | 'arrow' | 'text'
+export type FigureForm = Extract<Mark['shape'], { type: 'figure' }>['form']
+export type Tool = 'select' | 'hand' | 'pencil' | FigureForm | 'arrow' | 'line' | 'text'
 export type ArrowLine = Extract<Mark['shape'], { type: 'arrow' }>['line']
 
 type ToolState = {

@@ -117,7 +117,9 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           <Middle isOver>
             <h2 className="font-semibold text-base">Start with a component</h2>
             <p className="text-muted-foreground">Press A and type a name, for example PostgreSQL</p>
-            <p className="text-muted-foreground">Or draw (P), add an arrow (R) or write (T)</p>
+            <p className="text-muted-foreground">
+              Or draw: a shape, an arrow (R), a line by hand (P) or a text (T)
+            </p>
             <Button className="mt-2" onClick={() => setIsAdding(true)}>
               <Plus />
               Add

@@ -1,18 +1,17 @@
 import { useReactFlow } from '@xyflow/react'
 import { type MouseEvent, type PointerEvent, useState } from 'react'
-import type { ItemId, Mark } from '@/ipc'
+import type { ItemId, Mark, Point } from '@/ipc'
 import { distance } from '@/scene/mark-path'
 import { MARK_TEXT } from '@/scene/mark-shape'
 import { useDrawingStore } from '@/stores/drawing-store'
 import type { Picture } from '../canvas/to-flow'
-import { arrow, isTooShort, newMark, put, round } from './edit'
+import { arrow, figure, isTooShort, newMark, put, round } from './edit'
 import { followPointer } from './follow-pointer'
+import { WHOLE } from './hand-area'
 import { canLink, connectionAt, itemAt, rectOf } from './item-at'
 import { ItemOutline } from './item-outline'
 import { selectMark, type Tool, takeTool, useToolStore } from './tool-store'
 
-/** The whole canvas, however far it is moved: the limit of Rust. */
-const FARTHEST = 1_000_000
 /** Between two points of the pencil, on the screen. */
 const STEP = 3
 /** How far from a connection a click still means it, on the screen. */
@@ -21,7 +20,7 @@ const REACH = 8
 const MAX_POINTS = 5000
 
 interface SketchProps {
-  tool: Exclude<Tool, 'select'>
+  tool: Exclude<Tool, 'select' | 'hand'>
   picture: Picture
   onDraft: (mark: Mark | null) => void
   onLink: (from: ItemId, to: ItemId) => void
@@ -44,38 +43,41 @@ export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProp
     const points = [round(start)]
     const from = tool === 'arrow' ? itemAt(geometry, start) : null
     let to: ItemId | null = null
-    let mark =
-      tool === 'pencil'
-        ? newMark({ type: 'pencil', points }, color)
-        : newMark(arrow(line, start, start), color)
+    const shapeTo = (to: Point, isEqual: boolean): Mark['shape'] => {
+      if (tool === 'pencil') return { type: 'pencil', points: [...points] }
+      if (tool === 'arrow' || tool === 'line') return arrow(line, start, to, tool === 'arrow')
+      return figure(tool, start, to, isEqual)
+    }
+    let mark = newMark(shapeTo(start, false), color)
     onDraft(mark)
     followPointer(
       event,
       (move) => {
         const place = at(move)
         if (tool === 'arrow') {
-          mark = { ...mark, shape: arrow(line, start, place) }
           const under = itemAt(geometry, place)
           to = canLink(diagram, from, under) ? under : null
           setEnds(from && to ? [from, to] : [])
-        } else {
+        } else if (tool === 'pencil') {
           const last = points.at(-1) ?? start
           if (distance(last, place) * getZoom() < STEP || points.length >= MAX_POINTS) return
           points.push(round(place))
-          mark = { ...mark, shape: { type: 'pencil', points: [...points] } }
         }
+        mark = { ...mark, shape: shapeTo(place, move.shiftKey) }
         onDraft(mark)
       },
       (isCancelled) => {
         onDraft(null)
         setEnds([])
         if (!isCancelled && from && to) return onLink(from, to)
-        const isNothing = mark.shape.type === 'arrow' && isTooShort(mark.shape, getZoom())
+        const { shape } = mark
+        const isNothing =
+          (shape.type === 'arrow' || shape.type === 'figure') && isTooShort(shape, getZoom())
         if (isCancelled || isNothing) return
         const { marks, change } = useDrawingStore.getState()
         change(put(marks, mark))
         // the pencil stays: a drawing has several lines
-        if (tool === 'arrow') selectMark(mark.id)
+        if (tool !== 'pencil') selectMark(mark.id)
       },
     )
   }
@@ -102,10 +104,7 @@ export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProp
       {/* biome-ignore lint/a11y/noStaticElementInteractions: drawing needs a pointer, the tools have keys */}
       <rect
         data-testid="sketch"
-        x={-FARTHEST}
-        y={-FARTHEST}
-        width={2 * FARTHEST}
-        height={2 * FARTHEST}
+        {...WHOLE}
         fill="transparent"
         onPointerDown={handlePointerDown}
         onClick={handleClick}

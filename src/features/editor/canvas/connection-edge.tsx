@@ -6,9 +6,9 @@ import { type Theme, themes } from '@/scene/theme'
 import tokens from '../../../../docs/design/tokens.json'
 import { type ConnectionEdge as ConnectionEdgeType, LAYERS } from './to-flow'
 
-/** What the person selected, in Dawn. An export never shows it. */
-const dawn = { color: tokens.colors.dawn, opacity: 1 }
-const selectedTheme: Theme = { ...themes.dark, line: dawn, arrow: dawn }
+/** What the person selected, brighter. An export never shows it. */
+const bright = { color: tokens.colors.starlight, opacity: 1 }
+const selectedTheme: Theme = { ...themes.dark, line: bright, arrow: bright }
 
 /** An arrow and its label. When its path changes, the old one leaves while the new one arrives. */
 export const ConnectionEdge = memo(

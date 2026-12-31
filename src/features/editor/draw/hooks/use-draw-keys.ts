@@ -5,7 +5,17 @@ import { useDrawingStore } from '@/stores/drawing-store'
 import { moved, put } from '../edit'
 import { selectMark, type Tool, takeTool, useToolStore } from '../tool-store'
 
-const TOOLS: Record<string, Tool> = { v: 'select', p: 'pencil', r: 'arrow', t: 'text' }
+const TOOLS: Record<string, Tool> = {
+  h: 'hand',
+  v: 'select',
+  s: 'rectangle',
+  d: 'diamond',
+  o: 'ellipse',
+  r: 'arrow',
+  l: 'line',
+  p: 'pencil',
+  t: 'text',
+}
 const STEPS: Record<string, Point> = {
   ArrowLeft: { x: -8, y: 0 },
   ArrowRight: { x: 8, y: 0 },
