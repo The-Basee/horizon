@@ -3,6 +3,7 @@
 pub mod agent;
 pub mod db;
 pub mod document;
+pub mod drawing;
 pub mod export;
 pub mod import;
 pub mod kit;

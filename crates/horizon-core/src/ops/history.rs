@@ -283,7 +283,7 @@ fn json(patch: &Patch) -> Result<String, DbError> {
 }
 
 /// The project changed now: the lists of projects show it.
-fn touch(db: &Sqlite, diagram_id: ItemId, now: i64) -> Result<(), DbError> {
+pub(crate) fn touch(db: &Sqlite, diagram_id: ItemId, now: i64) -> Result<(), DbError> {
     db.prepare_cached(
         "UPDATE projects SET updated_at = ?2 WHERE id = (SELECT project_id FROM diagrams WHERE id = ?1)",
     )?

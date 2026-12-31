@@ -1,0 +1,32 @@
+import { create } from 'zustand'
+import type { Mark } from '@/ipc'
+
+export type Tool = 'select' | 'pencil' | 'arrow' | 'text'
+export type ArrowLine = Extract<Mark['shape'], { type: 'arrow' }>['line']
+
+type ToolState = {
+  tool: Tool
+  /** Of the next mark. */
+  color: Mark['color']
+  line: ArrowLine
+  selectedId: string | null
+  /** The text that is written now. It may not be in the drawing yet. */
+  writing: Mark | null
+}
+
+export const useToolStore = create<ToolState>()(() => ({
+  tool: 'select',
+  color: 'slate',
+  line: 'straight',
+  selectedId: null,
+  writing: null,
+}))
+
+/** Another tool leaves the selection, which only Select has. */
+export function takeTool(tool: Tool) {
+  useToolStore.setState({ tool, selectedId: null })
+}
+
+export function selectMark(selectedId: string | null) {
+  useToolStore.setState({ tool: 'select', selectedId })
+}
