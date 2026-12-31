@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { commands, errorMessage, type ProjectImage } from '@/ipc'
 import { loadAssets } from '@/stores/asset-store'
+import type { Report } from '../import-store'
 
 /** Pictures asked for in one time: each can have 5 MB. */
 const TOGETHER = 20
 
-/** The images of a project. `null` until they are read. */
-export function useImages(projectId: string) {
+/** The images of a project, read again after each import. `null` until they are read. */
+export function useImages(projectId: string, report: Report | null) {
   const [images, setImages] = useState<ProjectImage[] | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
 
@@ -23,9 +24,10 @@ export function useImages(projectId: string) {
     }
   }, [projectId])
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `report` only says when
   useEffect(() => {
     void reload()
-  }, [reload])
+  }, [reload, report])
 
   return { images, failure, reload }
 }

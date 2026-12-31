@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { loadKit } from '@/stores/kit-store'
 import { useProjectStore } from '@/stores/project-store'
 import { DropArea } from './drop-area'
-import { pastedFiles } from './files'
+import { type ImageFile, pastedFiles } from './files'
 import { useImages } from './hooks/use-images'
 import { ImageList } from './image-list'
 import { closeImport, importFiles, useImportStore } from './import-store'
@@ -23,19 +24,23 @@ function isText(target: EventTarget | null) {
 function ProjectImages({ projectId }: { projectId: string }) {
   const project = useProjectStore(({ projects }) => projects.find(({ id }) => id === projectId))
   const { progress, report, waiting } = useImportStore()
-  const { images, failure, reload } = useImages(projectId)
+  const { images, failure, reload } = useImages(projectId, report)
   const [editing, setEditing] = useState<string | null>(null)
 
   const add = useCallback(
-    async (files: File[] | Promise<File[]>, isSure = false) => {
+    async (files: ImageFile[], isSure = false) => {
       const added = await importFiles(projectId, files, isSure)
-      await reload()
       // one image: its name comes next
       const [first] = added
       if (first && added.length === 1) setEditing(first.key)
     },
-    [projectId, reload],
+    [projectId],
   )
+
+  const handleChange = async () => {
+    await reload()
+    void loadKit(projectId)
+  }
 
   useEffect(() => {
     // on the window: WebKit sends it to the page when no text has the focus
@@ -69,7 +74,7 @@ function ProjectImages({ projectId }: { projectId: string }) {
             {failure}
           </p>
         ) : null}
-        <ImageList images={images} editing={editing} onEdit={setEditing} onChanged={reload} />
+        <ImageList images={images} editing={editing} onEdit={setEditing} onChanged={handleChange} />
       </DialogContent>
     </Dialog>
   )

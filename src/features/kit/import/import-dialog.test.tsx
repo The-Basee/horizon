@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 import type { ProjectImage } from '@/ipc'
+import { dropFiles } from '@/test/drag-files'
 import { ImportDialog, openImport, useImportStore } from '..'
 
 /** The Rust side: it refuses what is not an image, and knows a file by its name. */
@@ -11,37 +12,42 @@ let rust: { images: ProjectImage[]; calls: [string, unknown][] }
 beforeEach(() => {
   useImportStore.setState(useImportStore.getInitialState(), true)
   rust = { images: [], calls: [] }
-  mockIPC((command, args) => {
-    rust.calls.push([command, args])
-    const { key, fileName, name, aliases, data } = args as {
-      key: string
-      fileName: string
-      name: string
-      aliases: string[]
-      data: number[] | null
-    }
-    const image = rust.images.find((image) => image.key === key)
-    switch (command) {
-      case 'list_images':
-        return structuredClone(rust.images)
-      case 'get_assets':
-        return []
-      case 'import_asset': {
-        if (/bad/.test(fileName)) throw { code: 'IMAGE_REFUSED', message: 'it is not an image' }
-        const found = rust.images.find((image) => image.key === `project:${fileName}`)
-        const added = { key: `project:${fileName}`, name: fileName, aliases: [], has_dark: false }
-        if (!found) rust.images.unshift({ ...added, used_by: [] })
-        return { ...added, has_other_font: false, was_there: Boolean(found) }
+  mockIPC(
+    (command, args) => {
+      rust.calls.push([command, args])
+      const { key, fileName, name, aliases, data } = args as {
+        key: string
+        fileName: string
+        name: string
+        aliases: string[]
+        data: number[] | null
       }
-      case 'rename_image':
-        return Object.assign(image ?? {}, { name, aliases }) && null
-      case 'set_dark_version':
-        return Object.assign(image ?? {}, { has_dark: data !== null }) && null
-      case 'delete_image':
-        rust.images = rust.images.filter((other) => other !== image)
-        return null
-    }
-  })
+      const image = rust.images.find((image) => image.key === key)
+      switch (command) {
+        case 'list_images':
+          return structuredClone(rust.images)
+        case 'get_assets':
+          return []
+        case 'import_asset': {
+          if (/bad/.test(fileName)) throw { code: 'IMAGE_REFUSED', message: 'it is not an image' }
+          const found = rust.images.find((image) => image.key === `project:${fileName}`)
+          const added = { key: `project:${fileName}`, name: fileName, aliases: [], has_dark: false }
+          if (!found) rust.images.unshift({ ...added, used_by: [] })
+          return { ...added, has_other_font: false, was_there: Boolean(found) }
+        }
+        case 'rename_image':
+          return Object.assign(image ?? {}, { name, aliases }) && null
+        case 'set_dark_version':
+          return Object.assign(image ?? {}, { has_dark: data !== null }) && null
+        case 'delete_image':
+          rust.images = rust.images.filter((other) => other !== image)
+          return null
+        case 'read_dropped':
+          return [60, 97]
+      }
+    },
+    { shouldMockEvents: true },
+  )
 })
 
 function open() {
@@ -97,8 +103,11 @@ it('adds a light and a dark file as one image', async () => {
 it('adds what is dropped or pasted, but not a text pasted in a field', async () => {
   open()
   const area = await screen.findByRole('region', { name: 'Add images' })
-  fireEvent.drop(area, { dataTransfer: { files: [picture('a.svg')], items: [], types: ['Files'] } })
+  await dropFiles(document.body, 'outside.svg')
+  await dropFiles(area, 'a.svg')
   const name = await screen.findByRole('textbox', { name: 'Name' })
+
+  expect(called('import_asset')[0]?.[1]).toMatchObject({ fileName: 'a.svg', data: [60, 97] })
 
   const clipboardData = { files: [], getData: () => ' <svg xmlns="x"/>' }
   fireEvent.paste(name, { clipboardData })

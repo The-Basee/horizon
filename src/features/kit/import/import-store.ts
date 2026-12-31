@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import { commands, type ImportedAsset } from '@/ipc'
 import { reloadAsset } from '@/stores/asset-store'
-import { bytesOf, pairFiles, reasonOf } from './files'
+import { loadKit } from '@/stores/kit-store'
+import { bytesOf, type ImageFile, pairFiles, reasonOf } from './files'
 
 /** Over this, the person confirms first. */
 const MANY = 200
@@ -25,7 +26,7 @@ type ImportState = {
   progress: { done: number; total: number } | null
   report: Report | null
   /** Too many files to import without a question. */
-  waiting: File[] | null
+  waiting: ImageFile[] | null
 }
 
 const closed: ImportState = {
@@ -47,43 +48,40 @@ export const forgetReport = () => setState({ report: null })
 /** Adds files to a project, one after the other, and answers its images. One import runs at a time. */
 export async function importFiles(
   projectId: string,
-  given: File[] | Promise<File[]>,
+  files: ImageFile[],
   isSure = false,
 ): Promise<ImportedAsset[]> {
   if (getState().progress) return []
+  if (files.length > MANY && !isSure) {
+    setState({ openId: projectId, projectId, report: null, waiting: files })
+    return []
+  }
   const report: Report = { added: 0, refused: [], notes: [] }
   const images: ImportedAsset[] = []
-  setState({ projectId, report: null, waiting: null, progress: { done: 0, total: 0 } })
-  try {
-    const files = await given
-    if (files.length > MANY && !isSure) {
-      setState({ openId: projectId, waiting: files })
-      return []
+  const pairs = pairFiles(files)
+  for (const [done, { file, dark }] of pairs.entries()) {
+    setState({
+      projectId,
+      report: null,
+      waiting: null,
+      progress: { done, total: pairs.length },
+    })
+    try {
+      const image = await commands.importAsset(projectId, file.name, await bytesOf(file))
+      images.push(image)
+      if (!image.was_there) report.added += 1
+      report.notes.push(...notesOf(file.name, image))
+      if (dark) await addDark(image, dark, report)
+    } catch (error) {
+      report.refused.push({ name: file.name, text: reasonOf(error) })
     }
-    const pairs = pairFiles(files)
-    for (const [done, { file, dark }] of pairs.entries()) {
-      setState({ progress: { done, total: pairs.length } })
-      try {
-        const image = await commands.importAsset(projectId, file.name, await bytesOf(file))
-        images.push(image)
-        if (!image.was_there) report.added += 1
-        report.notes.push(...notesOf(file.name, image))
-        if (dark) await addDark(image, dark, report)
-      } catch (error) {
-        report.refused.push({ name: file.name, text: reasonOf(error) })
-      }
-    }
-    setState({ report })
-  } catch {
-    report.refused.push({ name: 'This folder', text: 'it cannot be read' })
-    setState({ report })
-  } finally {
-    setState({ progress: null })
   }
+  setState({ projectId, report, progress: null })
+  if (report.added > 0) void loadKit(projectId)
   return images
 }
 
-async function addDark({ key }: ImportedAsset, dark: File, report: Report) {
+async function addDark({ key }: ImportedAsset, dark: ImageFile, report: Report) {
   try {
     await commands.setDarkVersion(key, await bytesOf(dark))
     await reloadAsset(key)

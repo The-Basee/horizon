@@ -2,33 +2,27 @@ import { cn } from 'cn'
 import { Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { droppedFiles } from './files'
+import type { ImageFile } from './files'
+import { useDroppedFiles } from './hooks/use-dropped-files'
 
 interface DropAreaProps {
   isBusy: boolean
-  onFiles: (files: File[] | Promise<File[]>) => void
+  onFiles: (files: ImageFile[]) => void
 }
 
 /** Drop files here, or choose them in the window of the system. */
 export function DropArea({ isBusy, onFiles }: DropAreaProps) {
   const input = useRef<HTMLInputElement>(null)
+  const area = useRef<HTMLElement>(null)
   const [isOver, setIsOver] = useState(false)
+  useDroppedFiles(area, {
+    onOver: (under) => setIsOver(under !== null && !isBusy),
+    onDrop: onFiles,
+  })
   return (
     <section
+      ref={area}
       aria-label="Add images"
-      onDragOver={(event) => {
-        if (isBusy || !event.dataTransfer.types.includes('Files')) return
-        event.preventDefault()
-        event.dataTransfer.dropEffect = 'copy'
-        setIsOver(true)
-      }}
-      onDragLeave={() => setIsOver(false)}
-      onDrop={(event) => {
-        setIsOver(false)
-        if (isBusy) return
-        event.preventDefault()
-        onFiles(droppedFiles(event.dataTransfer))
-      }}
       className={cn(
         'flex shrink-0 flex-col items-center gap-3 rounded-lg border border-input border-dashed p-6',
         isOver && 'border-ring bg-accent',
