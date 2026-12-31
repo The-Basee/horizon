@@ -5,6 +5,7 @@ import { ProjectTile } from '@/components/project-tile'
 import type { View } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
 import { useProjectStore } from '@/stores/project-store'
+import { ExportButton } from './export-button'
 import { FolderButton } from './link/folder-button'
 import { FolderProblems } from './link/folder-problems'
 import { PanelButton } from './panel/panel-button'
@@ -92,6 +93,7 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
         <div className="ms-auto flex min-w-0 max-w-full items-center gap-1">
           <FolderButton project={project} />
           {view === 'document' ? null : <PanelButton isOpen={isPanelOpen} onToggle={togglePanel} />}
+          <ExportButton />
         </div>
       </header>
       <FolderProblems projectId={projectId} />
