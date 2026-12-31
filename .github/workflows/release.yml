@@ -45,6 +45,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { os: macos-26, name: macos-apple-silicon }
+          - { os: macos-26-intel, name: macos-intel }
           - { os: windows-latest, name: windows }
           # the oldest one Tauri supports: a program does not start on a system older than the one that built it
           - { os: ubuntu-22.04, name: linux }
@@ -90,31 +92,6 @@ jobs:
           install
           node scripts/try-installed.mjs /Applications/Horizon.app/Contents/MacOS/horizon-mcp --kept
 
-      - name: Temporary, what fills the AppImage
-        if: runner.os == 'Linux'
-        run: |
-          cd target/release/bundle/appimage
-          du -sm Horizon.AppDir
-          find Horizon.AppDir -type f -size +500k -printf '%s %p\n' | sort -rn | head -60
-      - name: Temporary, pictures of the macOS warning
-        if: runner.os == 'macOS'
-        continue-on-error: true
-        run: |
-          mkdir pictures
-          app=/Applications/Horizon.app
-          pkill -x horizon || true
-          xattr -r -w com.apple.quarantine "0181;00000000;Safari;" "$app"
-          spctl --assess --verbose "$app" || true
-          open "$app" & sleep 12
-          screencapture -x pictures/macos-${{ matrix.name }}.png
-          xattr -dr com.apple.quarantine "$app"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: runner.os == 'macOS'
-        continue-on-error: true
-        with:
-          name: pictures-${{ matrix.name }}
-          path: pictures
-
       - name: Install, use, update, uninstall (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -146,13 +123,6 @@ jobs:
           if (Test-Path "$app\horizon.exe") { throw 'the app is still there' }
           if (-not (Test-Path "$env:APPDATA\io.github.the-basee.horizon\horizon.db")) { throw 'the projects are gone' }
 
-      - name: Temporary, why Windows does not draw
-        if: runner.os == 'Windows' && failure()
-        shell: pwsh
-        run: |
-          Stop-Process -Name horizon,horizon-mcp -Force -ErrorAction SilentlyContinue
-          Start-Sleep 3
-          node scripts/tmp-diagnose.mjs "$env:LOCALAPPDATA\Horizon\horizon-mcp.exe"
       - name: Install, use, update (Linux)
         if: runner.os == 'Linux'
         run: |
