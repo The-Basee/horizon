@@ -303,7 +303,7 @@ async fn handshake_and_stdout_only_protocol() {
         true,
     )
     .await;
-    assert_eq!(tools["tools"].as_array().unwrap().len(), 5);
+    assert_eq!(tools["tools"].as_array().unwrap().len(), 6);
     let call = json!({ "name": "list_projects", "arguments": {} });
     let answer = ask(
         json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": call }),
