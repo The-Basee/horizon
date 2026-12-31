@@ -306,7 +306,7 @@ This area is the core of the product. If it fails, the product has no reason to 
 
 ### 8.6 Export (EXP)
 
-- **FR-EXP-001 [M]** The system shall export the diagram as **PNG** (1×, 2×, 4×), **SVG** and **PDF**.
+- **FR-EXP-001 [M]** The system shall export the diagram as **PNG** (1×, 2×, 3×), **SVG** and **PDF**.
 - **FR-EXP-002 [M]** The user shall be able to **copy the diagram as an image** to the clipboard in one action.
 - **FR-EXP-003 [M]** Export options shall include light or dark theme, and transparent or solid background. The current theme is the default.
 - **FR-EXP-004 [M]** Exported files shall be self-contained: icons and fonts are included and nothing is loaded from the network.
@@ -431,7 +431,7 @@ An **instance** is one running copy of Horizon. It is the same product everywher
 | E-12 | A kit icon is renamed or removed in a new release | Old names keep working. Removed icons already used in a project still display. |
 | E-13 | The browser refuses clipboard access | Offer the file download instead and explain why. |
 | E-14 | A group is deleted | Ask nothing. Keep its members and remove only the frame. "Delete with content" is a separate action. |
-| E-15 | The image is too large to export at 4× | Say so and offer 2× or SVG. |
+| E-15 | The image is too large to export at 3× | Say so and offer 2× or SVG. |
 | E-16 | The editing person closes the laptop or loses the network on a shared instance | Editing is released after a short delay, so that others are not blocked. On return, unsaved changes are offered back, never silently dropped. |
 | E-17 | The host machine stops or sleeps | Everyone sees "instance unreachable". Work since the last save is kept in the browser and sent again on return. |
 | E-18 | [R2] One person deletes a component that another is editing | The deletion applies. The other person is told and can restore it. |
