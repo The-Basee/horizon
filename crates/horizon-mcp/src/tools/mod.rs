@@ -75,7 +75,8 @@ impl Tools {
                        pictures the person added. Answers the 3 best icons for each text, as `key \"Name\"`. Use it \
                        before edit_diagram, with all the texts in one call (30 at most), and write the key in \"icon\". \
                        A product can be missing: send its general word in the same call too, such as \"s3\" and \
-                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null.\n\
+                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null. \
+                       A component whose key starts with `illustration:` also needs \"form\": \"illustration\".\n\
                        Example: {\"project_id\": \"0193...\", \"texts\": [\"next.js\", \"postgres\", \"sqs\", \"message queue\"]}",
         annotations(title = "Search icons", read_only_hint = true, open_world_hint = false)
     )]
