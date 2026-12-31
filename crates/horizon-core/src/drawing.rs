@@ -39,15 +39,30 @@ pub enum Shape {
         /// False: a line. The first drawings did not have it.
         #[serde(default = "with_head")]
         head: bool,
+        /// What each end holds on to. Without it, the end stays at its point.
+        #[serde(default)]
+        from: Option<Attached>,
+        #[serde(default)]
+        to: Option<Attached>,
     },
-    /// Between two opposite corners.
+    /// Between two opposite corners, then turned around its middle by `angle` degrees.
     Figure {
         form: Figure,
         start: Point,
         end: Point,
+        #[serde(default)]
+        angle: i32,
     },
     /// `at` is the top left of the first line.
     Text { at: Point, text: String },
+}
+
+/// A place on a figure, a component or a group.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
+pub struct Attached {
+    pub id: String,
+    /// In thousandths of its size from its top left, before it is turned.
+    pub at: Point,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -204,6 +219,11 @@ mod tests {
                     bend: at(50, 20),
                     end: at(100, 40),
                     head: false,
+                    from: Some(Attached {
+                        id: "d".to_owned(),
+                        at: at(500, 0),
+                    }),
+                    to: None,
                 },
             ),
             mark(
@@ -212,6 +232,7 @@ mod tests {
                     form: Figure::Ellipse,
                     start: at(0, 0),
                     end: at(60, -60),
+                    angle: 30,
                 },
             ),
             mark(

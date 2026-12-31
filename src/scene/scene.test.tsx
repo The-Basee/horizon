@@ -296,8 +296,8 @@ describe('a dashed arrow', () => {
         .querySelector('path')
         ?.getAttribute('d')
 
-    expect(line('async')).toBe('M297 30L200 30')
-    expect(line('request')).toBe('M200 30L297 30')
+    expect(line('async')).toBe('M298 30L200 30')
+    expect(line('request')).toBe('M200 30L298 30')
   })
 })
 

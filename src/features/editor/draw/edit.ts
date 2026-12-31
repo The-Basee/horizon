@@ -1,9 +1,9 @@
 import type { Mark, Point } from '@/ipc'
-import { bendOf, distance, middle } from '@/scene/mark-path'
+import { withEnd } from '@/scene/attach'
+import { type Arrow, distance, type Figure, middle, turned } from '@/scene/mark-path'
 import type { ArrowLine } from './tool-store'
 
-export type Arrow = Extract<Mark['shape'], { type: 'arrow' }>
-export type Figure = Extract<Mark['shape'], { type: 'figure' }>
+export type { Figure }
 export type Handle = 'start' | 'bend' | 'end' | 'left' | 'right'
 
 /** How far a new curve goes from the straight line, for a length of 1. */
@@ -35,33 +35,43 @@ export function figure(form: Figure['form'], start: Point, to: Point, isEqual: b
   return { type: 'figure', form, start: round(start), end: round(end) }
 }
 
-/** The points of a mark that can be dragged. */
-export function handlesOf(shape: Mark['shape']): { handle: Handle; at: Point }[] {
-  if (shape.type !== 'arrow' && shape.type !== 'figure') return []
-  const { start, end } = shape
-  const ends = [
-    { handle: 'start' as const, at: start },
-    { handle: 'end' as const, at: end },
-  ]
-  if (shape.type === 'arrow') return [...ends, { handle: 'bend', at: bendOf(shape) }]
-  return [
-    ...ends,
-    { handle: 'left', at: { x: start.x, y: end.y } },
-    { handle: 'right', at: { x: end.x, y: start.y } },
-  ]
+/** The angle of a shape whose top looks at a point. In steps of 15 degrees when asked. */
+export function facing(center: Point, to: Point, isStepped: boolean): number {
+  const degrees = (Math.atan2(to.x - center.x, center.y - to.y) * 180) / Math.PI
+  const step = isStepped ? 15 : 1
+  return (Math.round(degrees / step) * step + 360) % 360
 }
 
-/** Moves one corner of a figure: the opposite one stays. */
+/** Moves one corner of a figure: the opposite one stays where it is drawn. */
 function withCorner(shape: Figure, handle: Handle, to: Point): Figure {
-  const { x, y } = round(to)
-  const { start, end } = shape
-  if (handle === 'start') return { ...shape, start: { x, y } }
-  if (handle === 'left') return { ...shape, start: { ...start, x }, end: { ...end, y } }
-  if (handle === 'right') return { ...shape, start: { ...start, y }, end: { ...end, x } }
-  return { ...shape, end: { x, y } }
+  const { start, end, angle = 0 } = shape
+  const opposite = {
+    start: end,
+    end: start,
+    left: { x: end.x, y: start.y },
+    right: { x: start.x, y: end.y },
+    bend: start,
+  }[handle]
+  const fixed = turned(opposite, middle(start, end), angle)
+  const center = middle(fixed, to)
+  const [a, b] = [turned(to, center, -angle), turned(fixed, center, -angle)]
+  const corners = {
+    start: [a, b],
+    end: [b, a],
+    left: [
+      { x: a.x, y: b.y },
+      { x: b.x, y: a.y },
+    ],
+    right: [
+      { x: b.x, y: a.y },
+      { x: a.x, y: b.y },
+    ],
+    bend: [start, end],
+  }[handle]
+  return { ...shape, start: round(corners[0] ?? start), end: round(corners[1] ?? end) }
 }
 
-/** Moves one point of a mark. The bend of an arrow follows an end by half, so the line keeps its form. */
+/** Moves one point of a mark. An end of an arrow leaves what it held on to. */
 export function withHandle(shape: Mark['shape'], handle: Handle, to: Point): Mark['shape'] {
   if (shape.type === 'figure') return withCorner(shape, handle, to)
   if (shape.type !== 'arrow' || handle === 'left' || handle === 'right') return shape
@@ -70,9 +80,7 @@ export function withHandle(shape: Mark['shape'], handle: Handle, to: Point): Mar
     const line = shape.line === 'straight' ? 'curved' : shape.line
     return { ...shape, line, bend: round(to) }
   }
-  const by = { x: (to.x - shape[handle].x) / 2, y: (to.y - shape[handle].y) / 2 }
-  const bend = { x: shape.bend.x + by.x, y: shape.bend.y + by.y }
-  return { ...shape, [handle]: round(to), bend: round(bend) }
+  return { ...withEnd(shape, handle, to), [handle === 'start' ? 'from' : 'to']: null }
 }
 
 export function moved(mark: Mark, by: Point): Mark {
@@ -87,7 +95,11 @@ export function moved(mark: Mark, by: Point): Mark {
       return { ...mark, shape: { ...shape, start: move(shape.start), end: move(shape.end) } }
     case 'arrow': {
       const { start, bend, end } = shape
-      return { ...mark, shape: { ...shape, start: move(start), bend: move(bend), end: move(end) } }
+      const free = { from: null, to: null }
+      return {
+        ...mark,
+        shape: { ...shape, ...free, start: move(start), bend: move(bend), end: move(end) },
+      }
     }
     default:
       return shape satisfies never
@@ -98,7 +110,7 @@ export function moved(mark: Mark, by: Point): Mark {
 export function withLine(mark: Mark, line: ArrowLine): Mark {
   const { shape } = mark
   return shape.type === 'arrow'
-    ? { ...mark, shape: arrow(line, shape.start, shape.end, shape.head) }
+    ? { ...mark, shape: { ...shape, ...arrow(line, shape.start, shape.end, shape.head) } }
     : mark
 }
 

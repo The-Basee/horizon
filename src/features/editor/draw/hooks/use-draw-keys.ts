@@ -48,7 +48,12 @@ export function useDrawKeys(undoChange: () => boolean) {
       const selected = drawing.marks.find(({ id }) => id === selectedId)
       const step = event.shiftKey ? undefined : STEPS[event.key]
       if (!selected) return
-      if (step) use(() => drawing.change(put(drawing.marks, moved(selected, step))))
+      const { shape } = selected
+      const turn = event.shiftKey ? { ArrowLeft: -15, ArrowRight: 15 }[event.key] : undefined
+      if (turn && shape.type === 'figure') {
+        const angle = ((shape.angle ?? 0) + turn + 360) % 360
+        use(() => drawing.change(put(drawing.marks, { ...selected, shape: { ...shape, angle } })))
+      } else if (step) use(() => drawing.change(put(drawing.marks, moved(selected, step))))
       else if (key === 'delete' || key === 'backspace') {
         use(() => {
           drawing.change(drawing.marks.filter(({ id }) => id !== selectedId))

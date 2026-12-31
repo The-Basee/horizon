@@ -14,6 +14,8 @@ license = "MIT"
 horizon-core = { path = "crates/horizon-core" }
 horizon-mcp = { path = "crates/horizon-mcp" }
 # outside crates
+# the version of tauri, for a pinch on Linux
+gtk = "0.19"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
 interprocess = { version = "2.4.11", features = ["tokio"] }
 notify = "8"
