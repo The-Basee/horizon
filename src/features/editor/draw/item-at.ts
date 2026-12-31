@@ -11,7 +11,10 @@ export function rectOf({ boxes, groups }: Geometry, id: ItemId): Rect | undefine
 }
 
 /** The component under a point, or else the innermost group. */
-export function itemAt({ boxes, groups }: Geometry, at: Point): ItemId | null {
+export function itemAt(
+  { boxes, groups }: Pick<Geometry, 'boxes' | 'groups'>,
+  at: Point,
+): ItemId | null {
   const under = (rects: [ItemId, Rect][]) =>
     rects
       .filter(([, rect]) => holds(rect, at))

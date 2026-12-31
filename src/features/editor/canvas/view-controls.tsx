@@ -21,10 +21,12 @@ interface ViewControlsProps {
   bounds: Rect
   /** The size that the first view was made for. */
   openedAt: { width: number; height: number }
+  /** Gives the places back to the layout. `null` when the person moved nothing. */
+  onTidyUp: (() => void) | null
 }
 
 /** The zoom at the bottom, its shortcuts and its commands. Inside React Flow, whose view it moves. */
-export function ViewControls({ bounds, openedAt }: ViewControlsProps) {
+export function ViewControls({ bounds, openedAt, onTidyUp }: ViewControlsProps) {
   const { setViewport, getViewport, zoomTo } = useReactFlow()
   const zoom = useViewportStore(({ transform }) => Math.round(transform[2] * 100))
   const pane = useViewportStore(useShallow(({ width, height }) => ({ width, height })))
@@ -123,17 +125,30 @@ export function ViewControls({ bounds, openedAt }: ViewControlsProps) {
   )
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      aria-label={`Zoom ${zoom}%, go to 100%`}
-      title={
-        'Zoom to 100% (Shift+0)\nZoom in and out: + and -, or Ctrl and the wheel\nMove: Shift+arrows'
-      }
-      onClick={actions.realSize}
-      className="absolute end-3 bottom-6 z-10 px-3 text-xs"
-    >
-      {zoom}%
-    </Button>
+    <div className="absolute end-3 bottom-6 z-10 flex">
+      {onTidyUp ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          title="Let Horizon place everything again"
+          onClick={onTidyUp}
+          className="px-3 text-xs"
+        >
+          Tidy up
+        </Button>
+      ) : null}
+      <Button
+        variant="ghost"
+        size="sm"
+        aria-label={`Zoom ${zoom}%, go to 100%`}
+        title={
+          'Zoom to 100% (Shift+0)\nZoom in and out: + and -, or Ctrl and the wheel\nMove: Shift+arrows'
+        }
+        onClick={actions.realSize}
+        className="px-3 text-xs"
+      >
+        {zoom}%
+      </Button>
+    </div>
   )
 }
