@@ -390,6 +390,10 @@ pub fn duplicate(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
              SELECT ?2, markdown, updated_at FROM documents WHERE project_id = ?1",
         )?
         .execute((id.to_string(), copy.to_string()))?;
+        db.prepare_cached(
+            "INSERT INTO drawings (diagram_id, marks) SELECT ?2, marks FROM drawings WHERE diagram_id = ?1",
+        )?
+        .execute((source.diagram_id.to_string(), copy_diagram.to_string()))?;
         find(db, copy)
     })
 }
