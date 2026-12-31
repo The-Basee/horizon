@@ -289,9 +289,12 @@ describe('the sizes, with the fonts of the app', () => {
 const kit = join(process.cwd(), 'kit')
 const readKit = (path: string) => JSON.parse(readFileSync(join(kit, path), 'utf8'))
 const icons = new Set(
-  readdirSync(join(kit, 'packs')).flatMap((pack) =>
-    readKit(`packs/${pack}/pack.json`).entries.map(({ key }: { key: string }) => key),
-  ),
+  readdirSync(join(kit, 'packs'))
+    // the styles of the groups are not pictures
+    .filter((pack) => pack !== 'groups')
+    .flatMap((pack) =>
+      readKit(`packs/${pack}/pack.json`).entries.map(({ key }: { key: string }) => key),
+    ),
 )
 const templates = readdirSync(join(kit, 'templates'))
   .filter((file) => file.endsWith('.json'))

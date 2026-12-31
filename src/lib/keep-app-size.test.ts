@@ -21,7 +21,7 @@ it('stops a pinch and leaves a scroll', () => {
   expect(isStopped(new WheelEvent('wheel', { deltaY: 5, ...options }))).toBe(false)
 })
 
-it('gives the canvas a wheel for a pinch on macOS', () => {
+it('gives the canvas a wheel for a pinch on macOS and Linux', () => {
   const onWheel = vi.fn()
   document.body.addEventListener('wheel', onWheel, { once: true })
   const gesture = (type: string, scale: number) =>
@@ -30,5 +30,5 @@ it('gives the canvas a wheel for a pinch on macOS', () => {
   expect(isStopped(gesture('gesturestart', 1))).toBe(true)
   expect(isStopped(gesture('gesturechange', 2))).toBe(true)
 
-  expect(onWheel.mock.calls[0]?.[0]).toMatchObject({ deltaY: -50, ctrlKey: true })
+  expect(onWheel.mock.calls[0]?.[0]).toMatchObject({ deltaY: -500, ctrlKey: true })
 })

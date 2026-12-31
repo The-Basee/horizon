@@ -57,11 +57,19 @@ async function open() {
   render(<Views project={PROJECT} isPanelOpen={false} onLeave={() => {}} />)
   return screen.findByRole('group', { name: 'Web app' })
 }
+/** The canvas takes a click only after it has measured what it shows. */
+async function openSelected() {
+  const web = await open()
+  await waitFor(() => {
+    fireEvent.click(web)
+    expect(screen.getByRole('group', { name: 'Web app, selected' })).toBeInTheDocument()
+  })
+}
 const place = () =>
   screen.getByRole('group', { name: /Web app/ }).style.transform.replaceAll(' ', '')
 
 it('moves what is selected with the arrow keys, and saves every place once', async () => {
-  fireEvent.click(await open())
+  await openSelected()
 
   for (let i = 0; i < 3; i++) fireEvent.keyDown(document.body, { key: 'ArrowRight' })
   fireEvent.keyDown(document.body, { key: 'ArrowUp' })
@@ -74,7 +82,7 @@ it('moves what is selected with the arrow keys, and saves every place once', asy
 })
 
 it('esc_restores: Escape brings everything back, and saves nothing', async () => {
-  fireEvent.click(await open())
+  await openSelected()
 
   fireEvent.keyDown(document.body, { key: 'ArrowRight' })
   fireEvent.keyDown(document.body, { key: 'Escape' })
@@ -85,7 +93,7 @@ it('esc_restores: Escape brings everything back, and saves nothing', async () =>
 
 it('brings everything back when it is not saved', async () => {
   rust.error = { code: 'DB_READ_ONLY', message: 'the disk is full' }
-  fireEvent.click(await open())
+  await openSelected()
 
   fireEvent.keyDown(document.body, { key: 'ArrowRight' })
   fireEvent.keyUp(document.body, { key: 'ArrowRight' })

@@ -1,7 +1,7 @@
 import type { Mark, Point } from '@/ipc'
 
-type Arrow = Extract<Mark['shape'], { type: 'arrow' }>
-type Figure = Extract<Mark['shape'], { type: 'figure' }>
+export type Arrow = Extract<Mark['shape'], { type: 'arrow' }>
+export type Figure = Extract<Mark['shape'], { type: 'figure' }>
 type Drawn = Exclude<Mark['shape'], { type: 'text' }>
 
 const HEAD = { length: 14, halfWidth: 6 }
@@ -15,14 +15,20 @@ export function markPath(shape: Drawn): string {
   return shape.head === false ? line : line + head
 }
 
-export function figurePath({ form, start, end }: Figure): string {
+/** Turned around another point, clockwise. */
+export function turned({ x, y }: Point, center: Point, degrees: number): Point {
+  if (degrees === 0) return { x, y }
+  const [sin, cos] = [Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180)]
+  const [w, h] = [x - center.x, y - center.y]
+  return { x: center.x + w * cos - h * sin, y: center.y + w * sin + h * cos }
+}
+
+/** The corners where they are drawn. Those of the box around it, for an ellipse. */
+export function cornersOfFigure({ form, start, end, angle = 0 }: Omit<Figure, 'type'>): Point[] {
   const [left, right] = [Math.min(start.x, end.x), Math.max(start.x, end.x)]
   const [top, bottom] = [Math.min(start.y, end.y), Math.max(start.y, end.y)]
-  const { x, y } = middle(start, end)
-  if (form === 'ellipse') {
-    const radii = `${(right - left) / 2} ${(bottom - top) / 2}`
-    return `M${at({ x: left, y })}A${radii} 0 1 1 ${at({ x: right, y })}A${radii} 0 1 1 ${at({ x: left, y })}Z`
-  }
+  const center = middle(start, end)
+  const { x, y } = center
   const corners =
     form === 'diamond'
       ? [
@@ -37,6 +43,19 @@ export function figurePath({ form, start, end }: Figure): string {
           { x: right, y: bottom },
           { x: left, y: bottom },
         ]
+  return corners.map((corner) => turned(corner, center, angle))
+}
+
+export function figurePath(figure: Omit<Figure, 'type'>): string {
+  const { form, start, end, angle = 0 } = figure
+  if (form === 'ellipse') {
+    const center = middle(start, end)
+    const [a, b] = [Math.abs(end.x - start.x) / 2, Math.abs(end.y - start.y) / 2]
+    const left = at(turned({ x: center.x - a, y: center.y }, center, angle))
+    const right = at(turned({ x: center.x + a, y: center.y }, center, angle))
+    return `M${left}A${a} ${b} ${angle} 1 1 ${right}A${a} ${b} ${angle} 1 1 ${left}Z`
+  }
+  const corners = cornersOfFigure(figure)
   const turns = corners.map((corner, index) =>
     rounded(corners.at(index - 1) ?? corner, corner, corners[(index + 1) % 4] ?? corner),
   )

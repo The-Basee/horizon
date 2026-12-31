@@ -22,15 +22,15 @@ describe('the corners', () => {
 })
 
 describe('the heads', () => {
-  it('end 3 px before the item, with the line', () => {
+  it('end 2 px before the item, with the line', () => {
     const { line, heads } = arrowPath(points([0, 0], [100, 0]), { ...none, atEnd: true }, 10)
 
-    expect(line).toBe('M0 0L97 0')
-    expect(heads).toBe('M92 4L97 0L92 -4')
+    expect(line).toBe('M0 0L98 0')
+    expect(heads).toBe('M84 6L98 0L84 -6')
   })
 
   it('are at both ends of a two-way arrow', () => {
-    expect(xs(arrowPath(points([0, 0], [100, 0]), both, 10).heads)).toEqual([8, 3, 8, 92, 97, 92])
+    expect(xs(arrowPath(points([0, 0], [100, 0]), both, 10).heads)).toEqual([16, 2, 16, 84, 98, 84])
   })
 
   it.each([1, 4, 10, 17])('get smaller and never overlap on %s px', (length) => {

@@ -29,6 +29,9 @@ tauri-plugin-single-instance.workspace = true
 tauri-specta.workspace = true
 tokio = { workspace = true, features = ["time"] }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk.workspace = true
+
 [dev-dependencies]
 tauri = { workspace = true, features = ["test"] }
 tempfile.workspace = true

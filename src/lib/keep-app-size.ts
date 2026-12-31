@@ -1,7 +1,9 @@
-/** How React Flow turns a pinch into a zoom on macOS: the wheel that doubles the size. */
-const WHEEL_FOR_DOUBLE = 50
+import { isMac } from './platform'
 
-/** The gestures of Safari, which no standard and no type of the DOM has. */
+/** How React Flow turns a pinch into a zoom: the wheel that doubles the size. It counts 10 times more on macOS. */
+const WHEEL_FOR_DOUBLE = isMac ? 50 : 500
+
+/** The gestures of Safari, which no standard and no type of the DOM has. On Linux, `pinch.rs` sends them. */
 type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number }
 
 /** Stops the zoom of the web page: only the canvas has one, and it reads the same events. Returns what allows it again. */
@@ -20,7 +22,7 @@ export function keepAppSize(): () => void {
     event.preventDefault()
     const gesture = event as GestureEvent
     if (event.type === 'gesturechange') {
-      // the macOS window sends no wheel for a pinch: the canvas receives the one it expects
+      // the window sends no wheel for a pinch: the canvas receives the one it expects
       const { clientX, clientY } = gesture
       const deltaY = -Math.log2(gesture.scale / scale) * WHEEL_FOR_DOUBLE
       const wheel = { deltaY, clientX, clientY, ctrlKey: true, bubbles: true, cancelable: true }
