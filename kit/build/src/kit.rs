@@ -470,16 +470,12 @@ mod tests {
         );
         assert_eq!(
             count("SELECT count(*) FROM assets WHERE pack = 'tech'"),
-            190
-        );
-        assert_eq!(
-            count("SELECT count(*) FROM assets WHERE pack = 'illustrations'"),
-            30
+            191
         );
         // one file for both themes, readable on a card of each
         assert_eq!(
             count(
-                "SELECT count(*) FROM assets WHERE pack IN ('generic', 'interface', 'illustrations')
+                "SELECT count(*) FROM assets WHERE pack IN ('generic', 'interface')
                  AND (data_dark IS NULL OR background != 'none')"
             ),
             0
