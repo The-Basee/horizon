@@ -135,7 +135,7 @@ CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its job
 | `rust-tests` | `cargo test --workspace --locked` |
 | `build` | `pnpm tauri build --debug --no-bundle` |
 
-The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
+Linux jobs run on our own server, one at a time. The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
 
 To release a version, change `version` in `Cargo.toml` (the only place that holds it), run `cargo check`, and merge. Then
 `gh workflow run release.yml -f dry_run=true` builds the installers of the three systems, installs each one and uses it. A tag, `v0.1.0`,
