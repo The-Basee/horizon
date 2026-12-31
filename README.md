@@ -102,7 +102,7 @@ flowchart LR
   <a href="https://github.com/The-Basee/horizon/releases"><img src="docs/assets/download-linux.svg" alt="Download for Linux" width="192"></a>
 </p>
 
-V0 is not released yet. Its installers will appear on the [releases page](https://github.com/The-Basee/horizon/releases). Until then, run Horizon from the source.
+V0 is not released yet. Its installers will appear on the [releases page](https://github.com/The-Basee/horizon/releases), and [install Horizon](docs/install.md) explains the warning that each system shows. Until then, run Horizon from the source.
 
 ## Run it from the source
 
@@ -122,7 +122,8 @@ The first start compiles the Rust side and takes a few minutes. The next ones ta
 |---|---|
 | `pnpm check` | Everything a pull request needs: format, lint, architecture, types, tests, build |
 | `pnpm test` | The tests of the interface and of the Rust crates |
-| `pnpm tauri build --debug` | The installable app, with debug information |
+| `pnpm tauri build --debug` | The app with debug information, without the program for AI agents |
+| `pnpm installers` | The installers for this system, in `target/release/bundle/`. It needs `pnpm kit:build` first |
 
 CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its jobs, to run one of them alone:
 
@@ -135,6 +136,10 @@ CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its job
 | `build` | `pnpm tauri build --debug --no-bundle` |
 
 The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
+
+To release a version, change `version` in `Cargo.toml` (the only place that holds it), run `cargo check`, and merge. Then
+`gh workflow run release.yml -f dry_run=true` builds the installers of the three systems, installs each one and uses it. A tag, `v0.1.0`,
+does the same and makes a draft release with the SHA-256 sums, that a person reads and publishes. These minutes are paid too.
 
 `cargo: command not found`? Open a new terminal, or run `. "$HOME/.cargo/env"`. "Port 1420 is already in use"? Another copy of Horizon is running.
 

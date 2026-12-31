@@ -386,6 +386,8 @@ V0 keeps **SC-001 to SC-006** of `PRD.md` §4.2, and adds:
 | D-V6 | **Proposed** | One repository | The interface and the core are always released together |
 | D-V7 | **Proposed** | Interface in English only. Text in any language, Arabic included, works inside diagrams | Smaller first release |
 | D-V8 | Team | Our code is under the MIT licence | Short, well known, and other teams can use Horizon freely |
+| D-V9 | Team | V0 is released without a paid signature, with instructions for the warning of each system | Apple's account costs $99 per year and Windows needs its own certificate. First feedback comes first |
+| D-V10 | Team | The identifier of the app is `io.github.the-basee.horizon` | It names the data folder, so it can never change after a release. It follows our GitHub organisation, and needs no domain |
 
 ---
 
@@ -393,12 +395,12 @@ V0 keeps **SC-001 to SC-006** of `PRD.md` §4.2, and adds:
 
 | ID | Question | Recommendation | Needed by |
 |---|---|---|---|
-| Q-V1 | Do we pay for app signing? Apple's developer account costs $99 per year, and is needed to avoid the macOS warning. Windows needs its own certificate | Release V0 unsigned with instructions; decide after first feedback | O5.1 |
+| Q-V1 | ~~Do we pay for app signing?~~ Answered: not for V0 (D-V9) | Decide again after first feedback | — |
 | Q-V2 | ~~Which licence for our code?~~ Answered: MIT (D-V8) | — | — |
 | Q-V3 | Automatic updates? | After V0 | After V0 |
 | Q-V4 | Which three AI clients do we test? | Claude Code, Cursor and one more used by the team | A5.1 |
 | Q-V5 | Which 200 technologies must the kit cover? | Decide in K3.1 | K3.1 |
-| Q-V6 | What is the identifier of the app? `com.thebase.horizon` is a placeholder. It names the data folder, so changing it after a release hides the projects of the people who use it | A name under a domain we own | O5.1 |
+| Q-V6 | ~~What is the identifier of the app?~~ Answered: `io.github.the-basee.horizon` (D-V10) | — | — |
 
 ---
 

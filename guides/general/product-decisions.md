@@ -15,6 +15,8 @@ The decisions are kept in the PRDs, with their reasons: [PRD V0 §13](../../PRD-
 | D-11 | Self-hosting in Release 1 |
 | D-12 | Real-time collaboration in Release 2 |
 | D-V8 | Our code is under the MIT licence |
+| D-V9 | V0 is released without a paid signature; [install](../../docs/install.md) explains the warnings |
+| D-V10 | The identifier of the app is `io.github.the-basee.horizon`. It names the data folder, so it never changes |
 | D-15, D-V1, D-V2 | V0 is an installable desktop app with Tauri and SQLite |
 
 ## Proposed, followed until the team says otherwise
@@ -33,10 +35,8 @@ The decisions are kept in the PRDs, with their reasons: [PRD V0 §13](../../PRD-
 
 | ID | Question | Needed by |
 | --- | --- | --- |
-| Q-V1 | Paid signing of the app | O5.1 |
 | Q-V4 | The three AI clients we test | A5.1 |
 | Q-V5 | The 200 technologies of the kit | K3.1 |
-| Q-V6 | The identifier of the app; `com.thebase.horizon` is a placeholder until then | O5.1 |
 
 An issue that needs an open answer stops and asks.
 
