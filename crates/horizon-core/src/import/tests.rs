@@ -191,6 +191,11 @@ fn small_files_that_cost_a_lot_are_refused_at_once() {
         let shape = r##"<rect width="9" height="9" clip-path="url(#c0)"/>"##;
         page(&format!("{chain}{}", shape.repeat(shapes)))
     };
+    let arc = |radius: &str| {
+        page(&format!(
+            r##"<path d="M1 1a{radius}.57.57 0 0 1-1.02-.355v5h4"/>"##
+        ))
+    };
     let attributes: String = many(400_000, &|i| format!(" a{i}=''"));
     let rules: String = many(50_000, &|i| format!(".a{i}{{fill:red}}"));
     for (name, file) in [
@@ -218,11 +223,15 @@ fn small_files_that_cost_a_lot_are_refused_at_once() {
                 "1 ".repeat(1_000_000)
             )),
         ),
+        // found by random input
+        ("arc", arc("8".repeat(50).as_str())),
+        ("arc", arc("1e+50")),
         // each rectangle draws 80 layers. Found by random input
         ("cut out", cut_out(200)),
     ] {
         assert_eq!(answer(file.as_bytes()), Err("complex"), "{name}");
     }
+    assert!(answer(arc("009.12345678901e-12").as_bytes()).is_ok());
     assert!(answer(cut_out(2).as_bytes()).is_ok());
     assert!(answer(marked(100).as_bytes()).is_ok());
     assert!(

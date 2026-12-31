@@ -277,6 +277,24 @@ fn numbers(text: &str) -> usize {
         .count()
 }
 
+/// The larger an arc is, the more pieces it is cut in: billions, for a radius of 50 digits. No drawing has a number of
+/// 10 digits.
+fn has_huge_number(path: &str) -> bool {
+    let (mut digits, mut most, mut is_fraction) = (0, 9, false);
+    for c in path.chars() {
+        match c {
+            '0'..='9' if is_fraction || digits == 0 && c == '0' => {}
+            '0'..='9' if digits == most => return true,
+            '0'..='9' => digits += 1,
+            '+' if most == 1 && digits == 0 => {}
+            // the exponent, then anything between two numbers
+            'e' | 'E' => (digits, most, is_fraction) = (0, 1, false),
+            _ => (digits, most, is_fraction) = (0, 9, c == '.'),
+        }
+    }
+    false
+}
+
 /// How much a file grows when everything it names is drawn. A few lines can become billions of shapes.
 struct Growth<'a, 'i> {
     ids: HashMap<&'a str, Vec<Node<'a, 'i>>>,
@@ -340,6 +358,9 @@ impl<'a, 'i> Growth<'a, 'i> {
             return Ok(seen.unwrap_or_default());
         }
         if depth > MAX_DEPTH {
+            return Err(ImportError::TooComplex);
+        }
+        if node.attribute("d").is_some_and(has_huge_number) {
             return Err(ImportError::TooComplex);
         }
         self.seen.insert(node.id(), None);

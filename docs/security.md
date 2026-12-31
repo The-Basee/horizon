@@ -23,6 +23,7 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | Backup | SQL that runs by itself: a view without end, a trigger | **Corrected:** a file in the Downloads folder was enough to block the list of backups. Refused now |
 | Backup | a list of written images with a path outside the folder of the images | **Corrected:** a file with a known content could be deleted. Only `horizon/assets/` is touched now |
 | Image | 200 shapes that go through 80 cut outs each | **Corrected**, found by random input: 5 seconds of work for 26 KB. The cut outs are counted first now |
+| SVG | an arc with a radius of 50 digits | **Corrected**, found by random input: 480 bytes took all the memory. No number of a path can have more than 9 digits now |
 | Backup | a table with a column of another name | **Corrected**, found by random input: it was restored, then no project could be shown. The columns must be ours now |
 | Mermaid | a page with scripts in a label, `click` with a script, loops | Only the text is kept, and a loop is refused (`read-flowchart.test.ts`) |
 | Mermaid | 20,000 fences without an end, 50,000 arrows | **Corrected:** the window was blocked for 8 seconds to minutes. It answers at once now |
