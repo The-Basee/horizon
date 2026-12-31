@@ -6,11 +6,13 @@ use tauri::async_runtime::spawn_blocking;
 
 use crate::error::AppError;
 use crate::events::Saved;
+use crate::typing::Typing;
 
 /// What the commands share. When the data cannot be opened, each command answers why.
 pub struct App {
     db: Result<Arc<Db>, AppError>,
     kit: Result<Arc<Kit>, AppError>,
+    pub typing: Typing,
     notify: Box<dyn Fn(Saved) + Send + Sync>,
 }
 
@@ -32,6 +34,7 @@ impl App {
         Self {
             db: Db::open(folder).map(Arc::new).map_err(AppError::from),
             kit: Kit::open(kit).map(Arc::new).map_err(AppError::from),
+            typing: Typing::default(),
             notify: Box::new(notify),
         }
     }

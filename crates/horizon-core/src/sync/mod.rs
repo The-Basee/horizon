@@ -6,6 +6,7 @@
 mod assets;
 mod exported;
 mod files;
+mod picked;
 mod state;
 #[cfg(test)]
 mod tests;
@@ -27,6 +28,7 @@ use crate::projects::{self, ProjectError, ProjectSummary, now};
 
 pub use exported::{check_name, export};
 pub use files::TEMPORARY;
+pub(crate) use picked::read_picture;
 use state::{Action, action};
 
 const DOCUMENT: &str = "arch.md";
@@ -64,6 +66,10 @@ pub enum SyncError {
         "{0} is there already, and it is not a picture that Horizon exported. Use another name"
     )]
     NotOurs(String),
+    #[error(
+        "there is no picture at this path. Send the path of an SVG, PNG, JPG or WebP file inside the linked folder, such as \"docs/logo.svg\""
+    )]
+    NoPicture,
     #[error("nothing was written: {0}")]
     NotWritten(io::Error),
     #[error(transparent)]

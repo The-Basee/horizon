@@ -13,6 +13,7 @@ mod layout_bridge;
 #[cfg(target_os = "linux")]
 mod pinch;
 mod tray;
+mod typing;
 
 use std::path::{Path, PathBuf};
 
@@ -54,6 +55,7 @@ fn registered() -> Builder<tauri::Wry> {
             commands::get_document,
             commands::save_document,
             commands::create_document,
+            commands::document_typing,
             commands::open_link,
             commands::back_up,
             commands::list_backups,

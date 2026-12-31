@@ -44,8 +44,54 @@ pub struct ImportAsset {
     pub project_id: Option<String>,
     /// What the picture shows, for example "Warehouse robot". The person finds it by this name.
     pub name: String,
-    /// The whole SVG file, as text. 5 MB at most.
-    pub svg: String,
+    /// The whole SVG file, as text. 5 MB at most. Send this or `path`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "String")]
+    pub svg: Option<String>,
+    /// An SVG, PNG, JPG or WebP file in the folder that is linked to the project, for example "docs/logo.svg".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "String")]
+    pub path: Option<String>,
+    /// Other names to find it by with `search_kit`, for example `["robot", "picking"]`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[schemars(length(max = 20))]
+    pub aliases: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct GetDocument {
+    /// The id that `open_project` answers.
+    #[schemars(required)]
+    pub project_id: Option<String>,
+    /// The heading of one section, without its `#`. When several have the same, its path: "Storage / Data".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "String")]
+    pub section: Option<String>,
+    /// Answers the list of the sections in place of their text.
+    #[serde(default)]
+    pub outline_only: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct UpdateDocument {
+    /// The id that `open_project` answers.
+    #[schemars(required)]
+    pub project_id: Option<String>,
+    /// The hash that `get_document` answered. Leave it out only when the project has no document.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "String")]
+    pub hash: Option<String>,
+    /// The heading of the section to write. Without it, the whole document is replaced.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schemars(with = "String")]
+    pub section: Option<String>,
+    /// The new text, in Markdown. For a section: what is under its heading.
+    pub markdown: String,
+    /// Adds the section at the end when it is not there.
+    #[serde(default)]
+    pub create: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]

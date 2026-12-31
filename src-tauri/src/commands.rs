@@ -183,6 +183,17 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     Ok(document)
 }
 
+/// Whether the person has written something that is not saved yet: agents wait before they change the text.
+#[tauri::command]
+pub fn document_typing(
+    app: State<'_, App>,
+    project_id: String,
+    is_typing: bool,
+) -> Result<(), AppError> {
+    app.typing.set(ItemId::try_from(project_id)?, is_typing);
+    Ok(())
+}
+
 /// Opens the address of a link in the browser or the mail app of the system.
 #[tauri::command]
 pub async fn open_link(address: String) -> Answer<()> {

@@ -19,6 +19,7 @@ const COMMANDS: &[&str] = &[
     "get_document",
     "save_document",
     "create_document",
+    "document_typing",
     "open_link",
     "back_up",
     "list_backups",

@@ -67,6 +67,20 @@ pub fn list_images(db: &Db, project: ItemId) -> Result<Vec<ProjectImage>, DbErro
     })
 }
 
+fn clean(name: &str) -> Result<String, ImportError> {
+    let cleaned = Field::Name.clean(name);
+    cleaned.map_err(|problem| ImportError::Name(problem.to_string()))
+}
+
+/// The other names of an image, as they are saved.
+pub(crate) fn check_aliases(aliases: &[String]) -> Result<Vec<String>, ImportError> {
+    if aliases.len() > MAX_ALIASES {
+        let message = format!("an image has at most {MAX_ALIASES} other names");
+        return Err(ImportError::Name(message));
+    }
+    aliases.iter().map(|alias| clean(alias)).collect()
+}
+
 /// Gives an image another name and other names to be found by.
 ///
 /// # Errors
@@ -77,20 +91,8 @@ pub fn rename_image(
     name: &str,
     aliases: &[String],
 ) -> Result<(), ImportError> {
-    let clean = |text: &str| {
-        let cleaned = Field::Name.clean(text);
-        cleaned.map_err(|problem| ImportError::Name(problem.to_string()))
-    };
-    if aliases.len() > MAX_ALIASES {
-        let message = format!("an image has at most {MAX_ALIASES} other names");
-        return Err(ImportError::Name(message));
-    }
     let name = clean(name)?;
-    let aliases = aliases
-        .iter()
-        .map(|alias| clean(alias))
-        .collect::<Result<Vec<_>, _>>()?
-        .join("\n");
+    let aliases = check_aliases(aliases)?.join("\n");
     change(
         db,
         "UPDATE assets SET name = ?2, aliases = ?3 WHERE id = ?1",

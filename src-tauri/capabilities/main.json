@@ -28,6 +28,7 @@
     "allow-get-document",
     "allow-save-document",
     "allow-create-document",
+    "allow-document-typing",
     "allow-open-link",
     "allow-back-up",
     "allow-list-backups",

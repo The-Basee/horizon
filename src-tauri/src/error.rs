@@ -200,6 +200,9 @@ impl From<AgentError> for AppError {
             AgentError::Import(ImportError::Project(error)) => return error.into(),
             // with what to do, for the agent
             AgentError::Import(_) => AppErrorCode::ImageRefused,
+            AgentError::Stale(_) => AppErrorCode::DocumentChanged,
+            AgentError::Section(_) => AppErrorCode::NotFound,
+            AgentError::Document(error) => return error.into(),
             AgentError::Project(error) => return error.into(),
             AgentError::Kit(error) => return error.into(),
             AgentError::Export(error) => return error.into(),

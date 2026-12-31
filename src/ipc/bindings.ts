@@ -35,6 +35,8 @@ export const commands = {
 	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
 	/** Writes an outline with the name of the project. A document that is there stays as it is. */
 	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** Whether the person has written something that is not saved yet: agents wait before they change the text. */
+	documentTyping: (projectId: string, isTyping: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("document_typing", { projectId, isTyping }, options),
 	/** Opens the address of a link in the browser or the mail app of the system. */
 	openLink: (address: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("open_link", { address }, options),
 	/** Writes everything in one file of the Downloads folder. */

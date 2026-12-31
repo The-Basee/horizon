@@ -28,7 +28,9 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | Mermaid | a page with scripts in a label, `click` with a script, loops | Only the text is kept, and a loop is refused (`read-flowchart.test.ts`) |
 | Mermaid | 20,000 fences without an end, 50,000 arrows | **Corrected:** the window was blocked for 8 seconds to minutes. It answers at once now |
 | MCP | orders in a name, a note and a label, quotes and line ends that imitate another item | They stay quoted text on their line. The worst is a batch, and one undo takes it back (`agent/tests.rs`) |
-| MCP | a picture from an agent | The same reader and limits as an SVG file. The agent sends its text, never a path |
+| MCP | a picture from an agent | The same reader and limits as a file of the person |
+| MCP | the path of a picture: `../`, `/etc/passwd`, a link that leads out, a secret under the name `key.svg` | Only the real path of a file inside the linked folder is read. Every refusal has the same words, so an agent does not learn which files exist or what they hold (`sync/picked.rs`) |
+| MCP | a change of the document from an old text, from another project, while the person writes, or that removes most of it | Nothing is written without the hash of the text as it is now. The person who types is not interrupted, and the text before a large change is kept (`agent/writing.rs`) |
 | MCP | positions, unknown fields, 501 operations, a project without its id | Refused, with what to do. No tool deletes a project, takes a path or uses the network |
 | MCP | a file to export named `../x`, `/etc/x`, `C:x`, `con` or `diagram`, a link in place of `horizon/` or of the file, a file of the person with the same name | Nothing is written. The name is a list of allowed characters, the real path of `horizon/` is compared, and no link is followed (`sync/exported.rs`) |
 | Socket | text that is not JSON, a million levels, a line without an end, another version, a folder open to others, a second app | An error for this message only. The folder is `0700` and the socket `0600` (`horizon-mcp/tests/link.rs`) |

@@ -17,6 +17,18 @@ pub struct Section {
     body: usize,
 }
 
+impl Section {
+    /// All that is under the heading.
+    pub(crate) fn after<'a>(&self, text: &'a str) -> &'a str {
+        &text[self.body.min(self.range.end)..self.range.end]
+    }
+
+    /// The same, without the empty lines around it.
+    pub(crate) fn body<'a>(&self, text: &'a str) -> &'a str {
+        self.after(text).trim_matches(['\r', '\n'])
+    }
+}
+
 #[derive(Debug, PartialEq, Eq, thiserror::Error)]
 pub enum SectionError {
     #[error("no section has this title. The titles are: {}", titles.join(", "))]
@@ -107,9 +119,8 @@ fn section(text: &str, first: usize, level: HeadingLevel, heading: Range<usize>)
 /// # Errors
 /// `NotFound` with the titles there are, `Ambiguous` with the paths to choose from.
 pub fn replace_section(text: &str, title: &str, new_body: &str) -> Result<String, SectionError> {
-    let sections = sections(text);
-    let section = &sections[find(&sections, title)?];
-    let line_end = if text.contains("\r\n") { "\r\n" } else { "\n" };
+    let section = find_section(text, title)?;
+    let line_end = line_end(text);
 
     let (before, after) = (&text[..section.body], &text[section.range.end..]);
     let body = new_body
@@ -131,6 +142,46 @@ pub fn replace_section(text: &str, title: &str, new_body: &str) -> Result<String
         new.push_str(after);
     }
     Ok(new)
+}
+
+/// The section with this title, or this path.
+///
+/// # Errors
+/// Those of `replace_section`.
+pub fn find_section(text: &str, title: &str) -> Result<Section, SectionError> {
+    let mut sections = sections(text);
+    let index = find(&sections, title)?;
+    Ok(sections.swap_remove(index))
+}
+
+/// Puts a new section of the second level at the end of a text.
+#[must_use]
+pub fn add_section(text: &str, title: &str, body: &str) -> String {
+    let line_end = line_end(text);
+    let body = body.replace("\r\n", "\n");
+    let body = body.trim_matches('\n');
+    let mut new = text.to_owned();
+    if !text.is_empty() {
+        if !text.ends_with('\n') {
+            new.push_str(line_end);
+        }
+        if !text.ends_with("\n\n") && !text.ends_with("\r\n\r\n") {
+            new.push_str(line_end);
+        }
+    }
+    new.push_str("## ");
+    new.push_str(title);
+    new.push_str(line_end);
+    if !body.is_empty() {
+        new.push_str(line_end);
+        new.push_str(&body.replace('\n', line_end));
+        new.push_str(line_end);
+    }
+    new
+}
+
+fn line_end(text: &str) -> &'static str {
+    if text.contains("\r\n") { "\r\n" } else { "\n" }
 }
 
 fn find(sections: &[Section], title: &str) -> Result<usize, SectionError> {
@@ -252,6 +303,19 @@ mod tests {
                 replace_section(text, "B", "\n\nnew\n\n").unwrap(),
                 "# A\n\n## B\n\nnew\n"
             );
+        }
+    }
+
+    #[test]
+    fn a_new_section_is_at_the_end() {
+        for (text, expected) in [
+            ("", "## New\n\none\n"),
+            ("# A", "# A\n\n## New\n\none\n"),
+            ("# A\n\na\n", "# A\n\na\n\n## New\n\none\n"),
+            ("# A\n\n", "# A\n\n## New\n\none\n"),
+            ("# A\r\na\r\n", "# A\r\na\r\n\r\n## New\r\n\r\none\r\n"),
+        ] {
+            assert_eq!(add_section(text, "New", "\none\n\n"), expected, "{text:?}");
         }
     }
 

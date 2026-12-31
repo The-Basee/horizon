@@ -2,13 +2,15 @@
 
 use std::sync::Arc;
 
-use horizon_core::agent::{self, AgentError, Drawn, Subject, Wanted};
+use horizon_core::agent::{self, AgentError, Change, Drawn, Source, Subject, Wanted};
 use horizon_core::export::Format;
+use horizon_core::model::ItemId;
 use horizon_core::ops::Actor;
 use horizon_mcp::address::{self, Address};
 use horizon_mcp::message::{Failure, Outcome, Request};
 use horizon_mcp::params::{
-    EditDiagram, ExportDiagram, FileType, GetDiagram, ImportAsset, OpenProject, SearchKit,
+    EditDiagram, ExportDiagram, FileType, GetDiagram, GetDocument, ImportAsset, OpenProject,
+    SearchKit, UpdateDocument,
 };
 use horizon_mcp::server::{self, Host};
 use serde::Serialize;
@@ -20,7 +22,7 @@ use tokio::time::Instant;
 use crate::app::App;
 use crate::background;
 use crate::error::{AppError, AppErrorCode};
-use crate::events::{DiagramChanged, Saved};
+use crate::events::{DiagramChanged, DocumentChanged, Saved};
 use crate::layout_bridge::{Bridge, PATIENCE};
 
 struct Desk(AppHandle);
@@ -44,6 +46,8 @@ async fn answer(app: &App, bridge: &Bridge, request: Request) -> Outcome {
         "import_asset" => outcome(import_asset(app, params).await),
         "get_diagram" => outcome(get_diagram(app, params).await),
         "edit_diagram" => outcome(edit_diagram(app, &client, params).await),
+        "get_document" => outcome(get_document(app, params).await),
+        "update_document" => outcome(update_document(app, &client, params).await),
         "render_diagram" => outcome(render_diagram(app, bridge, params).await),
         "check_diagram" => outcome(check_diagram(app, bridge, params).await),
         "tidy_diagram" => outcome(tidy_diagram(app, &client, params).await),
@@ -87,9 +91,61 @@ async fn import_asset(app: &App, params: Value) -> Result<String, AppError> {
         project_id,
         name,
         svg,
+        path,
+        aliases,
     } = read(params)?;
-    app.run(move |db| agent::import_asset(db, &project_id.unwrap_or_default(), &name, svg))
+    let source = Source::new(svg, path)?;
+    let project_id = project_id.unwrap_or_default();
+    app.run(move |db| agent::import_asset(db, &project_id, &name, &aliases, source))
         .await
+}
+
+async fn get_document(app: &App, params: Value) -> Result<agent::Text, AppError> {
+    let GetDocument {
+        project_id,
+        section,
+        outline_only,
+    } = read(params)?;
+    let project_id = project_id.unwrap_or_default();
+    app.run(move |db| agent::get_document(db, &project_id, section.as_deref(), outline_only))
+        .await
+}
+
+async fn update_document(
+    app: &App,
+    client: &str,
+    params: Value,
+) -> Result<agent::Written, AppError> {
+    let UpdateDocument {
+        project_id,
+        hash,
+        section,
+        markdown,
+        create,
+    } = read(params)?;
+    let project_id = project_id.unwrap_or_default();
+    if ItemId::try_from(project_id.clone()).is_ok_and(|id| app.typing.is_typing(id)) {
+        return Err(AppError::new(
+            AppErrorCode::Refused,
+            "the user is editing the document. Nothing was written: wait a few seconds, call get_document, then try again",
+        ));
+    }
+    let change = Change {
+        hash,
+        section,
+        markdown,
+        create,
+    };
+    let author = actor(client);
+    let written = app
+        .run(move |db| agent::update_document(db, &project_id, &author, change))
+        .await?;
+    app.notify(Saved::Document(DocumentChanged {
+        project_id: written.project_id,
+        hash: written.hash.clone(),
+        actor: actor(client).to_string(),
+    }));
+    Ok(written)
 }
 
 async fn get_diagram(app: &App, params: Value) -> Result<String, AppError> {
@@ -265,7 +321,6 @@ pub fn start(app: &AppHandle) {
 mod tests {
     use std::sync::Mutex;
 
-    use horizon_core::model::ItemId;
     use horizon_core::{ops::read_diagram, projects, sync};
     use serde_json::json;
     use tauri::async_runtime::block_on;
@@ -277,6 +332,7 @@ mod tests {
         app: Arc<App>,
         bridge: Arc<Bridge>,
         events: Arc<Mutex<Vec<DiagramChanged>>>,
+        documents: Arc<Mutex<Vec<DocumentChanged>>>,
         _folder: tempfile::TempDir,
     }
 
@@ -285,18 +341,19 @@ mod tests {
         fn new() -> Self {
             let folder = tempfile::tempdir().unwrap();
             let events = Arc::new(Mutex::new(Vec::new()));
-            let sent = events.clone();
+            let documents = Arc::new(Mutex::new(Vec::new()));
+            let sent = (events.clone(), documents.clone());
             let kit = folder.path().join("kit.db");
-            let app = Arc::new(App::open(folder.path(), &kit, move |change| {
-                if let Saved::Diagram(change) = change {
-                    sent.lock().unwrap().push(change);
-                }
+            let app = Arc::new(App::open(folder.path(), &kit, move |change| match change {
+                Saved::Diagram(change) => sent.0.lock().unwrap().push(change),
+                Saved::Document(change) => sent.1.lock().unwrap().push(change),
             }));
             let data = app.clone();
             Self {
                 app,
                 bridge: page(move |diagram| Some(draw(&data, diagram))),
                 events,
+                documents,
                 _folder: folder,
             }
         }
@@ -534,7 +591,13 @@ mod tests {
 
         assert_eq!(name, "\"Robot.js\"");
         // sent twice, it is still one picture
-        assert_eq!(bench.ok("import_asset", picture), answer);
+        let again = bench.ok("import_asset", picture);
+        assert!(
+            again
+                .as_str()
+                .unwrap()
+                .starts_with(answer.as_str().unwrap())
+        );
         let batch = json!([{ "op": "add_component", "name": "Robot", "icon": key, "form": "illustration" }]);
         bench.ok(
             "edit_diagram",
@@ -542,6 +605,85 @@ mod tests {
         );
         let text = bench.ok("get_diagram", json!({ "project_id": project }));
         assert!(text.as_str().unwrap().contains(key), "{text}");
+    }
+
+    #[test]
+    fn import_from_the_linked_folder() {
+        let bench = Bench::new();
+        let project = bench.open("Shop");
+        let folder = tempfile::tempdir().unwrap();
+        let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><path fill="red" d="M1 1h7v7z"/></svg>"#;
+        std::fs::write(folder.path().join("robot.svg"), svg).unwrap();
+        // a secret under the name of a picture
+        std::fs::write(folder.path().join("key.svg"), "TOKEN=hunter2 <a").unwrap();
+        let call = |path: &str| json!({ "project_id": project, "name": "Robot", "path": path, "aliases": ["picking"] });
+        assert_eq!(
+            bench.code("import_asset", call("robot.svg")),
+            "FOLDER_REFUSED"
+        );
+        let db = bench.app.db().unwrap();
+        let id = projects::list(&db).unwrap()[0].id;
+        sync::link(&db, id, folder.path()).unwrap();
+
+        let answer = bench.ok("import_asset", call("robot.svg"));
+
+        assert!(answer.as_str().unwrap().ends_with("\"Robot\""), "{answer}");
+        let images = horizon_core::import::list_images(&db, id).unwrap();
+        assert_eq!(images[0].aliases, ["picking"]);
+        for path in ["key.svg", "../robot.svg", "nope.svg"] {
+            let Outcome::Error(failure) = bench.call("import_asset", call(path)) else {
+                panic!("{path}");
+            };
+            // non_image_reveals_nothing: the same words for each of them
+            assert_eq!(failure.code, "FOLDER_REFUSED");
+            assert!(
+                failure
+                    .message
+                    .starts_with("there is no picture at this path"),
+                "{failure}"
+            );
+        }
+        for wrong in [
+            json!({ "project_id": project, "name": "A" }),
+            json!({ "project_id": project, "name": "A", "svg": svg, "path": "robot.svg" }),
+            json!({ "project_id": project, "name": "A", "svg": svg, "aliases": [" "] }),
+        ] {
+            assert_eq!(bench.code("import_asset", wrong), "INVALID_VALUE");
+        }
+    }
+
+    #[test]
+    fn user_typing_refused_then_ok() {
+        let bench = Bench::new();
+        let project = bench.open("Shop");
+        let id = ItemId::try_from(project.clone()).unwrap();
+        let call = json!({ "project_id": project, "markdown": "# Shop" });
+
+        bench.app.typing.set(id, true);
+        let Outcome::Error(failure) = bench.call("update_document", call.clone()) else {
+            panic!("the person is typing");
+        };
+        assert_eq!(failure.code, "REFUSED");
+        assert!(
+            failure.message.starts_with("the user is editing"),
+            "{failure}"
+        );
+        let read = || bench.ok("get_document", json!({ "project_id": project }));
+        assert_eq!(read()["hash"], Value::Null);
+
+        bench.app.typing.set(id, false);
+        let written = bench.ok("update_document", call.clone());
+
+        assert_eq!(read()["markdown"], "# Shop");
+        assert_eq!(read()["hash"], written["hash"]);
+        let documents = bench.documents.lock().unwrap();
+        assert_eq!(documents.len(), 1);
+        assert_eq!(documents[0].project_id, id);
+        assert_eq!(documents[0].hash, written["hash"].as_str().unwrap());
+        assert_eq!(documents[0].actor, "agent:claude-code");
+        drop(documents);
+        // without the hash of the text that is there now
+        assert_eq!(bench.code("update_document", call), "DOCUMENT_CHANGED");
     }
 
     #[test]
