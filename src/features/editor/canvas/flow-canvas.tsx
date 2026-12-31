@@ -9,8 +9,7 @@ import {
   useState,
 } from 'react'
 import type { ItemId } from '@/ipc'
-import { markTextWidth } from '@/lib/mark-text-width'
-import { boundsOf, union } from '@/scene/mark-bounds'
+import { drawnPicture } from '@/lib/drawn-picture'
 import { SceneDefs } from '@/scene/scene-defs'
 import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
@@ -94,12 +93,7 @@ export function FlowCanvas({
   )
   const { boxes } = picture.geometry
   const marks = useDrawingStore((state) => state.marks)
-  const bounds = useMemo(() => {
-    const { bounds } = picture.geometry
-    const drawn = marks.map((mark) => boundsOf(mark, markTextWidth))
-    // an empty diagram has no size
-    return union(bounds.w > 0 ? [bounds, ...drawn] : drawn) ?? bounds
-  }, [picture, marks])
+  const { bounds } = useMemo(() => drawnPicture(picture, marks).geometry, [picture, marks])
   const newBox = newId ? boxes[newId] : undefined
   const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
