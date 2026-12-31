@@ -140,7 +140,7 @@ Facts were checked on 2026-12-30 on the vendors' own pages (§23).
 | ID | Non-goal | Why |
 |---|---|---|
 | NG-01 | **Schema builder**: database schemas, migration scripts, seeding scripts for many languages and frameworks | Planned later (§20.3). The team decided to focus on the system design builder first |
-| NG-02 | General whiteboard: freehand drawing, sticky notes, brainstorming | Excalidraw does this well. It pulls the product back to manual work |
+| NG-02 | General whiteboard: sticky notes, brainstorming, placing every component by hand | Excalidraw does this well. It pulls the product back to manual work. Drawing and writing **over** a diagram is in (D-16) |
 | NG-03 | General design tool: pixel-level styling, custom fonts, free-form vector editing | Our users are not designers |
 | NG-04 | Our own hosted AI, chat panel or AI credits | The user's agent already does this through MCP. Avoids keys, cost and limits |
 | NG-05 | Real-time multi-user editing **in the first release** | It is the main subject of the second release (§8.10). The first release allows one editor at a time per project (FR-HST-006) |
@@ -634,6 +634,7 @@ Rules:
 | D-13 | 2026-12-30 | Changed by D-15 | ~~A web application, for desktop screens now~~. Still true: mobile is possible in the future | — |
 | D-14 | 2026-12-30 | **Proposed** | First release on a network: one shared password and one editor at a time. Accounts and roles arrive with collaboration | Safe sharing without building accounts twice |
 | D-15 | 2026-12-30 | Team | **V0 is an installable desktop app**, built with Tauri and SQLite | Works offline, with a local MCP server |
+| D-16 | 2026-12-31 | Team | A person can draw, add arrows and write over a diagram ([#118](https://github.com/The-Basee/horizon/issues/118)) | The canvas looked too static. The layout still places the components |
 
 ---
 

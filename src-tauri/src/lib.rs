@@ -55,6 +55,8 @@ fn registered() -> Builder<tauri::Wry> {
             commands::undo,
             commands::redo,
             commands::save_layout,
+            commands::get_drawing,
+            commands::save_drawing,
             commands::search_kit,
             commands::list_kit,
             commands::match_icons,

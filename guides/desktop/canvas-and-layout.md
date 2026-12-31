@@ -44,4 +44,11 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
 
+## Drawing over a diagram
+
+- What a person draws (`src/features/editor/draw/`) is a layer over the diagram, with places of its own. The layout never reads or moves it.
+- It is saved whole with `save_drawing`, in the table `drawings`: it is not a batch, so it has its own undo, and agents and `diagram.json` do not have it.
+- `src/scene/mark-shape.tsx` draws a mark, for the canvas and for the export.
+- Only the canvas zooms: `src/lib/keep-app-size.ts` stops the zoom of the page.
+
 Skill `react-flow` for its API. Its Dagre layout and its state examples do not apply here.
