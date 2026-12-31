@@ -44,7 +44,7 @@ You describe. Horizon draws.
 </p>
 
 - **Automatic layout.** Components, groups, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
-- **A complete kit.** Technologies, clouds, generic components and illustrations, found by typing their name. You can also import your own icons, without a limit.
+- **A complete kit.** Technologies, clouds and generic components, found by typing their name. You can also import your own icons, without a limit.
 - **Made for AI agents.** A local MCP server lets Claude Code, Cursor and other clients build and edit the diagram. The agent never has to guess a position.
 - **`arch.md` beside the diagram.** The explanation and the picture stay together, in your repository.
 - **Ready to present.** Export to PNG, SVG or PDF, or copy the image straight into your slides.
