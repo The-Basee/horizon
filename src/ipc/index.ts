@@ -10,6 +10,7 @@ export {
   type Backup,
   type BatchResult,
   type Change,
+  type CloudPack,
   type Component,
   type ComponentPatch,
   type Connection,
@@ -31,6 +32,7 @@ export {
   type Group,
   type GroupPatch,
   type ImportedAsset,
+  type ImportProgress,
   type ItemId,
   type Keep,
   type KitHit,
@@ -42,8 +44,10 @@ export {
   type Point,
   type ProjectImage,
   type ProjectSummary,
+  type Refused,
   type Template,
   type View,
+  type ZipReport,
 } from './bindings'
 
 /** Whether a command refused, with a `code` to test and a `message` to show. */
