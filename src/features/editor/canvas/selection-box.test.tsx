@@ -120,3 +120,20 @@ it('holds the board while Space is down', async () => {
   fireEvent.keyUp(window, { key: ' ', code: 'Space' })
   expect(screen.queryByTestId('hand')).toBeNull()
 })
+
+it('selects no text while the box is drawn', async () => {
+  await open()
+  // the canvas draws a box only after it has measured what it shows
+  await waitFor(() => {
+    drag({ x: -20, y: -20 }, { x: 20, y: 20 })
+    expect(selected()).toEqual(['web'])
+  })
+  const isTextSelected = () =>
+    fireEvent(pane(), new Event('selectstart', { bubbles: true, cancelable: true }))
+
+  fireEvent.pointerDown(pane(), { pointerId: 1, isPrimary: true, button: 0 })
+  expect(isTextSelected()).toBe(false)
+
+  fireEvent.pointerUp(pane(), { pointerId: 1, isPrimary: true, button: 0 })
+  expect(isTextSelected()).toBe(true)
+})

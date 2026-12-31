@@ -42,5 +42,14 @@ export function SelectionBox({ picture, selection, onSelect }: SelectionBoxProps
       onSelect((now) => (now.join() === next.join() ? now : next))
     })
   }, [selectionStore, viewportStore, optionsStore, onSelect])
+
+  useEffect(() => {
+    // WebKit also selects text with this drag, up to the panel at the side, and paints it blue
+    const handleSelectStart = (event: Event) => {
+      if (selectionStore.getState().userSelectionRect) event.preventDefault()
+    }
+    document.addEventListener('selectstart', handleSelectStart)
+    return () => document.removeEventListener('selectstart', handleSelectStart)
+  }, [selectionStore])
   return null
 }
