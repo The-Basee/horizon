@@ -224,12 +224,28 @@ mod tests {
         let capability: serde_json::Value =
             serde_json::from_str(include_str!("../capabilities/main.json")).unwrap();
         assert_eq!(capability["windows"], serde_json::json!(["main"]));
-        let mut allowed: Vec<_> = capability["permissions"]
+        let (commands, others): (Vec<_>, Vec<_>) = capability["permissions"]
             .as_array()
             .unwrap()
             .iter()
-            .filter_map(|permission| permission.as_str()?.strip_prefix("allow-"))
-            .map(|name| name.replace('-', "_"))
+            .map(|permission| permission.as_str().unwrap())
+            .partition(|permission| permission.starts_with("allow-"));
+        // the events, and the title bar that moves the window and holds its buttons. One more has its reason in the pull request
+        assert_eq!(
+            others,
+            [
+                "core:event:allow-listen",
+                "core:event:allow-unlisten",
+                "core:window:allow-close",
+                "core:window:allow-internal-toggle-maximize",
+                "core:window:allow-minimize",
+                "core:window:allow-start-dragging",
+                "core:window:allow-toggle-maximize",
+            ]
+        );
+        let mut allowed: Vec<_> = commands
+            .iter()
+            .map(|name| name.trim_start_matches("allow-").replace('-', "_"))
             .collect();
         allowed.sort();
 

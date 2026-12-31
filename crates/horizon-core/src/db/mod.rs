@@ -69,6 +69,9 @@ impl Db {
 
     fn open_with(folder: &Path, migrations: &[&str]) -> Result<Self, DbError> {
         fs::create_dir_all(folder)?;
+        // some systems let everyone read the folders of a person
+        #[cfg(unix)]
+        fs::set_permissions(folder, std::os::unix::fs::PermissionsExt::from_mode(0o700))?;
         match connect(folder, migrations) {
             Ok(connection) => Ok(Self {
                 connection: Mutex::new(connection),
