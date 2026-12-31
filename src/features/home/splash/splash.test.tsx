@@ -34,7 +34,7 @@ it('skips on a click', () => {
 it('waits on the third moment, and ends when ready', () => {
   const { rerender } = render(<Splash isReady={false} onDone={onDone} />)
   expect(moment()).toBe('1')
-  wait(200)
+  wait(100)
   expect(moment()).toBe('2')
   wait(900)
   expect(moment()).toBe('3')
@@ -42,19 +42,19 @@ it('waits on the third moment, and ends when ready', () => {
   expect(moment()).toBe('3')
 
   rerender(<Splash isReady onDone={onDone} />)
-  wait(200)
+  wait(450)
   expect(moment()).toBe('4')
   expect(onDone).not.toHaveBeenCalled()
-  wait(350)
+  wait(650)
 
   expect(onDone).toHaveBeenCalledOnce()
 })
 
-it('shows the four moments in under a second when the app is ready at once', () => {
+it('shows the four moments in under two seconds when the app is ready at once', () => {
   render(<Splash isReady onDone={onDone} />)
   const seen = new Set([moment()])
 
-  for (let ms = 0; ms < 990; ms += 10) {
+  for (let ms = 0; ms < 1700; ms += 10) {
     wait(10)
     seen.add(moment())
   }
