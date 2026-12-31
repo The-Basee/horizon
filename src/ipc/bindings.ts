@@ -191,6 +191,13 @@ export type AssetData = {
  */
 export type AssetKey = string;
 
+/**  A place on a figure, a component or a group. */
+export type Attached = {
+	id: string,
+	/**  In thousandths of its size from its top left, before it is turned. */
+	at: Point,
+};
+
 /**  The neutral square an icon needs behind it to be readable. */
 export type Background = "none" | 
 /**  A light square, in the dark theme. */
@@ -335,6 +342,8 @@ export type Exported = {
 	/**  Less than 1 when a PDF had to be made smaller: no page can be so long. */
 	page_scale: number | null,
 };
+
+export type Figure = "rectangle" | "diamond" | "ellipse";
 
 /**  A file that is not in step, and why. */
 export type FileProblem = {
@@ -560,7 +569,13 @@ export type Shape =
 /**  The way of the pointer. */
 { type: "pencil"; points: Point[] } | 
 /**  `bend` is the point that pulls the line between its ends. A straight line does not use it. */
-{ type: "arrow"; line: Line; start: Point; bend: Point; end: Point } | 
+{ type: "arrow"; line: Line; start: Point; bend: Point; end: Point; 
+/**  False: a line. The first drawings did not have it. */
+head?: boolean; 
+/**  What each end holds on to. Without it, the end stays at its point. */
+from?: Attached | null; to?: Attached | null } | 
+/**  Between two opposite corners, then turned around its middle by `angle` degrees. */
+{ type: "figure"; form: Figure; start: Point; end: Point; angle?: number } | 
 /**  `at` is the top left of the first line. */
 { type: "text"; at: Point; text: string };
 

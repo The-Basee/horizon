@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { renderSvg } from '@/features/export'
+import { drawnPicture } from '@/lib/drawn-picture'
 import { useAssetStore } from '@/stores/asset-store'
+import { useDrawingStore } from '@/stores/drawing-store'
 import { openFolderOf } from '@/stores/folder-store'
 import type { Picture } from '../canvas/to-flow'
 
@@ -15,6 +17,7 @@ export function useFolder(
 ) {
   const opened = useRef<ReturnType<typeof openFolderOf> | null>(null)
   const assets = useAssetStore((state) => state.assets)
+  const { status, marks } = useDrawingStore()
 
   // another folder is another state, and it has no picture yet
   useEffect(() => {
@@ -28,11 +31,12 @@ export function useFolder(
   }, [projectId, folder])
 
   useEffect(() => {
-    if (!folder || !picture) return
+    // a picture without the drawing would replace the one that has it
+    if (!folder || !picture || status !== 'ready') return
     const timer = setTimeout(async () => {
-      const svg = await renderSvg({ ...picture, theme: 'dark', assets })
+      const svg = await renderSvg({ ...drawnPicture(picture, marks), theme: 'dark', assets })
       await opened.current?.sendPicture(svg)
     }, WAIT)
     return () => clearTimeout(timer)
-  }, [folder, picture, assets])
+  }, [folder, picture, assets, status, marks])
 }

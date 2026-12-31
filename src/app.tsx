@@ -177,22 +177,28 @@ export function App() {
         counts={{ kit: kitCount, trash: status === 'ready' ? trash.length : undefined }}
       />
       <main className="my-2 me-2 ms-1 min-w-0 flex-1 overflow-auto rounded-xl border bg-background">
-        {place === 'kit' ? (
-          <Kit key={kitProjectId} project={lastProject} />
-        ) : place === 'trash' ? (
-          <Trash />
-        ) : place === 'agents' ? (
-          <Agents />
-        ) : typeof place === 'object' ? (
-          <EditorPage
-            key={place.projectId}
-            projectId={place.projectId}
-            isNew={place.projectId === newProjectId}
-            onLeave={() => setPlace('home')}
-          />
-        ) : (
-          <Home onOpen={open} onNew={createAndOpen} onOpenFolder={openLinked} />
-        )}
+        {/* a new element for each page, so that it arrives */}
+        <div
+          key={typeof place === 'object' ? place.projectId : place}
+          className="fade-in zoom-in-99 h-full animate-in duration-250 ease-out"
+        >
+          {place === 'kit' ? (
+            <Kit key={kitProjectId} project={lastProject} />
+          ) : place === 'trash' ? (
+            <Trash />
+          ) : place === 'agents' ? (
+            <Agents />
+          ) : typeof place === 'object' ? (
+            <EditorPage
+              key={place.projectId}
+              projectId={place.projectId}
+              isNew={place.projectId === newProjectId}
+              onLeave={() => setPlace('home')}
+            />
+          ) : (
+            <Home onOpen={open} onNew={createAndOpen} onOpenFolder={openLinked} />
+          )}
+        </div>
       </main>
       <CommandMenu />
       <QuitQuestion />

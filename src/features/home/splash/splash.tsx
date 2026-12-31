@@ -5,17 +5,16 @@ import { prefersReducedMotion } from '@/lib/reduced-motion'
 
 type Moment = 1 | 2 | 3 | 4
 
-/** How long each moment lasts. While the app loads, the third one waits. */
-const LOADING_MS = { 1: 200, 2: 900, 3: undefined, 4: 600 }
-/** Under one second in all, so an app that is ready is never held back. */
-const READY_MS = { 1: 50, 2: 350, 3: 200, 4: 350 }
+/** When the next moment starts. While the app loads, the third one waits. */
+const LOADING_MS = { 1: 100, 2: 900, 3: undefined, 4: 700 }
+/** An app that is ready waits for one short movement, that a key or a click ends. */
+const READY_MS = { 1: 50, 2: 450, 3: 450, 4: 650 }
 
-const EASE = {
-  1: 'linear',
-  2: 'cubic-bezier(0.16, 1, 0.3, 1)',
-  3: 'cubic-bezier(0.2, 0, 0, 1)',
-  4: 'cubic-bezier(0.6, 0, 0.1, 1)',
-}
+/** How long what moves takes. Longer than its moment, so that one movement runs into the next without a stop. */
+const MOVE_MS = { 1: 0, 2: 1000, 3: 900, 4: 650 }
+
+const ARRIVES = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const EASE = { 1: 'linear', 2: ARRIVES, 3: ARRIVES, 4: 'cubic-bezier(0.65, 0, 0.35, 1)' }
 
 /** The sky, the glow and the line go away with the night; the mark goes to its place in the sidebar. */
 const LOOK = {
@@ -23,33 +22,36 @@ const LOOK = {
     sky: 'opacity-0',
     glow: 'scale-25 opacity-0',
     line: 'scale-x-6 opacity-50',
-    mark: 'top-[calc(50%-132px)] left-[calc(50%-82px)]',
+    mark: '',
     name: 'translate-y-3.5 opacity-0',
   },
   2: {
     sky: 'opacity-75',
     glow: 'opacity-35',
     line: 'opacity-80',
-    mark: 'top-[calc(50%-132px)] left-[calc(50%-82px)]',
+    mark: '',
     name: 'translate-y-3.5 opacity-0',
   },
   3: {
     sky: 'opacity-100',
     glow: 'scale-x-85 scale-y-115 opacity-20',
     line: 'scale-x-120 opacity-0',
-    mark: 'top-[calc(50%-132px)] left-[calc(50%-82px)]',
+    mark: '',
     name: 'opacity-100',
   },
   4: {
     sky: 'opacity-0',
     glow: 'opacity-0',
     line: 'opacity-0',
-    mark: 'top-14 left-5 scale-[0.104] max-lg:top-18 max-lg:left-8.5',
+    // from the middle to 20, 56 in the window, or to 34, 72 beside the narrow sidebar
+    mark: 'translate-x-[calc(102px-50vw)] translate-y-[calc(188px-50vh)] scale-[0.104] max-lg:translate-x-[calc(116px-50vw)] max-lg:translate-y-[calc(204px-50vh)]',
     name: 'opacity-0',
   },
 }
 
-const MOVING = 'absolute transition-all duration-(--moment) ease-(--ease)'
+/** Only what the graphics card moves alone: a place or a size would lay out the page at each frame. */
+const MOVING =
+  'absolute transition-[translate,scale,opacity] duration-(--move) ease-(--ease) will-change-[transform,opacity]'
 
 interface SplashProps {
   /** The app has its data, or knows that it cannot have it. */
@@ -88,7 +90,7 @@ export function Splash({ isReady, onDone }: SplashProps) {
       aria-hidden
       data-testid="splash"
       data-moment={moment}
-      style={{ '--moment': `${lengthMs ?? 400}ms`, '--ease': EASE[moment] } as CSSProperties}
+      style={{ '--move': `${MOVE_MS[moment]}ms`, '--ease': EASE[moment] } as CSSProperties}
       className="fixed inset-0 z-50 overflow-hidden"
     >
       <div className={cn(MOVING, 'inset-0 bg-background', moment === 4 && 'opacity-0')} />
@@ -108,7 +110,13 @@ export function Splash({ isReady, onDone }: SplashProps) {
         )}
       />
       {/* each half of the mark waits behind the horizon, which cuts it */}
-      <div className={cn(MOVING, 'size-41 origin-top-left', look.mark)}>
+      <div
+        className={cn(
+          MOVING,
+          'top-[calc(50%-132px)] left-[calc(50%-82px)] size-41 origin-top-left',
+          look.mark,
+        )}
+      >
         <div className="absolute inset-0 [clip-path:inset(0_0_40%)]">
           <LogoMark className={cn(MOVING, 'size-full', moment === 1 && 'translate-y-3/5')} />
         </div>
@@ -128,6 +136,8 @@ export function Splash({ isReady, onDone }: SplashProps) {
           MOVING,
           'inset-x-0 top-[calc(50%+54px)] text-center font-semibold text-[44px] leading-[50px] tracking-[-0.03em]',
           look.name,
+          // gone before the page behind it is seen
+          moment === 4 && 'duration-200',
         )}
       >
         Horizon

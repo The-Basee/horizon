@@ -49,7 +49,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [isAdding, setIsAdding] = useState(false)
   const [newId, setNewId] = useState<ItemId | null>(null)
   const forgetNew = useCallback(() => setNewId(null), [])
-  const { save, undo, failure, forgetFailure } = useSave()
+  const { save, link, undo, undoChange, failure, forgetFailure } = useSave()
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
   const drawing = useDrawingStore()
@@ -108,6 +108,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             newId={newId}
             onRevealed={forgetNew}
             save={save}
+            link={link}
           />
         ) : (
           <CanvasGrid />
@@ -116,7 +117,9 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           <Middle isOver>
             <h2 className="font-semibold text-base">Start with a component</h2>
             <p className="text-muted-foreground">Press A and type a name, for example PostgreSQL</p>
-            <p className="text-muted-foreground">Or draw (P), add an arrow (R) or write (T)</p>
+            <p className="text-muted-foreground">
+              Or draw: a shape, an arrow (R), a line by hand (P) or a text (T)
+            </p>
             <Button className="mt-2" onClick={() => setIsAdding(true)}>
               <Plus />
               Add
@@ -135,7 +138,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
               setNewId(id)
             }}
           >
-            <DrawBar />
+            <DrawBar undoChange={undoChange} />
           </AddComponent>
         )}
         {/* always there, so that a screen reader says the text when it arrives */}
