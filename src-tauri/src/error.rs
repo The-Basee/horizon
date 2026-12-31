@@ -96,6 +96,8 @@ impl From<ImportError> for AppError {
     fn from(error: ImportError) -> Self {
         match error {
             ImportError::Project(error) => error.into(),
+            ImportError::NoImage => Self::new(AppErrorCode::NotFound, error.to_string()),
+            ImportError::Name(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
             _ => Self::new(AppErrorCode::ImageRefused, error.to_string()),
         }
     }
