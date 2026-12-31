@@ -276,7 +276,7 @@ Database: `horizon.db` in the app data folder of the system. SQLite in WAL mode,
 
 | Table | Main columns |
 |---|---|
-| `projects` | `id`, `name`, `folder_path`, `created_at`, `updated_at`, `last_opened_at`, `deleted_at` |
+| `projects` | `id`, `name`, `folder_path`, `created_at`, `updated_at`, `last_opened_at`, `deleted_at`, `view` (`document` / `both` / `canvas`), `document_width` (percent) |
 | `diagrams` | `id`, `project_id`, `title`, `subtitle`, `direction` (`LR` / `TB`), `show_legend`, `revision` |
 | `items` | `id`, `diagram_id`, `type` (`component` / `group`). Lets a connection point to either |
 | `groups` | `id`, `diagram_id`, `parent_id`, `name`, `asset_id`, `color`, `border` (`solid` / `dashed`), `direction` |

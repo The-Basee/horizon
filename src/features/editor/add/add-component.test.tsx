@@ -5,9 +5,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useImportStore } from '@/features/kit'
 import { type Diagram, events, type KitHit, type Operation } from '@/ipc'
 import { fakeLayout } from '@/test/fake-layout'
-import { Canvas } from '../canvas/canvas'
+import { fakeProject } from '@/test/fake-projects'
+import { Views } from '../views/views'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
+const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const KIT: KitHit[] = [
   { key: 'postgresql', name: 'PostgreSQL', category: 'database' },
   { key: 'redis', name: 'Redis', category: 'database' },
@@ -101,7 +103,7 @@ async function answer(command: string, args: unknown) {
 
 async function open(diagram: Diagram = {}) {
   rust.diagram = diagram
-  render(<Canvas projectId={ID} diagramId={ID} isPanelOpen={false} onLeave={() => {}} />)
+  render(<Views project={PROJECT} isPanelOpen={false} onLeave={() => {}} />)
   const [first] = diagram.components ?? []
   if (first) await screen.findByRole('group', { name: first.name })
   else await screen.findByRole('heading', { name: 'Start with a component' })

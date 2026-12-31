@@ -52,6 +52,10 @@ pub enum FilesDragged {
     Left,
 }
 
+/// The person quits: the interface saves what is not saved yet, then calls `quit`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type, Event)]
+pub struct Quitting;
+
 /// What a command saved, for the interface.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Saved {

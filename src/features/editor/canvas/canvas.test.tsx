@@ -4,10 +4,13 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useImportStore } from '@/features/kit'
 import { type Diagram, type DiagramView, events } from '@/ipc'
+import { dropFiles, holdFiles } from '@/test/drag-files'
 import { fakeLayout, lineUp } from '@/test/fake-layout'
-import { Canvas } from './canvas'
+import { fakeProject } from '@/test/fake-projects'
+import { Views } from '../views/views'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
+const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const WEB = { id: 'web', name: 'Web app' }
 const API = { id: 'api', name: 'REST API', subtitle: 'Go' }
 const HTTPS = { id: 'https', from: 'web', to: 'api', label: 'HTTPS' }
@@ -61,7 +64,7 @@ async function agentChanges(diagram: Diagram, revision: number) {
 }
 
 const open = (onLeave = () => {}) =>
-  render(<Canvas projectId={ID} diagramId={ID} isPanelOpen={false} onLeave={onLeave} />)
+  render(<Views project={PROJECT} isPanelOpen={false} onLeave={onLeave} />)
 const component = (name: string | RegExp) => screen.findByRole('group', { name })
 const leftOf = (element: HTMLElement) =>
   Number.parseFloat(element.style.transform.split('(')[1] ?? '')
@@ -331,6 +334,7 @@ it('adds an image that is dropped on it, changes the icon of a component, and sa
         batches.push(...operations)
         return { revision: 2, created: {}, changed_ids: [] }
       }
+      if (command === 'read_dropped') return []
       if (command !== 'import_asset') return command === 'get_assets' ? [] : null
       if (fileName === 'bad.svg') throw { code: 'IMAGE_REFUSED', message: 'it is not an image' }
       return { key: `project:${fileName}`, name: fileName, has_other_font: false, was_there: false }
@@ -340,19 +344,16 @@ it('adds an image that is dropped on it, changes the icon of a component, and sa
   useImportStore.setState(useImportStore.getInitialState(), true)
   open()
   const web = await component('Web app')
-  const files = (name: string) => ({
-    dataTransfer: { files: [new File(['<svg/>'], name)], items: [], types: ['Files'] },
-  })
 
-  fireEvent.dragOver(web, files('a.svg'))
+  await holdFiles(web)
   expect(screen.getByText('Drop to change the icon of Web app')).toBeInTheDocument()
-  fireEvent.drop(web, files('a.svg'))
+  await dropFiles(web, 'a.svg')
   expect(await screen.findByText('1 added to this project.')).toBeInTheDocument()
-  fireEvent.drop(screen.getByRole('application'), files('b.svg'))
+  await dropFiles(screen.getByRole('application'), 'b.svg')
   await waitFor(() => expect(batches).toHaveLength(2))
   fireEvent.paste(document.body, { clipboardData: { files: [], getData: () => '<svg/>' } })
   await waitFor(() => expect(batches).toHaveLength(3))
-  fireEvent.drop(web, files('bad.svg'))
+  await dropFiles(web, 'bad.svg')
 
   expect(
     await screen.findByText('bad.svg could not be added: it is not an image.'),

@@ -11,13 +11,13 @@ import { ViewSwitch } from './view-switch'
 
 it('switches the view with the arrow keys, and never leaves none selected', async () => {
   const onSelect = vi.fn()
-  render(<ViewSwitch selected="Both" onSelect={onSelect} />)
+  render(<ViewSwitch selected="both" onSelect={onSelect} />)
   await userEvent.tab()
   expect(screen.getByRole('radio', { name: 'Both' })).toHaveFocus()
 
   await userEvent.keyboard('{Enter}{ArrowRight}{Enter}')
 
-  expect(onSelect.mock.calls).toEqual([['Canvas']])
+  expect(onSelect.mock.calls).toEqual([['canvas']])
 })
 
 it('names an icon button and says when it is on', () => {

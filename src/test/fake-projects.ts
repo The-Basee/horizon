@@ -1,5 +1,5 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import type { AppError, Diagram, ProjectSummary } from '@/ipc'
+import type { AppError, Diagram, ProjectSummary, View } from '@/ipc'
 import { useProjectStore } from '@/stores/project-store'
 
 const DIAGRAM: Diagram = {
@@ -10,6 +10,19 @@ const DIAGRAM: Diagram = {
   ],
   connections: [{ id: 'https', from: 'web', to: 'api', label: 'HTTPS' }],
 }
+
+/** A project as Rust sends it. */
+export const fakeProject = (change: Partial<ProjectSummary> = {}): ProjectSummary => ({
+  id: 'p',
+  diagram_id: 'd',
+  name: 'Shop',
+  folder: null,
+  updated_at: 0,
+  components: 0,
+  view: 'canvas',
+  document_width: 28,
+  ...change,
+})
 
 /** A Rust side that keeps projects in memory. The first name is the last opened. */
 export function fakeProjects(...names: string[]) {
@@ -24,6 +37,8 @@ export function fakeProjects(...names: string[]) {
       folder: null,
       updated_at: Date.now(),
       components: 2,
+      view: 'canvas',
+      document_width: 28,
     }
   }
   let projects = names.map(make)
@@ -48,6 +63,8 @@ export function fakeProjects(...names: string[]) {
           return trash
         case 'connected_agents':
           return []
+        case 'get_document':
+          return { markdown: '# Architecture', hash: 'a' }
         case 'recent_changes':
           return [
             {
@@ -61,6 +78,10 @@ export function fakeProjects(...names: string[]) {
           return { diagram: DIAGRAM, revision: 0, geometry: null }
         case 'get_assets':
           return [{ key: 'go', light: 'data:image/svg+xml,go', background: 'none' }]
+        case 'list_kit':
+          return { packs: [], icons: [] }
+        case 'search_kit':
+          return []
         case 'create_project': {
           const made = make((args as { name: string }).name)
           projects = [made, ...projects]
@@ -70,6 +91,12 @@ export function fakeProjects(...names: string[]) {
           const renamed = { ...pick(projects, args), name: (args as { name: string }).name }
           projects = projects.map((project) => (project.id === renamed.id ? renamed : project))
           return renamed
+        }
+        case 'save_view': {
+          const { view, documentWidth } = args as { view: View; documentWidth: number }
+          const seen = { ...pick(projects, args), view, document_width: documentWidth }
+          projects = projects.map((project) => (project.id === seen.id ? seen : project))
+          return seen
         }
         case 'delete_project': {
           const gone = pick(projects, args)

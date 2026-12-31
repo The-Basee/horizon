@@ -25,6 +25,7 @@ export {
   type Exported,
   events,
   type FileProblem,
+  type FilesDragged,
   type FolderState,
   type Format,
   type Group,
@@ -33,11 +34,15 @@ export {
   type ItemId,
   type Keep,
   type KitHit,
+  type KitIcon,
+  type KitList,
+  type KitPack,
   type Operation,
   type Point,
   type ProjectImage,
   type ProjectSummary,
   type Template,
+  type View,
 } from './bindings'
 
 /** Whether a command refused, with a `code` to test and a `message` to show. */

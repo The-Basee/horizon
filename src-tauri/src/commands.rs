@@ -8,13 +8,13 @@ use horizon_core::{
     document::{self, Document},
     export::{self, Format, Picture},
     import::{self, ImportError, ImportedAsset, ProjectImage},
-    kit::{AssetData, KitHit},
+    kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
     ops::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
         Operation,
     },
-    projects::{self, ProjectSummary, Template},
+    projects::{self, ProjectSummary, Template, View},
     sync::{self, FolderState, Keep},
 };
 use serde::{Deserialize, Serialize};
@@ -26,7 +26,7 @@ use std::path::PathBuf;
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
-use crate::background::Background;
+use crate::background::{self, Background};
 use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
@@ -127,6 +127,19 @@ pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSumm
     app.run(move |db| projects::open(db, id)).await
 }
 
+/// Remembers what an open project shows. `document_width` is in percent.
+#[tauri::command]
+pub async fn save_view(
+    app: State<'_, App>,
+    id: String,
+    view: View,
+    document_width: u32,
+) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::save_view(db, id, view, document_width))
+        .await
+}
+
 /// The text of `arch.md`, or `null` when the project has none.
 #[tauri::command]
 pub async fn get_document(app: State<'_, App>, project_id: String) -> Answer<Option<Document>> {
@@ -156,6 +169,19 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     let document = app.run(move |db| document::create(db, id)).await?;
     announce_document(&app, id, &document);
     Ok(document)
+}
+
+/// Opens the address of a link in the browser or the mail app of the system.
+#[tauri::command]
+pub async fn open_link(address: String) -> Answer<()> {
+    if !document::may_open(&address) {
+        let message = "only web and mail addresses can be opened";
+        return Err(AppError::new(AppErrorCode::InvalidValue, message));
+    }
+    spawn_blocking(move || tauri_plugin_opener::open_url(address, None::<&str>))
+        .await
+        .map_err(|error| AppError::internal(&error))?
+        .map_err(|error| AppError::internal(&error))
 }
 
 fn announce_document(app: &App, project_id: ItemId, document: &Document) {
@@ -311,6 +337,14 @@ pub async fn search_kit(
     let kit = app.kit()?;
     app.run(move |db| kit.search(db, &text, project, limit as usize))
         .await
+}
+
+/// Every icon of the kit and of the project, with where it comes from. Without the pictures.
+#[tauri::command]
+pub async fn list_kit(app: State<'_, App>, project_id: Option<String>) -> Answer<KitList> {
+    let project = project_id.map(ItemId::try_from).transpose()?;
+    let kit = app.kit()?;
+    app.run(move |db| kit.list(db, project)).await
 }
 
 /// The icon that has each of these names, in the same order. `null` when none has it exactly.
@@ -546,6 +580,18 @@ pub async fn resolve_file(
     Ok(())
 }
 
+/// Stops the app: the answer to `Quitting`.
+#[tauri::command]
+pub fn quit(handle: AppHandle) {
+    handle.exit(0);
+}
+
+/// The other answer to `Quitting`: a text could not be saved, so the person is asked in the window.
+#[tauri::command]
+pub fn keep_open(handle: AppHandle) {
+    background::keep_open(&handle);
+}
+
 #[cfg(test)]
 mod tests {
     use std::sync::{Arc, Mutex};
@@ -708,6 +754,14 @@ mod tests {
     }
 
     #[test]
+    fn a_script_or_a_file_is_not_opened() {
+        for address in ["javascript:alert(1)", "file:///etc/passwd"] {
+            let error = block_on(open_link(address.to_owned())).unwrap_err();
+            assert_eq!(error.code, AppErrorCode::InvalidValue);
+        }
+    }
+
+    #[test]
     fn undo_and_redo_are_announced() {
         let bench = Bench::new();
         let (_, diagram) = bench.project();
@@ -749,6 +803,7 @@ mod tests {
         let errors = [
             block_on(search).unwrap_err(),
             block_on(get_assets(bench.state(), Vec::new())).unwrap_err(),
+            block_on(list_kit(bench.state(), None)).unwrap_err(),
         ];
         let icon = json!([{ "op": "add_component", "name": "A", "icon": "redis" }]);
         let refused = bench.send(&diagram, icon).unwrap_err();

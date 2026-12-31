@@ -1,11 +1,12 @@
 import { Ban, Import, Shapes } from 'lucide-react'
 import { useEffect } from 'react'
+import { IconPicture } from '@/components/icon-picture'
 import { CommandList } from '@/components/ui/command'
 import type { KitHit } from '@/ipc'
+import { categoryName } from '@/lib/category-name'
 import { iconOf } from '@/scene/picture'
 import { themes } from '@/scene/theme'
 import { loadAssets, useAssetStore } from '@/stores/asset-store'
-import { IconPicture } from './icon-picture'
 import { GENERIC, lineOf } from './lines'
 import { ResultRow } from './result-row'
 
@@ -56,7 +57,7 @@ export function ResultList({
             value={line}
             icon={<IconPicture icon={iconOf(assets, hit.key, themes.dark)} />}
             name={hit.name}
-            detail={categoryName(hit.category)}
+            detail={hit.category ? categoryName(hit.category) : 'Imported'}
             onChoose={() => onChoose(hit)}
           />
         )
@@ -80,9 +81,4 @@ export function ResultList({
       ) : null}
     </CommandList>
   )
-}
-
-function categoryName(category: string | null | undefined): string {
-  if (!category) return 'Imported'
-  return category === 'ai' ? 'AI' : category.charAt(0).toUpperCase() + category.slice(1)
 }

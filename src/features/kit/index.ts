@@ -1,4 +1,6 @@
-export { droppedFiles, pastedFiles } from './import/files'
+export { Kit } from './browser/kit'
+export { type ImageFile, pastedFiles } from './import/files'
+export { type Under, useDroppedFiles } from './import/hooks/use-dropped-files'
 export { ImportDialog } from './import/import-dialog'
 export { forgetReport, importFiles, openImport, useImportStore } from './import/import-store'
 export { summaryOf } from './import/summary'

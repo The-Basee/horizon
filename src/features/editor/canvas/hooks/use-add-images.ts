@@ -1,14 +1,23 @@
-import { type DragEvent, useEffect, useRef, useState } from 'react'
-import { droppedFiles, importFiles, pastedFiles, useImportStore } from '@/features/kit'
+import { type RefObject, useEffect, useRef, useState } from 'react'
+import {
+  type ImageFile,
+  importFiles,
+  pastedFiles,
+  type Under,
+  useDroppedFiles,
+  useImportStore,
+} from '@/features/kit'
 import type { ItemId } from '@/ipc'
 import type { Geometry } from '@/layout'
+import { takesKeys } from '@/lib/takes-keys'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { around } from '../../add/operations'
 import type { Send } from '../../panel/hooks/use-save'
-import { takesKeys } from '../../takes-keys'
 import { type DropTarget, hintOf, operationsFor, targetAt } from '../drop-target'
 
 interface AddImagesOptions {
+  /** The canvas on the page. */
+  pane: RefObject<HTMLElement | null>
   projectId: string
   geometry: Geometry | null
   selection: ItemId[]
@@ -16,11 +25,21 @@ interface AddImagesOptions {
   onAdded: (ids: ItemId[]) => void
 }
 
-/** Images dropped or pasted on the canvas: they join the project, then the diagram. */
-export function useAddImages({ projectId, geometry, selection, send, onAdded }: AddImagesOptions) {
+/**
+ * Images dropped or pasted on the canvas: they join the project, then the diagram. Answers what a drop would do now,
+ * or `null` when nothing is held over the canvas.
+ */
+export function useAddImages({
+  pane,
+  projectId,
+  geometry,
+  selection,
+  send,
+  onAdded,
+}: AddImagesOptions): string | null {
   const [hint, setHint] = useState<string | null>(null)
 
-  const add = async (files: File[] | Promise<File[]>, target: DropTarget) => {
+  const add = async (files: ImageFile[], target: DropTarget) => {
     const operations = operationsFor(target, await importFiles(projectId, files))
     // another diagram can be open by now
     if (operations.length === 0 || !isOpen.current) return
@@ -56,29 +75,15 @@ export function useAddImages({ projectId, geometry, selection, send, onAdded }: 
     return () => window.removeEventListener('paste', listener)
   }, [])
 
-  const targetOf = ({ target, clientY }: DragEvent) =>
-    targetAt(target instanceof Element ? target : null, clientY, geometry)
-  // during an import, the pointer says that nothing can be dropped
-  const isRefused = ({ dataTransfer }: DragEvent) =>
-    !dataTransfer.types.includes('Files') || useImportStore.getState().progress !== null
+  const targetOf = ({ element, y }: Under) => targetAt(element, y, geometry)
+  useDroppedFiles(pane, {
+    onOver: (under) => {
+      // one import at a time
+      const isRefused = !under || useImportStore.getState().progress !== null
+      setHint(isRefused ? null : hintOf(targetOf(under), useDiagramStore.getState().diagram ?? {}))
+    },
+    onDrop: (files, under) => void add(files, targetOf(under)),
+  })
 
-  return {
-    /** What a drop would do now. `null` when nothing is held over the canvas. */
-    hint,
-    onDragOver: (event: DragEvent) => {
-      if (isRefused(event)) return
-      event.preventDefault()
-      event.dataTransfer.dropEffect = 'copy'
-      setHint(hintOf(targetOf(event), useDiagramStore.getState().diagram ?? {}))
-    },
-    onDragLeave: ({ currentTarget, relatedTarget }: DragEvent) => {
-      if (!(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) setHint(null)
-    },
-    onDrop: (event: DragEvent) => {
-      setHint(null)
-      if (isRefused(event)) return
-      event.preventDefault()
-      void add(droppedFiles(event.dataTransfer), targetOf(event))
-    },
-  }
+  return hint
 }

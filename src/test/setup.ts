@@ -22,6 +22,8 @@ globalThis.IntersectionObserver ??= class {
   disconnect() {}
 } as never
 Element.prototype.scrollIntoView ??= () => {}
+// the text editor asks where its letters are
+Range.prototype.getClientRects ??= () => [] as never
 
 afterEach(async () => {
   cleanup()

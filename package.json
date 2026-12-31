@@ -29,8 +29,14 @@
     "check": "pnpm check:ai && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm build:site"
   },
   "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-markdown": "6.5.3",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
     "@fontsource-variable/geist-mono": "6.0.1",
     "@fontsource-variable/inter": "6.0.1",
+    "@lezer/highlight": "1.2.5",
     "@mermaid-js/diagram-flowchart": "13.0.0",
     "@tauri-apps/api": "2.13.0",
     "@xyflow/react": "13.1.0",
@@ -43,6 +49,8 @@
     "radix-ui": "1.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
     "shadcn": "4.24.1",
     "tailwind-merge": "3.7.3",
     "tailwindcss": "4.3.5",
