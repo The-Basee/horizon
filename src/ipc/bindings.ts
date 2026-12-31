@@ -276,6 +276,24 @@ export type Choices = {
 	has_sky: boolean,
 };
 
+export type Cloud = "aws" | "azure" | "gcp";
+
+export type CloudPack = {
+	id: Cloud,
+	name: string,
+	/**  Where the person downloads the pack and reads its terms. */
+	page: string,
+	/**  The terms in short. */
+	terms: string,
+	/**  How many icons are there. 0 before the first import. */
+	icons: number,
+};
+
+export type CloudReport = {
+	icons: number,
+	refused: Refused[],
+};
+
 /**  A name of the palette. The theme decides the real colour. */
 export type Color = "slate" | "blue" | "green" | "amber" | "red" | "violet" | "pink" | "teal";
 
@@ -352,6 +370,8 @@ export type DiagramView = {
 	revision: number,
 	/**  The saved places, as the JSON text the layout wrote. `null` when they are missing or older than the diagram. */
 	geometry?: string | null,
+	/**  Without `geometry`: what the new layout stays close to. `null` when everything must be placed again. */
+	previous?: SavedLayout | null,
 };
 
 /**  Where the diagram grows: left to right, or top to bottom. */
@@ -587,7 +607,10 @@ kind?: Kind | null; label?: string | null } | { op: "update_connection"; target:
 { op: "set_diagram"; title?: string; 
 /**  `null` removes it. */
 subtitle?: string | null; direction?: Direction; show_legend?: boolean } | 
-/**  Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents. */
+/**
+ *  Places everything again and not close to the last layout. A step that undo can go back over. Not offered to
+ *  agents.
+ */
 { op: "relayout" };
 
 /**  Operations that are not read yet, so that a wrong one is reported with its index. */
@@ -638,6 +661,12 @@ export type Quitting = null;
 export type Refused = {
 	name: string,
 	reason: string,
+};
+
+/**  The last places that were saved, with the diagram they were computed for. */
+export type SavedLayout = {
+	diagram: Diagram,
+	geometry: string,
 };
 
 export type Shape = 

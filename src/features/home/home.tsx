@@ -45,8 +45,8 @@ export function Home({ onOpen, onNew, onOpenFolder }: HomeProps) {
   const [latest, ...others] = projects
 
   return (
-    <div className="mx-auto flex min-h-full max-w-293 flex-col px-8.75 pt-7.75 pb-8">
-      <header className="flex items-center justify-between gap-4">
+    <div className="flex min-h-full flex-col px-4 pt-5 pb-8 sm:px-8.75 sm:pt-7.75">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
         <h1 className="truncate font-semibold text-2xl">
           {latest ? 'Pick up where you left off' : 'Home'}
         </h1>
@@ -74,7 +74,7 @@ export function Home({ onOpen, onNew, onOpenFolder }: HomeProps) {
               </h2>
               <ul
                 aria-label="Recent projects"
-                className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-5"
+                className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-5"
               >
                 {others.map((project) => (
                   <ProjectCard key={project.id} project={project} onOpen={onOpen} />

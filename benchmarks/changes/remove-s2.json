@@ -1,0 +1,9 @@
+{
+  "benchmark": "s2-serverless",
+  "operations": [
+    {
+      "op": "remove_component",
+      "target": "Submit photo"
+    }
+  ]
+}

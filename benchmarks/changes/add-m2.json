@@ -1,0 +1,17 @@
+{
+  "benchmark": "m2-online-store",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service",
+      "group": "Services"
+    },
+    {
+      "op": "connect",
+      "from": "Orders",
+      "to": "new",
+      "label": "Asks for results"
+    }
+  ]
+}

@@ -61,9 +61,9 @@ export function Browser({ list, project }: BrowserProps) {
   }, [])
 
   return (
-    <div ref={page} className={cn('flex h-full', isOver && 'bg-accent')}>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex shrink-0 items-center gap-3 px-9 pt-7">
+    <div ref={page} className={cn('flex h-full max-md:flex-col', isOver && 'bg-accent')}>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex shrink-0 items-center gap-3 px-4 pt-5 sm:px-9 sm:pt-7">
           <h1 className="flex-1 font-semibold text-2xl">Kit</h1>
           <SearchField
             ref={search}
@@ -77,7 +77,7 @@ export function Browser({ list, project }: BrowserProps) {
               event.preventDefault()
               page.current?.querySelector<HTMLElement>('[role=listbox]')?.focus()
             }}
-            className="h-8 w-60"
+            className="h-8 w-60 min-w-0"
           />
           <Button
             variant="secondary"
@@ -89,7 +89,7 @@ export function Browser({ list, project }: BrowserProps) {
             Import
           </Button>
         </header>
-        <div className="flex shrink-0 items-center justify-between gap-3 px-9 pt-5 pb-6">
+        <div className="flex shrink-0 items-center justify-between gap-3 px-4 pt-5 pb-6 sm:px-9">
           <PackSwitch
             tabs={icons.tabs}
             selected={icons.isEverywhere ? null : tab.id}
@@ -146,7 +146,7 @@ export function Browser({ list, project }: BrowserProps) {
         />
       ) : (
         // the search stays where it is
-        <div className="w-72 shrink-0 border-s" />
+        <div className="w-72 shrink-0 border-s max-md:hidden" />
       )}
       {isAddingClouds ? (
         <CloudDialog projectId={project?.id ?? null} onClose={() => setIsAddingClouds(false)} />

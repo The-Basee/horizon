@@ -26,4 +26,6 @@ The window shows web content with access to the computer. Three borders keep tha
 - No telemetry and no connection of any kind: the app makes no network request (FR-APP-002).
 - A new crate or package needs the owner: check who maintains it and its licence.
 
+A new way in for a file or a call: add its attacks as tests, and its line in [docs/security.md](../../docs/security.md).
+
 Skills `security-and-hardening`, `tauri-v2`.

@@ -80,6 +80,17 @@ it('shows the components and the connections', async () => {
   expect(screen.getByRole('img', { name: 'Web app to REST API: HTTPS' })).toBeInTheDocument()
 })
 
+it('shows the title over the diagram and the legend under it, without a new layout', async () => {
+  const diagram = { title: 'Shop', components: [WEB, API], connections: [HTTPS], show_legend: true }
+  holds(diagram, 3, JSON.stringify(lineUp(diagram, 3)))
+  open()
+
+  expect(await screen.findByRole('img', { name: 'Shop' })).toBeInTheDocument()
+  expect(screen.getByText('Shop')).toBeInTheDocument()
+  expect(screen.getByText('Request')).toBeInTheDocument()
+  expect(layout.asked).toEqual([])
+})
+
 it('shows a batch applied from outside the interface, without a reload', async () => {
   holds({ components: [WEB] }, 1)
   open()
@@ -115,6 +126,19 @@ it('computes a layout that is missing or old, and saves it with its revision', a
   expect(rust.saved).toEqual([
     { diagramId: ID, revision: 7, geometry: JSON.stringify(lineUp(diagram, 7)) },
   ])
+})
+
+it('gives the last places to the layout, which stays close to them', async () => {
+  const before = { components: [WEB] }
+  holds({ components: [WEB, API] }, 7)
+  const geometry = lineUp(before, 6)
+  const previous = { diagram: before, geometry: JSON.stringify(geometry) }
+  rust.view = { ...rust.view, previous }
+  open()
+
+  await component('Web app')
+
+  expect(layout.previous).toEqual({ diagram: before, geometry })
 })
 
 it('keeps the picture when the layout fails, and tries again', async () => {
@@ -212,7 +236,7 @@ it('fits the diagram with Shift+1 and shows its real size with Shift+0, but not 
 
   await userEvent.keyboard('{Shift>}[Digit0]{/Shift}')
   await waitFor(() => expect(zoom()).toBe('100%'))
-  await userEvent.type(screen.getByRole('textbox'), '{Shift>}[Digit1]{/Shift}')
+  await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), '{Shift>}[Digit1]{/Shift}')
   expect(zoom()).toBe('100%')
   await userEvent.click(document.body)
   await userEvent.keyboard('{Shift>}[Digit1]{/Shift}')
@@ -258,7 +282,10 @@ it('moves with Shift and the arrows, and zooms with + and -, around the middle',
   await waitFor(() => expect(zoom()).toBe('125%'))
   await userEvent.keyboard('--')
   await waitFor(() => expect(zoom()).toBe('80%'))
-  await userEvent.type(screen.getByRole('textbox'), '+-{Shift>}{ArrowRight}{/Shift}')
+  await userEvent.type(
+    screen.getByRole('textbox', { name: 'Name' }),
+    '+-{Shift>}{ArrowRight}{/Shift}',
+  )
   expect(zoom()).toBe('80%')
   await userEvent.click(document.body)
   await userEvent.keyboard('=')

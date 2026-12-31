@@ -48,6 +48,7 @@ export {
   type ProjectImage,
   type ProjectSummary,
   type Refused,
+  type SavedLayout,
   type Template,
   type View,
   type ZipReport,

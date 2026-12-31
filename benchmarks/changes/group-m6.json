@@ -1,0 +1,21 @@
+{
+  "benchmark": "m6-video-platform",
+  "operations": [
+    {
+      "op": "add_group",
+      "ref": "new",
+      "name": "New group",
+      "group": "Learning"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Courses API",
+      "group": "new"
+    },
+    {
+      "op": "move_to_group",
+      "target": "Progress",
+      "group": "new"
+    }
+  ]
+}

@@ -1,6 +1,12 @@
 // Lays out the 20 benchmarks in both directions and prints one table. Fails when there is a defect.
-// Run from the root: pnpm bench [part of a name]
+// Run from the root: pnpm bench [part of a name], or pnpm bench --changes for the small changes of benchmarks/changes/
+import { changeNames, layOutChange } from '../benchmarks/changes.ts'
 import { benchmarkNames, check, layoutInNode, readBenchmark } from '../benchmarks/layout.ts'
+
+if (process.argv.includes('--changes')) {
+  await benchChanges()
+  process.exit()
+}
 
 const only = process.argv[2] ?? ''
 const names = benchmarkNames.filter((name) => name.includes(only))
@@ -32,4 +38,19 @@ console.log(`${problems.length} defects, ${total('crossings')} crossings, ${tota
 if (problems.length > 0) {
   console.error(problems.join('\n'))
   process.exit(1)
+}
+
+async function benchChanges() {
+  await layOutChange(changeNames[0])
+  const rows = []
+  for (const name of changeNames) {
+    const { before, after, next, moved, part, ms } = await layOutChange(name)
+    const { defects } = check(after, next)
+    rows.push({ name, components: before.components.length, moved, '%': Math.round(part * 100), defects: defects.length, ms: Math.round(ms) })
+  }
+  console.table(rows)
+  const defects = rows.reduce((sum, row) => sum + row.defects, 0)
+  const calm = rows.filter((row) => row['%'] < 20).length
+  console.log(`${defects} defects, ${calm} of ${rows.length} move fewer than 20 % of the components, slowest ${Math.max(...rows.map((row) => row.ms))} ms`)
+  process.exitCode = defects > 0 || calm < rows.length * 0.8 ? 1 : 0
 }

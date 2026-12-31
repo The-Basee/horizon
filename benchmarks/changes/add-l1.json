@@ -1,0 +1,17 @@
+{
+  "benchmark": "l1-multi-agent",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service",
+      "group": "Orchestrator"
+    },
+    {
+      "op": "connect",
+      "from": "Router",
+      "to": "new",
+      "label": "Looks for text"
+    }
+  ]
+}

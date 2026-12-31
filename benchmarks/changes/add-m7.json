@@ -1,0 +1,17 @@
+{
+  "benchmark": "m7-clinic-arabic",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service",
+      "group": "الخادم"
+    },
+    {
+      "op": "connect",
+      "from": "الملفات الطبية",
+      "to": "new",
+      "label": "بحث"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import type { Diagram } from '@/ipc'
+import type { Placed } from './changes.ts'
 import type { Geometry } from './types.ts'
 
 /** After a failure, the caller keeps the geometry it has: never an empty canvas. */
@@ -6,7 +7,12 @@ export type LayoutResult =
   | { ok: true; geometry: Geometry }
   | { ok: false; code: 'LAYOUT_FAILED' | 'TIMEOUT'; detail: string }
 
-export type LayoutQuestion = { request: number; diagram: Diagram; revision: number }
+export type LayoutQuestion = {
+  request: number
+  diagram: Diagram
+  revision: number
+  previous: Placed | null
+}
 
 export type LayoutAnswer =
   { kind: 'result'; request: number; result: LayoutResult } | { kind: 'fonts_ready' }
@@ -19,9 +25,9 @@ export type LayoutWorker = Pick<Worker, 'postMessage' | 'terminate'> & {
 export type LayoutClient = {
   /**
    * Places a diagram. A newer request replaces the ones before it: all of them get the result of
-   * the newest, whose revision is in the geometry.
+   * the newest, whose revision is in the geometry. It stays close to `previous` when there is one.
    */
-  layout: (diagram: Diagram, revision: number) => Promise<LayoutResult>
+  layout: (diagram: Diagram, revision: number, previous?: Placed | null) => Promise<LayoutResult>
   /** Stops the worker. What was asked and not answered fails. */
   close: () => void
 }
@@ -84,10 +90,10 @@ export function createClient({ startWorker, onFontsReady }: ClientOptions): Layo
   }
 
   return {
-    layout: (diagram, revision) =>
+    layout: (diagram, revision, previous = null) =>
       new Promise((resolve) => {
         request += 1
-        next = { request, diagram, revision }
+        next = { request, diagram, revision, previous }
         waiting.push(resolve)
         if (running === undefined) run()
       }),

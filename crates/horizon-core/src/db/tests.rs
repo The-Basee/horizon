@@ -39,6 +39,19 @@ fn creates_latest() {
     assert_eq!(copies(&folder.path().join("new")), 0);
 }
 
+#[cfg(unix)]
+#[test]
+fn only_the_person_can_read_the_folder() {
+    use std::os::unix::fs::PermissionsExt;
+    let folder = folder();
+    fs::set_permissions(folder.path(), fs::Permissions::from_mode(0o755)).unwrap();
+
+    let _db = Db::open(folder.path()).unwrap();
+
+    let mode = folder.path().metadata().unwrap().permissions().mode();
+    assert_eq!(mode & 0o777, 0o700);
+}
+
 #[test]
 fn foreign_keys_on() {
     let folder = folder();

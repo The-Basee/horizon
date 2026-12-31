@@ -108,7 +108,7 @@ pub fn read_file(text: &str) -> Result<Diagram, FileError> {
         components,
         connections,
     } = serde_json::from_str(text)?;
-    Diagram {
+    let diagram = Diagram {
         title,
         subtitle,
         direction,
@@ -118,7 +118,12 @@ pub fn read_file(text: &str) -> Result<Diagram, FileError> {
         connections,
     }
     .check()
-    .map_err(FileError::Invalid)
+    .map_err(FileError::Invalid)?;
+    // without its spaces a file can be under the limit, and ours over it: Horizon would not read what it wrote
+    if write_file(&diagram).len() > MAX_FILE_BYTES {
+        return Err(FileError::TooLarge);
+    }
+    Ok(diagram)
 }
 
 /// The text of `diagram.json`. The same diagram always gives the same bytes, whatever the order of its lists.
@@ -384,6 +389,13 @@ mod tests {
             read_file(&spaces(MAX_FILE_BYTES - short + 1)),
             Err(FileError::TooLarge)
         ));
+        // small without its spaces, and too large as Horizon writes it
+        let groups: Vec<_> = (0..45_000)
+            .map(|_| serde_json::json!({ "id": ItemId::new(), "name": "A".repeat(40) }))
+            .collect();
+        let file = serde_json::json!({ "format": 1, "groups": groups }).to_string();
+        assert!(file.len() < MAX_FILE_BYTES);
+        assert!(matches!(read_file(&file), Err(FileError::TooLarge)));
     }
 
     #[test]

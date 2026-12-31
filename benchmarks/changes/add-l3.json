@@ -1,0 +1,15 @@
+{
+  "benchmark": "l3-microservices-bus",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service"
+    },
+    {
+      "op": "connect",
+      "from": "new",
+      "to": "Event bus"
+    }
+  ]
+}

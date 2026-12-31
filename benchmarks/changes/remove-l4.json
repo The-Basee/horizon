@@ -1,0 +1,9 @@
+{
+  "benchmark": "l4-data-pipeline",
+  "operations": [
+    {
+      "op": "remove_component",
+      "target": "Scheduler"
+    }
+  ]
+}

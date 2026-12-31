@@ -1,5 +1,5 @@
 import type { Point } from '@/ipc'
-import { boxOf, grow, type Segment, union } from './shapes.ts'
+import { boxOf, grow, type Segment, segmentsOf, sharedLength, union } from './shapes.ts'
 import type { Rect } from './types.ts'
 
 /**
@@ -8,6 +8,7 @@ import type { Rect } from './types.ts'
  */
 const TRIES = [
   { clearance: 12, reach: 160 },
+  { clearance: 12, reach: 480 },
   { clearance: 12, reach: Number.POSITIVE_INFINITY },
   { clearance: 4, reach: Number.POSITIVE_INFINITY },
 ]
@@ -40,10 +41,18 @@ export type Around = {
 /** The path of one arrow with right angles, around the boxes and beside the other arrows. */
 export function findRoute(from: Rect, to: Rect, around: Around): Point[] {
   for (const { clearance, reach } of TRIES) {
-    const points = search(from, to, near(around, grow(union([from, to]), reach)), clearance)
-    if (points) return points
+    const area = grow(union([from, to]), reach)
+    const points = search(from, to, near(around, area), { clearance, reach })
+    // on another arrow: a little further away, there can be a way beside it
+    if (points && (reach !== TRIES[0]?.reach || !isOnArrow(points, around))) return points
   }
   return throughEverything(from, to)
+}
+
+function isOnArrow(points: Point[], { segments }: Around): boolean {
+  return segmentsOf(points).some((part) =>
+    segments.some((other) => sharedLength(part, other, 2) > END_GAP),
+  )
 }
 
 function near({ boxes, labels, segments, ends }: Around, area: Rect): Around {
@@ -61,7 +70,12 @@ function near({ boxes, labels, segments, ends }: Around, area: Rect): Around {
   }
 }
 
-function search(from: Rect, to: Rect, around: Around, clearance: number): Point[] | null {
+function search(
+  from: Rect,
+  to: Rect,
+  around: Around,
+  { clearance, reach: most }: (typeof TRIES)[number],
+): Point[] | null {
   const walls = [...around.boxes, from, to].map((box) => grow(box, clearance))
   const labels = around.labels.map((label) => grow(label, 4))
   const isFree = ({ out }: Door) => !walls.some((wall) => isInside(out, wall))
@@ -77,16 +91,27 @@ function search(from: Rect, to: Rect, around: Around, clearance: number): Point[
     start + size + END_GAP,
   ]
   const outs = [...starts, ...goals].map(({ out }) => out)
-  const xs = sorted([
-    ...outs.map(({ x }) => x),
-    ...walls.flatMap(({ x, w }) => lanes(x, w)),
-    ...labels.flatMap(({ x, w }) => [x, x + w]),
-  ])
-  const ys = sorted([
-    ...outs.map(({ y }) => y),
-    ...walls.flatMap(({ y, h }) => lanes(y, h)),
-    ...labels.flatMap(({ y, h }) => [y, y + h]),
-  ])
+  // further away, it does not know what is in the way
+  const within = (values: number[], a: number, b: number) =>
+    sorted(values).filter((value) => value >= a - most && value <= b + most)
+  const xs = within(
+    [
+      ...outs.map(({ x }) => x),
+      ...walls.flatMap(({ x, w }) => lanes(x, w)),
+      ...labels.flatMap(({ x, w }) => [x, x + w]),
+    ],
+    Math.min(from.x, to.x),
+    Math.max(from.x + from.w, to.x + to.w),
+  )
+  const ys = within(
+    [
+      ...outs.map(({ y }) => y),
+      ...walls.flatMap(({ y, h }) => lanes(y, h)),
+      ...labels.flatMap(({ y, h }) => [y, y + h]),
+    ],
+    Math.min(from.y, to.y),
+    Math.max(from.y + from.h, to.y + to.h),
+  )
   const prices = pricesOf(xs, ys, [...walls, ...labels], around.segments)
   const column = new Map(xs.map((x, index) => [x, index]))
   const row = new Map(ys.map((y, index) => [y, index]))
@@ -99,9 +124,11 @@ function search(from: Rect, to: Rect, around: Around, clearance: number): Point[
   const goal = grow(to, clearance)
   const rest = (state: number) => {
     const [x, y] = [xOf(state), yOf(state)]
-    return (
-      Math.max(goal.x - x, 0, x - goal.x - goal.w) + Math.max(goal.y - y, 0, y - goal.y - goal.h)
-    )
+    const across = Math.max(goal.x - x, 0, x - goal.x - goal.w)
+    const down = Math.max(goal.y - y, 0, y - goal.y - goal.h)
+    // it has to turn to get there
+    const isTurn = (state & 1) === 0 ? down > 0 : across > 0
+    return across + down + (isTurn ? COST.bend : 0)
   }
   const best = new Float64Array(xs.length * ys.length * 4).fill(Number.POSITIVE_INFINITY)
   const before = new Int32Array(best.length).fill(-1)

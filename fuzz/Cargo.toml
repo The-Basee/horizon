@@ -1,0 +1,41 @@
+# Random input for the readers of files from outside: docs/security.md says how to run it. Outside the workspace: it
+# needs the tool cargo-fuzz, and nothing of it ships.
+[package]
+name = "horizon-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+horizon-core = { path = "../crates/horizon-core" }
+libfuzzer-sys = "0.4"
+tempfile = "3"
+
+[[bin]]
+name = "image"
+path = "fuzz_targets/image.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "diagram"
+path = "fuzz_targets/diagram.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "document"
+path = "fuzz_targets/document.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "backup"
+path = "fuzz_targets/backup.rs"
+test = false
+doc = false

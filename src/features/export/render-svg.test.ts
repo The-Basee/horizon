@@ -14,6 +14,7 @@ const drawing = {
   },
   theme: 'dark' as const,
   assets: {},
+  heading: { title: ['Shop & co'], subtitle: [] },
 }
 
 it('writes the title, the names and a margin around the diagram', async () => {

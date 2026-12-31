@@ -3,6 +3,7 @@
 use std::collections::BTreeSet;
 use std::fs;
 use std::io;
+use std::path::Path;
 
 use rusqlite::{OptionalExtension, params};
 
@@ -57,7 +58,11 @@ impl Pass<'_> {
             if id_of(&path).is_some_and(|id| used.contains(&id)) {
                 continue;
             }
-            let file = self.root.join(&path);
+            // the list can come from the backup of somebody else: nothing is removed outside this folder
+            let Some(name) = Path::new(&path).file_name() else {
+                continue;
+            };
+            let file = self.root.join(ASSETS).join(name);
             if let Ok(Some(data)) = files::read(&file, import::MAX_BYTES)
                 && hash(&data) == synced
                 && let Err(error) = fs::remove_file(&file)

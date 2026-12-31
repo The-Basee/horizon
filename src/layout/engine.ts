@@ -1,6 +1,9 @@
 import type { ElkExtendedEdge, ElkNode } from 'elkjs/lib/elk-api'
 import type { Connection, Diagram, ItemId, Point } from '@/ipc'
+import type { Placed as Drawn } from './changes.ts'
+import { checkLayout } from './check/check-layout.ts'
 import type { Elk } from './elk.ts'
+import { overlay, placeChange } from './incremental.ts'
 import type { MeasureText, Size, Sizes, Tokens } from './measure.ts'
 import { measureDiagram } from './measure.ts'
 import { placePins } from './pins.ts'
@@ -22,14 +25,33 @@ export type EngineOptions = {
   elk: Elk
   measure: MeasureText
   tokens: Tokens
+  /** The diagram as it was drawn before. Without it, everything is placed again. */
+  previous?: Drawn | null
 }
 
-/** Places a whole diagram around what the person placed. The same diagram gives the same geometry, whatever its order. */
-export async function placeDiagram(
+/**
+ * Places a diagram. Close to `previous`, so that what the person knows stays where it is, unless the change is
+ * large or leaves a defect. The same input gives the same geometry, whatever the order of the items.
+ */
+export async function placeDiagram(diagram: Diagram, options: EngineOptions): Promise<Geometry> {
+  const { measure, tokens, previous, revision } = options
+  const next = measureDiagram(diagram, measure, tokens)
+  if (!previous) return placeAll(diagram, next, options)
+  const before = measureDiagram(previous.diagram, measure, tokens)
+  const kept = placeChange(previous, diagram, { revision, tokens, sizes: { before, next } })
+  if (kept?.defects === 0) return kept.geometry
+  const placed = await placeAll(diagram, next, options)
+  const isFree = !diagram.components?.some(({ pin }) => pin)
+  const whole = isFree ? overlay(previous.geometry, placed) : placed
+  return kept && checkLayout(diagram, whole).defects.length >= kept.defects ? kept.geometry : whole
+}
+
+/** Places a whole diagram around what the person placed. */
+async function placeAll(
   diagram: Diagram,
-  { revision, elk, measure, tokens }: EngineOptions,
+  sizes: Sizes,
+  { revision, elk, tokens }: EngineOptions,
 ): Promise<Geometry> {
-  const sizes = measureDiagram(diagram, measure, tokens)
   // From top to bottom, an arrow can enter a group through its title. The members of that group move
   // to the right of the title. Each turn adds a group, so this ends.
   const besideTitle = new Set<ItemId>()

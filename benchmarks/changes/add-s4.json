@@ -1,0 +1,16 @@
+{
+  "direction": "TB",
+  "benchmark": "s4-cicd",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service"
+    },
+    {
+      "op": "connect",
+      "from": "Git repository",
+      "to": "new"
+    }
+  ]
+}
