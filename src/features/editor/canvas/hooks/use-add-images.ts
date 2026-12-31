@@ -60,10 +60,10 @@ export function useAddImages({
       return
     }
     const files = pastedFiles(event.clipboardData)
-    if (files.length === 0) return
+    if (!files) return
     event.preventDefault()
     const { group } = around(useDiagramStore.getState().diagram ?? {}, selection)
-    void add(files, { kind: 'components', group })
+    void files.then((images) => add(images, { kind: 'components', group }))
   }
   const lastPaste = useRef(handlePaste)
   useEffect(() => {

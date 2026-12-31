@@ -14,7 +14,7 @@ mod tray;
 use std::path::{Path, PathBuf};
 
 use specta_typescript::{Error, Typescript};
-use tauri::{Manager, WindowEvent, path::BaseDirectory};
+use tauri::{Manager, WebviewWindowBuilder, WindowEvent, path::BaseDirectory};
 use tauri_specta::{Builder, ErrorHandlingMode, Event, collect_commands, collect_events};
 
 use app::App;
@@ -147,6 +147,12 @@ pub fn run() -> tauri::Result<()> {
             app.manage(state);
             app.manage(Background::default());
             app.manage(Dropped::default());
+            if let Some(window) = app.config().app.windows.first() {
+                WebviewWindowBuilder::from_config(app.handle(), window)?
+                    // on Linux, a pasted image can be read in no other way
+                    .enable_clipboard_access()
+                    .build()?;
+            }
             let app = app.handle();
             app.manage(folders.clone());
             folders.start(app.clone(), changes);

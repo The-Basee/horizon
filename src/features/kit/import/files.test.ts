@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { bytesOf, pairFiles, pastedFiles } from './files'
 
 const file = (name: string) => new File(['x'], name)
@@ -29,14 +29,30 @@ it('puts a dark file with the light one of the same name', () => {
   ])
 })
 
-it('reads a pasted image or SVG text, and leaves another text alone', () => {
-  const paste = (files: File[], text: string) =>
-    names(pastedFiles({ files, getData: () => text } as never))
+it('reads the image that a paste does not have, as on Linux', async () => {
+  const empty = { files: [], types: [] } as never
+  const read = vi.fn(async () => [
+    { types: ['text/html'] },
+    { types: ['image/png'], getType: async () => new Blob(['x']) },
+  ])
+  vi.stubGlobal('navigator', { clipboard: { read } })
 
-  expect(paste([file('image.png')], '')).toEqual(['image.png'])
-  expect(paste([], '\n<svg viewBox="0 0 1 1"/>')).toEqual(['Pasted image.svg'])
-  expect(paste([], 'a <svg/>')).toEqual([])
-  expect(pastedFiles(null)).toEqual([])
+  expect(names((await pastedFiles(empty)) ?? [])).toEqual(['Pasted image.png'])
+  read.mockRejectedValue(new Error('refused'))
+  expect(await pastedFiles(empty)).toEqual([])
+  vi.unstubAllGlobals()
+})
+
+it('reads a pasted image or SVG text, and leaves another text alone', async () => {
+  const paste = async (files: File[], text: string) => {
+    const pasted = await pastedFiles({ files, types: ['x'], getData: () => text } as never)
+    return pasted && names(pasted)
+  }
+
+  expect(await paste([file('image.png')], '')).toEqual(['image.png'])
+  expect(await paste([], '\n<svg viewBox="0 0 1 1"/>')).toEqual(['Pasted image.svg'])
+  expect(await paste([], 'a <svg/>')).toBeNull()
+  expect(pastedFiles(null)).toBeNull()
 })
 
 it('reads one byte more than the limit of a large file, and no more', async () => {

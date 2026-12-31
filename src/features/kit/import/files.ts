@@ -6,13 +6,28 @@ const DARK = /[-_](dark|white)(\.[^.]+)$/i
 /** A file that the page holds, or one that was dropped: only Rust can read that one. */
 export type ImageFile = File | DroppedFile
 
-/** The images of the clipboard, or the SVG that is there as text. */
-export function pastedFiles(data: DataTransfer | null): File[] {
-  if (!data) return []
+/** The images that are pasted, or the SVG that is there as text. `null` for another text. */
+export function pastedFiles(data: DataTransfer | null): Promise<File[]> | null {
+  if (!data) return null
   const files = Array.from(data.files)
-  if (files.length > 0) return files
+  if (files.length > 0) return Promise.resolve(files)
+  if (data.types.length === 0) return clipboardImages()
   const text = data.getData('text/plain').trim()
-  return text.startsWith('<svg') ? [new File([text], 'Pasted image.svg')] : []
+  return text.startsWith('<svg') ? Promise.resolve([new File([text], 'Pasted image.svg')]) : null
+}
+
+/** WebKit on Linux says that a paste is empty when it is an image. */
+async function clipboardImages(): Promise<File[]> {
+  try {
+    const items = await navigator.clipboard.read()
+    const images = items.filter(({ types }) => types.includes('image/png'))
+    return await Promise.all(
+      images.map(async (item) => new File([await item.getType('image/png')], 'Pasted image.png')),
+    )
+  } catch {
+    // nothing is there, or the system refuses
+    return []
+  }
 }
 
 export type Pair = { file: ImageFile; dark: ImageFile | null }

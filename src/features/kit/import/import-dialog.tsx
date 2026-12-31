@@ -47,9 +47,9 @@ function ProjectImages({ projectId }: { projectId: string }) {
     const handlePaste = (event: ClipboardEvent) => {
       if (isText(event.target) || isText(document.activeElement)) return
       const files = pastedFiles(event.clipboardData)
-      if (files.length === 0) return
+      if (!files) return
       event.preventDefault()
-      void add(files)
+      void files.then((images) => add(images))
     }
     window.addEventListener('paste', handlePaste)
     return () => window.removeEventListener('paste', handlePaste)

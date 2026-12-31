@@ -109,7 +109,7 @@ it('adds what is dropped or pasted, but not a text pasted in a field', async () 
 
   expect(called('import_asset')[0]?.[1]).toMatchObject({ fileName: 'a.svg', data: [60, 97] })
 
-  const clipboardData = { files: [], getData: () => ' <svg xmlns="x"/>' }
+  const clipboardData = { files: [], types: ['text/plain'], getData: () => ' <svg xmlns="x"/>' }
   fireEvent.paste(name, { clipboardData })
   expect(called('import_asset')).toHaveLength(1)
   await userEvent.click(button('Cancel'))
