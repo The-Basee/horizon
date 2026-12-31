@@ -83,3 +83,20 @@ it('refuses more than 500 components, with the limit', () => {
   expect(problem(chain(500))).toBeUndefined()
   expect(problem(chain(501))).toBe('This flowchart has 501 components. A diagram has at most 500.')
 })
+
+it('takes only the text of a label that holds a page', () => {
+  const reading = read(
+    'flowchart LR\n  a["<img src=x onerror=alert(1)><script>alert(1)</script>API<iframe src=//a.com>"]\n  click a "javascript:alert(1)"',
+  )
+
+  expect('flowchart' in reading && written(reading.flowchart)).toBe('LR\na API\nignored links 1')
+})
+
+it('answers at once for a text that is made to be slow', () => {
+  const start = performance.now()
+
+  // each took more than 8 seconds, and a file can be 5 times larger
+  expect(findSources('```mermaid\n'.repeat(20_000))).toHaveLength(1)
+  expect(problem(`flowchart LR\n${'a-->'.repeat(50_000)}a`)).toMatch(/limit/i)
+  expect(performance.now() - start).toBeLessThan(5000)
+})

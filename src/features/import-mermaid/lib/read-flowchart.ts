@@ -18,12 +18,14 @@ export type Reading = { flowchart: Flowchart } | { problem: string }
 
 /** The limit of a diagram, in the core. */
 const MOST_COMPONENTS = 500
+/** Far more than a person can read. The parser takes minutes for 100,000. */
+const MOST_CONNECTIONS = 10_000
 
 export function readFlowchart({ text, linesBefore }: Source): Reading {
   if (!text.trim()) return { problem: 'There is no diagram in this text.' }
   if (!detectFlowchart(text)) return { problem: 'Horizon imports Mermaid flowcharts only.' }
 
-  const { model, diagnostics } = parseFlowchart(text, { maxNodes: 1e5, maxEdges: 1e5 })
+  const { model, diagnostics } = parseFlowchart(text, { maxNodes: 1e5, maxEdges: MOST_CONNECTIONS })
   const error = diagnostics.find(({ severity }) => severity === 'error')
   if (error) {
     const line = linesBefore + text.slice(0, error.range.start).split('\n').length
