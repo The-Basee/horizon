@@ -5,8 +5,11 @@ import { type Fade, type Flow, type Picture, toFlow } from '../to-flow'
 
 const DURATION_MS = 200
 
-/** Moves the items to their new place. A picture that arrives during a movement starts from what is on the screen. */
-export function useMovement(picture: Picture): Flow {
+/**
+ * Moves the items to their new place. A picture that arrives during a movement starts from what is on the screen.
+ * What the person moves is there at once.
+ */
+export function useMovement(picture: Picture, isMoving: boolean): Flow {
   const [flow, setFlow] = useState(() => toFlow(picture))
   const onScreen = useRef({ picture, flow })
 
@@ -17,7 +20,7 @@ export function useMovement(picture: Picture): Flow {
       onScreen.current = { picture: next, flow: toFlow(next, fade, onScreen.current.flow) }
       setFlow(onScreen.current.flow)
     }
-    if (prefersReducedMotion()) return show(picture)
+    if (isMoving || prefersReducedMotion()) return show(picture)
 
     const { diagram, geometry } = picture
     const arrows = Object.fromEntries(
@@ -36,7 +39,7 @@ export function useMovement(picture: Picture): Flow {
       frame = requestAnimationFrame(step)
     })
     return () => cancelAnimationFrame(frame)
-  }, [picture])
+  }, [picture, isMoving])
 
   return flow
 }
