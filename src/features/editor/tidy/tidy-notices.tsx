@@ -1,4 +1,6 @@
+import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { IconButton } from '@/components/icon-button'
 import { Button } from '@/components/ui/button'
 import type { ItemId } from '@/ipc'
 import { Notice } from '../canvas/notice'
@@ -17,6 +19,24 @@ export function AlreadyTidy() {
       <span className="pe-2.5">Already tidy</span>
     </Notice>
   ) : null
+}
+
+interface TidyProposalProps {
+  onTidyUp: () => void
+  onClose: () => void
+}
+
+/** After many small changes, when a whole layout would be much easier to read. */
+export function TidyProposal({ onTidyUp, onClose }: TidyProposalProps) {
+  return (
+    <Notice>
+      <span className="min-w-0">Many arrows cross each other now</span>
+      <Button variant="secondary" onClick={onTidyUp}>
+        Tidy up
+      </Button>
+      <IconButton icon={X} label="Close" onClick={onClose} />
+    </Notice>
+  )
 }
 
 interface PinQuestionProps {

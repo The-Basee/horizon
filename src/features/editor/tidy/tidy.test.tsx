@@ -199,3 +199,78 @@ it('shows the whole diagram again when a part of it is out of view', async () =>
 
   await waitFor(() => expect(view()).toBe(opened))
 })
+
+/** Three arrows across and three down, which cross 9 times. The layout of this test draws them without a crossing. */
+const CROSSED: Diagram = {
+  components: ['Web app', 'B', 'C', 'D'].map((name) => ({ id: name, name })),
+  connections: [0, 1, 2, 3, 4, 5].map((index) => ({
+    id: `arrow-${index}`,
+    from: index < 3 ? 'Web app' : 'C',
+    to: index < 3 ? 'B' : 'D',
+  })),
+}
+/** As after many small changes: `count` arrows go down. */
+async function cross(count: number) {
+  const places = lineUp(CROSSED, rust.revision + 1)
+  const routes = Object.fromEntries(
+    [0, 1, 2, 3, 4, 5].map((index) => {
+      const at = 1000 + (index % 3) * 20
+      const isAcross = index < 3
+      const end = isAcross || index - 3 < count ? 1100 : 990
+      const points = isAcross
+        ? [
+            { x: 900, y: at },
+            { x: end, y: at },
+          ]
+        : [
+            { x: at, y: 900 },
+            { x: at, y: end },
+          ]
+      return [`arrow-${index}`, { points }]
+    }),
+  )
+  rust.geometry = JSON.stringify({ ...places, routes })
+  rust.revision += 1
+  await tellWindow()
+}
+const proposal = () => screen.queryByText('Many arrows cross each other now')
+const pause = () => new Promise((resolve) => setTimeout(resolve, 1700))
+
+it('proposes Tidy up once, when the arrows cross twice as much as they need to', async () => {
+  await open(CROSSED)
+  await cross(3)
+
+  expect(
+    await screen.findByText('Many arrows cross each other now', {}, { timeout: 3000 }),
+  ).toBeVisible()
+  expect(batches).toEqual([])
+  await userEvent.click(screen.getByRole('button', { name: 'Close' }))
+  await cross(3)
+  await pause()
+  expect(proposal()).not.toBeInTheDocument()
+}, 10_000)
+
+it('tidies up from the proposal', async () => {
+  await open(CROSSED)
+  await cross(3)
+
+  const text = await screen.findByText('Many arrows cross each other now', {}, { timeout: 3000 })
+  const notice = within(text.parentElement ?? document.body)
+  await userEvent.click(notice.getByRole('button', { name: 'Tidy up' }))
+
+  await waitFor(() => expect(batches).toEqual([[{ op: 'relayout' }]]))
+  expect(proposal()).not.toBeInTheDocument()
+}, 10_000)
+
+it('proposes nothing for a few crossings, or for a diagram that was only opened', async () => {
+  rust.revision = 0
+  rust.diagram = CROSSED
+  await cross(3)
+  await open(CROSSED)
+  await pause()
+  expect(proposal()).not.toBeInTheDocument()
+
+  await cross(2)
+  await pause()
+  expect(proposal()).not.toBeInTheDocument()
+}, 10_000)
