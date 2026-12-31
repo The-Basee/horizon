@@ -141,13 +141,16 @@ impl<'a> Zip<'a> {
     }
 }
 
+/// The images, each with what the caller knows about it, then the files that are none.
+type Cleaned<T> = (Vec<(T, Clean)>, Vec<Refused>);
+
 /// Opens and cleans each of these files, which come with what the caller knows about them. `tell` hears how many are
 /// done and how many there are, and answers whether to go on.
 pub(super) fn clean_all<T>(
     zip: &Zip,
     wanted: Vec<(&Packed, T)>,
     tell: &dyn Fn(u32, u32) -> bool,
-) -> Result<(Vec<(T, Clean)>, Vec<Refused>), ImportError> {
+) -> Result<Cleaned<T>, ImportError> {
     let total = wanted.len() as u32;
     let mut images = Vec::new();
     let mut refused = Vec::new();

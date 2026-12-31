@@ -123,7 +123,10 @@ fn update_keeps_keys() {
     };
     let s3 = AssetKey::Kit("aws:amazon-simple-storage-service".to_owned());
     let picture = || {
-        bench.kit.assets(&bench.db, &[s3.clone()]).unwrap()[0]
+        bench
+            .kit
+            .assets(&bench.db, std::slice::from_ref(&s3))
+            .unwrap()[0]
             .light
             .clone()
     };
