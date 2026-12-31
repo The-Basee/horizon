@@ -375,8 +375,7 @@
       "key": "illustration:robot",
       "name": "Robot",
       "aliases": [
-        "automation",
-        "machine"
+        "automation"
       ],
       "category": "place",
       "light": "robot.svg",

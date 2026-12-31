@@ -3,7 +3,8 @@
 The icons Horizon ships, each with its source and its licence. `pnpm kit:build` checks them and writes two files, which are not in git:
 
 - `kit.db`: the icons and their search index, read by the app. Same sources, same file.
-- `preview.html`: every icon at 48 and 20 pixels, in both themes. Open it after a change, and put its picture in the pull request.
+- `preview.html`: every icon at 48 and 20 pixels and every illustration at 112, in both themes. Open it after a change, and
+  put its picture in the pull request.
 
 | Path | What |
 | --- | --- |
