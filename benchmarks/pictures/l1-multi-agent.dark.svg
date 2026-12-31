@@ -410,7 +410,7 @@
 <text x="2954" y="874.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">L</text>
 <text x="2984" y="855.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Long-term</text>
 <text x="2984" y="875.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">memory</text>
-<text x="2984" y="893" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">pgvector</text>
+<text x="2984" y="893" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#868a9d" fill-opacity="1">pgvector</text>
 </g>
 <g>
 <rect x="651" y="530" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
@@ -471,7 +471,7 @@
 </rect>
 <text x="270" y="535.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
 <text x="300" y="526.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Supervisor</text>
-<text x="300" y="544" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Can restart itself</text>
+<text x="300" y="544" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#868a9d" fill-opacity="1">Can restart itself</text>
 </g>
 <g>
 <rect x="941" y="768" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
@@ -538,7 +538,7 @@
 </rect>
 <text x="1605" y="399.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">L</text>
 <text x="1635" y="390.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Live log</text>
-<text x="1635" y="408" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Server-sent events</text>
+<text x="1635" y="408" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#868a9d" fill-opacity="1">Server-sent events</text>
 </g>
 <g>
 <rect x="2666" y="616" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
@@ -588,7 +588,7 @@
 </rect>
 <text x="2295" y="389.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">T</text>
 <text x="2325" y="380.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Trigger API</text>
-<text x="2325" y="398" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">Route handlers</text>
+<text x="2325" y="398" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#868a9d" fill-opacity="1">Route handlers</text>
 </g>
 <g>
 <rect x="2913" y="404" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
@@ -625,7 +625,7 @@
 </rect>
 <text x="2693" y="801.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
 <text x="2723" y="792.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Sandbox</text>
-<text x="2723" y="810" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#808396" fill-opacity="1">One container for e…</text>
+<text x="2723" y="810" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#868a9d" fill-opacity="1">One container for e…</text>
 </g>
 <g>
 <rect x="447" y="610" width="176" height="62" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">

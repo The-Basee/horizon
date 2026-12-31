@@ -1,0 +1,12 @@
+{
+  "benchmark": "l3-microservices-bus",
+  "operations": [
+    {
+      "op": "update_component",
+      "target": "API gateway",
+      "patch": {
+        "name": "A service with a much longer name than before"
+      }
+    }
+  ]
+}

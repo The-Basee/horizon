@@ -11,6 +11,8 @@ export type Theme = {
   scheme: 'light' | 'dark'
   /** What is behind the diagram, and behind the label of an arrow. */
   background: Paint
+  /** The night sky of the export, from the left to the right. It fades into the background. */
+  sky: [Paint, Paint]
   node: Paint
   nodeSheen: Paint
   nodeBorder: Paint
@@ -46,6 +48,7 @@ const { colors, groupColors } = tokens
 const dark: Theme = {
   scheme: 'dark',
   background: paint(colors.night),
+  sky: [paint(colors.skyBlue), paint(colors.skyViolet)],
   node: paint(colors.node),
   nodeSheen: paint(colors.cardSheen),
   nodeBorder: paint(colors.borderGlass),
@@ -54,7 +57,8 @@ const dark: Theme = {
   iconWellBottom: paint(colors.iconWellBottom),
   iconSquare: paint(colors.starlight),
   name: paint(colors.starlight),
-  subtitle: paint(colors.textTertiary),
+  // the tertiary text of the design has 4.3:1 on a card: this is the same grey with 4.6:1
+  subtitle: paint('#868a9d'),
   caption: paint(colors.textSecondary),
   arrow: paint(colors.arrow),
   groups: {

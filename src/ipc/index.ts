@@ -1,6 +1,8 @@
 // The only way to reach the Rust side. bindings.ts is generated: run `pnpm generate:bindings` after a command changes.
 import type { AppError } from './bindings'
 
+export { getCurrentWindow } from '@tauri-apps/api/window'
+
 export {
   type AgentSetup,
   type AppError,
@@ -10,6 +12,8 @@ export {
   type Backup,
   type BatchResult,
   type Change,
+  type Choices,
+  type CloudPack,
   type Component,
   type ComponentPatch,
   type Connection,
@@ -31,6 +35,7 @@ export {
   type Group,
   type GroupPatch,
   type ImportedAsset,
+  type ImportProgress,
   type ItemId,
   type Keep,
   type KitHit,
@@ -42,8 +47,11 @@ export {
   type Point,
   type ProjectImage,
   type ProjectSummary,
+  type Refused,
+  type SavedLayout,
   type Template,
   type View,
+  type ZipReport,
 } from './bindings'
 
 /** Whether a command refused, with a `code` to test and a `message` to show. */

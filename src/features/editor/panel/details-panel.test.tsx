@@ -76,6 +76,8 @@ function applied(diagram: Diagram, operation: Operation): Diagram {
       return { ...diagram, groups: patched(groups, operation.target, operation.patch) }
     case 'update_connection':
       return { ...diagram, connections: patched(connections, operation.target, operation.patch) }
+    case 'disconnect':
+      return { ...diagram, connections: [] }
     case 'move_to_group':
       return {
         ...diagram,
@@ -579,6 +581,31 @@ it('changes the diagram when nothing is selected', async () => {
     [{ op: 'set_diagram', direction: 'TB' }],
     [{ op: 'set_diagram', show_legend: true }],
   ])
+})
+
+it('reverses a connection and deletes it with the keyboard alone', async () => {
+  await open({ components: [API, DB], connections: [SQL] }, 'Main store')
+  details()
+    .getByRole('button', { name: /From REST API/ })
+    .focus()
+  await userEvent.keyboard('{Enter}')
+
+  while (document.activeElement?.textContent !== 'Reverse direction') await userEvent.tab()
+  await userEvent.keyboard('{Enter}')
+  expect(
+    await details().findByRole('heading', { name: 'Main store to REST API' }),
+  ).toBeInTheDocument()
+  await userEvent.tab()
+  await userEvent.keyboard('{Enter}')
+
+  await waitFor(() => expect(rust.batches).toHaveLength(2))
+  expect(rust.batches).toEqual([
+    // the id and the label stay
+    [{ op: 'update_connection', target: 'sql', patch: { from: 'db', to: 'api' } }],
+    [{ op: 'disconnect', target: 'sql' }],
+  ])
+  expect(await details().findByRole('heading', { name: 'Diagram' })).toBeInTheDocument()
+  expect(screen.getByRole('complementary', { name: 'Details' })).toHaveFocus()
 })
 
 it('shows "Mixed" for several items that differ, and changes only what is chosen', async () => {

@@ -45,9 +45,10 @@ export function connectionAt({ routes }: Geometry, at: Point, reach: number): It
   return found?.[0] ?? null
 }
 
-/** An arrow links two items, but never one with itself or a group with what it holds: Rust refuses that. */
+/** An arrow links two items, or a component with itself, but never a group with itself or what it holds: Rust refuses that. */
 export function canLink(diagram: Diagram, from: ItemId | null, to: ItemId | null): boolean {
-  if (!from || !to || from === to) return false
+  if (!from || !to) return false
+  if (from === to) return !diagram.groups?.some(({ id }) => id === from)
   const parents = parentsOf(diagram)
   return !parents.get(from)?.includes(to) && !parents.get(to)?.includes(from)
 }

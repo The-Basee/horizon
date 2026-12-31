@@ -143,6 +143,26 @@ describe('the layout', () => {
     }
   }, 20_000)
 
+  it('has no defect after a component is added to, or removed from, 25 random diagrams', async () => {
+    for (let seed = 1; seed <= 25; seed++) {
+      const whole = randomDiagram(seed)
+      const id = whole.components?.at(-1)?.id
+      const without = {
+        ...whole,
+        components: whole.components?.filter((component) => component.id !== id),
+        connections: whole.connections?.filter(({ from, to }) => from !== id && to !== id),
+      }
+      for (const [diagram, next] of [
+        [without, whole],
+        [whole, without],
+      ] as const) {
+        const geometry = await layoutInNode(next, 2, { diagram, geometry: await layoutInNode(diagram) })
+
+        expect(check(next, geometry).defects, `diagram ${seed}`).toEqual([])
+      }
+    }
+  }, 20_000)
+
   it('gives an empty geometry for an empty diagram', async () => {
     const bounds = { x: 0, y: 0, w: 0, h: 0 }
 

@@ -11,6 +11,9 @@ use specta::Type;
 use super::{Db, DbError, FILE, connect, migrate};
 
 const ENDING: &str = ".horizonbackup";
+/// SQL that runs by itself. Horizon has none in its data: in a file of somebody else, reading it could never end, and a
+/// restore would keep it.
+const FOREIGN: &str = "SELECT EXISTS (SELECT 1 FROM sqlite_schema WHERE type IN ('view', 'trigger') OR sql LIKE '%VIRTUAL%')";
 
 /// A file that is there to be restored.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -101,6 +104,10 @@ pub fn restore(db: &Db, name: &str, folders: &[PathBuf], kept: &Path) -> Result<
     source.execute_batch("DROP TABLE backup_info")?;
 
     let mut live = db.lock();
+    // without one column of ours, the app would open on data that it cannot read
+    if columns(&source)? != columns(&live)? {
+        return Err(BackupError::NotABackup);
+    }
     write(&live, kept, "before-restore")?;
     // one transaction: after a power cut, either the old data or the new one is complete
     backup::Backup::new(&source, &mut live)?.run_to_completion(
@@ -109,6 +116,17 @@ pub fn restore(db: &Db, name: &str, folders: &[PathBuf], kept: &Path) -> Result<
         None,
     )?;
     Ok(())
+}
+
+/// The columns of every table. Not the SQL text: another version of SQLite can write it in another way.
+fn columns(connection: &Connection) -> rusqlite::Result<Vec<String>> {
+    connection
+        .prepare(
+            "SELECT concat_ws(' ', t.name, c.name, c.type, c.\"notnull\", c.pk)
+             FROM sqlite_schema t, pragma_table_info(t.name) c WHERE t.type = 'table' ORDER BY 1",
+        )?
+        .query_map([], |row| row.get(0))?
+        .collect()
 }
 
 /// Written under another name first, so that a stop in the middle never looks like a good backup.
@@ -150,6 +168,9 @@ fn write(connection: &Connection, folder: &Path, start: &str) -> Result<Backup, 
 /// What a backup says about itself. It is never written to.
 fn read(path: &Path) -> Result<Backup, BackupError> {
     let file = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    if file.query_row(FOREIGN, [], |row| row.get(0))? {
+        return Err(BackupError::NotABackup);
+    }
     let info = file.query_row("SELECT created_at, projects FROM backup_info", [], |row| {
         Ok(Backup {
             name: name(path),
@@ -361,6 +382,54 @@ mod tests {
     }
 
     #[test]
+    fn sql_of_somebody_else_is_never_run() {
+        let bench = Bench::new();
+        bench.add("Work");
+        let folder = &bench.folders[0];
+        let good = folder.join(bench.make().name);
+        for (name, sql) in [
+            (
+                // to list it would never end
+                "view",
+                "DROP TABLE backup_info; CREATE VIEW backup_info AS
+                 WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x FROM n)
+                 SELECT max(x) AS created_at, 1 AS projects FROM n",
+            ),
+            (
+                "trigger",
+                "CREATE TRIGGER t AFTER INSERT ON projects BEGIN DELETE FROM projects; END",
+            ),
+        ] {
+            let name = format!("{name}.horizonbackup");
+            fs::copy(&good, folder.join(&name)).unwrap();
+            let file = Connection::open(folder.join(&name)).unwrap();
+            file.execute_batch(sql).unwrap();
+            drop(file);
+
+            let backups = list(&bench.folders).unwrap();
+            let listed = backups.iter().find(|b| b.name == name).unwrap();
+            assert!(listed.problem.is_some());
+            assert!(matches!(bench.restore(&name), Err(BackupError::NotABackup)));
+        }
+        assert_eq!(bench.names(), ["Work"]);
+    }
+
+    /// Found by random input.
+    #[test]
+    fn a_backup_without_a_column_of_ours_is_refused() {
+        let bench = Bench::new();
+        bench.add("Work");
+        let name = bench.make().name;
+        Connection::open(bench.folders[0].join(&name))
+            .unwrap()
+            .execute_batch("ALTER TABLE projects RENAME COLUMN last_opened_at TO other")
+            .unwrap();
+
+        assert!(matches!(bench.restore(&name), Err(BackupError::NotABackup)));
+        assert_eq!(bench.names(), ["Work"]);
+    }
+
+    #[test]
     fn newer_refused_and_older_is_upgraded() {
         let bench = Bench::new();
         let backup = bench.make();
@@ -378,6 +447,9 @@ mod tests {
         // as the first version of the app made it
         version(
             "DROP TABLE drawings;
+             DROP TABLE cloud_icons;
+             DROP INDEX assets_hash;
+             ALTER TABLE assets DROP COLUMN category;
             PRAGMA user_version = 1;
              ALTER TABLE projects DROP COLUMN view;
              ALTER TABLE projects DROP COLUMN document_width;

@@ -51,7 +51,8 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 4. A label never overlaps a component, another label or a group title, and is never cut.
 5. Arrows on the same side of a component are spaced apart.
 
-- The layout is computed for a revision. It can be deleted and computed again at any time.
+- The layout is computed for a revision, from the diagram and the places it had before. It can be deleted at any time: the next one then
+  places everything again, so an unpinned component can be elsewhere. Only a pin is sure, and only pins go to another computer.
 - Same input, same output.
 - A component moved by hand is **pinned**: it stays there, whatever the agent or the layout does, until it is unpinned (FR-LAY-004,
   FR-MCP-007). If pins make a rule impossible, the pins stay and the conflict is shown (FR-LAY-009).

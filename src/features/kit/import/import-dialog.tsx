@@ -6,9 +6,10 @@ import { DropArea } from './drop-area'
 import { type ImageFile, pastedFiles } from './files'
 import { useImages } from './hooks/use-images'
 import { ImageList } from './image-list'
-import { closeImport, importFiles, useImportStore } from './import-store'
+import { closeImport, importFiles, importZip, useImportStore } from './import-store'
 import { ManyFiles } from './many-files'
 import { ReportText } from './report-text'
+import { StopButton } from './stop-button'
 
 /** The images of a project: add some, name them, delete them. `openImport` opens it from anywhere. */
 export function ImportDialog() {
@@ -66,9 +67,14 @@ function ProjectImages({ projectId }: { projectId: string }) {
         {waiting ? (
           <ManyFiles count={waiting.length} onAdd={() => add(waiting, true)} />
         ) : (
-          <DropArea isBusy={progress !== null} onFiles={add} />
+          <DropArea
+            isBusy={progress !== null}
+            onFiles={add}
+            onChooseZip={() => void importZip(projectId)}
+          />
         )}
         <ReportText progress={progress} report={report} />
+        {progress?.canStop ? <StopButton /> : null}
         {failure ? (
           <p role="alert" className="text-destructive">
             {failure}

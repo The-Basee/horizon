@@ -1,0 +1,12 @@
+{
+  "benchmark": "m4-payments",
+  "operations": [
+    {
+      "op": "update_component",
+      "target": "Payments API",
+      "patch": {
+        "name": "Payments API of the whole group"
+      }
+    }
+  ]
+}

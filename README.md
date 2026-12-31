@@ -130,6 +130,7 @@ CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its job
 |---|---|
 | `check` | `pnpm check:ai`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck` |
 | `web-tests` | `pnpm vitest run`, `pnpm bench`, `pnpm build`, `pnpm build:site` |
+| `dependencies` | `pnpm audit --audit-level high`, `cargo audit`, `cargo deny check` |
 | `rust-tests` | `cargo test --workspace --locked` |
 | `build` | `pnpm tauri build --debug --no-bundle` |
 
@@ -143,6 +144,10 @@ The last two also run on macOS and Windows when a person starts them: `gh workfl
 2. Pick an [issue](https://github.com/The-Basee/horizon/issues) that can start. The [work plan](docs/issues/README.md) shows the order, and the pages of the design.
 3. An issue is made of parts. One part is one branch and one pull request. It is finished when the [definition of done](docs/definition-of-done.md) is met.
 4. The rules of the code are in [`AGENTS.md`](AGENTS.md) and [`guides/`](guides/README.md), for people and for AI agents. Claude Code, OpenCode, Cursor and Codex read them on their own.
+
+## Security
+
+How to report a problem: [SECURITY.md](SECURITY.md). What was tested, and what is not protected: [docs/security.md](docs/security.md).
 
 ## Licence
 

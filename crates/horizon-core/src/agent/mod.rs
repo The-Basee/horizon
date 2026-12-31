@@ -14,6 +14,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::db::{Db, DbError};
+use crate::import::{self, ImportError};
 use crate::kit::{Kit, KitError};
 use crate::model::{Field, ItemId};
 use crate::ops::{
@@ -46,6 +47,8 @@ pub enum AgentError {
     Project(#[from] ProjectError),
     #[error(transparent)]
     Kit(#[from] KitError),
+    #[error("{0}. Nothing was added: correct the SVG and send it again")]
+    Import(#[from] ImportError),
     #[error(transparent)]
     Db(#[from] DbError),
 }
@@ -189,6 +192,32 @@ pub fn search_kit(
         lines.push(text::hits(text, &hits));
     }
     Ok(lines.join("\n"))
+}
+
+/// Adds a picture to a project, and answers the key to use as `icon`.
+///
+/// # Errors
+/// `NoProject`, `Invalid` without a name, or `Import` when the picture is refused.
+pub fn import_asset(
+    db: &Db,
+    project_id: &str,
+    name: &str,
+    svg: String,
+) -> Result<String, AgentError> {
+    let project = project(db, project_id)?;
+    if name.trim().is_empty() {
+        return Err(AgentError::Invalid(
+            "send the name of the picture".to_owned(),
+        ));
+    }
+    // the import takes the name of a file: without an end of its own, "Node.js" would lose ".js"
+    let saved = import::import_asset(db, project.id, &format!("{name}.svg"), svg.into_bytes())?;
+    let key = String::from(saved.key);
+    let mut answer = format!("{key} {}", Value::from(saved.name));
+    if saved.has_other_font {
+        answer += "\nIts text uses a font that Horizon does not have: draw it as shapes to keep its look.";
+    }
+    Ok(answer)
 }
 
 /// The diagram as text, one line for each item.

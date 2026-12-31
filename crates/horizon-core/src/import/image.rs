@@ -3,13 +3,16 @@
 use std::io::Cursor;
 
 use image::codecs::jpeg::JpegEncoder;
+use image::error::{LimitError, LimitErrorKind};
 use image::imageops::FilterType;
-use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader, Limits};
+use image::{DynamicImage, ImageDecoder, ImageError, ImageFormat, ImageReader, Limits};
 
 use super::{Clean, ImportError};
 
 /// The longest side of a file, in pixels.
 const MAX_SIDE: u32 = 16_384;
+/// More than any phone takes. A file of 50 KB can hold more, and would take seconds and all the memory.
+const MAX_PIXELS: u64 = 100_000_000;
 /// The longest side that is kept. An illustration is 160 px wide: this is still sharp in a PNG at 4×.
 const KEPT_SIDE: u32 = 1024;
 const QUALITY: u8 = 90;
@@ -30,7 +33,7 @@ fn format(data: &[u8]) -> Option<ImageFormat> {
 pub(super) fn clean(data: &[u8]) -> Result<Clean, ImportError> {
     let format = format(data).ok_or(ImportError::UnsupportedType)?;
     let image = read(data, format).map_err(|error| match error {
-        image::ImageError::Limits(_) => ImportError::TooComplex,
+        ImageError::Limits(_) => ImportError::TooComplex,
         _ => ImportError::Damaged("it cannot be read".to_owned()),
     })?;
     let has_alpha = image.color().has_alpha();
@@ -47,6 +50,11 @@ fn read(data: &[u8], format: ImageFormat) -> image::ImageResult<DynamicImage> {
     limits.max_image_height = Some(MAX_SIDE);
     reader.limits(limits);
     let mut decoder = reader.into_decoder()?;
+    let (width, height) = decoder.dimensions();
+    if u64::from(width) * u64::from(height) > MAX_PIXELS {
+        let kind = LimitErrorKind::DimensionError;
+        return Err(ImageError::Limits(LimitError::from_kind(kind)));
+    }
     // a phone writes how to turn the photo, and not a turned photo
     let orientation = decoder.orientation()?;
     let mut image = DynamicImage::from_decoder(decoder)?;

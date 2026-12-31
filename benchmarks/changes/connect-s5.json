@@ -1,0 +1,10 @@
+{
+  "benchmark": "s5-iot",
+  "operations": [
+    {
+      "op": "connect",
+      "from": "Measurements",
+      "to": "Rules engine"
+    }
+  ]
+}

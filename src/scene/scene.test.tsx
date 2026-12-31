@@ -22,7 +22,9 @@ type Drawing = { diagram: Diagram; geometry: Geometry; theme?: ThemeName; assets
 
 /** The whole file, with one element on each line. */
 function draw({ theme = 'dark', assets = {}, ...drawing }: Drawing): string {
-  const picture = renderToStaticMarkup(<SceneFile {...drawing} theme={theme} assets={assets} />)
+  const { title, subtitle } = drawing.diagram
+  const heading = { title: title ? [title] : [], subtitle: subtitle ? [subtitle] : [] }
+  const picture = renderToStaticMarkup(<SceneFile {...drawing} {...{ theme, assets, heading }} />)
   return `${picture.replaceAll('><', '>\n<')}\n`
 }
 
@@ -332,5 +334,31 @@ describe('the order', () => {
     expect(textsOf(svg)).toEqual(['Outside', 'Inside', 'Again', 'O', 'Orders', 'Shop'])
     expect(svg.indexOf('Inside')).toBeLessThan(svg.indexOf('<path'))
     expect(svg.lastIndexOf('<path')).toBeLessThan(svg.indexOf('Again'))
+  })
+})
+
+describe('around the diagram', () => {
+  const { diagram, geometry } = one({})
+  const connections: Connection[] = [
+    { id: '1', from: 'a', to: 'a' },
+    { id: '2', from: 'a', to: 'a', kind: 'async' },
+    { id: '3', from: 'a', to: 'a', kind: 'async' },
+  ]
+  const height = (svg: string) => Number(parse(svg).documentElement.getAttribute('height'))
+
+  it('legend_lists_used_kinds, only when the person asked for it, under the diagram', () => {
+    const withLegend = draw({ diagram: { ...diagram, connections, show_legend: true }, geometry })
+    const without = draw({ diagram: { ...diagram, connections }, geometry })
+
+    expect(textsOf(withLegend)).toEqual(['O', 'Orders', 'Request', 'Async / event'])
+    expect(textsOf(without)).toEqual(['O', 'Orders'])
+    expect(height(withLegend) - height(without)).toBe(64)
+    const [first] = [...parse(withLegend).querySelectorAll('text')].slice(-2)
+    expect(Number(first?.getAttribute('y'))).toBeGreaterThan(box.h + 24)
+  })
+
+  it('keeps no space for a title or a legend that is not there', () => {
+    // only the margin of 32
+    expect(height(draw({ diagram: { ...diagram, show_legend: true }, geometry }))).toBe(124)
   })
 })

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button } from '@/components/ui/button'
 import type { Group, GroupPatch } from '@/ipc'
 import { LIMITS } from '@/lib/text-limits'
 import { ChoiceField } from './choice-field'
@@ -19,13 +20,17 @@ interface GroupPanelProps {
   projectId: string
   group: Group
   save: Save
+  onDeleted: () => void
 }
 
-export function GroupPanel({ projectId, group, save }: GroupPanelProps) {
+export function GroupPanel({ projectId, group, save, onDeleted }: GroupPanelProps) {
   const { id, name, icon, color = 'slate', direction } = group
   const [isChoosing, setIsChoosing] = useState(false)
   const style = styleOf(group)
   const update = (patch: GroupPatch) => save([{ op: 'update_group', target: id, patch }])
+  const remove = async (content: 'keep_members' | 'with_content') => {
+    if (await save([{ op: 'remove_group', target: id, content }])) onDeleted()
+  }
   return (
     <>
       <h2 className="font-medium">Group</h2>
@@ -61,6 +66,19 @@ export function GroupPanel({ projectId, group, save }: GroupPanelProps) {
         options={[{ value: SAME, label: 'Same as the diagram' }, ...DIRECTIONS]}
         onChoose={(next) => void update({ direction: next === SAME ? null : next })}
       />
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="secondary"
+          size="sm"
+          title="What it holds stays (Delete)"
+          onClick={() => remove('keep_members')}
+        >
+          Delete group
+        </Button>
+        <Button variant="secondary" size="sm" onClick={() => remove('with_content')}>
+          Delete with content
+        </Button>
+      </div>
     </>
   )
 }

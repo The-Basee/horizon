@@ -121,7 +121,7 @@ impl From<ExportError> for AppError {
             }
             ExportError::Scale => AppErrorCode::InvalidValue,
             ExportError::TooLarge { .. } => AppErrorCode::TooLarge,
-            ExportError::NoFolder => AppErrorCode::NotFound,
+            ExportError::NoFolder | ExportError::Gone => AppErrorCode::NotFound,
             ExportError::DiskFull => AppErrorCode::DiskFull,
             ExportError::ReadOnly => AppErrorCode::ReadOnly,
         };
@@ -194,6 +194,9 @@ impl From<AgentError> for AppError {
             AgentError::NoProject | AgentError::NoSuchName(_) => AppErrorCode::NotFound,
             AgentError::Invalid(_) => AppErrorCode::InvalidValue,
             AgentError::Refused(_) => AppErrorCode::Refused,
+            AgentError::Import(ImportError::Project(error)) => return error.into(),
+            // with what to do, for the agent
+            AgentError::Import(_) => AppErrorCode::ImageRefused,
             AgentError::Project(error) => return error.into(),
             AgentError::Kit(error) => return error.into(),
             AgentError::Db(error) => return error.into(),

@@ -75,7 +75,7 @@ export function IconList({ sections, selected, onSelect, onAdd }: IconListProps)
       }
       onScroll={handleScroll}
       onKeyDown={handleKeyDown}
-      className="min-h-0 flex-1 overflow-y-auto px-9 outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      className="min-h-0 flex-1 overflow-y-auto px-4 outline-hidden sm:px-9 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
     >
       {shown.map((section) => (
         // biome-ignore lint/a11y/useSemanticElements: a group of options, not of fields

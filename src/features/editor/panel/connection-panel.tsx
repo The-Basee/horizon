@@ -1,3 +1,5 @@
+import { ArrowLeftRight, Trash2 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import type { Connection, ConnectionPatch, Diagram } from '@/ipc'
 import { LIMITS } from '@/lib/text-limits'
 import { ChoiceField } from './choice-field'
@@ -15,9 +17,10 @@ interface ConnectionPanelProps {
   diagram: Diagram
   connection: Connection
   save: Save
+  onDeleted: () => void
 }
 
-export function ConnectionPanel({ diagram, connection, save }: ConnectionPanelProps) {
+export function ConnectionPanel({ diagram, connection, save, onDeleted }: ConnectionPanelProps) {
   const { id, from, to, kind = 'request', label } = connection
   const items = [...(diagram.groups ?? []), ...(diagram.components ?? [])]
   const nameOf = (end: string) => items.find((item) => item.id === end)?.name
@@ -39,6 +42,25 @@ export function ConnectionPanel({ diagram, connection, save }: ConnectionPanelPr
         options={KINDS}
         onChoose={(next) => void update({ kind: next })}
       />
+      <div className="flex flex-wrap gap-2">
+        {/* a component connected to itself has one direction */}
+        {from === to ? null : (
+          <Button variant="secondary" size="sm" onClick={() => update({ from: to, to: from })}>
+            <ArrowLeftRight />
+            Reverse direction
+          </Button>
+        )}
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={async () => {
+            if (await save([{ op: 'disconnect', target: id }])) onDeleted()
+          }}
+        >
+          <Trash2 />
+          Delete
+        </Button>
+      </div>
     </>
   )
 }

@@ -41,14 +41,21 @@ export function IconDetails({ icon, pack, projectName, isAdding, added, onAdd }:
   return (
     <aside
       aria-label="Icon details"
-      className="flex w-72 shrink-0 flex-col overflow-y-auto border-s px-6 pt-7 pb-8"
+      // in a narrow window, only what adds the icon, under the list
+      className="flex w-72 shrink-0 flex-col overflow-y-auto border-s px-6 pt-7 pb-8 max-md:w-full max-md:border-s-0 max-md:border-t max-md:px-4 max-md:py-4 sm:max-md:px-9"
     >
-      <div className="flex h-50 shrink-0 items-center justify-center rounded-xl bg-glass-panel text-muted-foreground *:size-24">
+      <div className="flex h-50 shrink-0 items-center justify-center rounded-xl bg-glass-panel text-muted-foreground *:size-24 max-md:hidden">
         {picture ? <IconPicture icon={picture} /> : <Shapes aria-hidden />}
       </div>
-      <h2 className="wrap-anywhere mt-5 font-semibold text-2xl">{name}</h2>
+      <h2 className="wrap-anywhere mt-5 font-semibold text-2xl max-md:mt-0 max-md:text-base">
+        {name}
+      </h2>
       <p className="mt-0.5 text-muted-foreground">{kind}</p>
-      <Button className="mt-5" disabled={projectName === null || isAdding} onClick={onAdd}>
+      <Button
+        className="mt-5 max-md:mt-3"
+        disabled={projectName === null || isAdding}
+        onClick={onAdd}
+      >
         <Plus />
         <span className="truncate">
           {projectName === null ? 'Add to a diagram' : `Add to ${projectName}`}
@@ -62,15 +69,17 @@ export function IconDetails({ icon, pack, projectName, isAdding, added, onAdd }:
       >
         {projectName === null ? 'Open a project first.' : news?.text}
       </p>
-      <h3 className="mt-5 mb-2 font-medium text-muted-foreground text-xs">Shown as</h3>
+      <h3 className="mt-5 mb-2 font-medium text-muted-foreground text-xs max-md:hidden">
+        Shown as
+      </h3>
       <DiagramComponent
         name={name}
         subtitle={category ? kind : undefined}
         icon={picture ? <IconPicture icon={picture} /> : <Shapes aria-hidden />}
         hasLightSquare={picture?.hasSquare}
-        className="shrink-0"
+        className="shrink-0 max-md:hidden"
       />
-      <dl className="mt-5">
+      <dl className="mt-5 max-md:hidden">
         {rows.map(({ label, text, full }) => (
           <div key={label} className="flex min-h-9 justify-between gap-4 border-b py-[7.5px]">
             <dt className="text-muted-foreground">{label}</dt>

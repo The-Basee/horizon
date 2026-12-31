@@ -68,10 +68,30 @@ export const commands = {
 	getAssets: (keys: AssetKey[], options?: InvokeOptions) => __TAURI_INVOKE<AssetData[]>("get_assets", { keys }, options),
 	/** Writes the SVG text of the interface as a file named after its title. `scale` is for a PNG. */
 	exportDiagram: (svg: string, format: Format, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<Exported>("export_diagram", { svg, format, scale }, options),
+	/** Puts the SVG text of the interface in the clipboard, as an image. Answers the characters that Horizon cannot draw. */
+	copyPicture: (svg: string, scale: number | null, options?: InvokeOptions) => __TAURI_INVOKE<string[]>("copy_picture", { svg, scale }, options),
+	/** Shows a file that `export_diagram` wrote, in the file manager of the system. `name` is never a path. */
+	showInFolder: (name: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("show_in_folder", { name }, options),
+	/** What was chosen for the last picture. */
+	exportChoices: (options?: InvokeOptions) => __TAURI_INVOKE<Choices>("export_choices", undefined, options),
+	saveExportChoices: (choices: Choices, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_export_choices", { choices }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
 	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
 	readDropped: (id: number, options?: InvokeOptions) => __TAURI_INVOKE<number[]>("read_dropped", { id }, options),
+	/**
+	 * Adds the images of a ZIP to a project: of a dropped one, or of the one that the person chooses. `null` when they
+	 * close the window or stop it.
+	 */
+	importZip: (projectId: ItemId, droppedId: number | null, options?: InvokeOptions) => __TAURI_INVOKE<ZipReport | null>("import_zip", { projectId, droppedId }, options),
+	/** The clouds whose official icons a person can download, and what is there already. */
+	listClouds: (options?: InvokeOptions) => __TAURI_INVOKE<CloudPack[]>("list_clouds", undefined, options),
+	/**
+	 * Adds the icons of the official pack that the person chooses, for every project. `null` when they close the window
+	 * or stop it.
+	 */
+	importCloud: (cloud: Cloud, options?: InvokeOptions) => __TAURI_INVOKE<CloudReport | null>("import_cloud", { cloud }, options),
+	stopImport: (options?: InvokeOptions) => __TAURI_INVOKE<void>("stop_import", undefined, options),
 	/** The images a person added to a project, the last one first. */
 	listImages: (projectId: ItemId, options?: InvokeOptions) => __TAURI_INVOKE<ProjectImage[]>("list_images", { projectId }, options),
 	/** `aliases` are the other names it is found by. */
@@ -103,6 +123,7 @@ export const events = {
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
 	filesDragged: makeEvent<FilesDragged, FilesDragged>("files-dragged"),
 	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
+	importProgress: makeEvent<ImportProgress, ImportProgress>("import-progress"),
 	quitting: makeEvent<Quitting, Quitting>("quitting"),
 };
 
@@ -247,6 +268,32 @@ export type Change = {
 	at: number,
 };
 
+export type Choices = {
+	format: Format,
+	/**  Of a PNG: 1, 2 or 3 pixels for each one of the canvas. */
+	size: number,
+	/**  The night sky behind the diagram, or nothing. */
+	has_sky: boolean,
+};
+
+export type Cloud = "aws" | "azure" | "gcp";
+
+export type CloudPack = {
+	id: Cloud,
+	name: string,
+	/**  Where the person downloads the pack and reads its terms. */
+	page: string,
+	/**  The terms in short. */
+	terms: string,
+	/**  How many icons are there. 0 before the first import. */
+	icons: number,
+};
+
+export type CloudReport = {
+	icons: number,
+	refused: Refused[],
+};
+
 /**  A name of the palette. The theme decides the real colour. */
 export type Color = "slate" | "blue" | "green" | "amber" | "red" | "violet" | "pink" | "teal";
 
@@ -323,6 +370,8 @@ export type DiagramView = {
 	revision: number,
 	/**  The saved places, as the JSON text the layout wrote. `null` when they are missing or older than the diagram. */
 	geometry?: string | null,
+	/**  Without `geometry`: what the new layout stays close to. `null` when everything must be placed again. */
+	previous?: SavedLayout | null,
 };
 
 /**  Where the diagram grows: left to right, or top to bottom. */
@@ -437,6 +486,12 @@ export type HistoryStep = {
 	changed_ids: ItemId[],
 };
 
+/**  How far the import of a ZIP is. */
+export type ImportProgress = {
+	done: number,
+	total: number,
+};
+
 export type ImportedAsset = {
 	key: AssetKey,
 	name: string,
@@ -466,7 +521,7 @@ export type Kind =
 export type KitHit = {
 	key: AssetKey,
 	name: string,
-	/**  `null` for an icon the person added. */
+	/**  `null` for an icon the person added, unless it was in the folder of a ZIP. */
 	category?: string | null,
 	/**  `null` for an icon the person added. */
 	pack?: string | null,
@@ -475,7 +530,7 @@ export type KitHit = {
 export type KitIcon = {
 	key: AssetKey,
 	name: string,
-	/**  `null` for an icon the person added. */
+	/**  `null` for an icon the person added, unless it was in the folder of a ZIP. */
 	category?: string | null,
 	/**  The id of its pack. `null` for an icon the person added. */
 	pack?: string | null,
@@ -488,7 +543,7 @@ export type KitIcon = {
 
 /**  The whole kit, without its pictures: they are read apart, with `get_assets`. */
 export type KitList = {
-	/**  The logos first, then in the order of their ids. */
+	/**  The logos first, then in the order of their ids. The clouds are last, and can be empty. */
 	packs: KitPack[],
 	/**  In the order of the packs, then those the person added to the project. */
 	icons: KitIcon[],
@@ -552,7 +607,10 @@ kind?: Kind | null; label?: string | null } | { op: "update_connection"; target:
 { op: "set_diagram"; title?: string; 
 /**  `null` removes it. */
 subtitle?: string | null; direction?: Direction; show_legend?: boolean } | 
-/**  Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents. */
+/**
+ *  Places everything again and not close to the last layout. A step that undo can go back over. Not offered to
+ *  agents.
+ */
 { op: "relayout" };
 
 /**  Operations that are not read yet, so that a wrong one is reported with its index. */
@@ -599,6 +657,18 @@ export type ProjectSummary = {
 /**  The person quits: the interface saves what is not saved yet, then calls `quit`. */
 export type Quitting = null;
 
+/**  A file of a ZIP that was not added. */
+export type Refused = {
+	name: string,
+	reason: string,
+};
+
+/**  The last places that were saved, with the diagram they were computed for. */
+export type SavedLayout = {
+	diagram: Diagram,
+	geometry: string,
+};
+
 export type Shape = 
 /**  The way of the pointer. */
 { type: "pencil"; points: Point[] } | 
@@ -623,6 +693,13 @@ export type Template = "web_app" | "event_driven" | "mobile_backend" | "data_pip
 export type View = "document" | 
 /**  The document beside the diagram. */
 "both" | "canvas";
+
+export type ZipReport = {
+	added: number,
+	/**  How many the project had already. */
+	already: number,
+	refused: Refused[],
+};
 
 /* Tauri Specta runtime */
 type EventEmit<T> = [T] extends [null] ? () => Promise<void> : (payload: T) => Promise<void>;

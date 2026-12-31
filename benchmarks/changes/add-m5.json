@@ -1,0 +1,15 @@
+{
+  "benchmark": "m5-observability",
+  "operations": [
+    {
+      "op": "add_component",
+      "ref": "new",
+      "name": "Search service"
+    },
+    {
+      "op": "connect",
+      "from": "new",
+      "to": "Collector"
+    }
+  ]
+}

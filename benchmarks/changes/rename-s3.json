@@ -1,0 +1,12 @@
+{
+  "benchmark": "s3-mobile-backend",
+  "operations": [
+    {
+      "op": "update_component",
+      "target": "Rental API",
+      "patch": {
+        "name": "Rental and reservation service for all cities"
+      }
+    }
+  ]
+}

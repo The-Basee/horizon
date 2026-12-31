@@ -1,9 +1,20 @@
 import { create } from 'zustand'
-import type { ItemId, Mark } from '@/ipc'
+import type { ItemId, Mark, Point } from '@/ipc'
 
 export type FigureForm = Extract<Mark['shape'], { type: 'figure' }>['form']
 export type Tool = 'select' | 'hand' | 'pencil' | FigureForm | 'arrow' | 'line' | 'text'
 export type ArrowLine = Extract<Mark['shape'], { type: 'arrow' }>['line']
+
+/** An arrow that ends on an empty place, while the person chooses what to add there. */
+type Dropped = {
+  /** Not in the drawing yet. `null` once something was added. */
+  mark: Mark | null
+  from: ItemId
+  /** The group where it ends. */
+  group: ItemId | null
+  /** On the screen. */
+  at: Point
+}
 
 type ToolState = {
   tool: Tool
@@ -15,6 +26,7 @@ type ToolState = {
   linkFrom: ItemId | null
   /** The text that is written now. It may not be in the drawing yet. */
   writing: Mark | null
+  dropped: Dropped | null
 }
 
 export const useToolStore = create<ToolState>()(() => ({
@@ -24,6 +36,7 @@ export const useToolStore = create<ToolState>()(() => ({
   selectedId: null,
   linkFrom: null,
   writing: null,
+  dropped: null,
 }))
 
 /** Another tool leaves the selection, which only Select has. */

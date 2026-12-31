@@ -11,7 +11,7 @@ export function readText(text: string): { name: string; subtitle: string | null 
 }
 
 /** The name of the icon, with what was typed after it: `postg` is "PostgreSQL", and `postgres 16` "PostgreSQL 16". */
-function nameOf(typed: string, hit: KitHit | null): string {
+export function nameOf(typed: string, hit: KitHit | null): string {
   if (!hit) return typed
   if (typed.toLowerCase().startsWith(`${hit.name.toLowerCase()} `)) {
     return hit.name + typed.slice(hit.name.length)

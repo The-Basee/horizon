@@ -61,7 +61,10 @@ ELK placed everything again.
 
 - **Pins (L2.2) need a router that accepts fixed places.** libavoid was the candidate: fast, and nearly clean on these five.
   L2.2 uses our own `src/layout/router.ts` instead: it knows the labels, and has no defect on the 20 with every component pinned.
-- **A new full layout is not stable.** L2.1 must place a new component by itself, as it plans to.
+- **A new full layout is not stable.** L2.1 places a new component by itself (`src/layout/incremental.ts`).
+- **The interactive options of ELK do not help.** L2.1 tried them on the 20 diagrams in both directions, with 40 % more components: with
+  semi-interactive crossing minimization the result was identical, with interactive layers the components moved further, and with
+  interactive crossing minimization ELK refused 32 of 40 (nested groups). A whole layout is only laid over the old one.
 
 ## In the app
 
@@ -86,4 +89,4 @@ ELK placed everything again.
 - A change during a layout waits for the end of that layout, whose result is dropped. Starting a worker again would take longer.
 - Items without a connection are in the last column (or row) of the diagram or of their group, beside the last connected ones.
 - The direction of a single group is ignored until L2.3.
-- The checker runs in the tests and in `pnpm bench`, not in the app during development.
+- The checker also runs in the app, after a small change: with a defect, the diagram is placed whole.

@@ -23,7 +23,7 @@ pub use changes::{Change, recent_changes};
 pub use check::{check, parse};
 pub use history::{
     Actor, ApplyError, BatchRequest, BatchResult, DiagramView, HistoryStep, MAX_GEOMETRY_BYTES,
-    apply_batch, read_diagram, redo, save_layout, undo,
+    SavedLayout, apply_batch, read_diagram, redo, save_layout, undo,
 };
 pub(crate) use history::{replace_diagram, touch};
 pub(crate) use inverse::Patch;
@@ -169,7 +169,8 @@ pub enum Operation {
         #[schemars(with = "bool")]
         show_legend: Option<bool>,
     },
-    /// Changes nothing: it makes Tidy up a step that undo can go back over. Not offered to agents.
+    /// Places everything again and not close to the last layout. A step that undo can go back over. Not offered to
+    /// agents.
     // with braces, because serde accepts unknown keys on a variant without them
     #[schemars(skip)]
     Relayout {},

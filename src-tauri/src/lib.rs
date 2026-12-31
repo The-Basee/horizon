@@ -23,7 +23,8 @@ use app::App;
 use background::Background;
 use dropped::Dropped;
 use events::{
-    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, Quitting, Saved,
+    AgentsChanged, DiagramChanged, DocumentChanged, FilesDragged, FolderChanged, ImportProgress,
+    Quitting, Saved,
 };
 use folders::Folders;
 
@@ -68,8 +69,16 @@ fn registered() -> Builder<tauri::Wry> {
             commands::match_icons,
             commands::get_assets,
             commands::export_diagram,
+            commands::copy_picture,
+            commands::show_in_folder,
+            commands::export_choices,
+            commands::save_export_choices,
             commands::import_asset,
             commands::read_dropped,
+            commands::import_zip,
+            commands::list_clouds,
+            commands::import_cloud,
+            commands::stop_import,
             commands::list_images,
             commands::rename_image,
             commands::set_dark_version,
@@ -88,6 +97,7 @@ fn registered() -> Builder<tauri::Wry> {
             DocumentChanged,
             FilesDragged,
             FolderChanged,
+            ImportProgress,
             Quitting
         ])
         .typ::<error::AppError>()
@@ -127,6 +137,7 @@ pub fn run() -> tauri::Result<()> {
             }
         }))
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_clipboard_manager::init())
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
@@ -151,10 +162,13 @@ pub fn run() -> tauri::Result<()> {
             app.manage(state);
             app.manage(Background::default());
             app.manage(Dropped::default());
+            app.manage(commands::StopImport::default());
             if let Some(window) = app.config().app.windows.first() {
                 WebviewWindowBuilder::from_config(app.handle(), window)?
                     // on Linux, a pasted image can be read in no other way
                     .enable_clipboard_access()
+                    // macOS draws its buttons over the interface. Elsewhere the interface has its own, in place of a bar
+                    .decorations(cfg!(target_os = "macos"))
                     .build()?;
             }
             let app = app.handle();
@@ -217,12 +231,28 @@ mod tests {
         let capability: serde_json::Value =
             serde_json::from_str(include_str!("../capabilities/main.json")).unwrap();
         assert_eq!(capability["windows"], serde_json::json!(["main"]));
-        let mut allowed: Vec<_> = capability["permissions"]
+        let (commands, others): (Vec<_>, Vec<_>) = capability["permissions"]
             .as_array()
             .unwrap()
             .iter()
-            .filter_map(|permission| permission.as_str()?.strip_prefix("allow-"))
-            .map(|name| name.replace('-', "_"))
+            .map(|permission| permission.as_str().unwrap())
+            .partition(|permission| permission.starts_with("allow-"));
+        // the events, and the title bar that moves the window and holds its buttons. One more has its reason in the pull request
+        assert_eq!(
+            others,
+            [
+                "core:event:allow-listen",
+                "core:event:allow-unlisten",
+                "core:window:allow-close",
+                "core:window:allow-internal-toggle-maximize",
+                "core:window:allow-minimize",
+                "core:window:allow-start-dragging",
+                "core:window:allow-toggle-maximize",
+            ]
+        );
+        let mut allowed: Vec<_> = commands
+            .iter()
+            .map(|name| name.trim_start_matches("allow-").replace('-', "_"))
             .collect();
         allowed.sort();
 
