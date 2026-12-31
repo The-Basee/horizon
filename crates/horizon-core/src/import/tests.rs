@@ -163,6 +163,84 @@ fn too_many_shapes_or_levels_are_refused() {
     assert!(answer(flat.as_bytes()).is_ok());
 }
 
+/// Each took minutes or all the memory: the answer came after 5 seconds, and the work went on behind it.
+#[test]
+fn small_files_that_cost_a_lot_are_refused_at_once() {
+    let page = |content: &str| SVG.replace("</svg>", &format!("{content}</svg>"));
+    let marked = |points: usize| {
+        let line = "h1".repeat(points);
+        page(&format!(
+            r##"<marker id="m">{}</marker><g marker-mid="url(#m)"><path d="M0 0{line}"/></g>"##,
+            "<path d='M0 0h9v9z'/>".repeat(50)
+        ))
+    };
+    let filter = |content: &str| {
+        page(&format!(
+            r##"<filter id="f">{content}</filter><rect width="9" height="9" filter="url(#f)"/>"##
+        ))
+    };
+    let many = |count: usize, write: &dyn Fn(usize) -> String| (0..count).map(write).collect();
+    let attributes: String = many(400_000, &|i| format!(" a{i}=''"));
+    let rules: String = many(50_000, &|i| format!(".a{i}{{fill:red}}"));
+    for (name, file) in [
+        ("markers", marked(100_000)),
+        (
+            "letters",
+            page(&format!("<text>{}</text>", "@".repeat(1_000_000))),
+        ),
+        ("attributes", page(&format!("<g{attributes}/>"))),
+        (
+            "styles",
+            page(&format!(
+                "<style>{rules}</style>{}",
+                "<g class='b'/>".repeat(50_000)
+            )),
+        ),
+        (
+            "noise",
+            filter(r#"<feTurbulence baseFrequency="1" numOctaves="2000000000"/>"#),
+        ),
+        (
+            "matrix",
+            filter(&format!(
+                r#"<feConvolveMatrix order="1000" kernelMatrix="{}"/>"#,
+                "1 ".repeat(1_000_000)
+            )),
+        ),
+    ] {
+        assert_eq!(answer(file.as_bytes()), Err("complex"), "{name}");
+    }
+    assert!(answer(marked(100).as_bytes()).is_ok());
+    assert!(
+        answer(filter(r#"<feTurbulence baseFrequency="1" numOctaves="3"/>"#).as_bytes()).is_ok()
+    );
+
+    // 16,000 × 16,000 pixels of one bit
+    let mut huge = picture(1, 1, ImageFormat::Png, 255);
+    huge[16..26].copy_from_slice(&[0, 0, 0x3e, 0x80, 0, 0, 0x3e, 0x80, 1, 0]);
+    let sum = crc(&huge[12..29]);
+    huge[29..33].copy_from_slice(&sum.to_be_bytes());
+    assert_eq!(answer(&huge), Err("complex"));
+}
+
+/// The sum at the end of each part of a PNG.
+fn crc(data: &[u8]) -> u32 {
+    !data.iter().fold(!0, |sum, byte| {
+        (0..8).fold(sum ^ u32::from(*byte), |sum, _| {
+            (sum >> 1) ^ (0xedb8_8320 * (sum & 1))
+        })
+    })
+}
+
+/// An address with a `>` hid the entities that follow it.
+#[test]
+fn entities_are_refused_wherever_they_are() {
+    for start in [r#"SYSTEM ">" ["#, "[", "PUBLIC '>' '>' ["] {
+        let file = format!(r#"<!DOCTYPE svg {start}<!ENTITY a "x">]>{SVG}"#);
+        assert_eq!(answer(file.as_bytes()), Err("unsafe"), "{start}");
+    }
+}
+
 /// What the programs people use write.
 #[test]
 fn usual_files_are_accepted() {
