@@ -11,7 +11,7 @@ use crate::model::{AssetKey, ItemId};
 /// The whole kit, without its pictures: they are read apart, with `get_assets`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
 pub struct KitList {
-    /// The one with the most icons first.
+    /// The logos first, then in the order of their ids.
     pub packs: Vec<KitPack>,
     /// In the order of the packs, then those the person added to the project.
     pub icons: Vec<KitIcon>,
@@ -75,7 +75,7 @@ impl Kit {
         let packs = connection
             .prepare_cached(
                 "SELECT id, name, has_trademarks FROM packs
-                 ORDER BY (SELECT count(*) FROM assets WHERE pack = packs.id) DESC, id",
+                 ORDER BY has_trademarks DESC, id",
             )?
             .query_map([], |row| {
                 Ok(KitPack {

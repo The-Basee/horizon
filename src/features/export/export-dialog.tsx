@@ -101,7 +101,7 @@ export function ExportDialog(props: ExportDialogProps) {
           />
           <div
             role="status"
-            className="flex min-h-15 flex-1 flex-col items-start gap-1.5 text-muted-foreground text-xs"
+            className="flex min-h-14 flex-1 flex-col items-start gap-1.5 text-muted-foreground text-xs"
           >
             {work.outcome ? (
               <OutcomeLine outcome={work.outcome} onShow={work.show} />

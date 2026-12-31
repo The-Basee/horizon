@@ -54,6 +54,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - It is saved whole with `save_drawing`, in the table `drawings`: it is not a batch, so it has its own undo, and agents and `diagram.json` do not have it.
 - `src/scene/mark-shape.tsx` draws a mark, for the canvas and for the export.
 - An arrow from one component or group to another is not a drawing: it becomes a connection (`connect`), and the layout routes it. This is the only way to link by hand. Any other arrow stays a drawing.
+- When it goes from an item to an empty place, the box to add opens there (`draw/drop.ts`). What is chosen is connected, and the drawn arrow leaves.
+  When the box is closed without a choice, the arrow is saved as a drawing. It is not in the drawing before, so one undo is enough in both cases.
 - An end of a drawn arrow can hold on to a shape, a component or a group (`from`, `to`). `src/scene/attach.ts` finds where that place is now each time
   the picture is drawn, on the canvas and in an export: nothing is saved when the target moves.
 - Only the canvas zooms, never the page. On Linux, WebKitGTK zooms the page by itself: `src-tauri/src/pinch.rs` gives the pinch to the canvas.

@@ -9,6 +9,7 @@ their rules: [the contract](contract.md). The exact descriptions and JSON Schema
 | `list_projects` | nothing | one line for each project | yes |
 | `open_project` | `name` or `project_id`, and `create` | the `project_id` that the other tools need | no |
 | `search_kit` | `project_id`, `texts` (1 to 30) | the 3 best icons for each text | yes |
+| `import_asset` | `project_id`, `name`, `svg` | the key of the picture | no |
 | `get_diagram` | `project_id` | the diagram, one line for each item | yes |
 | `edit_diagram` | `project_id`, `operations` (1 to 500) | the new revision, the ids created and the warnings | no |
 
@@ -34,6 +35,11 @@ For a new diagram: `open_project`, `search_kit`, `edit_diagram`. For a change: `
 ```
 
 The first word is the key to write in `icon`. The pictures the person added to the project are found too.
+
+When nothing fits, `import_asset` adds a picture that the agent draws or takes from the code, as the text of an SVG. It answers the same
+way, `project:0193... "Warehouse robot"`, and the key can be used at once. The picture is read with the same rules as a file of the person: no
+script, no link, 5 MB at most. The same picture sent twice stays one. With `"form": "illustration"` a component shows it larger, without a
+card.
 
 ## The diagram
 
@@ -95,6 +101,7 @@ Nothing was changed. Send the whole batch again, corrected.
 | `NOT_FOUND` | no project has this `project_id` or this name |
 | `INVALID_VALUE` | a wrong parameter: 31 texts, a name of 81 characters |
 | `REFUSED` | a problem in the batch: nothing was changed |
+| `IMAGE_REFUSED` | the picture of `import_asset` is damaged, too large or not safe: nothing was added |
 | `APP_NOT_FOUND`, `APP_CLOSED`, `TIMEOUT` | the app did not start, was closed or did not answer. After the last two a batch may be applied: read the diagram before sending it again |
 | `VERSION`, `UNKNOWN_METHOD` | the app and `horizon-mcp` are not of the same version |
 

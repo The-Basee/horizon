@@ -17,7 +17,7 @@ import { Agents } from '@/features/agents'
 import { EditorPage } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
 import { ImportMermaid } from '@/features/import-mermaid'
-import { Kit } from '@/features/kit'
+import { ImportDialog, Kit } from '@/features/kit'
 import { Backups } from '@/features/settings'
 import type { Template } from '@/ipc'
 import { projectLook } from '@/lib/project-look'
@@ -201,6 +201,7 @@ export function App() {
         </div>
       </main>
       <CommandMenu />
+      <ImportDialog />
       <QuitQuestion />
       {isImporting ? (
         <ImportMermaid

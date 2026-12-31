@@ -8,7 +8,7 @@ use horizon_core::{
     document::{self, Document},
     drawing::{self, Mark},
     export::{self, Choices, ExportError, Format, Picture},
-    import::{self, ImportedAsset},
+    import::{self, ImportError, ImportedAsset, ProjectImage},
     kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
     ops::{
@@ -29,6 +29,7 @@ use std::path::PathBuf;
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
 use crate::background::{self, Background};
+use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, Saved};
 use crate::folders::{self, Folders};
@@ -458,6 +459,72 @@ pub async fn import_asset(
 ) -> Answer<ImportedAsset> {
     app.run(move |db| import::import_asset(db, project_id, &file_name, data))
         .await
+}
+
+/// The content of a file that was dropped on the window. The event `files-dragged` has its id.
+#[tauri::command]
+pub async fn read_dropped(dropped: State<'_, Dropped>, id: u32) -> Answer<Vec<u8>> {
+    let path = dropped.path(id)?;
+    let data = spawn_blocking(move || import::read_file(&path))
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    Ok(data?)
+}
+
+/// The images a person added to a project, the last one first.
+#[tauri::command]
+pub async fn list_images(app: State<'_, App>, project_id: ItemId) -> Answer<Vec<ProjectImage>> {
+    app.run(move |db| import::list_images(db, project_id)).await
+}
+
+/// `aliases` are the other names it is found by.
+#[tauri::command]
+pub async fn rename_image(
+    app: State<'_, App>,
+    key: AssetKey,
+    name: String,
+    aliases: Vec<String>,
+) -> Answer<()> {
+    let id = image_id(key)?;
+    app.run(move |db| import::rename_image(db, id, &name, &aliases))
+        .await
+}
+
+/// The picture for the dark theme. `null` takes it away.
+#[tauri::command]
+pub async fn set_dark_version(
+    app: State<'_, App>,
+    key: AssetKey,
+    data: Option<Vec<u8>>,
+) -> Answer<()> {
+    let id = image_id(key)?;
+    app.run(move |db| import::set_dark_version(db, id, data))
+        .await
+}
+
+/// What had it as its icon gets the generic look.
+#[tauri::command]
+pub async fn delete_image(app: State<'_, App>, key: AssetKey) -> Answer<()> {
+    let id = image_id(key)?;
+    let changed = app
+        .run_with_icons(move |db, icons| import::delete_image(db, icons, id))
+        .await?;
+    if let Some((diagram_id, result)) = changed {
+        app.notify(Saved::Diagram(DiagramChanged {
+            diagram_id,
+            revision: result.revision,
+            actor: Actor::User.to_string(),
+            changed_ids: result.changed_ids,
+        }));
+    }
+    Ok(())
+}
+
+fn image_id(key: AssetKey) -> Answer<ItemId> {
+    match key {
+        AssetKey::Project(id) => Ok(id),
+        AssetKey::Kit(_) => Err(ImportError::NoImage.into()),
+    }
 }
 
 /// Asks for a folder in the window of the system. The interface never sends a path.

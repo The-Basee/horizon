@@ -21,17 +21,22 @@ const TYPES: [(&str, &str); 3] = [
 
 impl Pass<'_> {
     pub(super) fn write_assets(&self, diagram: &Diagram) -> io::Result<()> {
+        // by its id: an image keeps its file when it gets another name
+        let names = fs::read_dir(self.root.join(ASSETS)).into_iter().flatten();
+        let there: BTreeSet<ItemId> = names
+            .filter_map(|item| id_of(&item.ok()?.file_name().into_string().ok()?))
+            .collect();
         for id in used(diagram) {
+            // it never changes: what is there is ours, or a change of the person
+            if there.contains(&id) {
+                continue;
+            }
             let found = self.asset(id).map_err(io::Error::other)?;
             let Some((path, data)) = found else { continue };
             files::make_folder(&self.root.join(ASSETS))?;
-            let target = self.root.join(&path);
-            // it never changes: what is there is ours, or a change of the person
-            if target.symlink_metadata().is_err() {
-                files::write(&target, &data, None)?;
-                self.remember(&path, &hash(&data))
-                    .map_err(io::Error::other)?;
-            }
+            files::write(&self.root.join(&path), &data, None)?;
+            self.remember(&path, &hash(&data))
+                .map_err(io::Error::other)?;
         }
         Ok(())
     }

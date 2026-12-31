@@ -96,6 +96,8 @@ impl From<ImportError> for AppError {
     fn from(error: ImportError) -> Self {
         match error {
             ImportError::Project(error) => error.into(),
+            ImportError::NoImage => Self::new(AppErrorCode::NotFound, error.to_string()),
+            ImportError::Name(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
             _ => Self::new(AppErrorCode::ImageRefused, error.to_string()),
         }
     }
@@ -192,6 +194,9 @@ impl From<AgentError> for AppError {
             AgentError::NoProject | AgentError::NoSuchName(_) => AppErrorCode::NotFound,
             AgentError::Invalid(_) => AppErrorCode::InvalidValue,
             AgentError::Refused(_) => AppErrorCode::Refused,
+            AgentError::Import(ImportError::Project(error)) => return error.into(),
+            // with what to do, for the agent
+            AgentError::Import(_) => AppErrorCode::ImageRefused,
             AgentError::Project(error) => return error.into(),
             AgentError::Kit(error) => return error.into(),
             AgentError::Db(error) => return error.into(),

@@ -8,6 +8,7 @@ import { useDiagramStore } from '@/stores/diagram-store'
 import type { Save } from '../panel/hooks/use-save'
 import { labelRect } from './label-rect'
 import { NameField } from './name-field'
+import { suggestLabels } from './suggest-labels'
 import { LAYERS } from './to-flow'
 
 /** Narrower than this, on the canvas, a name cannot be typed. */
@@ -78,6 +79,7 @@ export function RenameInPlace({ geometry, id, save, onDone }: RenameInPlaceProps
           limit={connection ? LIMITS.label : LIMITS.name}
           isRequired={!connection}
           isCentered={isCentered}
+          suggestions={connection && diagram ? suggestLabels(diagram, id) : undefined}
           onSave={(text) => save([change(text)])}
           onDone={onDone}
         />

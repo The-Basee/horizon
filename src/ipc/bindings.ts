@@ -77,6 +77,16 @@ export const commands = {
 	saveExportChoices: (choices: Choices, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_export_choices", { choices }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
+	readDropped: (id: number, options?: InvokeOptions) => __TAURI_INVOKE<number[]>("read_dropped", { id }, options),
+	/** The images a person added to a project, the last one first. */
+	listImages: (projectId: ItemId, options?: InvokeOptions) => __TAURI_INVOKE<ProjectImage[]>("list_images", { projectId }, options),
+	/** `aliases` are the other names it is found by. */
+	renameImage: (key: AssetKey, name: string, aliases: string[], options?: InvokeOptions) => __TAURI_INVOKE<null>("rename_image", { key, name, aliases }, options),
+	/** The picture for the dark theme. `null` takes it away. */
+	setDarkVersion: (key: AssetKey, data: number[] | null, options?: InvokeOptions) => __TAURI_INVOKE<null>("set_dark_version", { key, data }, options),
+	/** What had it as its icon gets the generic look. */
+	deleteImage: (key: AssetKey, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_image", { key }, options),
 	/** Links a project to a folder that the person chooses. `null` when they close the window. */
 	linkFolder: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary | null>("link_folder", { projectId }, options),
 	/** Opens the project of a folder that the person chooses. `null` when they close the window. */
@@ -98,6 +108,7 @@ export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
+	filesDragged: makeEvent<FilesDragged, FilesDragged>("files-dragged"),
 	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
 	quitting: makeEvent<Quitting, Quitting>("quitting"),
 };
@@ -346,6 +357,12 @@ export type DocumentChanged = {
 	actor: string,
 };
 
+/**  A file that a person dropped, to read with `read_dropped`. */
+export type DroppedFile = {
+	id: number,
+	name: string,
+};
+
 /**  The stable name of a problem. The interface and the agents test it; people read the message. */
 export type ErrorCode = "UNKNOWN_ITEM" | "UNKNOWN_ICON" | "UNKNOWN_REF" | "DUPLICATE_REF" | "GROUP_CYCLE" | "INVALID_VALUE" | "TOO_LONG" | "REVISION_CHANGED";
 
@@ -374,6 +391,11 @@ export type FileState =
 "invalid" | 
 /**  The folder refuses to be written. */
 "not_saved";
+
+/**  A person drags files over the window. The place is in the pixels of the page. */
+export type FilesDragged = { kind: "over"; x: number; y: number } | 
+/**  The images of a folder are in place of the folder. */
+{ kind: "dropped"; x: number; y: number; files: DroppedFile[] } | { kind: "left" };
 
 /**  The files of a linked folder are in another state: the interface reads it again with `sync_folder`. */
 export type FolderChanged = {
@@ -435,6 +457,8 @@ export type ImportedAsset = {
 	name: string,
 	/**  Its texts use a font that Horizon does not have: they are drawn with ours. */
 	has_other_font: boolean,
+	/**  The project had this image already: its name did not change. */
+	was_there: boolean,
 };
 
 /**  The permanent identifier of a component, a group or a connection: a UUID in its usual form. */
@@ -479,7 +503,7 @@ export type KitIcon = {
 
 /**  The whole kit, without its pictures: they are read apart, with `get_assets`. */
 export type KitList = {
-	/**  The one with the most icons first. */
+	/**  The logos first, then in the order of their ids. */
 	packs: KitPack[],
 	/**  In the order of the packs, then those the person added to the project. */
 	icons: KitIcon[],
@@ -560,6 +584,16 @@ export type ProgramPlace = "ready" |
 "missing" | 
 /**  The app runs from its disk image, so the path will change. */
 "temporary";
+
+export type ProjectImage = {
+	key: AssetKey,
+	name: string,
+	/**  The other names it is found by. */
+	aliases: string[],
+	has_dark: boolean,
+	/**  The names of the components and groups that have it as their icon. */
+	used_by: string[],
+};
 
 /**  What the lists show about a project. */
 export type ProjectSummary = {
