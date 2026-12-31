@@ -12,18 +12,33 @@ runs:
       if: inputs.rust == 'true' && runner.os == 'Linux'
       shell: bash
       run: |
+        libraries="build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf"
+        # our own server has them already, and does not let a job install more
+        dpkg -s $libraries >/dev/null 2>&1 && exit
+        sudo -n true || { echo "::error::Run this once on the server: sudo apt-get install -y $libraries"; exit 1; }
         sudo apt-get update
-        sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf
-    - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        sudo apt-get install -y $libraries
+    # before pnpm, which needs it: our own server has none
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version: 24
-        cache: pnpm
+    - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
     # rustup reads the version from rust-toolchain.toml
     - if: inputs.rust == 'true'
       shell: bash
-      run: rustup show active-toolchain || rustup toolchain install
-    - if: inputs.rust == 'true'
+      run: |
+        if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then
+          export PATH="$HOME/.cargo/bin:$PATH"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          command -v rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none
+          # what was built stays for the next job, and starts again over 20 GB
+          target="$HOME/horizon-target"
+          mkdir -p "$target"
+          [ "$(du -sm "$target" | cut -f1)" -lt 20000 ] || rm -rf "$target"
+          echo "CARGO_TARGET_DIR=$target" >> "$GITHUB_ENV"
+        fi
+        rustup show active-toolchain || rustup toolchain install
+    - if: inputs.rust == 'true' && runner.environment == 'github-hosted'
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       with:
         # change it to start again after a damaged cache
