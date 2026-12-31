@@ -6,7 +6,7 @@ import type { Rect } from '@/layout'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { takesKeys } from '@/lib/takes-keys'
 import { type Command, useCommands } from '@/stores/command-store'
-import { DURATION_MS, fitTo } from './viewport'
+import { DURATION_MS, fitTo, SMALLEST_AT_OPENING } from './viewport'
 
 const ZOOM_STEP = 1.25
 /** With Shift: the arrows alone are for the selection (E2.6). How far the view goes, on the screen. */
@@ -17,21 +17,37 @@ const PAN: Record<string, { x: number; y: number }> = {
   ArrowDown: { x: 0, y: 80 },
 }
 
+interface ViewControlsProps {
+  bounds: Rect
+  /** The size that the first view was made for. */
+  openedAt: { width: number; height: number }
+}
+
 /** The zoom at the bottom, its shortcuts and its commands. Inside React Flow, whose view it moves. */
-export function ViewControls({ bounds }: { bounds: Rect }) {
+export function ViewControls({ bounds, openedAt }: ViewControlsProps) {
   const { setViewport, getViewport, zoomTo } = useReactFlow()
   const zoom = useViewportStore(({ transform }) => Math.round(transform[2] * 100))
   const pane = useViewportStore(useShallow(({ width, height }) => ({ width, height })))
 
   // the middle of the view stays in the middle when the window changes its size
-  const before = useRef(pane)
+  const before = useRef(openedAt)
+  const isOpening = useRef(true)
   useEffect(() => {
+    // not measured yet
+    if (pane.width === 0 || pane.height === 0) return
     const { width, height } = before.current
+    const isFirst = isOpening.current
     before.current = pane
-    if (width === 0 || height === 0) return
+    isOpening.current = false
+    if (width === 0 || height === 0 || (width === pane.width && height === pane.height)) return
+    if (isFirst) {
+      // the details panel arrived together with the canvas, and took a part of its width
+      void setViewport(fitTo(bounds, pane, SMALLEST_AT_OPENING))
+      return
+    }
     const { x, y, zoom } = getViewport()
     void setViewport({ x: x + (pane.width - width) / 2, y: y + (pane.height - height) / 2, zoom })
-  }, [pane, getViewport, setViewport])
+  }, [pane, bounds, getViewport, setViewport])
 
   const actions = useMemo(() => {
     const movement = () => ({ duration: prefersReducedMotion() ? 0 : DURATION_MS })
@@ -51,12 +67,13 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const { target, code, key, shiftKey, metaKey, ctrlKey, altKey } = event
+      if (altKey || takesKeys(target)) return
+      const isWithCtrl = metaKey || ctrlKey
       // an open menu has already used its arrows
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey || takesKeys(target)) return
-      const step = shiftKey ? PAN[key] : undefined
+      const step = shiftKey && !isWithCtrl && !event.defaultPrevented ? PAN[key] : undefined
       // the key and not its character, which changes from one keyboard to another
-      if (shiftKey && code === 'Digit1') actions.fit()
-      else if (shiftKey && code === 'Digit0') actions.realSize()
+      if (shiftKey && !isWithCtrl && code === 'Digit1') actions.fit()
+      else if (isWithCtrl ? key === '0' : shiftKey && code === 'Digit0') actions.realSize()
       // here the character: "+" is on another key on each keyboard, and is "=" without Shift on many
       else if (key === '+' || key === '=') actions.zoomIn()
       else if (key === '-') actions.zoomOut()
@@ -110,7 +127,9 @@ export function ViewControls({ bounds }: { bounds: Rect }) {
       variant="ghost"
       size="sm"
       aria-label={`Zoom ${zoom}%, go to 100%`}
-      title={'Zoom to 100% (Shift+0)\nZoom in and out: + and -\nMove: Shift+arrows'}
+      title={
+        'Zoom to 100% (Shift+0)\nZoom in and out: + and -, or Ctrl and the wheel\nMove: Shift+arrows'
+      }
       onClick={actions.realSize}
       className="absolute end-3 bottom-6 z-10 px-3 text-xs"
     >

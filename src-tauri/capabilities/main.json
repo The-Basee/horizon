@@ -32,6 +32,8 @@
     "allow-undo",
     "allow-redo",
     "allow-save-layout",
+    "allow-get-drawing",
+    "allow-save-drawing",
     "allow-search-kit",
     "allow-list-kit",
     "allow-match-icons",

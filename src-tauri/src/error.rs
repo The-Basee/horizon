@@ -4,6 +4,7 @@ use horizon_core::{
     agent::AgentError,
     db::{DbError, backup::BackupError},
     document::DocumentError,
+    drawing::DrawingError,
     export::ExportError,
     import::ImportError,
     kit::KitError,
@@ -161,6 +162,16 @@ impl From<DocumentError> for AppError {
             }
             DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
             DocumentError::Project(error) => error.into(),
+        }
+    }
+}
+
+impl From<DrawingError> for AppError {
+    fn from(error: DrawingError) -> Self {
+        match error {
+            DrawingError::NotFound => Self::new(AppErrorCode::NotFound, error.to_string()),
+            DrawingError::Refused(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DrawingError::Db(error) => error.into(),
         }
     }
 }

@@ -377,7 +377,8 @@ mod tests {
 
         // as the first version of the app made it
         version(
-            "PRAGMA user_version = 1;
+            "DROP TABLE drawings;
+            PRAGMA user_version = 1;
              ALTER TABLE projects DROP COLUMN view;
              ALTER TABLE projects DROP COLUMN document_width;
              DROP INDEX document_versions_project;

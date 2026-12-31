@@ -37,6 +37,7 @@ export {
   type KitIcon,
   type KitList,
   type KitPack,
+  type Mark,
   type Operation,
   type Point,
   type ProjectImage,

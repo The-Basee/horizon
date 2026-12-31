@@ -6,6 +6,7 @@ use horizon_core::{
     AppInfo,
     db::backup::{self, Backup},
     document::{self, Document},
+    drawing::{self, Mark},
     export::{self, Format, Picture},
     import::{self, ImportError, ImportedAsset, ProjectImage},
     kit::{AssetData, KitHit, KitList},
@@ -323,6 +324,20 @@ pub async fn save_layout(
     let id = ItemId::try_from(diagram_id)?;
     app.run(move |db| ops::save_layout(db, id, revision, &geometry))
         .await
+}
+
+/// What the person drew over a diagram.
+#[tauri::command]
+pub async fn get_drawing(app: State<'_, App>, diagram_id: String) -> Answer<Vec<Mark>> {
+    let id = ItemId::try_from(diagram_id)?;
+    app.run(move |db| drawing::read(db, id)).await
+}
+
+/// Replaces the whole drawing.
+#[tauri::command]
+pub async fn save_drawing(app: State<'_, App>, diagram_id: String, marks: Vec<Mark>) -> Answer<()> {
+    let id = ItemId::try_from(diagram_id)?;
+    app.run(move |db| drawing::save(db, id, &marks)).await
 }
 
 /// The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used.

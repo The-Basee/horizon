@@ -1,0 +1,189 @@
+import { mockIPC } from '@tauri-apps/api/mocks'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import type { Mark } from '@/ipc'
+import { markTextWidth } from '@/lib/mark-text-width'
+import { fakeLayout } from '@/test/fake-layout'
+import { fakeProject } from '@/test/fake-projects'
+import { Views } from '../views/views'
+import { useToolStore } from './tool-store'
+
+const ID = '01931b9e-7c1a-7000-8000-000000000001'
+const PROJECT = fakeProject({ id: ID, diagram_id: ID })
+const NOTE: Mark = {
+  id: 'note',
+  color: 'slate',
+  shape: { type: 'text', at: { x: 300, y: 300 }, text: 'test' },
+}
+
+/** The Rust side: the drawing it holds, and what it refuses with. */
+let rust: { marks: Mark[]; error: unknown }
+
+beforeEach(() => {
+  fakeLayout()
+  useToolStore.setState(useToolStore.getInitialState())
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  // jsdom gives no size
+  for (const name of ['clientWidth', 'offsetWidth'] as const) {
+    vi.spyOn(HTMLElement.prototype, name, 'get').mockReturnValue(1000)
+  }
+  for (const name of ['clientHeight', 'offsetHeight'] as const) {
+    vi.spyOn(HTMLElement.prototype, name, 'get').mockReturnValue(600)
+  }
+  rust = { marks: [], error: null }
+  mockIPC(
+    (command, args) => {
+      if (command === 'get_diagram') return { diagram: {}, revision: 0, geometry: null }
+      if (command === 'get_drawing') return structuredClone(rust.marks)
+      if (command === 'save_drawing') {
+        if (rust.error) throw rust.error
+        rust.marks = structuredClone((args as { marks: Mark[] }).marks)
+      }
+      return null
+    },
+    { shouldMockEvents: true },
+  )
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+async function open(...marks: Mark[]) {
+  rust.marks = marks
+  render(<Views project={PROJECT} isPanelOpen={false} onLeave={() => {}} />)
+  await screen.findByRole('group', { name: 'Drawing' })
+}
+
+const press = (key: string, options = {}) => fireEvent.keyDown(document.body, { key, ...options })
+
+/** Presses on something, moves through the points and releases. */
+function drag(target: Element, ...points: [number, number][]) {
+  const at = ([clientX, clientY] = [0, 0]) => ({ clientX, clientY, pointerId: 1, button: 0 })
+  fireEvent.pointerDown(target, at(points[0]))
+  for (const point of points.slice(1)) fireEvent.pointerMove(window, at(point))
+  fireEvent.pointerUp(window, at(points.at(-1)))
+}
+const sketch = () => screen.getByTestId('sketch')
+const saved = () => waitFor(() => expect(rust.marks).toHaveLength(1)).then(() => rust.marks[0])
+
+it('draws a line with the pencil, which stays in the hand', async () => {
+  await open()
+  press('p')
+  drag(sketch(), [100, 100], [120, 110], [121, 110], [160, 130])
+
+  // a step under 3 pixels is not kept
+  expect((await saved())?.shape).toMatchObject({ type: 'pencil', points: { length: 3 } })
+  expect(screen.getByRole('button', { name: 'Draw (P)' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+it.each(['Straight', 'Elbow', 'Curved'])('draws an arrow: %s', async (name) => {
+  await open()
+  press('r')
+  await userEvent.click(screen.getByRole('button', { name: `${name} arrow` }))
+  await userEvent.click(screen.getByRole('button', { name: 'Red' }))
+  drag(sketch(), [100, 100], [300, 200])
+
+  const mark = await saved()
+  expect(mark).toMatchObject({ color: 'red', shape: { type: 'arrow', line: name.toLowerCase() } })
+  if (mark?.shape.type !== 'arrow') throw new Error('not an arrow')
+  const { start, end } = mark.shape
+  expect({ x: end.x - start.x, y: end.y - start.y }).toEqual({ x: 200, y: 100 })
+  // selected, so that its points can be dragged
+  expect(document.querySelectorAll('[data-handle]')).toHaveLength(3)
+})
+
+it('bends a straight arrow by its middle, and undoes it', async () => {
+  await open()
+  press('r')
+  drag(sketch(), [100, 100], [300, 100])
+  await saved()
+  const bend = document.querySelector('[data-handle=bend]')
+  if (!bend) throw new Error('no handle')
+  drag(bend, [200, 100], [200, 40])
+
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ line: 'curved' }))
+  press('z', { ctrlKey: true })
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ line: 'straight' }))
+  press('z', { ctrlKey: true, shiftKey: true })
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ line: 'curved' }))
+})
+
+it('writes a text where the person clicks', async () => {
+  await open()
+  press('t')
+  fireEvent.click(sketch(), { clientX: 200, clientY: 200 })
+  const field = await screen.findByRole('textbox', { name: 'Text on the canvas' })
+  expect(field).toHaveFocus()
+  // the letters are not the keys of the tools
+  await userEvent.type(field, 'a trap{Enter}line 2{Escape}')
+
+  expect((await saved())?.shape).toMatchObject({ type: 'text', text: 'a trap\nline 2' })
+  expect(screen.getByRole('button', { name: /^Text: a trap/ })).toBeInTheDocument()
+})
+
+it('keeps nothing of an empty text or of a click with the arrow', async () => {
+  await open()
+  press('t')
+  fireEvent.click(sketch(), { clientX: 200, clientY: 200 })
+  await userEvent.type(await screen.findByRole('textbox'), ' {Escape}')
+  press('r')
+  drag(sketch(), [100, 100], [102, 100])
+
+  expect(rust.marks).toEqual([])
+  expect(screen.queryByRole('textbox')).toBeNull()
+})
+
+it('moves, changes and deletes what is selected', async () => {
+  await open(NOTE)
+  const note = await screen.findByRole('button', { name: 'Text: test' })
+  drag(note, [310, 310], [350, 290])
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ at: { x: 340, y: 280 } }))
+
+  press('ArrowLeft')
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ at: { x: 332, y: 280 } }))
+
+  await userEvent.dblClick(screen.getByRole('button', { name: 'Text: test' }))
+  // the old text is selected, so that typing replaces it
+  await screen.findByRole('textbox')
+  await userEvent.keyboard('other{Escape}')
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ text: 'other' }))
+
+  press('Delete')
+  await waitFor(() => expect(rust.marks).toEqual([]))
+})
+
+it('says that a drawing was not saved, and keeps it on the screen', async () => {
+  await open(NOTE)
+  rust.error = { code: 'DISK_FULL', message: 'the disk is full', problems: [] }
+  drag(await screen.findByRole('button', { name: 'Text: test' }), [310, 310], [350, 290])
+
+  expect(await screen.findByText('Not saved: the disk is full')).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Text: test' })).toBeInTheDocument()
+})
+
+it('invites to start until something is drawn', async () => {
+  await open()
+  expect(screen.getByRole('heading', { name: 'Start with a component' })).toBeInTheDocument()
+  press('p')
+  drag(sketch(), [100, 100], [160, 130])
+  await saved()
+  press('Escape')
+  expect(screen.queryByRole('heading', { name: 'Start with a component' })).toBeNull()
+})
+
+it('opens with the whole drawing in the space beside the details', async () => {
+  // the canvas has the whole width until the details are there
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1300)
+  await open(NOTE)
+
+  // in the middle of the 1000 pixels that are left
+  const x = () => {
+    const style = document.querySelector<HTMLElement>('.react-flow__viewport')?.style.transform
+    return Number.parseFloat(style?.split('(')[1] ?? '')
+  }
+  const width = Math.ceil(markTextWidth('test'))
+  await waitFor(() => expect(x() + 300 + width / 2).toBeCloseTo(500, 0))
+})

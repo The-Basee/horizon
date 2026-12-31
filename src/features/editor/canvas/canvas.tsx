@@ -6,7 +6,10 @@ import { IconButton } from '@/components/icon-button'
 import { Button } from '@/components/ui/button'
 import type { ItemId } from '@/ipc'
 import { useDiagramStore } from '@/stores/diagram-store'
+import { useDrawingStore } from '@/stores/drawing-store'
 import { AddComponent } from '../add/add-component'
+import { DrawBar } from '../draw/draw-bar'
+import { useToolStore } from '../draw/tool-store'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { FlowCanvas } from './flow-canvas'
@@ -16,6 +19,20 @@ import type { CanvasState } from './hooks/use-picture'
 import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { Notice } from './notice'
+import type { Picture } from './to-flow'
+
+/** What can be drawn on before there is a component. */
+const EMPTY: Picture = {
+  diagram: {},
+  geometry: {
+    revision: 0,
+    bounds: { x: 0, y: 0, w: 0, h: 0 },
+    boxes: {},
+    groups: {},
+    routes: {},
+    text: {},
+  },
+}
 
 interface CanvasProps {
   projectId: string
@@ -37,6 +54,12 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const { save, send, undo, failure, forgetFailure } = useSave()
   const { deletion, forgetDeletion } = useDeletion(selection)
   const { diagram, revision } = useDiagramStore()
+  const drawing = useDrawingStore()
+  const isBlank =
+    useToolStore(({ tool, writing }) => tool === 'select' && !writing) && drawing.marks.length === 0
+  const picture = state.kind === 'empty' ? EMPTY : state.kind === 'shown' ? state.picture : null
+  // the first view shows the drawing too
+  const isLoading = state.kind === 'loading' || (picture !== null && drawing.status === 'loading')
   const handleAdded = (ids: ItemId[]) => {
     setSelection(ids)
     setNewId(ids[0] ?? null)
@@ -44,7 +67,7 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const hint = useAddImages({
     pane,
     projectId,
-    geometry: state.kind === 'shown' ? (state.picture?.geometry ?? null) : null,
+    geometry: picture?.geometry ?? null,
     selection,
     send,
     onAdded: handleAdded,
@@ -63,10 +86,10 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
         ref={pane}
         // the focus comes back here when the box to add closes
         tabIndex={-1}
-        aria-busy={state.kind === 'loading'}
+        aria-busy={isLoading}
         className="relative min-w-0 flex-1 outline-hidden"
       >
-        {state.kind === 'loading' ? (
+        {isLoading ? (
           <Middle>
             {/* most diagrams are there before it is seen */}
             <p className="animate-in fade-in fill-mode-both text-muted-foreground delay-150">
@@ -88,18 +111,11 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
               </Button>
             </div>
           </Middle>
-        ) : state.kind === 'empty' ? (
-          <Middle>
-            <h2 className="font-semibold text-base">Start with a component</h2>
-            <p className="text-muted-foreground">Press A and type a name, for example PostgreSQL</p>
-            <Button className="mt-2" onClick={() => setIsAdding(true)}>
-              <Plus />
-              Add
-            </Button>
-          </Middle>
-        ) : state.picture ? (
+        ) : picture ? (
           <FlowCanvas
-            picture={state.picture}
+            // the first components are shown whole, and not where the empty canvas was
+            key={state.kind}
+            picture={picture}
             pane={pane}
             selection={selection}
             onSelect={setSelection}
@@ -110,6 +126,17 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
         ) : (
           <CanvasGrid />
         )}
+        {state.kind === 'empty' && isBlank && !isLoading ? (
+          <Middle isOver>
+            <h2 className="font-semibold text-base">Start with a component</h2>
+            <p className="text-muted-foreground">Press A and type a name, for example PostgreSQL</p>
+            <p className="text-muted-foreground">Or draw (P), add an arrow (R) or write (T)</p>
+            <Button className="mt-2" onClick={() => setIsAdding(true)}>
+              <Plus />
+              Add
+            </Button>
+          </Middle>
+        ) : null}
         {state.kind === 'unreadable' ? null : (
           <AddComponent
             projectId={projectId}
@@ -118,7 +145,9 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
             isOpen={isAdding}
             onOpenChange={setIsAdding}
             onAdded={(id) => handleAdded([id])}
-          />
+          >
+            <DrawBar />
+          </AddComponent>
         )}
         {/* always there, so that a screen reader says the text when it arrives */}
         <div
@@ -155,6 +184,19 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
                 label="Close"
                 onClick={() => {
                   forgetDeletion()
+                  focusCanvas()
+                }}
+              />
+            </Notice>
+          ) : null}
+          {drawing.failure ? (
+            <Notice>
+              <span className="wrap-anywhere">{drawing.failure}</span>
+              <IconButton
+                icon={X}
+                label="Close"
+                onClick={() => {
+                  drawing.forgetFailure()
                   focusCanvas()
                 }}
               />
