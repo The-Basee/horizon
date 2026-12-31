@@ -1,5 +1,6 @@
-import type { Diagram } from '@/ipc'
+import type { Diagram, Mark } from '@/ipc'
 import type { Geometry } from '@/layout'
+import { MarkShape } from './mark-shape.tsx'
 import type { Assets } from './picture.tsx'
 import { Scene } from './scene.tsx'
 import { type ThemeName, themes } from './theme.ts'
@@ -12,6 +13,8 @@ interface SceneFileProps {
   geometry: Geometry
   theme: ThemeName
   assets: Assets
+  /** What the person drew. The bounds of the geometry must hold it: see `drawnPicture`. */
+  marks?: Mark[]
   /** Without it, what is behind the picture is seen. */
   hasBackground?: boolean
 }
@@ -22,6 +25,7 @@ export function SceneFile({
   geometry,
   theme,
   assets,
+  marks = [],
   hasBackground = true,
 }: SceneFileProps) {
   const { x, y, w, h } = geometry.bounds
@@ -49,6 +53,9 @@ export function SceneFile({
         />
       ) : null}
       <Scene {...{ diagram, geometry, theme, assets }} idPrefix="p" hasTitle />
+      {marks.map((mark) => (
+        <MarkShape key={mark.id} mark={mark} theme={themes[theme]} />
+      ))}
     </svg>
   )
 }
