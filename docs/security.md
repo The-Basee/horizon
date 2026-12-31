@@ -25,11 +25,12 @@ Each line has a test in the crate or folder that it names. **Corrected** means t
 | Mermaid | a page with scripts in a label, `click` with a script, loops | Only the text is kept, and a loop is refused (`read-flowchart.test.ts`) |
 | Mermaid | 20,000 fences without an end, 50,000 arrows | **Corrected:** the window was blocked for 8 seconds to minutes. It answers at once now |
 | MCP | orders in a name, a note and a label, quotes and line ends that imitate another item | They stay quoted text on their line. The worst is a batch, and one undo takes it back (`agent/tests.rs`) |
+| MCP | a picture from an agent | The same reader and limits as an SVG file. The agent sends its text, never a path |
 | MCP | positions, unknown fields, 501 operations, a project without its id | Refused, with what to do. No tool deletes a project, takes a path or uses the network |
 | Socket | text that is not JSON, a million levels, a line without an end, another version, a folder open to others, a second app | An error for this message only. The folder is `0700` and the socket `0600` (`horizon-mcp/tests/link.rs`) |
 
-Not in the app yet, so not tested: ZIP files (K3.6), pasted diagrams (E2.6), and the MCP tools for documents and images (A4.1). Each adds
-its line here with its attacks.
+Not in the app yet, so not tested: ZIP files (K3.6), pasted diagrams (E2.6), and the MCP tools for documents (A4.1). Each adds its line
+here with its attacks.
 
 ## The app
 
@@ -40,7 +41,8 @@ its line here with its attacks.
   profile of the person.
 - **Logs:** Horizon writes no log file. Its errors on the terminal have no name, text or content of a project. They can have the path of the
   data.
-- **Network:** NETWORK
+- **Network:** one diagram was made by hand and one by an agent, in the built app, with the counters of the system beside it (packets,
+  connections, name requests): **zero requests**, and no open socket of the network. The same counters see a request made on purpose.
 
 ## Random input
 
