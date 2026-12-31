@@ -8,7 +8,7 @@ import { type ConnectionEdge as ConnectionEdgeType, LAYERS } from './to-flow'
 
 /** What the person selected, brighter. An export never shows it. */
 const bright = { color: tokens.colors.starlight, opacity: 1 }
-const selectedTheme: Theme = { ...themes.dark, line: bright, arrow: bright }
+const selectedTheme: Theme = { ...themes.dark, arrow: bright }
 
 /** An arrow and its label. When its path changes, the old one leaves while the new one arrives. */
 export const ConnectionEdge = memo(

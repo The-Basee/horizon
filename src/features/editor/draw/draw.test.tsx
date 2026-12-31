@@ -66,6 +66,13 @@ function drag(target: Element, ...points: [number, number][]) {
   for (const point of points.slice(1)) fireEvent.pointerMove(window, at(point))
   fireEvent.pointerUp(window, at(points.at(-1)))
 }
+/** Where a point of the canvas is in the window. */
+function onScreen(x: number, y: number): [number, number] {
+  const { transform = '' } =
+    document.querySelector<HTMLElement>('.react-flow__viewport')?.style ?? {}
+  const [left = 0, top = 0, zoom = 1] = (transform.match(/-?[\d.]+/g) ?? []).map(Number)
+  return [left + x * zoom, top + y * zoom]
+}
 const sketch = () => screen.getByTestId('sketch')
 const saved = () => waitFor(() => expect(rust.marks).toHaveLength(1)).then(() => rust.marks[0])
 
@@ -119,6 +126,67 @@ it.each([
       start: { x: start.x, y: start.y - 40 },
       end: { x: end.x + 40, y: end.y },
     }),
+  )
+})
+
+const SQUARE: Mark = {
+  id: 'square',
+  color: 'slate',
+  shape: { type: 'figure', form: 'rectangle', start: { x: 0, y: 0 }, end: { x: 100, y: 100 } },
+}
+const HOLDING: Mark = {
+  id: 'arrow',
+  color: 'slate',
+  shape: {
+    type: 'arrow',
+    line: 'straight',
+    start: { x: 100, y: 50 },
+    bend: { x: 200, y: 50 },
+    end: { x: 300, y: 50 },
+    from: { id: 'square', at: { x: 1000, y: 500 } },
+  },
+}
+
+it('turns a shape with its handle or the keyboard, and its arrow follows', async () => {
+  await open(SQUARE, HOLDING)
+  fireEvent.focus(screen.getByRole('button', { name: 'Rectangle' }))
+  const line = () => screen.getByRole('button', { name: 'Arrow' }).innerHTML
+  const before = line()
+
+  // from over the shape to its right: a quarter of a turn
+  const turn = document.querySelector('[data-handle=turn]')
+  if (!turn) throw new Error('no handle')
+  drag(turn, onScreen(50, -28), onScreen(128, 50))
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ angle: 90 }))
+  expect(line()).not.toBe(before)
+
+  press('ArrowRight', { shiftKey: true })
+  await waitFor(() => expect(rust.marks[0]?.shape).toMatchObject({ angle: 105 }))
+})
+
+it('starts an arrow on the border of the shape under the pointer', async () => {
+  await open(SQUARE)
+  const [x, y] = onScreen(90, 50)
+  press('r')
+  fireEvent.pointerMove(sketch(), { clientX: x, clientY: y, buttons: 0 })
+  expect(screen.getAllByTestId('link-end')).toHaveLength(1)
+
+  drag(sketch(), [x, y], [x + 200, y])
+
+  await waitFor(() => expect(rust.marks).toHaveLength(2))
+  expect(rust.marks[1]?.shape).toMatchObject({
+    start: { x: 100, y: 50 },
+    from: { id: 'square', at: { x: 1000, y: 500 } },
+    to: null,
+  })
+})
+
+it('frees an arrow that is moved by hand', async () => {
+  await open(SQUARE, HOLDING)
+  drag(screen.getByRole('button', { name: 'Arrow' }), [0, 0], [30, 30])
+
+  await waitFor(() =>
+    expect(rust.marks[1]?.shape).toMatchObject({ start: { x: 130, y: 80 }, from: null }),
   )
 })
 

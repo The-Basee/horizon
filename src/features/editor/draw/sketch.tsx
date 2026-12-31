@@ -1,6 +1,7 @@
 import { useReactFlow } from '@xyflow/react'
 import { type MouseEvent, type PointerEvent, useState } from 'react'
 import type { ItemId, Mark, Point } from '@/ipc'
+import type { Target } from '@/scene/attach'
 import { distance } from '@/scene/mark-path'
 import { MARK_TEXT } from '@/scene/mark-shape'
 import { useDrawingStore } from '@/stores/drawing-store'
@@ -9,7 +10,8 @@ import { arrow, figure, isTooShort, newMark, put, round } from './edit'
 import { followPointer } from './follow-pointer'
 import { WHOLE } from './hand-area'
 import { canLink, connectionAt, itemAt, rectOf } from './item-at'
-import { ItemOutline } from './item-outline'
+import { type Hit, targetAt } from './target-at'
+import { TargetOutline } from './target-outline'
 import { selectMark, type Tool, takeTool, useToolStore } from './tool-store'
 
 /** Between two points of the pencil, on the screen. */
@@ -22,17 +24,19 @@ const MAX_POINTS = 5000
 interface SketchProps {
   tool: Exclude<Tool, 'select' | 'hand'>
   picture: Picture
+  targets: Target[]
   onDraft: (mark: Mark | null) => void
   onLink: (from: ItemId, to: ItemId) => void
   onWriteOn: (id: ItemId) => void
 }
 
 /** Takes the pointer over the whole canvas while a drawing tool is held. A scroll still moves the canvas. */
-export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProps) {
+export function Sketch({ tool, picture, targets, onDraft, onLink, onWriteOn }: SketchProps) {
   const { screenToFlowPosition, getZoom } = useReactFlow()
   const { diagram, geometry } = picture
-  /** The items that the arrow links if it is released now. */
-  const [ends, setEnds] = useState<ItemId[]>([])
+  const isArrow = tool === 'arrow' || tool === 'line'
+  /** What the arrow holds on to if it is pressed or released now. */
+  const [ends, setEnds] = useState<Hit[]>([])
   const at = ({ clientX, clientY }: { clientX: number; clientY: number }) =>
     screenToFlowPosition({ x: clientX, y: clientY })
 
@@ -41,11 +45,20 @@ export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProp
     const { color, line } = useToolStore.getState()
     const start = at(event)
     const points = [round(start)]
-    const from = tool === 'arrow' ? itemAt(geometry, start) : null
+    const hold = isArrow ? targetAt(targets, start, getZoom()) : null
+    let held: Hit | null = null
+    /** An arrow links the item where it is, also from deep in a group. */
+    const itemOf = (hit: Hit | null, place: Point) =>
+      hit ? (rectOf(geometry, hit.target.id) ? hit.target.id : null) : itemAt(geometry, place)
+    const from = tool === 'arrow' ? itemOf(hold, start) : null
     let to: ItemId | null = null
     const shapeTo = (to: Point, isEqual: boolean): Mark['shape'] => {
       if (tool === 'pencil') return { type: 'pencil', points: [...points] }
-      if (tool === 'arrow' || tool === 'line') return arrow(line, start, to, tool === 'arrow')
+      if (tool === 'arrow' || tool === 'line') {
+        const ends = { from: hold?.attached ?? null, to: held?.attached ?? null }
+        const [first, last] = [hold?.point ?? start, held?.point ?? to]
+        return { ...arrow(line, first, last, tool === 'arrow'), ...ends }
+      }
       return figure(tool, start, to, isEqual)
     }
     let mark = newMark(shapeTo(start, false), color)
@@ -54,10 +67,11 @@ export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProp
       event,
       (move) => {
         const place = at(move)
-        if (tool === 'arrow') {
-          const under = itemAt(geometry, place)
+        if (isArrow) {
+          held = targetAt(targets, place, getZoom(), hold?.target.id)
+          const under = itemOf(held, place)
           to = canLink(diagram, from, under) ? under : null
-          setEnds(from && to ? [from, to] : [])
+          setEnds([hold, held].flatMap((hit) => hit ?? []))
         } else if (tool === 'pencil') {
           const last = points.at(-1) ?? start
           if (distance(last, place) * getZoom() < STEP || points.length >= MAX_POINTS) return
@@ -80,6 +94,12 @@ export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProp
         if (tool !== 'pencil') selectMark(mark.id)
       },
     )
+  }
+
+  const handleHover = (event: PointerEvent) => {
+    if (!isArrow || event.buttons !== 0) return
+    const hit = targetAt(targets, at(event), getZoom())
+    if (hit || ends.length > 0) setEnds(hit ? [hit] : [])
   }
 
   // a click and not a press, which would take the focus back from the field
@@ -107,13 +127,14 @@ export function Sketch({ tool, picture, onDraft, onLink, onWriteOn }: SketchProp
         {...WHOLE}
         fill="transparent"
         onPointerDown={handlePointerDown}
+        onPointerMove={handleHover}
+        onPointerLeave={(event) => event.buttons === 0 && setEnds([])}
         onClick={handleClick}
         className={`nopan pointer-events-auto ${tool === 'text' ? 'cursor-text' : 'cursor-crosshair'}`}
       />
-      {ends.map((id) => {
-        const rect = rectOf(geometry, id)
-        return rect ? <ItemOutline key={id} rect={rect} /> : null
-      })}
+      {ends.map((hit) => (
+        <TargetOutline key={hit.target.id} {...hit} />
+      ))}
     </>
   )
 }
