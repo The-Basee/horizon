@@ -100,3 +100,7 @@ It prints CSV. Add it to the table, with the versions of the system and of the w
 ## Still open
 
 If macOS or Windows fails its measure, the team decides whether plan B is used there, with its slower layouts.
+
+- macOS passed, in one run on battery. `src-tauri/tauri.conf.json` sets `backgroundThrottling: "disabled"`, and on macOS 27 the run with it
+  was the slower one when hidden. The team decides whether to keep it, after a second run on mains power.
+- Windows, a clean macOS computer and a second user account are still to be checked (#97).
