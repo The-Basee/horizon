@@ -93,7 +93,7 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 
 ## Export
 
-- PNG (1×, 2×, 4×), SVG and PDF, light or dark, transparent or solid, whole diagram or selection, and copy as image in one action.
+- PNG (1×, 2×, 3×), SVG and PDF, light or dark, transparent or solid, whole diagram or selection, and copy as image in one action.
 - A file holds its icons and fonts. Nothing is loaded from the network (FR-EXP-004). What is on the canvas is what is exported.
 
 ## Agents

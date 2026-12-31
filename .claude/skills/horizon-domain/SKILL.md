@@ -19,7 +19,7 @@ Full rules: [domain-rules](../../../guides/general/domain-rules.md). `horizon-co
 - **Kit**: an unknown icon is an error with suggestions, never a guess. Each asset has a source and a licence.
 - **Import**: SVG, PNG, JPG, WebP, 5 MB each. An SVG is cleaned before it is saved or shown.
 - **Folder**: `arch.md`, `horizon/diagram.svg`, `horizon/diagram.json`; same diagram, same bytes. Never overwrite what the person wrote.
-- **Export**: PNG 1×/2×/4×, SVG, PDF, with icons and fonts inside. It looks like the canvas.
+- **Export**: PNG 1×/2×/3×, SVG, PDF, with icons and fonts inside. It looks like the canvas.
 - **Agents**: describe, never draw. They write only in the linked folder and never delete a project.
 - **App**: works offline, makes no network request, no account, no AI inside.
 
