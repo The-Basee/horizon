@@ -69,6 +69,23 @@ Windows it does nothing either: if Windows fails, another way is needed. On macO
 - The app opens its socket when the page is ready. The small binary only has to try again until then.
 - On macOS the background app uses `ActivationPolicy::Accessory`. It is written in the spike, but nobody has run it.
 
+## The real app on macOS
+
+The checks of #97, on the same Mac, on 2026-12-31. The app was `pnpm tauri build --debug`, copied into a folder whose path has a space.
+The bundle had no `horizon-mcp` (O5.1 in #8 is not done), so `target/debug/horizon-mcp` was copied beside `horizon` by hand.
+
+| Check | Result |
+| --- | --- |
+| `claude mcp add horizon -- '<path with a space>'`, then `claude mcp list` | Connected, with the app closed, in 5.2 s for all the servers of the list |
+| An MCP client lists the tools, app closed | 1 to 9 ms. The app is not started for it |
+| The first call starts the app | `list_projects` answered in 260 ms |
+| The focus | It stayed on the app in front. The app runs as `UIElement`: no Dock icon and no window on the screen |
+| After 10 minutes hidden, with the client connected | `edit_diagram` 10 ms, `get_diagram` 2 ms, `search_kit` 2 ms |
+| The socket | `agent/agent.sock` is `srw-------` in a `drwx------` folder, inside the user's `~/Library`. A second account was not tried |
+
+- No tool of the agent waits for the layout yet, so the 2 s limit after 10 minutes is shown by the spike above, not by the real app.
+- A debug build reads `kit/kit.db` from the source folder: run `pnpm kit:build` first, or `search_kit` answers "the icons cannot be read".
+
 ## Measure another system
 
 From the root, with the window left alone for about 25 minutes:
