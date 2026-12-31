@@ -5,7 +5,7 @@
 | Editor hooks | every edit by an AI tool that supports them | protected files, shell rules, format, lint, architecture |
 | `.githooks/pre-commit` | every commit | secret scan, AI environment, architecture |
 | `.githooks/commit-msg` | every commit | commit subject, no attribution lines |
-| CI (`ci.yml`, `systems.yml`) | every push and pull request, on Linux | the steps of the full check command in parallel jobs, `pnpm bench`, a debug build |
+| CI (`ci.yml`, `systems.yml`) | every push and pull request, on our own Linux server, one job at a time | the steps of the full check command in parallel jobs, `pnpm bench`, a debug build |
 | CI on macOS and Windows (`systems.yml`) | when a person starts it: the minutes are paid | the Rust tests and a debug build |
 
 The full check command is named in `AGENTS.md`. It is the one gate: green locally means green in CI.

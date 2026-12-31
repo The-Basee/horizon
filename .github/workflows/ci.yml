@@ -8,11 +8,11 @@ permissions:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-# with systems.yml, these jobs run every step of `pnpm check`
+# Linux jobs run on our own server, one at a time. With systems.yml, these jobs run every step of `pnpm check`
 jobs:
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
@@ -21,8 +21,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
   web-tests:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
@@ -34,7 +34,7 @@ jobs:
       - run: pnpm build:site
   # known problems of what others wrote, and its licences: docs/security.md
   dependencies:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
