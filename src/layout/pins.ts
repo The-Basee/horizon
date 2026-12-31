@@ -1,6 +1,6 @@
 import type { Diagram, ItemId, Point } from '@/ipc'
 import type { Tokens } from './measure.ts'
-import { reroute } from './reroute.ts'
+import { reroute, simpleLines } from './reroute.ts'
 import { grow, overlaps, union } from './shapes.ts'
 import { parentsOf } from './tree.ts'
 import type { Geometry, Rect } from './types.ts'
@@ -10,11 +10,15 @@ const GAP = 24
 
 const shifted = (rect: Rect, by: Point): Rect => ({ ...rect, x: rect.x + by.x, y: rect.y + by.y })
 
-/** The same picture with some items and all they hold moved, and their arrows drawn again. */
+/**
+ * The same picture with some items and all they hold moved, and their arrows drawn again. `isQuick`: as simple lines,
+ * over what is there.
+ */
 export function moveItems(
   { diagram, geometry }: { diagram: Diagram; geometry: Geometry },
   items: ItemId[],
   by: Point,
+  isQuick = false,
 ): Geometry {
   const moved = new Set(items)
   for (const [id, parents] of parentsOf(diagram)) {
@@ -29,7 +33,7 @@ export function moveItems(
     moved.has(id) ? { frame: shifted(frame, by), title: shifted(title, by) } : { frame, title },
   ])
   const next = { boxes: Object.fromEntries(boxes), groups: Object.fromEntries(groups) }
-  return reroute(diagram, { ...geometry, ...next }, moved)
+  return (isQuick ? simpleLines : reroute)(diagram, { ...geometry, ...next }, moved)
 }
 
 /**
@@ -114,15 +118,20 @@ function framesOf(
 
 /** The closest place that touches nothing: here, or beside one of the others. */
 function freePlace(box: Rect, others: Rect[]): Rect {
-  const isFree = (place: Rect) => !others.some((other) => overlaps(grow(other, GAP - 1), place))
-  if (isFree(box)) return box
-  const xs = [box.x, ...others.flatMap(({ x, w }) => [x - box.w - GAP, x + w + GAP])]
-  const ys = [box.y, ...others.flatMap(({ y, h }) => [y - box.h - GAP, y + h + GAP])]
+  return freePlaces(box, others)[0] ?? box
+}
+
+/** Every place beside one of the others that touches nothing, the closest first. On a grid of `step` pixels. */
+export function freePlaces(box: Rect, others: Rect[], step = 1): Rect[] {
+  const around = others.map((other) => grow(other, GAP - 1))
+  const isFree = (place: Rect) => !around.some((other) => overlaps(other, place))
+  const before = (value: number) => Math.floor(value / step) * step
+  const after = (value: number) => Math.ceil(value / step) * step
+  const xs = others.flatMap(({ x, w }) => [before(x - box.w - GAP), after(x + w + GAP)])
+  const ys = others.flatMap(({ y, h }) => [before(y - box.h - GAP), after(y + h + GAP)])
   const distance = ({ x, y }: Rect) => Math.hypot(x - box.x, y - box.y)
-  return (
-    xs
-      .flatMap((x) => ys.map((y) => ({ ...box, x, y })))
-      .sort((a, b) => distance(a) - distance(b))
-      .find(isFree) ?? box
-  )
+  return [...new Set([box.x, ...xs])]
+    .flatMap((x) => [...new Set([box.y, ...ys])].map((y) => ({ ...box, x, y })))
+    .filter(isFree)
+    .sort((a, b) => distance(a) - distance(b))
 }

@@ -69,6 +69,15 @@ export function openDocument(projectId: string): () => void {
   }
   const isUnsaved = () => text !== null && text !== saved?.markdown
 
+  let isTyping = false
+  /** Agents wait while something is not saved. */
+  const tell = () => {
+    if (isTyping === isUnsaved()) return
+    isTyping = !isTyping
+    // without an answer, an agent changes the text and the person chooses
+    commands.documentTyping(projectId, isTyping).catch(() => {})
+  }
+
   /** Takes what Rust has. A text that is not saved yet stays, and the person chooses. */
   const receive = (found: Document | null) => {
     if (found?.hash === saved?.hash) {
@@ -82,6 +91,7 @@ export function openDocument(projectId: string): () => void {
       other = null
     }
     show({ status: 'ready', message: null, text, other })
+    tell()
   }
 
   const send = async () => {
@@ -93,6 +103,7 @@ export function openDocument(projectId: string): () => void {
       const { hash } = await commands.saveDocument(projectId, sent, saved?.hash ?? null)
       saved = { markdown: sent, hash }
       show({ failure: null })
+      tell()
     } catch (error) {
       if (!isAppError(error) || error.code !== 'DOCUMENT_CHANGED') throw error
       receive(await commands.getDocument(projectId))
@@ -135,6 +146,7 @@ export function openDocument(projectId: string): () => void {
     edit: (next) => {
       text = next
       show({ text })
+      tell()
       clearTimeout(timer)
       timer = setTimeout(save, SAVE_AFTER)
     },
@@ -147,6 +159,7 @@ export function openDocument(projectId: string): () => void {
         text = other.markdown
         other = null
         show({ text, other, failure: null })
+        tell()
       }),
   })
 

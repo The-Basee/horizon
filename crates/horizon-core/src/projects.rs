@@ -44,6 +44,8 @@ pub struct ProjectSummary {
     pub view: View,
     /// The part of the width that the document takes in `Both`, in percent.
     pub document_width: u32,
+    /// The table of the components in its document follows the diagram by itself.
+    pub refreshes_table: bool,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -114,7 +116,7 @@ impl Template {
     }
 }
 
-const SUMMARY: &str = "SELECT id, name, folder_path, updated_at, view, document_width,
+const SUMMARY: &str = "SELECT id, name, folder_path, updated_at, view, document_width, refreshes_table,
     (SELECT d.id FROM diagrams d WHERE d.project_id = projects.id) AS diagram_id,
     (SELECT count(*) FROM components c JOIN diagrams d ON d.id = c.diagram_id WHERE d.project_id = projects.id) AS components
     FROM projects WHERE";
@@ -129,6 +131,7 @@ fn summary(row: &Row) -> rusqlite::Result<ProjectSummary> {
         components: row.get("components")?,
         view: diagram::word(row, "view")?,
         document_width: row.get("document_width")?,
+        refreshes_table: row.get("refreshes_table")?,
     })
 }
 
@@ -265,6 +268,18 @@ pub fn save_view(
     })
 }
 
+/// Whether the table of the components in its document follows the diagram by itself.
+///
+/// # Errors
+/// `NotFound`.
+pub fn set_table_refresh(db: &Db, id: ItemId, is_on: bool) -> Result<ProjectSummary, ProjectError> {
+    db.write(|db| {
+        db.prepare_cached("UPDATE projects SET refreshes_table = ?2 WHERE id = ?1")?
+            .execute((id.to_string(), is_on))?;
+        find(db, id)
+    })
+}
+
 /// Moves a project to the trash. Nothing it holds is lost, and its linked folder is not touched.
 ///
 /// # Errors
@@ -383,13 +398,17 @@ pub fn duplicate(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
         let (copy, copy_diagram) = insert(db, &name)?;
 
         let pictures = copy_pictures(db, id, copy)?;
+        let old: Vec<_> = diagram.components.iter().map(|one| one.id).collect();
         let diagram = with_new_ids(diagram, &pictures);
         fill(db, copy_diagram, &diagram)?;
-        db.prepare_cached(
-            "INSERT INTO documents (project_id, markdown, updated_at)
-             SELECT ?2, markdown, updated_at FROM documents WHERE project_id = ?1",
-        )?
-        .execute((id.to_string(), copy.to_string()))?;
+        if let Some(found) = document::load(db, id)? {
+            // its links go to the components of the copy
+            let markdown = (old.iter().zip(&diagram.components))
+                .fold(found.markdown, |text, (old, new)| {
+                    text.replace(&format!("(#c-{old})"), &format!("(#c-{})", new.id))
+                });
+            document::store(db, copy, &markdown, now())?;
+        }
         db.prepare_cached(
             "INSERT INTO drawings (diagram_id, marks) SELECT ?2, marks FROM drawings WHERE diagram_id = ?1",
         )?
@@ -611,6 +630,48 @@ mod tests {
             save_view(&db, id, View::Both, 50),
             Err(ProjectError::NotFound)
         ));
+    }
+
+    #[test]
+    fn the_table_follows_the_diagram_only_when_the_person_chose_it() {
+        let (db, _folder) = store();
+        let id = create(&db, "A", None).unwrap().id;
+        assert!(!get(&db, id).unwrap().refreshes_table);
+
+        let saved = set_table_refresh(&db, id, true).unwrap();
+
+        assert!(saved.refreshes_table);
+        assert_eq!(get(&db, id).unwrap(), saved);
+        assert!(!set_table_refresh(&db, id, false).unwrap().refreshes_table);
+        assert!(matches!(
+            set_table_refresh(&db, ItemId::new(), true),
+            Err(ProjectError::NotFound)
+        ));
+    }
+
+    #[test]
+    fn the_links_of_a_copied_document_go_to_the_copied_components() {
+        let (db, _folder) = store();
+        let original = create(&db, "A", None).unwrap();
+        let add = json!([{ "op": "add_component", "ref": "api", "name": "API" }]);
+        send(&db, original.diagram_id, add).unwrap();
+        let drawn = read_diagram(&db, original.diagram_id)
+            .unwrap()
+            .unwrap()
+            .diagram;
+        let api = drawn.components[0].id;
+        let text = format!("[API](#c-{api}) and [gone](#c-{})", ItemId::new());
+        document::save(&db, original.id, text.clone(), None, &Actor::User).unwrap();
+
+        let copy = duplicate(&db, original.id).unwrap();
+
+        let copied = read_diagram(&db, copy.diagram_id).unwrap().unwrap().diagram;
+        let new = copied.components[0].id;
+        let found = document::read(&db, copy.id).unwrap().unwrap();
+        assert_eq!(
+            found.markdown,
+            text.replace(&api.to_string(), &new.to_string())
+        );
     }
 
     #[test]

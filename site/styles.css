@@ -16,14 +16,23 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: max(181vw, 60rem);
+  width: 256vw;
   aspect-ratio: 2.6;
-  translate: -50% 0;
+  /* no translate: the animation would freeze it in pixels, and a resized window would lose the center */
+  margin-left: -128vw;
   border-radius: 50%;
   background-color: var(--night);
   box-shadow:
     0 -1px 0 color-mix(in srgb, var(--sky) 70%, transparent),
     0 -6px 40px color-mix(in srgb, var(--sky) 40%, transparent);
+  @variant md {
+    width: 204vw;
+    margin-left: -102vw;
+  }
+  @variant lg {
+    width: 181vw;
+    margin-left: -90.5vw;
+  }
 }
 
 @utility download-button {
@@ -35,24 +44,102 @@
   padding-inline: 1.3125rem;
   background-color: var(--primary);
   color: var(--primary-foreground);
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-size: 1.21875rem;
+  font-weight: 500;
   &:hover {
     background-color: color-mix(in srgb, var(--primary) 85%, transparent);
   }
 }
 
-/* the ground of the diagram and of the icons in the pictures */
-@utility bg-site-card {
-  background-color: #14151a;
+@utility site-section {
+  margin-inline: auto;
+  max-width: 28rem;
+  padding-inline: 1.25rem;
+  scroll-margin-top: 1rem;
+  @variant md {
+    max-width: 75rem;
+    padding-inline: 2.5rem;
+  }
+  @variant lg {
+    padding-inline: 2rem;
+  }
+  @variant xl {
+    padding-inline: 0;
+  }
+}
+
+@utility site-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-margin-top: 6rem;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background-color: #12141d;
+  padding: 1.5625rem 1.4375rem 1.4375rem;
+  @variant lg {
+    padding: 1.8125rem 1.9375rem 2rem;
+  }
+}
+
+/* A part of a diagram: the SVG is larger than its frame, and --x, --y and --w place it. */
+@utility crop {
+  position: relative;
+  overflow: hidden;
+  & > svg {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    max-width: none;
+    height: auto;
+  }
 }
 
 @utility heading {
   text-align: center;
+  text-wrap: balance;
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
-  line-height: 1.07;
+  font-size: 2.625rem;
+  line-height: 2.8125rem;
   letter-spacing: -0.015em;
+  @variant md {
+    font-size: 3.25rem;
+    line-height: 3.5rem;
+  }
+  @variant lg {
+    font-size: clamp(3.25rem, 4.2vw, 3.75rem);
+    line-height: 1.07;
+  }
+}
+
+@utility step-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  letter-spacing: -0.005em;
+  @variant md {
+    font-size: 1.40625rem;
+    line-height: 1.75rem;
+  }
+  @variant lg {
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+  }
+}
+
+@utility step-text {
+  @apply lead;
+  @variant md {
+    font-size: 1rem;
+    line-height: 1.5625rem;
+  }
+  @variant lg {
+    font-size: 1.0625rem;
+    line-height: 1.6875rem;
+  }
 }
 
 @utility lead {
@@ -60,4 +147,59 @@
   font-size: 1.0625rem;
   line-height: 1.6875rem;
   letter-spacing: -0.01em;
+}
+
+/* Nothing but the night before the splash. If motion.ts never comes, the page shows itself after 3 seconds. */
+@layer components {
+  .splash :is(nav, #top > *) {
+    animation: splash-wait 0s 3s backwards;
+  }
+}
+
+@keyframes splash-wait {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The splash: motion.ts puts it in the page, and takes it away when the sun is in the menu. */
+@layer components {
+  .splash-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    --sun: 42%;
+  }
+  .splash-scene > * {
+    position: absolute;
+    top: var(--sun);
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .splash-sun {
+    width: 164px;
+    height: 164px;
+  }
+  .splash-line {
+    /* between the sun and its reflection */
+    margin-top: 21px;
+    width: min(1000px, 84vw);
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #dee3ff, transparent);
+  }
+  .splash-glow {
+    margin-top: 20px;
+    width: min(1300px, 133vw);
+    height: clamp(300px, 53vw, 560px);
+    background: radial-gradient(
+      closest-side,
+      #8f9ccc,
+      #8f9ccc9e 30%,
+      #8f9ccc47 50%,
+      #8f9ccc12 80%,
+      transparent
+    );
+  }
 }

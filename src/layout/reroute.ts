@@ -1,5 +1,5 @@
 import type { Diagram, ItemId, Point } from '@/ipc'
-import { findRoute } from './router.ts'
+import { findRoute, throughEverything } from './router.ts'
 import { enters, grow, overlaps, segmentsOf, union } from './shapes.ts'
 import type { Geometry, Rect, Route } from './types.ts'
 
@@ -77,6 +77,23 @@ export function reroute(
     ]),
   ])
   return { ...geometry, bounds, routes: next }
+}
+
+/** The arrows of these items as simple lines, over what is there: quick enough to follow the pointer. */
+export function simpleLines(diagram: Diagram, geometry: Geometry, moved: Set<ItemId>): Geometry {
+  const { boxes, groups } = geometry
+  const routes = { ...geometry.routes }
+  for (const { id, from, to } of diagram.connections ?? []) {
+    const [start, end] = [from, to].map((item) => boxes[item] ?? groups[item]?.frame)
+    if (!start || !end || !(moved.has(from) || moved.has(to))) continue
+    const points = throughEverything(start, end)
+    const label = routes[id]?.label
+    routes[id] = {
+      points,
+      ...(label && { label: { ...label, rect: labelPlace(points, label.rect, []) } }),
+    }
+  }
+  return { ...geometry, routes }
 }
 
 const endsOf = (points: Point[]) => [points[0], points.at(-1)].flatMap((point) => point ?? [])

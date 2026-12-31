@@ -3,10 +3,13 @@ import { markdown, markdownLanguage } from '@codemirror/lang-markdown'
 import { Annotation, EditorState, Transaction } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
 import { useEffect, useEffectEvent, useRef } from 'react'
+import type { ItemId } from '@/ipc'
 import { apply } from '../toolbar/apply'
 import { bold, italic } from '../toolbar/inline'
+import { componentLinks } from './component-links'
 import { difference, type LineEnd, lineEndOf, stay } from './line-ends'
 import { look } from './look'
+import { mention } from './mention'
 import { plainSigns } from './plain-signs'
 import { writing } from './writing'
 
@@ -20,10 +23,12 @@ interface MarkdownEditorProps {
   onLeave: () => void
   /** Gives the editor to the toolbar, then `null`. */
   onReady: (view: EditorView | null) => void
+  /** Shows a component on the canvas. */
+  onShow: (id: ItemId) => void
 }
 
 /** Edits the Markdown itself, with its signs. */
-export function MarkdownEditor({ text, onChange, onLeave, onReady }: MarkdownEditorProps) {
+export function MarkdownEditor({ text, onChange, onLeave, onReady, onShow }: MarkdownEditorProps) {
   const parent = useRef<HTMLDivElement>(null)
   const editor = useRef<EditorView | null>(null)
   const lineEnd = useRef<LineEnd>('\n')
@@ -37,6 +42,7 @@ export function MarkdownEditor({ text, onChange, onLeave, onReady }: MarkdownEdi
   })
   const leave = useEffectEvent(onLeave)
   const ready = useEffectEvent(onReady)
+  const show = useEffectEvent(onShow)
 
   const stateOf = useEffectEvent((doc: string) =>
     EditorState.create({
@@ -57,6 +63,8 @@ export function MarkdownEditor({ text, onChange, onLeave, onReady }: MarkdownEdi
         EditorView.contentAttributes.of({ 'aria-label': 'arch.md', spellcheck: 'true' }),
         look,
         writing,
+        mention,
+        componentLinks((id) => show(id)),
         EditorView.updateListener.of(({ docChanged, transactions, view }) => {
           const isOutside = transactions.some((one) => one.annotation(fromOutside))
           if (docChanged && !isOutside) change(view)

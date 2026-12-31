@@ -40,15 +40,23 @@ export function placeChange(
 
   const work = { previous, next, change, sizes, tokens }
   const rooms: { room: Room; isDone: boolean; moved: number }[] = []
-  // in another group, a component can stay where it is, or go beside the others
-  for (const isReseated of regrouped.length > 0 ? [false, true] : [false]) {
+  const tryPlaces = (reseated: ItemId[]) => {
     for (let choice = 0; choice < CHOICES; choice++) {
-      const { room, isDone, hasChoice } = arrange(work, choice, isReseated)
+      const { room, isDone, hasChoice } = arrange(work, choice, reseated)
       const moved = movedItems(previous.geometry, room.places()).length
       rooms.push({ room, isDone, moved })
       const still = rooms.filter((room) => room.isDone && room.moved === 0)
       if (!hasChoice || still.length === DRAWINGS) break
     }
+  }
+  tryPlaces([])
+  // in another group, a component can stay where it is, or go beside the others
+  if (regrouped.length > 0) tryPlaces(regrouped)
+  // a frame with a pin in it cannot move away from another pin, but the rest of what it holds can
+  const [first] = rooms
+  if (first && !rooms.some(({ isDone }) => isDone)) {
+    const stuck = first.room.stuck()
+    if (stuck.length > 0) tryPlaces(stuck)
   }
   // the arrows are the slow part: first those of the places where nothing overlaps and the least moves
   rooms.sort((a, b) => Number(b.isDone) - Number(a.isDone) || a.moved - b.moved)
@@ -69,8 +77,11 @@ type Work = {
   tokens: Tokens
 }
 
-/** Gives a place to everything. `choice`: which place something new takes, from the best one. */
-function arrange(work: Work, choice: number, isReseated: boolean) {
+/**
+ * Gives a place to everything. `choice`: which place something new takes, from the best one. `reseated`: the
+ * components that lose theirs and take another one, when they are not pinned.
+ */
+function arrange(work: Work, choice: number, reseated: ItemId[]) {
   const { previous, next, change, sizes, tokens } = work
   const { geometry } = previous
   const room = new Room(next, sizes.next, tokens)
@@ -78,7 +89,7 @@ function arrange(work: Work, choice: number, isReseated: boolean) {
   const isComponent = (id: ItemId) => pins.has(id)
   const waiting = new Set([
     ...change.added.filter((id) => isComponent(id) || room.membersOf(id).length === 0),
-    ...(isReseated ? change.regrouped.filter((id) => isComponent(id) && !pins.get(id)) : []),
+    ...reseated.filter((id) => isComponent(id) && !pins.get(id)),
   ])
 
   for (const id of room.parents.keys()) {
@@ -104,7 +115,10 @@ function arrange(work: Work, choice: number, isReseated: boolean) {
     ),
   )
   const lost = [...change.removed, ...change.regrouped, ...change.moved]
-  const left = new Set(choice === 0 ? lost.map((id) => before.get(id)) : [])
+  const left = new Set([
+    ...(choice === 0 ? lost.map((id) => before.get(id)) : []),
+    ...reseated.filter((id) => !change.regrouped.includes(id)).map((id) => room.holderOf(id)),
+  ])
   const groups = (next.groups ?? []).map(({ id }) => id).sort((a, b) => depth(b) - depth(a))
   for (const id of groups) {
     if (waiting.has(id)) continue
@@ -208,7 +222,7 @@ const shifted = <T extends Point>(place: T, { x, y }: Point): T => ({
   y: place.y + y,
 })
 
-function shiftedRoute({ points, label }: Route, by: Point): Route {
+export function shiftedRoute({ points, label }: Route, by: Point): Route {
   return {
     points: points.map((point) => shifted(point, by)),
     ...(label && { label: { ...label, rect: shifted(label.rect, by) } }),

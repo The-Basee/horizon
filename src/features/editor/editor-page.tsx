@@ -1,5 +1,5 @@
 import { ImagePlus } from 'lucide-react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ProjectMessage } from '@/components/project-message'
 import { ProjectNameField } from '@/components/project-name-field'
 import { ProjectTile } from '@/components/project-tile'
@@ -12,6 +12,7 @@ import { ExportButton } from './export-button'
 import { FolderButton } from './link/folder-button'
 import { FolderProblems } from './link/folder-problems'
 import { PanelButton } from './panel/panel-button'
+import { useShownStore } from './shown-store'
 import { ViewSwitch } from './view-switch'
 import { Views } from './views/views'
 
@@ -47,6 +48,15 @@ export function EditorPage({ projectId, isNew, onLeave }: EditorPageProps) {
     },
     [projectId],
   )
+
+  // what a link goes to can be in the view that is not shown
+  const isHidden = useShownStore(
+    ({ wantedItem, wantedLink }) =>
+      (view === 'document' && wantedItem !== null) || (view === 'canvas' && wantedLink !== null),
+  )
+  useEffect(() => {
+    if (isHidden) show('both')
+  }, [isHidden, show])
 
   useCommands(
     useMemo<Command[]>(

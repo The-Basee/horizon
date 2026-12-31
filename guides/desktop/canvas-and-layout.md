@@ -46,16 +46,30 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
   team. ELK cannot keep a component at a place: `pins.ts` puts back what the person placed, and `router.ts` draws the arrows around it.
   The engine is used unmodified, as a separate file: its licence asks for it.
 - `pnpm bench` lays out the 20 diagrams in both directions and fails on a defect. `pnpm bench m9` runs one, and `pnpm bench --changes`
-  makes the 30 small changes of `benchmarks/changes/`.
+  makes the 30 small changes of `benchmarks/changes/`. `pnpm bench --pins` moves three components of five diagrams by hand.
 
 ## React Flow
 
 - Import `@xyflow/react/style.css`. Our node and edge types draw `src/scene/`, and are declared outside components.
-- Positions come from the geometry through one pure function. A drag ends in a batch, not in local state: from the
-  first one every component is pinned, so nothing moves by itself. **Tidy up** gives all places back to the layout,
-  which starts again from nothing (`relayout`).
+- Positions come from the geometry through one pure function. A drag ends in a batch, not in local state: it pins what
+  was dragged, and all that a dragged group holds. The others stay close to where they were, and move away if needed.
+  One component dropped in another group is not pinned: the person chose the group. A component that changes its group
+  loses its pin (in Rust), unless the same batch pins it again.
+- `Shift+P` and "Keep in place" in the panel pin and unpin (`canvas/arrange.ts`). `P` alone is the pencil.
+- A drag step that takes more than 12 ms draws the arrows as simple lines until the drop.
+- **Tidy up** (`Shift+T`, `src/features/editor/tidy/`) starts again from nothing (`relayout`), around what is pinned. "Tidy up and unpin
+  all" releases the pins too. One that is asked for during another one waits for it. `T` alone is the text.
+- After a change, when the arrows cross at least 8 times and twice as much as in a whole layout, the canvas proposes Tidy up, once
+  (`tidy/use-proposal.ts`). The whole layout is computed in a worker of its own, and never shown by itself.
+- After a new direction, of the diagram or of a group, the pins stay and the canvas asks: "Keep pins" or "Unpin all".
+- A group without a direction has the one of the diagram, also inside a group that has its own (`directionIn` in `src/layout/tree.ts`).
+- When pins leave something on top of something else, `src/layout/pin-conflicts.ts` finds it, and the canvas outlines it
+  and offers "Fix" (moves the fewest pins) and "Unpin". The pins never move by themselves.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
+- With Select, a drag on the empty canvas draws a selection box (`canvas/selection-box.tsx`). It takes each component it touches, a group
+  only when it holds all of it, and no arrow. Shift adds to the selection. With Cmd/Ctrl the box can start on a group or a component.
+- The board moves with the hand (`H`), Space held, the middle button or the wheel.
 - What is dragged goes to the innermost group under the pointer (`src/features/editor/groups/new-groups.ts`), and with the arrow keys to the one
   under its middle. Groups are at most 5 levels deep in the editor: the core does not refuse a deeper file.
 

@@ -4,12 +4,14 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { isMac } from '@/lib/platform'
 import { useProjectStore } from '@/stores/project-store'
 import { fakeLayout } from '@/test/fake-layout'
-import { fakeProjects } from '@/test/fake-projects'
+import { documentText, fakeProjects } from '@/test/fake-projects'
 import { EditorPage } from '..'
+import { useShownStore } from '../shown-store'
 
 beforeEach(async () => {
   fakeLayout()
   vi.stubGlobal('matchMedia', () => ({ matches: false, addListener() {}, removeListener() {} }))
+  documentText.text = '# Architecture'
   fakeProjects('Shop')
   await useProjectStore.getState().load()
 })
@@ -133,4 +135,26 @@ it('does not start a tool of the canvas while typing', async () => {
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(screen.queryByRole('combobox')).toBeNull()
   expect(screen.queryByRole('complementary', { name: 'Details' })).toBeNull()
+})
+
+it('goes from a link of the document to its component on the canvas, and back', async () => {
+  const { document: text } = window
+  documentText.text = 'The [REST API](#c-api) answers.'
+  open()
+  press('1')
+  await userEvent.click(await screen.findByRole('link', { name: 'REST API' }))
+
+  // the canvas was not shown
+  await waitFor(() => expect(canvas()).toBeVisible())
+  await waitFor(() => expect(useShownStore.getState().selection).toEqual(['api']))
+  expect(useShownStore.getState().wantedItem).toBeNull()
+
+  press('3')
+  await waitFor(() => expect(document()).toBeNull())
+  // still selected
+  await userEvent.click(screen.getByRole('button', { name: /details/i }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Show in document' }))
+  const link = await screen.findByRole('link', { name: 'REST API' })
+  await waitFor(() => expect(link).toHaveFocus())
+  expect(text.activeElement).toBe(link)
 })

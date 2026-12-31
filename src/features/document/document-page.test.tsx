@@ -12,11 +12,18 @@ import { DocumentPage } from '.'
 /** A new one for each test: a text that was not saved waits for its project. */
 let ID = ''
 let count = 0
+const shown: string[] = []
 const hash = (markdown: string) => `hash of ${markdown}`
 const make = (markdown: string): Document => ({ markdown, hash: hash(markdown) })
 
 /** The Rust side: one document, saved only over the text it was made from. */
-let rust: { document: Document | null; saves: string[]; hasQuit: boolean; refuses: AppError | null }
+let rust: {
+  document: Document | null
+  saves: string[]
+  typing: boolean[]
+  hasQuit: boolean
+  refuses: AppError | null
+}
 
 const error = (code: AppError['code'], message: string): AppError => ({
   code,
@@ -27,7 +34,7 @@ const error = (code: AppError['code'], message: string): AppError => ({
 beforeEach(() => {
   ID = `p${count++}`
   useQuitStore.setState({ isAsking: false })
-  rust = { document: make('# Shop'), saves: [], hasQuit: false, refuses: null }
+  rust = { document: make('# Shop'), saves: [], typing: [], hasQuit: false, refuses: null }
   mockIPC(
     (command, args) => {
       if (command === 'get_document' && rust.refuses?.code === 'DAMAGED') throw rust.refuses
@@ -37,6 +44,7 @@ beforeEach(() => {
         return rust.document
       }
       if (command === 'quit') rust.hasQuit = true
+      if (command === 'document_typing') rust.typing.push((args as { isTyping: boolean }).isTyping)
       if (command !== 'save_document') return null
       if (rust.refuses) throw rust.refuses
       const { markdown, baseHash } = args as { markdown: string; baseHash: string | null }
@@ -60,7 +68,16 @@ afterEach(async () => {
   stop()
 })
 
-const open = () => render(<DocumentPage projectId={ID} live={null} />)
+const open = () =>
+  render(
+    <DocumentPage
+      projectId={ID}
+      live={null}
+      onShow={(id) => shown.push(id)}
+      wanted={null}
+      onWanted={() => {}}
+    />,
+  )
 
 async function edit() {
   await userEvent.click(await screen.findByRole('radio', { name: 'Edit' }))
@@ -122,6 +139,22 @@ it('saves once, half a second after the last key', async () => {
   await act(() => vi.advanceTimersByTimeAsync(1))
 
   expect(rust.saves).toEqual(['# Shop AB'])
+})
+
+it('tells Rust while something is not saved, so that agents wait', async () => {
+  open()
+  await edit()
+  expect(rust.typing).toEqual([])
+
+  type(' A')
+  type('B')
+  expect(rust.typing).toEqual([true])
+  await waitFor(() => expect(rust.saves).toEqual(['# Shop AB']))
+
+  await waitFor(() => expect(rust.typing).toEqual([true, false]))
+  await changesOutside('# Shop, by an agent')
+  await waitFor(() => expect(editor().state.doc.toString()).toBe('# Shop, by an agent'))
+  expect(rust.typing).toEqual([true, false])
 })
 
 it('saves at once when the text is left', async () => {

@@ -7,6 +7,7 @@ import { measureDiagram } from '../src/layout/measure.ts'
 import { overlaps } from '../src/layout/shapes.ts'
 import { parentsOf } from '../src/layout/tree.ts'
 import type { Geometry, Rect } from '../src/layout/types.ts'
+import { readMixed, TURNED } from './directions.ts'
 import { benchmarkNames, check, layoutInNode, measure, readBenchmark } from './layout.ts'
 
 const directions: Direction[] = ['LR', 'TB']
@@ -28,6 +29,28 @@ describe.each(directions)('the benchmarks from %s', (direction) => {
     expect(geometry.revision).toBe(3)
     expect(looseArrows(diagram, geometry)).toEqual([])
     expect(closestEnds(diagram, geometry)).toBeGreaterThanOrEqual(8)
+  })
+})
+
+describe.each(directions)('group_direction: five diagrams from %s with groups that turn', (direction) => {
+  it.each(Object.keys(TURNED))('%s has no defect, and each group has its own direction', async (name) => {
+    const diagram = readMixed(name, direction)
+
+    const geometry = await layoutInNode(diagram)
+
+    expect(check(diagram, geometry).defects).toEqual([])
+    expect(looseArrows(diagram, geometry)).toEqual([])
+    expect(closestEnds(diagram, geometry)).toBeGreaterThanOrEqual(8)
+    // the layout is free to draw the arrow of a loop backwards, but not most of them
+    const forward = (diagram.connections ?? []).flatMap(({ from, to }) => {
+      const [a, b] = [from, to].map((id) => diagram.components?.find((item) => item.id === id))
+      const group = diagram.groups?.find(({ id }) => id === a?.group)
+      const [start, end] = [geometry.boxes[from], geometry.boxes[to]]
+      if (!group?.direction || a?.group !== b?.group || from === to || !start || !end) return []
+      return [group.direction === 'TB' ? end.y >= start.y + start.h : end.x >= start.x + start.w]
+    })
+    if (name !== 'l2-multi-region') expect(forward.length).toBeGreaterThan(0)
+    expect(forward.filter(Boolean).length).toBeGreaterThanOrEqual(forward.length * 0.7)
   })
 })
 
@@ -140,6 +163,19 @@ describe('the layout', () => {
 
       expect(check(diagram, geometry).defects, `diagram ${seed}`).toEqual([])
       expect(closestEnds(diagram, geometry), `diagram ${seed}`).toBeGreaterThanOrEqual(8)
+    }
+  }, 20_000)
+
+  it('has no defect in 100 random diagrams with mixed directions', async () => {
+    for (let seed = 1; seed <= 100; seed++) {
+      const random = randomDiagram(seed)
+      const groups = random.groups?.map((group, index) => ({
+        ...group,
+        direction: ([null, 'LR', 'TB'] as const)[(seed + index) % 3],
+      }))
+      const diagram = { ...random, groups }
+
+      expect(check(diagram, await layoutInNode(diagram)).defects, `diagram ${seed}`).toEqual([])
     }
   }, 20_000)
 

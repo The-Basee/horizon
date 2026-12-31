@@ -29,12 +29,18 @@ export const commands = {
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
 	/** Remembers what an open project shows. `document_width` is in percent. */
 	saveView: (id: string, view: View, documentWidth: number, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("save_view", { id, view, documentWidth }, options),
+	/** Whether the table of the components in `arch.md` follows the diagram by itself. */
+	setTableRefresh: (id: string, isOn: boolean, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("set_table_refresh", { id, isOn }, options),
 	/** The text of `arch.md`, or `null` when the project has none. */
 	getDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document | null>("get_document", { projectId }, options),
 	/** `base_hash` is the hash of the text the person started from. `DOCUMENT_CHANGED` when it is another one by now. */
 	saveDocument: (projectId: string, markdown: string, baseHash: string | null, options?: InvokeOptions) => __TAURI_INVOKE<Document>("save_document", { projectId, markdown, baseHash }, options),
 	/** Writes an outline with the name of the project. A document that is there stays as it is. */
 	createDocument: (projectId: string, options?: InvokeOptions) => __TAURI_INVOKE<Document>("create_document", { projectId }, options),
+	/** The text with its table of the components made again. Nothing is saved: the interface puts it in what is typed. */
+	componentsTable: (projectId: string, markdown: string, options?: InvokeOptions) => __TAURI_INVOKE<ComponentsTable>("components_table", { projectId, markdown }, options),
+	/** Whether the person has written something that is not saved yet: agents wait before they change the text. */
+	documentTyping: (projectId: string, isTyping: boolean, options?: InvokeOptions) => __TAURI_INVOKE<null>("document_typing", { projectId, isTyping }, options),
 	/** Opens the address of a link in the browser or the mail app of the system. */
 	openLink: (address: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("open_link", { address }, options),
 	/** Writes everything in one file of the Downloads folder. */
@@ -54,6 +60,10 @@ export const commands = {
 	redo: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<HistoryStep | null>("redo", { diagramId }, options),
 	/** Ignored when the diagram has another revision by now. */
 	saveLayout: (diagramId: string, revision: number, geometry: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_layout", { diagramId, revision, geometry }, options),
+	/** The diagrams that agents wait for, until each one is answered. */
+	drawingRequests: (options?: InvokeOptions) => __TAURI_INVOKE<DrawingRequest[]>("drawing_requests", undefined, options),
+	/** `null` when the diagram could not be placed. */
+	answerDrawing: (id: number, drawn: Drawn | null, options?: InvokeOptions) => __TAURI_INVOKE<void>("answer_drawing", { id, drawn }, options),
 	/** What the person drew over a diagram. */
 	getDrawing: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<Mark[]>("get_drawing", { diagramId }, options),
 	/** Replaces the whole drawing. */
@@ -77,6 +87,8 @@ export const commands = {
 	saveExportChoices: (choices: Choices, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_export_choices", { choices }, options),
 	/** Adds an image to a project, under a name made from the one of its file. */
 	importAsset: (projectId: ItemId, fileName: string, data: number[], options?: InvokeOptions) => __TAURI_INVOKE<ImportedAsset>("import_asset", { projectId, fileName, data }, options),
+	/** What was copied, ready to be pasted in this project. Its images are added when the project does not have them. */
+	readCopied: (projectId: ItemId, text: string, options?: InvokeOptions) => __TAURI_INVOKE<Copied>("read_copied", { projectId, text }, options),
 	/** The content of a file that was dropped on the window. The event `files-dragged` has its id. */
 	readDropped: (id: number, options?: InvokeOptions) => __TAURI_INVOKE<number[]>("read_dropped", { id }, options),
 	/**
@@ -121,6 +133,7 @@ export const events = {
 	agentsChanged: makeEvent<AgentsChanged, AgentsChanged>("agents-changed"),
 	diagramChanged: makeEvent<DiagramChanged, DiagramChanged>("diagram-changed"),
 	documentChanged: makeEvent<DocumentChanged, DocumentChanged>("document-changed"),
+	drawingRequested: makeEvent<DrawingRequested, DrawingRequested>("drawing-requested"),
 	filesDragged: makeEvent<FilesDragged, FilesDragged>("files-dragged"),
 	folderChanged: makeEvent<FolderChanged, FolderChanged>("folder-changed"),
 	importProgress: makeEvent<ImportProgress, ImportProgress>("import-progress"),
@@ -195,8 +208,10 @@ export type AppErrorCode = "NOT_FOUND" | "INVALID_VALUE" |
 "IMAGE_REFUSED" | 
 /**  The picture has too many pixels. The message has the largest size that works. */
 "TOO_LARGE" | 
-/**  A folder cannot be linked or read. The message says why. */
+/**  A folder cannot be linked, read or written. The message says why. */
 "FOLDER_REFUSED" | 
+/**  The interface did not draw the diagram in time. */
+"LAYOUT_TIMEOUT" | 
 /**  The data was made by a newer version of the app. */
 "TOO_NEW" | "DAMAGED" | "DISK_FULL" | "READ_ONLY" | "INTERNAL";
 
@@ -324,6 +339,13 @@ export type ComponentPatch = {
 	note?: string | null,
 };
 
+export type ComponentsTable = {
+	/**  The table with its marks, for a text that has none yet. */
+	block: string,
+	/**  The text with its table made again. `null` when it has no marks. */
+	markdown?: string | null,
+};
+
 /**  An arrow between two items, each a component or a group. */
 export type Connection = {
 	id: ItemId,
@@ -340,6 +362,33 @@ export type ConnectionPatch = {
 	to?: Target,
 	kind?: Kind,
 	label?: string | null,
+};
+
+/**  Items with the connections between them, the drawings, and the images that their project added. */
+export type Copied = {
+	horizon: number,
+	groups: Group[],
+	components: Component[],
+	connections: Connection[],
+	marks: Mark[],
+	assets: CopiedAsset[],
+};
+
+export type CopiedAsset = {
+	id: AssetKey,
+	name: string,
+	aliases: string[],
+	/**  A `data:` address. */
+	data: string,
+	/**  The same, for the dark theme. */
+	dark?: string | null,
+};
+
+/**  Something that breaks a rule of the layout, found by the interface. */
+export type Defect = {
+	/**  Such as `LABEL_OVERLAP`. */
+	code: string,
+	items: ItemId[],
 };
 
 /**  What a diagram contains. Its id and its revision belong to the database, not to its content. */
@@ -389,6 +438,23 @@ export type DocumentChanged = {
 	hash: string,
 	/**  `user`, `agent:<name>`, or `file` for the linked folder. */
 	actor: string,
+};
+
+/**  A diagram to draw. It stays in the list until it is answered, so a page that loads again finds it. */
+export type DrawingRequest = {
+	id: number,
+	diagram_id: ItemId,
+};
+
+/**  An agent waits for the picture of a diagram: the interface reads `drawing_requests`. */
+export type DrawingRequested = null;
+
+/**  A diagram as the interface drew it. */
+export type Drawn = {
+	revision: number,
+	/**  The whole picture. */
+	svg: string,
+	defects: Defect[],
 };
 
 /**  A file that a person dropped, to read with `read_dropped`. */
@@ -484,6 +550,8 @@ export type GroupPatch = {
 export type HistoryStep = {
 	revision: number,
 	changed_ids: ItemId[],
+	/**  The batch that was taken back or done again, and who made it. */
+	change: Change,
 };
 
 /**  How far the import of a ZIP is. */
@@ -539,6 +607,8 @@ export type KitIcon = {
 	licence?: string | null,
 	/**  The rules of its owner. */
 	terms_url?: string | null,
+	/**  The other names of an icon the person added. */
+	aliases?: string[],
 };
 
 /**  The whole kit, without its pictures: they are read apart, with `get_assets`. */
@@ -652,6 +722,8 @@ export type ProjectSummary = {
 	view: View,
 	/**  The part of the width that the document takes in `Both`, in percent. */
 	document_width: number,
+	/**  The table of the components in its document follows the diagram by itself. */
+	refreshes_table: boolean,
 };
 
 /**  The person quits: the interface saves what is not saved yet, then calls `quit`. */

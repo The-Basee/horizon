@@ -20,6 +20,7 @@ import { insertDiagram, table } from './blocks'
 import type { Action } from './edit'
 import { bold, code, italic, link } from './inline'
 import { checklist, heading, list, quote } from './lines'
+import { TableMenu } from './table-menu'
 
 const BUTTONS: { label: string; key?: string; icon: LucideIcon; action: Action }[] = [
   { label: 'Heading', icon: Heading, action: heading },
@@ -35,12 +36,15 @@ const BUTTONS: { label: string; key?: string; icon: LucideIcon; action: Action }
 ]
 
 interface ToolbarProps {
+  projectId: string
   /** `null` until the editor is there. */
   view: EditorView | null
+  /** Tells the person what happened. */
+  onSay: (text: string) => void
 }
 
 /** Writes the signs of Markdown for the person. One stop of the Tab key, then the arrows. */
-export function Toolbar({ view }: ToolbarProps) {
+export function Toolbar({ projectId, view, onSay }: ToolbarProps) {
   return (
     <Bar.Root
       aria-label="Format"
@@ -59,6 +63,7 @@ export function Toolbar({ view }: ToolbarProps) {
           />
         </Bar.Button>
       ))}
+      <TableMenu projectId={projectId} view={view} onSay={onSay} />
     </Bar.Root>
   )
 }

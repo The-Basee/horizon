@@ -2,6 +2,7 @@ import type { Diagram, ItemId, Point } from '@/ipc'
 import type { Size, Sizes, Tokens } from './measure.ts'
 import { GAP, isFree, type Room } from './room.ts'
 import { contains, enters, grow, overlaps, segmentsOf, union } from './shapes.ts'
+import { directionIn } from './tree.ts'
 import type { Rect, Route } from './types.ts'
 
 /** The space that the label of an arrow needs around it, between two components: along the arrow, and in its height. */
@@ -15,8 +16,9 @@ const COST = { wrongSide: 200, tooClose: 200, onArrow: 150, push: 400 }
 
 type Link = {
   rect: Rect
-  /** The new item comes after it, in the direction of the diagram. */
+  /** The new item comes after it, in the direction of what holds the two. */
   isAfter: boolean
+  isDown: boolean
   /** The least space between the two, across and down. */
   gap: Size
 }
@@ -26,7 +28,7 @@ type Options = { diagram: Diagram; sizes: Sizes; tokens: Tokens; routes: Route[]
 /** Free places for a new item, the best one first: near what it is connected to, else near the last one of its group. */
 export function placesFor(id: ItemId, room: Room, options: Options): Rect[] {
   const { diagram, routes, tokens } = options
-  const isDown = diagram.direction === 'TB'
+  const isDown = directionIn(diagram, room.holderOf(id)) === 'TB'
   const size = room.sizeOf(id)
   const links = linksOf(id, room, options)
   const others = room.othersOf(id)
@@ -65,7 +67,7 @@ export function placesFor(id: ItemId, room: Room, options: Options): Rect[] {
   const quick = (place: Rect) => toLinks(place) + (field ? outside(field, place) : 0)
   const toLinks = (place: Rect) => {
     if (links.length === 0 && last) return apart(last, place) + distance(last, place) / 4
-    return links.reduce((sum, link) => sum + linkCost(link, place, isDown), 0)
+    return links.reduce((sum, link) => sum + linkCost(link, place), 0)
   }
   const places = [...xs]
     .flatMap((x) => [...ys].map((y) => ({ x, y, ...size })))
@@ -97,23 +99,26 @@ function siblingsOf(id: ItemId, room: Room): Rect[] {
 }
 
 function linksOf(id: ItemId, room: Room, { diagram, sizes }: Options): Link[] {
-  const isDown = diagram.direction === 'TB'
+  const holders = room.parents.get(id) ?? []
   return (diagram.connections ?? []).flatMap((connection): Link[] => {
     const { from, to } = connection
     const other = from === id ? to : to === id ? from : id
     const rect = room.rects.get(other)
     if (other === id || !rect) return []
+    const around = room.parents.get(other) ?? []
+    const both = holders.find((group) => around.includes(group))
+    const isDown = directionIn(diagram, both) === 'TB'
     const label = sizes.labels.get(connection.id)
     const least = { w: isDown ? GAP : 2 * GAP, h: isDown ? 2 * GAP : GAP }
     const gap = label
       ? { w: label.w + LABEL_ROOM.wide, h: Math.max(least.h, label.h + LABEL_ROOM.high) }
       : least
-    return [{ rect, isAfter: to === id, gap }]
+    return [{ rect, isAfter: to === id, isDown, gap }]
   })
 }
 
 /** About the length of the arrow, and more when it would go back or has no room for its label. */
-function linkCost({ rect, isAfter, gap }: Link, place: Rect, isDown: boolean): number {
+function linkCost({ rect, isAfter, isDown, gap }: Link, place: Rect): number {
   const turn = ({ x, y, w, h }: Rect): Rect =>
     isDown ? { x: y, y: x, w: h, h: w } : { x, y, w, h }
   const [from, to] = isAfter ? [turn(rect), turn(place)] : [turn(place), turn(rect)]

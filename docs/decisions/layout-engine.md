@@ -60,7 +60,8 @@ ELK placed everything again.
 | `m9-kubernetes` | 0 | 10 ms | 19 of 19 | 202 / 247 px |
 
 - **Pins (L2.2) need a router that accepts fixed places.** libavoid was the candidate: fast, and nearly clean on these five.
-  L2.2 uses our own `src/layout/router.ts` instead: it knows the labels, and has no defect on the 20 with every component pinned.
+  L2.2 uses our own `src/layout/router.ts` instead: it knows the labels, and has no defect on the 20 with every component pinned,
+  nor on these five with three pins (`pnpm bench --pins`).
 - **A new full layout is not stable.** L2.1 places a new component by itself (`src/layout/incremental.ts`).
 - **The interactive options of ELK do not help.** L2.1 tried them on the 20 diagrams in both directions, with 40 % more components: with
   semi-interactive crossing minimization the result was identical, with interactive layers the components moved further, and with
@@ -88,5 +89,6 @@ ELK placed everything again.
   them.
 - A change during a layout waits for the end of that layout, whose result is dropped. Starting a worker again would take longer.
 - Items without a connection are in the last column (or row) of the diagram or of their group, beside the last connected ones.
-- The direction of a single group is ignored until L2.3.
+- A group with another direction than what is around it is a graph of its own (L2.3): ELK places it alone, then as one box in the graph
+  around it. `SEPARATE_CHILDREN` was not needed for this. The arrows that go into it are drawn by `router.ts`, once everything has its place.
 - The checker also runs in the app, after a small change: with a defect, the diagram is placed whole.

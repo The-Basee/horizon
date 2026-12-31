@@ -4,14 +4,21 @@ import { mix } from '../mix'
 import { type Fade, type Flow, type Picture, toFlow } from '../to-flow'
 
 const DURATION_MS = 200
+/** After Tidy up, everything can move: the eye needs a little longer to follow it. */
+export const TIDY_MS = 300
 
 /**
  * Moves the items to their new place. A picture that arrives during a movement starts from what is on the screen.
  * What the person moves is there at once.
  */
-export function useMovement(picture: Picture, isMoving: boolean): Flow {
+export function useMovement(picture: Picture, isMoving: boolean, isTidying: boolean): Flow {
   const [flow, setFlow] = useState(() => toFlow(picture))
   const onScreen = useRef({ picture, flow })
+  // not a reason to start again: Tidy up is over as soon as its places arrive
+  const duration = useRef(DURATION_MS)
+  useEffect(() => {
+    duration.current = isTidying ? TIDY_MS : DURATION_MS
+  }, [isTidying])
 
   useEffect(() => {
     const from = onScreen.current
@@ -26,10 +33,11 @@ export function useMovement(picture: Picture, isMoving: boolean): Flow {
     const arrows = Object.fromEntries(
       from.flow.edges.map(({ id, data }) => [id, data?.arrows ?? []]),
     )
+    const length = duration.current
     let start: number | undefined
     let frame = requestAnimationFrame(function step(now) {
       start ??= now
-      const progress = (now - start) / DURATION_MS
+      const progress = (now - start) / length
       if (progress >= 1) return show(picture)
       const eased = 1 - (1 - progress) ** 3
       show(

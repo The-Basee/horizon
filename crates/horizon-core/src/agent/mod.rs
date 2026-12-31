@@ -2,11 +2,13 @@
 //!
 //! The changes themselves go through `ops`, like those of the person. Explained in `docs/mcp.md`.
 
+mod drawn;
 mod explain;
 mod short;
 #[cfg(test)]
 mod tests;
 mod text;
+mod writing;
 
 use std::collections::BTreeMap;
 
@@ -14,15 +16,23 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::db::{Db, DbError};
+use crate::document::DocumentError;
+use crate::export::ExportError;
 use crate::import::{self, ImportError};
 use crate::kit::{Kit, KitError};
-use crate::model::{Field, ItemId};
+use crate::model::{AssetKey, Field, ItemId};
 use crate::ops::{
     self, Actor, ApplyError, BatchRequest, DiagramView, IconLookup, MAX_OPERATIONS, OpError,
 };
 use crate::projects::{self, ProjectError, ProjectSummary, now};
+use crate::sync::{self, SyncError};
 
+pub use drawn::{
+    Checked, Defect, Drawn, Rendered, Subject, check, export_diagram, may_export, nothing_to_draw,
+    render, subject, tidy_diagram,
+};
 use short::ShortIds;
+pub use writing::{Change, SectionLine, Text, Written, get_document, update_document};
 
 /// The most texts of one search.
 pub const MAX_TEXTS: usize = 30;
@@ -47,10 +57,29 @@ pub enum AgentError {
     Project(#[from] ProjectError),
     #[error(transparent)]
     Kit(#[from] KitError),
-    #[error("{0}. Nothing was added: correct the SVG and send it again")]
+    #[error("{0}. Nothing was added: correct the picture and send it again")]
     Import(#[from] ImportError),
     #[error(transparent)]
+    Export(#[from] ExportError),
+    #[error(transparent)]
+    Folder(#[from] SyncError),
+    /// The hash of the document as it is now.
+    #[error("{}", stale(.0.as_deref()))]
+    Stale(Option<String>),
+    #[error("{0}")]
+    Section(String),
+    #[error(transparent)]
+    Document(#[from] DocumentError),
+    #[error(transparent)]
     Db(#[from] DbError),
+}
+
+fn stale(hash: Option<&str>) -> String {
+    let now = hash.map_or_else(
+        || "there is no document: leave \"hash\" out to write the first one".to_owned(),
+        |hash| format!("its hash is now {hash}. Call get_document, then send your change again"),
+    );
+    format!("the document is not the one you read. Nothing was written: {now}")
 }
 
 /// One line for each project, the last opened first.
@@ -194,15 +223,39 @@ pub fn search_kit(
     Ok(lines.join("\n"))
 }
 
-/// Adds a picture to a project, and answers the key to use as `icon`.
+/// The picture that an agent adds.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Source {
+    Svg(String),
+    /// In the linked folder.
+    Path(String),
+}
+
+impl Source {
+    /// # Errors
+    /// `Invalid` with both, or with neither.
+    pub fn new(svg: Option<String>, path: Option<String>) -> Result<Self, AgentError> {
+        match (svg, path) {
+            (Some(svg), None) => Ok(Self::Svg(svg)),
+            (None, Some(path)) => Ok(Self::Path(path)),
+            (Some(_), Some(_)) | (None, None) => Err(AgentError::Invalid(
+                "send the text of an \"svg\" or the \"path\" of a file, and not both".to_owned(),
+            )),
+        }
+    }
+}
+
+/// Adds a picture to a project, and answers the key to use as `icon`. `aliases` are other names to find it by.
 ///
 /// # Errors
-/// `NoProject`, `Invalid` without a name, or `Import` when the picture is refused.
+/// `NoProject`, `Invalid` without a name, `Folder` for a path that is not a picture of the linked folder, or `Import`
+/// when the picture is refused.
 pub fn import_asset(
     db: &Db,
     project_id: &str,
     name: &str,
-    svg: String,
+    aliases: &[String],
+    source: Source,
 ) -> Result<String, AgentError> {
     let project = project(db, project_id)?;
     if name.trim().is_empty() {
@@ -210,10 +263,33 @@ pub fn import_asset(
             "send the name of the picture".to_owned(),
         ));
     }
+    import::check_aliases(aliases).map_err(|error| AgentError::Invalid(error.to_string()))?;
     // the import takes the name of a file: without an end of its own, "Node.js" would lose ".js"
-    let saved = import::import_asset(db, project.id, &format!("{name}.svg"), svg.into_bytes())?;
+    let file_name = format!("{name}.svg");
+    let saved = match source {
+        Source::Svg(svg) => import::import_asset(db, project.id, &file_name, svg.into_bytes())?,
+        Source::Path(path) => {
+            let data = sync::read_picture(project.folder.as_deref(), &path)?;
+            import::import_asset(db, project.id, &file_name, data).map_err(|error| match error {
+                // the reader can quote the file: it says nothing of one that is not a picture
+                ImportError::Damaged(_) | ImportError::UnsupportedType => {
+                    SyncError::NoPicture.into()
+                }
+                error => AgentError::from(error),
+            })?
+        }
+    };
+    if let AssetKey::Project(id) = saved.key
+        && !saved.was_there
+        && !aliases.is_empty()
+    {
+        import::rename_image(db, id, &saved.name, aliases)?;
+    }
     let key = String::from(saved.key);
     let mut answer = format!("{key} {}", Value::from(saved.name));
+    if saved.was_there {
+        answer += "\nThe project had this picture already: it keeps its name.";
+    }
     if saved.has_other_font {
         answer += "\nIts text uses a font that Horizon does not have: draw it as shapes to keep its look.";
     }

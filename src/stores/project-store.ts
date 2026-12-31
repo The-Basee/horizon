@@ -30,6 +30,8 @@ type ProjectState = {
   renameProject: (id: string, name: string) => Promise<void>
   /** Remembers what an open project shows. The width of the document is in percent. */
   saveView: (id: string, view: View, documentWidth: number) => Promise<void>
+  /** Whether the table of the components in its document follows the diagram by itself. */
+  setTableRefresh: (id: string, isOn: boolean) => Promise<void>
   duplicateProject: (id: string) => Promise<void>
   deleteProject: (project: ProjectSummary) => Promise<void>
   restoreProject: (id: string) => Promise<void>
@@ -100,6 +102,9 @@ export const useProjectStore = create<ProjectState>()((set, get) => {
         set({ failure: errorMessage(error) })
       }
       if (saving.get(id) === change) saving.delete(id)
+    },
+    setTableRefresh: async (id, isOn) => {
+      await act(() => commands.setTableRefresh(id, isOn))
     },
     duplicateProject: async (id) => {
       await act(() => commands.duplicateProject(id))

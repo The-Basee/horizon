@@ -10,6 +10,8 @@ const TRIES = [
   { clearance: 12, reach: 160 },
   { clearance: 12, reach: 480 },
   { clearance: 12, reach: Number.POSITIVE_INFINITY },
+  // what the checker asks for, then as close as it can be
+  { clearance: 8, reach: Number.POSITIVE_INFINITY },
   { clearance: 4, reach: Number.POSITIVE_INFINITY },
 ]
 /** Between the ends of two arrows on one side, and the least from its corner. */
@@ -263,7 +265,7 @@ function doorsOf(rect: Rect, other: Rect, ends: Point[], clearance: number): Doo
 }
 
 /** When there is no way: from side to side, over what is there. */
-function throughEverything(from: Rect, to: Rect): Point[] {
+export function throughEverything(from: Rect, to: Rect): Point[] {
   const middle = ({ x, y, w, h }: Rect) => ({
     x: Math.round(x + w / 2),
     y: Math.round(y + h / 2),

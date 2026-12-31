@@ -38,6 +38,9 @@ pub struct KitIcon {
     pub licence: Option<String>,
     /// The rules of its owner.
     pub terms_url: Option<String>,
+    /// The other names of an icon the person added.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub aliases: Vec<String>,
 }
 
 impl Kit {
@@ -56,7 +59,7 @@ impl Kit {
         if let Some(project) = project {
             icons.extend(db.read(|c| {
                 let mut statement = c.prepare_cached(
-                    "SELECT id, name, category, source, licence FROM assets WHERE project_id = ?1
+                    "SELECT id, name, aliases, category, source, licence FROM assets WHERE project_id = ?1
                      ORDER BY name COLLATE NOCASE, id",
                 )?;
                 let added = statement.query_map([project.to_string()], |row| {
@@ -68,6 +71,11 @@ impl Kit {
                         source: row.get("source")?,
                         licence: row.get("licence")?,
                         terms_url: None,
+                        aliases: row
+                            .get::<_, String>("aliases")?
+                            .lines()
+                            .map(str::to_owned)
+                            .collect(),
                     })
                 })?;
                 Ok(added.collect::<Result<Vec<_>, _>>()?)
@@ -100,6 +108,7 @@ impl Kit {
                 source: row.get("source")?,
                 licence: row.get("licence")?,
                 terms_url: row.get("terms_url")?,
+                aliases: Vec::new(),
             })
         };
         let icons = connection
@@ -127,6 +136,7 @@ fn clouds(db: &Connection) -> Result<Vec<KitIcon>, DbError> {
             source: row.get("source")?,
             licence: Some("custom".to_owned()),
             terms_url: row.get("terms_url")?,
+            aliases: Vec::new(),
         })
     })?;
     Ok(icons.collect::<Result<_, _>>()?)

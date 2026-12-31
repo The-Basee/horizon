@@ -354,6 +354,38 @@ fn a_diagram_has_at_most_500_components() {
 }
 
 #[test]
+fn another_group_removes_the_pin() {
+    let bench = Bench::new();
+    let ids = bench.send(sample()).unwrap().created;
+    let pin = || {
+        let (diagram, _) = bench.read();
+        let web = diagram.components.iter().find(|c| c.name == "Web");
+        web.unwrap().pin.map(|pin| (pin.x, pin.y))
+    };
+
+    bench
+        .send(json!([{ "op": "move_to_group", "target": ids["web"], "group": ids["outer"] }]))
+        .unwrap();
+    assert_eq!(pin(), Some((-4, 12)), "it did not leave its group");
+
+    bench
+        .send(json!([{ "op": "move_to_group", "target": ids["web"], "group": ids["inner"] }]))
+        .unwrap();
+    assert_eq!(pin(), None);
+    bench.undo().unwrap();
+    assert_eq!(pin(), Some((-4, 12)));
+
+    // the person can choose the place in the same step
+    bench
+        .send(json!([
+            { "op": "move_to_group", "target": ids["web"], "group": ids["inner"] },
+            { "op": "pin", "target": ids["web"], "position": { "x": 8, "y": 16 } },
+        ]))
+        .unwrap();
+    assert_eq!(pin(), Some((8, 16)));
+}
+
+#[test]
 fn an_agent_never_places_anything() {
     let bench = Bench::new();
     let ids = bench.send(sample()).unwrap().created;
@@ -507,6 +539,27 @@ fn undo_restores_geometry() {
 }
 
 #[test]
+fn unpin_all_then_undo() {
+    let bench = Bench::new();
+    let view = || read_diagram(&bench.db, bench.id).unwrap().unwrap();
+    let ids = bench.send(sample()).unwrap().created;
+    let pin = |x: i32| json!({ "op": "pin", "target": ids["db"], "position": { "x": x, "y": 16 } });
+    bench.send(json!([pin(-8)])).unwrap();
+    save_layout(&bench.db, bench.id, 2, "\"pinned\"").unwrap();
+    let before = view();
+
+    bench
+        .send(json!([{ "op": "unpin", "target": ids["db"] }, { "op": "relayout" }]))
+        .unwrap();
+    assert_ne!(view().diagram, before.diagram);
+    assert_eq!(view().geometry, None);
+
+    bench.undo().unwrap();
+    assert_eq!(view().diagram, before.diagram);
+    assert_eq!(view().geometry, before.geometry);
+}
+
+#[test]
 fn only_the_last_layouts_are_kept() {
     let bench = Bench::new();
     for revision in 0..60 {
@@ -596,6 +649,33 @@ fn the_last_changes_are_told_in_words() {
     let texts: Vec<_> = changes.iter().map(|change| change.text.as_str()).collect();
     assert_eq!(texts, ["Removed Data", "Changed Inner", "Changed Data"]);
     assert_eq!(changes[0].actor, "user");
+}
+
+#[test]
+fn undo_and_redo_name_what_they_change_and_who_made_it() {
+    let bench = Bench::new();
+    bench
+        .send(json!([{ "op": "add_component", "name": "API" }]))
+        .unwrap();
+    let request = BatchRequest {
+        diagram_id: bench.id,
+        actor: Actor::agent("Claude Code").unwrap(),
+        operations: serde_json::from_value(json!([
+            { "op": "add_component", "name": "Redis" },
+            { "op": "add_component", "name": "Worker" }
+        ]))
+        .unwrap(),
+        expected_revision: None,
+    };
+    apply_batch(&bench.db, &Kit, request).unwrap();
+
+    let undone = bench.undo().unwrap();
+    assert_eq!(undone.change.actor, "agent:Claude Code");
+    assert_eq!(undone.change.text, "Added Redis and 1 more");
+    assert_eq!(undone.changed_ids.len(), 2);
+    assert_eq!(bench.undo().unwrap().change.actor, "user");
+    assert_eq!(bench.redo().unwrap().change.text, "Added API");
+    assert_eq!(bench.redo().unwrap().change, undone.change);
 }
 
 /// Turns numbers into an operation on items that exist, or on the ones this batch creates.

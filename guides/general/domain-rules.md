@@ -73,9 +73,13 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 ## Document and linked folder
 
 - `arch.md` is standard Markdown. The app never rewrites it without an action of the person; the generated Components table changes only
-  its marked section (FR-DOC-005, FR-DOC-007).
+  its marked section (FR-DOC-005, FR-DOC-007). It is made again when the person asks, or at each change of the diagram when they chose so.
+- A link to a component is `[name](#c-<id>)`. Horizon follows it to the canvas; on GitHub it goes nowhere, and does no harm.
+- After a new name, a link says the new one only if it said exactly the old one.
 - A linked folder receives `arch.md`, `horizon/diagram.svg`, `horizon/diagram.json`, and the imported images in use in `horizon/assets/`.
   Nothing else is written. The same diagram always gives the same file, so git shows small changes.
+- The icons of an official cloud pack are never copied to the folder: their terms may not allow it. The diagram keeps their keys, and on a
+  computer without the pack, the canvas says which one to import. An agent is told to keep them.
 - `diagram.svg` is only written, while the project is open: the interface draws it. The other files follow in the background too.
 - A file changed outside is loaded. If both sides changed, the app asks which to keep and saves a copy of the other (FR-DAT-005).
 - A damaged file, or one with the conflict marks of git, is never overwritten (E-10).

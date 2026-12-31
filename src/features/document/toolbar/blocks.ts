@@ -1,7 +1,7 @@
 import { type Action, isBlank, linesOf } from './edit'
 
 /** Writes a block of its own after the selected lines, with the empty lines that Markdown wants around it. */
-function insert(block: string, select: string): Action {
+export function insert(block: string, select: string): Action {
   return (text, selection) => {
     const line = linesOf(text, selection).at(-1) ?? selection
     const isEmpty = isBlank(text, line)

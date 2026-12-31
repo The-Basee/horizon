@@ -1,6 +1,6 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
 import { expect, it } from 'vitest'
-import { loadIcons, useAssetStore } from './asset-store'
+import { loadIcons, reloadAssets, useAssetStore } from './asset-store'
 
 /** A kit that has every icon but `missing`. `asked` holds the keys of each call. */
 function fakeKit() {
@@ -46,4 +46,18 @@ it('asks again after the kit could not be read', async () => {
   await loadIcons(withIcons('kafka'))
 
   expect(useAssetStore.getState().assets).toHaveProperty('kafka')
+})
+
+it('knows what is not on this computer, until an import brings it', async () => {
+  const kit = { icons: [] as string[] }
+  mockIPC(() => kit.icons.map((key) => ({ key, light: key, background: 'none' })))
+  const missing = () =>
+    useAssetStore.getState().missing.filter((key) => String(key).startsWith('gcp:'))
+  await loadIcons(withIcons('gcp:run', 'gcp:gke'))
+  expect(missing()).toEqual(['gcp:run', 'gcp:gke'])
+
+  kit.icons = ['gcp:gke']
+  await reloadAssets('gcp:')
+
+  expect(missing()).toEqual(['gcp:run'])
 })

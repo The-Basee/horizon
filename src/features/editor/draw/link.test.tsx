@@ -20,7 +20,7 @@ const DIAGRAM: Diagram = {
 }
 
 /** The Rust side: every diagram since the start, and the drawing. */
-let rust: { history: Diagram[]; revision: number; marks: Mark[]; error: unknown }
+let rust: { history: Diagram[]; savedAt: number; revision: number; marks: Mark[]; error: unknown }
 const now = () => rust.history.at(-1) ?? {}
 
 function apply(diagram: Diagram, operation: Operation): Diagram {
@@ -46,6 +46,8 @@ async function changed() {
   return revision
 }
 
+const CHANGE = { id: 'batch', text: 'Changed something', actor: 'user' }
+
 beforeEach(() => {
   fakeLayout()
   useToolStore.setState(useToolStore.getInitialState())
@@ -57,7 +59,7 @@ beforeEach(() => {
   for (const name of ['clientHeight', 'offsetHeight'] as const) {
     vi.spyOn(HTMLElement.prototype, name, 'get').mockReturnValue(600)
   }
-  rust = { history: [DIAGRAM], revision: 1, marks: [], error: null }
+  rust = { history: [DIAGRAM], savedAt: 0, revision: 1, marks: [], error: null }
   mockIPC(
     async (command, args) => {
       if (command === 'get_diagram') {
@@ -65,13 +67,17 @@ beforeEach(() => {
       }
       if (command === 'get_drawing' || command === 'search_kit') return []
       if (command === 'save_drawing') rust.marks = (args as { marks: Mark[] }).marks
+      if (command === 'recent_changes') {
+        return rust.history.length > 1 ? [{ ...CHANGE, at: rust.savedAt }] : []
+      }
       if (command === 'undo') {
         rust.history.pop()
-        return { revision: await changed(), changed_ids: [] }
+        return { revision: await changed(), changed_ids: [], change: { ...CHANGE, at: 0 } }
       }
       if (command === 'apply_batch') {
         if (rust.error) throw rust.error
         const { operations } = args as { operations: Operation[] }
+        rust.savedAt = Date.now()
         rust.history.push(operations.reduce(apply, now()))
         return { revision: await changed(), created: { link: 'link', new: 'new' }, changed_ids: [] }
       }

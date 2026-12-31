@@ -37,7 +37,7 @@ fn pictures_of(folder: &Path) -> Vec<PathBuf> {
     pictures
 }
 
-pub(super) fn is_picture(path: &Path) -> bool {
+pub(crate) fn is_picture(path: &Path) -> bool {
     path.extension()
         .and_then(|end| end.to_str())
         .is_some_and(|end| PICTURES.contains(&end.to_ascii_lowercase().as_str()))

@@ -1,7 +1,15 @@
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import {
+  type KeyboardEvent,
+  type Ref,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { Kbd } from '@/components/ui/kbd'
 import type { ItemId } from '@/ipc'
-import { takesKeys } from '@/lib/takes-keys'
+import { asksFor, keysOf, withKeys } from '@/lib/shortcuts'
 import type { Apply } from '../panel/hooks/use-save'
 import { useQuickEntry } from './hooks/use-quick-entry'
 import { Preview } from './preview'
@@ -9,7 +17,13 @@ import { Preview } from './preview'
 /** More pasted lines than this scroll. */
 const MOST_ROWS = 6
 
+export type QuickEntryHandle = {
+  /** Writes a text that was pasted on the canvas, after what is there. Enter sends it. */
+  propose: (text: string) => void
+}
+
 interface QuickEntryProps {
+  ref?: Ref<QuickEntryHandle>
   projectId: string
   apply: Apply
   onAdded: (ids: ItemId[]) => void
@@ -18,7 +32,7 @@ interface QuickEntryProps {
 }
 
 /** Writes connections as text, `api > postgres: SQL`. Always there, in the bar of the tools. */
-export function QuickEntry({ projectId, apply, onAdded, onLeave }: QuickEntryProps) {
+export function QuickEntry({ ref, projectId, apply, onAdded, onLeave }: QuickEntryProps) {
   const entry = useQuickEntry({ projectId, apply, onAdded })
   const { text, change, plan, problem, isSending, send } = entry
   const field = useRef<HTMLTextAreaElement>(null)
@@ -27,11 +41,18 @@ export function QuickEntry({ projectId, apply, onAdded, onLeave }: QuickEntryPro
   const [isAsked, setIsAsked] = useState(false)
   const previewId = useId()
 
-  useEffect(() => {
+  useImperativeHandle(ref, () => ({
+    propose: (pasted) => {
+      if (isSending) return
+      change(text.trim() ? `${text}\n${pasted}` : pasted)
+      setIsAsked(false)
+      field.current?.focus()
+    },
+  }))
+
+  useLayoutEffect(() => {
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      const { target, key, metaKey, ctrlKey, altKey, shiftKey } = event
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey || shiftKey) return
-      if (key.toLowerCase() !== 'q' || takesKeys(target)) return
+      if (!asksFor(event, 'quickEntry')) return
       // or the letter is typed in the field
       event.preventDefault()
       field.current?.focus()
@@ -68,9 +89,7 @@ export function QuickEntry({ projectId, apply, onAdded, onLeave }: QuickEntryPro
         aria-label="Write a connection"
         aria-describedby={text.trim() ? previewId : undefined}
         aria-invalid={isAsked && problem !== null}
-        title={
-          'Write a connection (Q): api > postgres: SQL\n> request, ~> async, <> two-way, - relation'
-        }
+        title={`${withKeys('Write a connection', 'quickEntry')}: api > postgres: SQL\n> request, ~> async, <> two-way, - relation`}
         placeholder="api > postgres: SQL"
         rows={Math.min(MOST_ROWS, text.split('\n').length)}
         wrap="off"
@@ -89,7 +108,7 @@ export function QuickEntry({ projectId, apply, onAdded, onLeave }: QuickEntryPro
       />
       {text ? null : (
         <Kbd aria-hidden className="mt-1.75">
-          Q
+          {keysOf('quickEntry')}
         </Kbd>
       )}
       {text.trim() ? (

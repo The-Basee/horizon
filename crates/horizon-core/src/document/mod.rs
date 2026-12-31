@@ -2,6 +2,9 @@
 
 mod link;
 mod sections;
+mod table;
+
+use std::collections::HashMap;
 
 use rusqlite::{Connection, OptionalExtension};
 use serde::Serialize;
@@ -9,7 +12,8 @@ use sha2::{Digest, Sha256};
 use specta::Type;
 
 pub use link::may_open;
-pub use sections::{Section, SectionError, replace_section, sections};
+pub use sections::{Section, SectionError, add_section, find_section, replace_section, sections};
+pub use table::{ComponentsTable, MarkError, components_table};
 
 use crate::db::{Db, DbError};
 use crate::model::ItemId;
@@ -58,6 +62,8 @@ pub enum DocumentError {
     #[error("a document has at most 1 MB")]
     TooLarge,
     #[error(transparent)]
+    Marks(#[from] MarkError),
+    #[error(transparent)]
     Project(#[from] ProjectError),
 }
 
@@ -102,7 +108,8 @@ pub fn save(
         }
         let now = now();
         if let Some(old) = current {
-            keep_version(db, project, &old.markdown, actor, now)?;
+            let is_new = replaces_most(&old.markdown, &new.markdown);
+            keep_version(db, project, &old.markdown, actor, now, is_new)?;
         }
         store(db, project, &new.markdown, now)?;
         Ok(new)
@@ -119,10 +126,40 @@ pub fn create(db: &Db, project: ItemId) -> Result<Document, DocumentError> {
         if let Some(document) = load(db, project)? {
             return Ok(document);
         }
-        let markdown = titled(&name, OUTLINE);
+        let markdown = outline(&name);
         store(db, project, &markdown, now())?;
         Ok(Document::new(markdown))
     })
+}
+
+/// What a new document starts from.
+pub(crate) fn outline(name: &str) -> String {
+    titled(name, OUTLINE)
+}
+
+/// Whether less than half of the text is left, by its lines.
+pub(crate) fn replaces_most(old: &str, new: &str) -> bool {
+    let all: usize = old.lines().map(|line| line.trim().len()).sum();
+    shared(old, new) * 2 < all
+}
+
+/// How many characters of each line two texts share, whatever the order of the lines.
+fn shared(old: &str, new: &str) -> usize {
+    let mut lines: HashMap<&str, usize> = HashMap::new();
+    for line in new.lines() {
+        *lines.entry(line.trim()).or_default() += 1;
+    }
+    old.lines()
+        .map(str::trim)
+        .filter(|line| {
+            lines.get_mut(line).is_some_and(|left| {
+                let is_there = *left > 0;
+                *left = left.saturating_sub(1);
+                is_there
+            })
+        })
+        .map(str::len)
+        .sum()
 }
 
 /// A document that Horizon ships, under the name of the project.
@@ -148,7 +185,7 @@ pub(crate) fn store(
     Ok(())
 }
 
-fn load(db: &Connection, project: ItemId) -> Result<Option<Document>, DbError> {
+pub(crate) fn load(db: &Connection, project: ItemId) -> Result<Option<Document>, DbError> {
     let markdown = db
         .prepare_cached("SELECT markdown FROM documents WHERE project_id = ?1")?
         .query_row([project.to_string()], |row| row.get(0))
@@ -157,13 +194,14 @@ fn load(db: &Connection, project: ItemId) -> Result<Option<Document>, DbError> {
 }
 
 /// Keeps the text that `actor` replaces. The first change after another author always keeps it, so that a bad change
-/// of an agent never costs the work of the person.
+/// of an agent never costs the work of the person. So does a change that leaves less than half of it: `is_new`.
 fn keep_version(
     db: &Connection,
     project: ItemId,
     markdown: &str,
     actor: &Actor,
     now: i64,
+    is_new: bool,
 ) -> Result<(), DbError> {
     let project = project.to_string();
     let actor = actor.to_string();
@@ -171,7 +209,9 @@ fn keep_version(
         .prepare_cached(LAST_VERSION)?
         .query_row([&project], |row| Ok((row.get(0)?, row.get(1)?)))
         .optional()?;
-    if last.is_some_and(|(by, at)| by == actor && (0..VERSION_TIME).contains(&(now - at))) {
+    let is_recent =
+        last.is_some_and(|(by, at)| by == actor && (0..VERSION_TIME).contains(&(now - at)));
+    if is_recent && !is_new {
         return Ok(());
     }
     db.prepare_cached(
@@ -297,7 +337,9 @@ mod tests {
         let (db, project, _folder) = store_with_project();
         let agent = Actor::agent("claude-code").unwrap();
 
-        for (text, actor) in [
+        // most of the text stays each time
+        let text = |n: &str| format!("the same long line\n{n}");
+        for (n, actor) in [
             ("1", &Actor::User),
             ("2", &Actor::User),
             ("3", &Actor::User),
@@ -305,21 +347,48 @@ mod tests {
             ("5", &agent),
             ("6", &Actor::User),
         ] {
-            write(&db, project, text, actor);
+            write(&db, project, &text(n), actor);
         }
 
         let kept = [("1", "user"), ("3", "agent:claude-code"), ("5", "user")];
         assert_eq!(
             versions(&db),
-            kept.map(|(text, actor)| (text.to_owned(), actor.to_owned()))
+            kept.map(|(n, actor)| (text(n), actor.to_owned()))
         );
+    }
+
+    #[test]
+    fn a_text_that_is_replaced_is_always_kept() {
+        let (db, project, _folder) = store_with_project();
+        let agent = Actor::agent("claude-code").unwrap();
+
+        for text in ["one", "two", "three"] {
+            write(&db, project, text, &agent);
+        }
+
+        let kept: Vec<_> = versions(&db).into_iter().map(|(text, _)| text).collect();
+        assert_eq!(kept, ["one", "two"]);
+    }
+
+    #[test]
+    fn half_of_a_text() {
+        for (old, new, is_most) in [
+            ("a\nb\nc\nd", "d\nc\nx", false),
+            ("a\nb\nc\nd", "d\n\nx", true),
+            ("a\na\na", "a", true),
+            ("  a\r\n", "a", false),
+            ("", "a", false),
+            ("a", "", true),
+        ] {
+            assert_eq!(replaces_most(old, new), is_most, "{old:?} {new:?}");
+        }
     }
 
     #[test]
     fn versions_limit() {
         let (db, project, _folder) = store_with_project();
         let keep = |text: &str, now| {
-            db.write(|db| keep_version(db, project, text, &Actor::User, now))
+            db.write(|db| keep_version(db, project, text, &Actor::User, now, false))
                 .unwrap();
         };
 
