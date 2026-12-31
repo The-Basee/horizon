@@ -1,13 +1,15 @@
-# The jobs that differ on each system. Minutes of macOS and Windows are paid in a private repository, so those two run
-# only when a person starts them: gh workflow run systems.yml --ref <branch>
+# Everything that a change of texts alone cannot break. The first two jobs differ on each system. Minutes of macOS and
+# Windows are paid in a private repository, so those run only when a person starts them:
+# gh workflow run systems.yml --ref <branch>
 name: systems
 on:
   workflow_dispatch:
   pull_request:
+    branches-ignore: [main]
     # no test and no build reads these. docs/contract.md, docs/design and kit/**/*.md are read: they stay out of the list
     paths-ignore: &texts ["*.md", "guides/**", "docs/assets/**", "docs/decisions/**", "docs/issues/**"]
   push:
-    branches: [develop, main]
+    branches: [develop]
     paths-ignore: *texts
 permissions:
   contents: read
@@ -35,3 +37,28 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
       - run: pnpm tauri build --debug --no-bundle
+  web-tests:
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/setup
+        with:
+          rust: "false"
+      - run: pnpm vitest run
+      - run: pnpm bench
+      - run: pnpm build
+      - run: pnpm build:site
+  # known problems of what others wrote, and its licences: docs/security.md
+  dependencies:
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/setup
+      - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
+        with:
+          tool: cargo-audit@0.23.0,cargo-deny@0.22.3
+      - run: pnpm audit --audit-level high
+      - run: cargo audit
+      - run: cargo deny check
