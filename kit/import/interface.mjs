@@ -1,5 +1,5 @@
 // `pnpm kit:import:interface`: writes kit/packs/interface/ from Lucide, at the version of the icons of the app.
-// The npm packages have no categories, so the release itself is read.
+// The npm packages have the same pictures without their categories, so the release itself is read.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -31,6 +31,10 @@ try {
   const address = 'https://github.com/lucide-icons/lucide'
   execFileSync('git', ['-c', 'advice.detachedHead=false', 'clone', '-q', '--depth', '1', '--branch', version, address, release])
   const icons = join(release, 'icons')
+  const licence = readFileSync(join(release, 'LICENSE'), 'utf8')
+  // the licence lists the icons that come from Feather, under the names they had
+  const feather = new Set(licence.match(/Feather project:\s+(.+)/)[1].split(', '))
+  const isFeather = (slug, aliases) => [slug, ...aliases.map(({ name }) => name)].some((name) => feather.has(name))
   made = readdirSync(icons)
     .filter((file) => file.endsWith('.json'))
     .sort()
@@ -52,14 +56,15 @@ try {
           key: `lucide:${slug}`,
           name: name[0].toUpperCase() + name.slice(1),
           aliases: [...new Set(others)],
-          category: categories[0],
+          category: words(categories[0]),
           light: `${slug}.svg`,
-          source: `https://github.com/lucide-icons/lucide/blob/${version}/icons/${slug}.svg`,
-          licence: 'ISC',
+          source: `npm:lucide-static@${version}#${slug}`,
+          licence: isFeather(slug, aliases) ? 'ISC AND MIT' : 'ISC',
+          terms_url: 'https://lucide.dev/license',
         },
       ]
     })
-  writeFileSync(new URL('LICENSE-lucide.txt', folder), readFileSync(join(release, 'LICENSE')))
+  writeFileSync(new URL('LICENSE-lucide.txt', folder), licence)
 } finally {
   rmSync(release, { recursive: true, force: true })
 }
