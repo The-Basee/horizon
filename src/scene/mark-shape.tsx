@@ -7,6 +7,8 @@ import type { Theme } from './theme.ts'
 /** The text that a person writes on the canvas. */
 export const MARK_TEXT = { size: 18, line: 24, weight: 500, tracking: 0 }
 export const MARK_WIDTH = 2
+/** A rectangle, a diamond or a circle. */
+const FIGURE_WIDTH = 3
 
 interface MarkShapeProps {
   mark: Mark
@@ -27,7 +29,7 @@ export function MarkShape({ mark: { shape, color }, theme }: MarkShapeProps) {
       d={markPath(shape)}
       fill="none"
       stroke={paint.color}
-      strokeWidth={MARK_WIDTH}
+      strokeWidth={shape.type === 'figure' ? FIGURE_WIDTH : MARK_WIDTH}
       strokeLinecap="round"
       strokeLinejoin="round"
     />
