@@ -101,9 +101,10 @@ export function FlowCanvas({
     return union(bounds.w > 0 ? [bounds, ...drawn] : drawn) ?? bounds
   }, [picture, marks])
   const newBox = newId ? boxes[newId] : undefined
-  const [firstView] = useState(() => {
+  const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
-    return fitTo(bounds, { width, height }, SMALLEST_AT_OPENING)
+    const size = { width, height }
+    return { size, view: fitTo(bounds, size, SMALLEST_AT_OPENING) }
   })
 
   const leaveSelection = useCallback(() => onSelect([]), [onSelect])
@@ -137,7 +138,7 @@ export function FlowCanvas({
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       zIndexMode="manual"
-      defaultViewport={firstView}
+      defaultViewport={opening.view}
       minZoom={ZOOM.smallest}
       maxZoom={ZOOM.largest}
       panOnScroll
@@ -163,7 +164,7 @@ export function FlowCanvas({
         bgColor="transparent"
       />
       <DrawLayer onTake={leaveSelection} />
-      <ViewControls bounds={bounds} />
+      <ViewControls bounds={bounds} openedAt={opening.size} />
       {renaming ? (
         <RenameInPlace
           key={renaming}

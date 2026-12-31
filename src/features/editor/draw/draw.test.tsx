@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { Mark } from '@/ipc'
+import { markTextWidth } from '@/lib/mark-text-width'
 import { fakeLayout } from '@/test/fake-layout'
 import { fakeProject } from '@/test/fake-projects'
 import { Views } from '../views/views'
@@ -171,4 +172,18 @@ it('invites to start until something is drawn', async () => {
   await saved()
   press('Escape')
   expect(screen.queryByRole('heading', { name: 'Start with a component' })).toBeNull()
+})
+
+it('opens with the whole drawing in the space beside the details', async () => {
+  // the canvas has the whole width until the details are there
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1300)
+  await open(NOTE)
+
+  // in the middle of the 1000 pixels that are left
+  const x = () => {
+    const style = document.querySelector<HTMLElement>('.react-flow__viewport')?.style.transform
+    return Number.parseFloat(style?.split('(')[1] ?? '')
+  }
+  const width = Math.ceil(markTextWidth('test'))
+  await waitFor(() => expect(x() + 300 + width / 2).toBeCloseTo(500, 0))
 })
