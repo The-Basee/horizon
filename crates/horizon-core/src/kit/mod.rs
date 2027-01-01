@@ -1,7 +1,7 @@
 //! The icons: those of `kit.db`, shipped with the app, and those a person added to a project.
 
 mod list;
-mod normal;
+pub(crate) mod normal;
 mod picture;
 #[cfg(test)]
 pub(crate) mod tests;
@@ -9,7 +9,7 @@ pub(crate) mod tests;
 use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
-use std::sync::{Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use rusqlite::{Connection, OpenFlags, OptionalExtension};
 use serde::Serialize;
@@ -24,6 +24,10 @@ use normal::{normal, typing_errors, words};
 #[cfg(test)]
 pub(crate) use picture::data_uri;
 pub use picture::{AssetData, Background};
+pub(crate) use picture::{base64, from_base64};
+
+/// The pack of the icons that the person downloaded from the clouds.
+const CLOUDS: &str = "clouds";
 
 const EXACT: usize = 100;
 const NAME_STARTS: usize = 80;
@@ -57,7 +61,7 @@ pub enum KitError {
 pub struct KitHit {
     pub key: AssetKey,
     pub name: String,
-    /// `null` for an icon the person added.
+    /// `null` for an icon the person added, unless it was in the folder of a ZIP.
     pub category: Option<String>,
     /// `null` for an icon the person added.
     pub pack: Option<String>,
@@ -79,6 +83,10 @@ struct Entry {
 
 /// The pack of the icons that name nothing in particular. Their aliases are subjects, not other names.
 const INTERFACE: &str = "interface";
+/// The pack of the logos.
+const TECHNOLOGIES: &str = "tech";
+/// The pack of the large drawings, which are too small to be read on a card.
+const ILLUSTRATIONS: &str = "illustrations";
 
 impl Entry {
     /// `aliases` has one on each line.
@@ -103,9 +111,13 @@ impl Entry {
         }
     }
 
-    /// Among equal matches, a generic component or a technology goes before these.
-    fn is_interface(&self) -> bool {
-        self.hit.pack.as_deref() == Some(INTERFACE)
+    /// Among equal matches: a generic component or a technology goes before an interface icon, and an illustration is last.
+    fn place(&self) -> u8 {
+        match self.hit.pack.as_deref() {
+            Some(INTERFACE) => 1,
+            Some(ILLUSTRATIONS) => 2,
+            _ => 0,
+        }
     }
 
     fn points(&self, text: &str) -> Option<usize> {
@@ -162,6 +174,8 @@ pub struct Kit {
     entries: Vec<Entry>,
     /// The place in `entries` of each key, old ones included.
     by_key: HashMap<String, usize>,
+    /// The icons of the official packs, which are in the data of the person.
+    clouds: Mutex<Arc<Vec<Entry>>>,
 }
 
 impl Kit {
@@ -184,7 +198,7 @@ impl Kit {
             })?
             .collect::<Result<Vec<_>, _>>()?;
         // among equal matches, the first one is taken
-        entries.sort_by_key(Entry::is_interface);
+        entries.sort_by_key(Entry::place);
         let mut by_key: HashMap<String, usize> = entries
             .iter()
             .enumerate()
@@ -204,7 +218,41 @@ impl Kit {
             connection: Mutex::new(connection),
             entries,
             by_key,
+            clouds: Mutex::default(),
         })
+    }
+
+    /// Reads the names of the cloud icons again: when the app starts, and when they change.
+    ///
+    /// # Errors
+    /// When the data cannot be read.
+    pub fn read_clouds(&self, db: &Db) -> Result<(), DbError> {
+        let entries = db.read(|db| {
+            let mut statement =
+                db.prepare("SELECT key, name, category, aliases FROM cloud_icons ORDER BY key")?;
+            let entries = statement.query_map([], |row| {
+                let category: String = row.get("category")?;
+                let category_words = words(&category);
+                let hit = KitHit {
+                    key: AssetKey::Kit(row.get("key")?),
+                    name: row.get("name")?,
+                    category: Some(category),
+                    pack: Some(CLOUDS.to_owned()),
+                };
+                let mut entry = Entry::new(hit, &row.get::<_, String>("aliases")?);
+                // "aws s3" has the name of its cloud
+                entry.words.extend(category_words);
+                Ok(entry)
+            })?;
+            Ok(entries.collect::<Result<Vec<_>, _>>()?)
+        })?;
+        *self.clouds.lock().unwrap_or_else(PoisonError::into_inner) = Arc::new(entries);
+        Ok(())
+    }
+
+    fn clouds(&self) -> Arc<Vec<Entry>> {
+        let clouds = self.clouds.lock().unwrap_or_else(PoisonError::into_inner);
+        clouds.clone()
     }
 
     /// The icons of the kit and of this project that match, the best first, at most 100. Without a text, the last
@@ -220,11 +268,12 @@ impl Kit {
         limit: usize,
     ) -> Result<Vec<KitHit>, KitError> {
         let limit = limit.min(MAX_RESULTS);
+        let clouds = self.clouds();
         let (imported, used) = db.read(|c| Ok((imported(c, project)?, used(c, project)?)))?;
         // an icon of another project cannot be used here
         let used: Vec<(&Entry, bool)> = used
             .iter()
-            .filter_map(|(key, is_here)| Some((self.entry(key, &imported)?, *is_here)))
+            .filter_map(|(key, is_here)| Some((self.entry(key, &imported, &clouds)?, *is_here)))
             .collect();
 
         let mut hits: Vec<KitHit> = Vec::new();
@@ -258,7 +307,10 @@ impl Kit {
         let mut sent = HashSet::new();
         for key in keys.iter().filter(|key| sent.insert(*key)) {
             let data = match key {
-                AssetKey::Kit(name) => self.picture(key, name)?,
+                AssetKey::Kit(name) => match self.picture(key, name)? {
+                    None => db.read(|c| cloud_picture(c, key, name))?,
+                    found => found,
+                },
                 AssetKey::Project(id) => db.read(|c| imported_picture(c, key, *id))?,
             };
             found.extend(data);
@@ -266,9 +318,11 @@ impl Kit {
         Ok(found)
     }
 
-    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed.
+    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed,
+    /// and an illustration is never given: the name becomes a card.
     #[must_use]
     pub fn named(&self, names: &[String]) -> Vec<Option<AssetKey>> {
+        let clouds = self.clouds();
         names
             .iter()
             .map(|name| {
@@ -279,10 +333,27 @@ impl Kit {
                 }
                 self.entries
                     .iter()
+                    .chain(clouds.iter())
+                    .filter(|entry| entry.hit.pack.as_deref() != Some(ILLUSTRATIONS))
                     .find(|entry| entry.points(&text) == Some(EXACT))
                     .map(|entry| entry.hit.key.clone())
             })
             .collect()
+    }
+
+    /// The name of the technology that an icon stands for. `None` when it is generic, or a picture of the person.
+    #[must_use]
+    pub fn technology(&self, key: &AssetKey) -> Option<String> {
+        let AssetKey::Kit(name) = key else {
+            return None;
+        };
+        if let Some(&at) = self.by_key.get(name) {
+            let hit = &self.entries[at].hit;
+            return (hit.pack.as_deref() == Some(TECHNOLOGIES)).then(|| hit.name.clone());
+        }
+        let clouds = self.clouds();
+        let entry = clouds.iter().find(|entry| entry.hit.key == *key)?;
+        Some(entry.hit.name.clone())
     }
 
     fn picture(&self, key: &AssetKey, name: &str) -> rusqlite::Result<Option<AssetData>> {
@@ -303,11 +374,19 @@ impl Kit {
             .optional()
     }
 
-    fn entry<'a>(&'a self, key: &AssetKey, imported: &'a [Entry]) -> Option<&'a Entry> {
-        match key {
-            AssetKey::Kit(name) => self.by_key.get(name).map(|&at| &self.entries[at]),
-            AssetKey::Project(_) => imported.iter().find(|entry| entry.hit.key == *key),
+    fn entry<'a>(
+        &'a self,
+        key: &AssetKey,
+        imported: &'a [Entry],
+        clouds: &'a [Entry],
+    ) -> Option<&'a Entry> {
+        if let AssetKey::Kit(name) = key
+            && let Some(&at) = self.by_key.get(name)
+        {
+            return Some(&self.entries[at]);
         }
+        let mut others = imported.iter().chain(clouds);
+        others.find(|entry| entry.hit.key == *key)
     }
 
     fn ranked(
@@ -324,16 +403,18 @@ impl Kit {
         if typed.is_empty() {
             return Ok(Vec::new());
         }
+        let clouds = self.clouds();
         let with_all_words: HashSet<&AssetKey> = if is_one_letter(&typed) {
             HashSet::new()
         } else {
             let in_kit = self.with_all_words(&words)?;
             in_kit
                 .into_iter()
-                // the icons of a project have no index
+                // the icons of a project and of the clouds have no index
                 .chain(
                     imported
                         .iter()
+                        .chain(clouds.iter())
                         .filter(|entry| words.iter().all(|word| entry.words.contains(word))),
                 )
                 .map(|entry| &entry.hit.key)
@@ -342,7 +423,7 @@ impl Kit {
 
         let mut found = Vec::new();
         let mut others = Vec::new();
-        for entry in imported.iter().chain(&self.entries) {
+        for entry in imported.iter().chain(clouds.iter()).chain(&self.entries) {
             let all_words = || with_all_words.contains(&entry.hit.key).then_some(ALL_WORDS);
             match entry.points(&typed).or_else(all_words) {
                 Some(points) => found.push((points, entry)),
@@ -365,7 +446,7 @@ impl Kit {
             (
                 Reverse(points),
                 is_shipped,
-                entry.is_interface(),
+                entry.place(),
                 entry.name.clone(),
             )
         });
@@ -405,7 +486,8 @@ impl Kit {
 
 impl IconLookup for Kit {
     fn exists(&self, key: &str) -> bool {
-        self.by_key.contains_key(key)
+        let is_key = |entry: &Entry| matches!(&entry.hit.key, AssetKey::Kit(other) if other == key);
+        self.by_key.contains_key(key) || self.clouds().iter().any(is_key)
     }
 
     fn suggest(&self, key: &str) -> Vec<String> {
@@ -423,12 +505,12 @@ fn imported(db: &Connection, project: Option<ItemId>) -> Result<Vec<Entry>, DbEr
         return Ok(Vec::new());
     };
     let mut statement =
-        db.prepare_cached("SELECT id, name, aliases FROM assets WHERE project_id = ?1")?;
+        db.prepare_cached("SELECT id, name, aliases, category FROM assets WHERE project_id = ?1")?;
     let entries = statement.query_map([project.to_string()], |row| {
         let hit = KitHit {
             key: AssetKey::Project(word(row, "id")?),
             name: row.get("name")?,
-            category: None,
+            category: row.get("category")?,
             pack: None,
         };
         Ok(Entry::new(hit, &row.get::<_, String>("aliases")?))
@@ -454,6 +536,26 @@ fn used(db: &Connection, project: Option<ItemId>) -> Result<Vec<(AssetKey, bool)
         Ok((word(row, "asset_id")?, row.get("is_here")?))
     })?;
     Ok(used.collect::<Result<_, _>>()?)
+}
+
+fn cloud_picture(
+    db: &Connection,
+    key: &AssetKey,
+    name: &str,
+) -> Result<Option<AssetData>, DbError> {
+    let data = db
+        .prepare_cached("SELECT mime, data FROM cloud_icons WHERE key = ?1")?
+        .query_row([name], |row| {
+            let (mime, bytes): (String, Vec<u8>) = (row.get("mime")?, row.get("data")?);
+            Ok(AssetData {
+                key: key.clone(),
+                light: picture::data_uri(&mime, &bytes),
+                dark: None,
+                background: Background::None,
+            })
+        })
+        .optional()?;
+    Ok(data)
 }
 
 fn imported_picture(

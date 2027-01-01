@@ -20,6 +20,14 @@ export function fitTo(bounds: Rect, pane: Size, smallest = ZOOM.smallest): Viewp
   return { x: start(bounds.x, bounds.w, room.w), y: start(bounds.y, bounds.h, room.h), zoom }
 }
 
+/** The view still shows the whole diagram: the person did not move it since. */
+export function isFitted(view: Viewport, bounds: Rect, pane: Size): boolean {
+  return [fitTo(bounds, pane), fitTo(bounds, pane, SMALLEST_AT_OPENING)].some(
+    ({ x, y, zoom }) =>
+      Math.abs(view.x - x) < 1 && Math.abs(view.y - y) < 1 && Math.abs(view.zoom - zoom) < 0.001,
+  )
+}
+
 /** The view moved just enough to show an item, or `null` when it is already whole on the screen. */
 export function reveal(item: Rect, { x, y, zoom }: Viewport, pane: Size): Viewport | null {
   const step = (start: number, length: number, available: number) => {
@@ -30,4 +38,9 @@ export function reveal(item: Rect, { x, y, zoom }: Viewport, pane: Size): Viewpo
   const across = step(item.x * zoom + x, item.w * zoom, pane.width)
   const down = step(item.y * zoom + y, item.h * zoom, pane.height)
   return across === 0 && down === 0 ? null : { x: x + across, y: y + down, zoom }
+}
+
+/** The view with an item in its middle, as large as it is now. */
+export function centre({ x, y, w, h }: Rect, { zoom }: Viewport, pane: Size): Viewport {
+  return { x: pane.width / 2 - (x + w / 2) * zoom, y: pane.height / 2 - (y + h / 2) * zoom, zoom }
 }

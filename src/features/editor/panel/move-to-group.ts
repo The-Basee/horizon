@@ -1,11 +1,12 @@
 import type { Diagram, ItemId, Operation } from '@/ipc'
 import { parentsOf } from '@/layout/tree'
+import { isInLimit } from '../groups/make-group'
 
 /** The choice that is not a group. */
 export const NO_GROUP = 'none'
 
 /** What moves with this selection: a member of a selected group goes with its group. */
-function movedItems(diagram: Diagram, selection: ItemId[]) {
+export function movedItems(diagram: Diagram, selection: ItemId[]) {
   const parents = parentsOf(diagram)
   return [...(diagram.groups ?? []), ...(diagram.components ?? [])].filter(
     ({ id }) =>
@@ -26,6 +27,7 @@ export function groupChoices(diagram: Diagram, selection: ItemId[]) {
   const choices = (diagram.groups ?? []).flatMap(({ id }) => {
     const path = [id, ...(parents.get(id) ?? [])]
     if (path.some((group) => selection.includes(group))) return []
+    if (!isInLimit(diagram, selection, id)) return []
     const label = path
       .toReversed()
       .map((group) => names.get(group))

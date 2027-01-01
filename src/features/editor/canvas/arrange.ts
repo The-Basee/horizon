@@ -1,44 +1,69 @@
-import type { Diagram, ItemId, Operation } from '@/ipc'
-import type { Geometry } from '@/layout'
+import type { Diagram, ItemId, Operation, Point } from '@/ipc'
 import { parentsOf } from '@/layout/tree'
-import { itemAt } from '../draw/item-at'
+import { newGroups } from '../groups/new-groups'
 import type { Picture } from './to-flow'
 
 /**
- * Saves the places that are on the screen. All of them: from the first move, the board is arranged by the person
- * and nothing moves by itself. A component dropped in another group, or out of its own, changes its group.
+ * Saves where the person dropped these items: they are pinned there, and a group pins all it holds. One component that
+ * is dropped in another group is not: the person chose the group, and the layout finds the place in it.
  */
-export function arrange({ diagram, geometry }: Picture, dropped: ItemId[]): Operation[] {
-  return (diagram.components ?? []).flatMap(({ id, group = null, pin }): Operation[] => {
+export function arrange(
+  picture: Picture,
+  dropped: ItemId[],
+  pointer: Point | null = null,
+): Operation[] {
+  const groups = newGroups(picture, dropped, pointer)
+  const moves = groups.map(
+    ({ id, group }): Operation => ({ op: 'move_to_group', target: id, group }),
+  )
+  const isComponent = dropped.length === 1 && picture.geometry.boxes[dropped[0] ?? '']
+  if (pointer && isComponent && groups[0]?.group) return moves
+  // Rust removes the pin of what changes its group, so it is sent again
+  const left = new Set(groups.map(({ id }) => id))
+  return [...moves, ...pinsAt(picture, dropped, left)]
+}
+
+/** Pins these components where they are, or gives them back to the layout when all of them are pinned. */
+export function togglePins(picture: Picture, ids: ItemId[]): Operation[] {
+  const pins = pinsAt(picture, ids)
+  const isPinned = componentsIn(picture.diagram, ids).every(({ pin }) => pin)
+  return isPinned ? unpin(picture.diagram, ids) : pins
+}
+
+export function unpin(diagram: Diagram, ids: ItemId[]): Operation[] {
+  return componentsIn(diagram, ids).flatMap(({ id, pin }) =>
+    pin ? [{ op: 'unpin', target: id }] : [],
+  )
+}
+
+/** The layout starts again from nothing. What is pinned stays, unless it is released too. */
+export function tidyUp(diagram: Diagram, released: ItemId[] = []): Operation[] {
+  return [...unpin(diagram, released), { op: 'relayout' }]
+}
+
+/** What is pinned in a group, or in the whole diagram. */
+export function pinnedIn(diagram: Diagram, group: ItemId | null = null): ItemId[] {
+  const components = group ? componentsIn(diagram, [group]) : (diagram.components ?? [])
+  return components.flatMap(({ id, pin }) => (pin ? [id] : []))
+}
+
+/** These components, and those that these groups hold. */
+function componentsIn(diagram: Diagram, ids: ItemId[]) {
+  const parents = parentsOf(diagram)
+  return (diagram.components ?? []).filter(({ id }) =>
+    [id, ...(parents.get(id) ?? [])].some((item) => ids.includes(item)),
+  )
+}
+
+function pinsAt(
+  { diagram, geometry }: Picture,
+  ids: ItemId[],
+  again: Set<ItemId> = new Set(),
+): Operation[] {
+  return componentsIn(diagram, ids).flatMap(({ id, pin }): Operation[] => {
     const box = geometry.boxes[id]
     if (!box) return []
-    const next = dropped.includes(id) ? groupUnder(diagram, geometry, id) : group
-    const isThere = pin && pin.x === box.x && pin.y === box.y
-    return [
-      ...(next === group ? [] : [{ op: 'move_to_group' as const, target: id, group: next }]),
-      ...(isThere ? [] : [{ op: 'pin' as const, target: id, position: { x: box.x, y: box.y } }]),
-    ]
+    const isThere = pin && pin.x === box.x && pin.y === box.y && !again.has(id)
+    return isThere ? [] : [{ op: 'pin', target: id, position: { x: box.x, y: box.y } }]
   })
-}
-
-/** The group where the middle of a component is. Its own one when it is linked to the other: Rust refuses that. */
-function groupUnder(diagram: Diagram, { boxes, groups }: Geometry, id: ItemId): ItemId | null {
-  const own = diagram.components?.find((component) => component.id === id)?.group ?? null
-  const { [id]: box } = boxes
-  if (!box) return own
-  const middle = { x: box.x + box.w / 2, y: box.y + box.h / 2 }
-  const next = itemAt({ boxes: {}, groups }, middle)
-  if (!next) return null
-  const outer = [next, ...(parentsOf(diagram).get(next) ?? [])]
-  const isLinked = diagram.connections?.some(
-    ({ from, to }) => (from === id && outer.includes(to)) || (to === id && outer.includes(from)),
-  )
-  return isLinked ? own : next
-}
-
-/** Gives every place back to the layout. */
-export function tidyUp(diagram: Diagram): Operation[] {
-  return (diagram.components ?? [])
-    .filter(({ pin }) => pin)
-    .map(({ id }) => ({ op: 'unpin', target: id }))
 }

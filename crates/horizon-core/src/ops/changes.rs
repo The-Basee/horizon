@@ -56,7 +56,7 @@ pub fn recent_changes(db: &Db, diagram_id: ItemId, count: u32) -> Result<Vec<Cha
 }
 
 /// The most important thing the batch did, and how many others.
-fn describe(forward: &Patch, inverse: &Patch, now: &Diagram) -> String {
+pub(super) fn describe(forward: &Patch, inverse: &Patch, now: &Diagram) -> String {
     let names = names(forward, inverse, now);
     let name = |id: ItemId| names.get(&id).copied().unwrap_or("an item");
     // what the way back removes was added, and the other way round

@@ -7,6 +7,7 @@ import { type Diagram, events, type KitHit, type Operation } from '@/ipc'
 import { fakeLayout } from '@/test/fake-layout'
 import { fakeProject } from '@/test/fake-projects'
 import { Views } from '../views/views'
+import { readText } from './operations'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
 const PROJECT = fakeProject({ id: ID, diagram_id: ID })
@@ -110,8 +111,15 @@ async function open(diagram: Diagram = {}) {
   else await screen.findByRole('heading', { name: 'Start with a component' })
 }
 
-const box = () => screen.queryByRole('combobox', { name: 'Add a component' })
-const option = (name: string | RegExp) => screen.findByRole('option', { name })
+const box = () => screen.queryByRole<HTMLInputElement>('combobox', { name: 'Add a component' })
+async function option(name: string | RegExp) {
+  // on a busy computer, the results of the first letters come before those of the whole word
+  await waitFor(() => {
+    const typed = box()?.value
+    if (typed) expect(rust.searches.at(-1)).toBe(readText(typed).name)
+  })
+  return screen.findByRole('option', { name })
+}
 const node = (name: string) =>
   screen.findByRole('group', { name: (label) => label.replace(', selected', '') === name })
 const isSelected = async (name: string) =>

@@ -6,6 +6,7 @@ import { themes } from '@/scene/theme'
 import { useAssetStore } from '@/stores/asset-store'
 import tokens from '../../../../docs/design/tokens.json'
 import { HiddenHandles } from './hidden-handles'
+import { PinMark } from './pin-mark'
 import { SCENE_IDS } from './scene-ids'
 import { SelectedOutline } from './selected-outline'
 import type { ComponentNode as ComponentNodeType } from './to-flow'
@@ -29,6 +30,7 @@ export const ComponentNode = memo(
           />
           {selected ? <SelectedOutline size={size} radius={tokens.card.radius} /> : null}
         </svg>
+        {component.pin ? <PinMark isSelected={selected} /> : null}
         <HiddenHandles />
       </>
     )

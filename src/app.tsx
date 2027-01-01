@@ -12,19 +12,25 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CommandMenu } from '@/components/command-menu'
 import { QuitQuestion } from '@/components/quit-question'
+import { ShortcutHelp } from '@/components/shortcut-help'
 import { type Place, Sidebar } from '@/components/sidebar'
 import { WindowButtons } from '@/components/window-buttons'
 import { WindowSky } from '@/components/window-sky'
 import { Agents } from '@/features/agents'
-import { EditorPage } from '@/features/editor'
+import { EditorPage, followDrawings } from '@/features/editor'
 import { Home, Splash, Trash } from '@/features/home'
-import { ImportMermaid } from '@/features/import-mermaid'
+import {
+  closeMermaid,
+  ImportMermaid,
+  openMermaid,
+  useMermaidStore,
+} from '@/features/import-mermaid'
 import { ImportDialog, Kit } from '@/features/kit'
 import { Backups } from '@/features/settings'
 import type { Template } from '@/ipc'
 import { isMac } from '@/lib/platform'
 import { projectLook } from '@/lib/project-look'
-import { takesKeys } from '@/lib/takes-keys'
+import { asksFor } from '@/lib/shortcuts'
 import { followAgents, useAgentStore } from '@/stores/agent-store'
 import { type Command, useCommandStore, useCommands } from '@/stores/command-store'
 import { loadKit, useKitStore } from '@/stores/kit-store'
@@ -39,13 +45,14 @@ export function App() {
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
   const { status, projects, trash, createProject, openProject, openFolder } = useProjectStore()
   const [isSplashOpen, setIsSplashOpen] = useState(true)
-  const [isImporting, setIsImporting] = useState(false)
+  const pastedMermaid = useMermaidStore((state) => state.text)
   const [isBackupOpen, setIsBackupOpen] = useState(false)
   const closeSplash = useCallback(() => setIsSplashOpen(false), [])
 
   useEffect(followProjects, [])
   useEffect(followAgents, [])
   useEffect(followQuit, [])
+  useEffect(followDrawings, [])
   const agents = useAgentStore((state) => state.agents)
   const kitCount = useKitStore((state) => state.list?.icons.length)
   const lastProject = projects.find(({ id }) => id === lastProjectId) ?? null
@@ -57,9 +64,7 @@ export function App() {
   useEffect(() => void loadKit(kitProjectId), [kitProjectId, isKitOpen])
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, key, metaKey, ctrlKey, altKey } = event
-      if (event.defaultPrevented || metaKey || ctrlKey || altKey || takesKeys(target)) return
-      if (key.toLowerCase() === 'k') setPlace('kit')
+      if (asksFor(event, 'kit')) setPlace('kit')
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -99,7 +104,14 @@ export function App() {
           icon: LayoutTemplate,
           run: () => setPlace('home'),
         },
-        { id: 'go-kit', label: 'Kit', group: 'Go to', icon: Shapes, run: () => setPlace('kit') },
+        {
+          id: 'go-kit',
+          label: 'Kit',
+          group: 'Go to',
+          icon: Shapes,
+          shortcut: 'kit',
+          run: () => setPlace('kit'),
+        },
         {
           id: 'go-trash',
           label: 'Trash',
@@ -133,7 +145,7 @@ export function App() {
           label: 'Import a Mermaid flowchart',
           group: 'Actions',
           icon: FileUp,
-          run: () => setIsImporting(true),
+          run: () => openMermaid(),
         },
         {
           id: 'backups',
@@ -211,16 +223,18 @@ export function App() {
         </div>
       </main>
       <CommandMenu />
+      <ShortcutHelp />
       <ImportDialog />
       <QuitQuestion />
-      {isImporting ? (
+      {pastedMermaid !== null ? (
         <ImportMermaid
+          text={pastedMermaid}
           project={
             typeof place === 'object'
               ? (projects.find(({ id }) => id === place.projectId) ?? null)
               : null
           }
-          onClose={() => setIsImporting(false)}
+          onClose={closeMermaid}
           onCreated={open}
         />
       ) : null}

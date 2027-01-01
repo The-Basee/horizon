@@ -1,37 +1,16 @@
-import {
-  Circle,
-  CornerDownRight,
-  Diamond,
-  Hand,
-  type LucideIcon,
-  Minus,
-  MousePointer2,
-  MoveUpRight,
-  Pencil,
-  Spline,
-  Square,
-  Type,
-} from 'lucide-react'
+import { CornerDownRight, type LucideIcon, MoveUpRight, Spline } from 'lucide-react'
 import { IconButton } from '@/components/icon-button'
 import type { Mark } from '@/ipc'
+import { SHORTCUTS, withKeys } from '@/lib/shortcuts'
 import { markPaint } from '@/scene/mark-shape'
 import { themes } from '@/scene/theme'
+import { type Command, useCommands } from '@/stores/command-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 import { put, withLine } from './edit'
 import { useDrawKeys } from './hooks/use-draw-keys'
-import { type ArrowLine, type Tool, takeTool, useToolStore } from './tool-store'
+import { type ArrowLine, takeTool, useToolStore } from './tool-store'
+import { TOOLS } from './tools'
 
-const TOOLS: { tool: Tool; label: string; icon: LucideIcon }[] = [
-  { tool: 'hand', label: 'Move the board (H)', icon: Hand },
-  { tool: 'select', label: 'Select (V)', icon: MousePointer2 },
-  { tool: 'rectangle', label: 'Rectangle (S)', icon: Square },
-  { tool: 'diamond', label: 'Diamond (D)', icon: Diamond },
-  { tool: 'ellipse', label: 'Circle (O)', icon: Circle },
-  { tool: 'arrow', label: 'Arrow (R)', icon: MoveUpRight },
-  { tool: 'line', label: 'Line (L)', icon: Minus },
-  { tool: 'pencil', label: 'Draw (P)', icon: Pencil },
-  { tool: 'text', label: 'Text (T)', icon: Type },
-]
 const LINES: { line: ArrowLine; label: string; icon: LucideIcon }[] = [
   { line: 'straight', label: 'Straight', icon: MoveUpRight },
   { line: 'elbow', label: 'Elbow', icon: CornerDownRight },
@@ -44,17 +23,24 @@ const COLORS: { color: Mark['color']; label: string }[] = [
   { color: 'amber', label: 'Amber' },
   { color: 'red', label: 'Red' },
 ]
+const COMMANDS = TOOLS.map(
+  ({ tool, icon }): Command => ({
+    id: `tool-${tool}`,
+    label: `Tool: ${SHORTCUTS[tool].label}`,
+    group: 'Actions',
+    icon,
+    shortcut: tool,
+    run: () => takeTool(tool),
+  }),
+)
+const NONE: Command[] = []
 const ACTIVE = 'aria-pressed:bg-accent aria-pressed:text-foreground'
 
-interface DrawBarProps {
-  /** Takes back the last change of the diagram, when it came after the last drawing. Answers whether it did. */
-  undoChange: () => boolean
-}
-
 /** The tools to draw and write on the canvas. The line and the colour are those of what is selected, or of the next mark. */
-export function DrawBar({ undoChange }: DrawBarProps) {
-  useDrawKeys(undoChange)
+export function DrawBar() {
+  useDrawKeys()
   const { status, marks, change } = useDrawingStore()
+  useCommands(status === 'ready' ? COMMANDS : NONE)
   const { tool, line, color, selectedId } = useToolStore()
   const selected = marks.find(({ id }) => id === selectedId)
   const isDrawing = (tool !== 'select' && tool !== 'hand') || selected !== undefined
@@ -64,11 +50,11 @@ export function DrawBar({ undoChange }: DrawBarProps) {
   return (
     <>
       <fieldset aria-label="Drawing tools" className="flex gap-0.5">
-        {TOOLS.map(({ tool: other, label, icon }) => (
+        {TOOLS.map(({ tool: other, icon }) => (
           <IconButton
             key={other}
             icon={icon}
-            label={label}
+            label={withKeys(SHORTCUTS[other].label, other)}
             isActive={tool === other}
             disabled={status !== 'ready'}
             onClick={() => takeTool(other)}

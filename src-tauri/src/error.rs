@@ -39,8 +39,10 @@ pub enum AppErrorCode {
     ImageRefused,
     /// The picture has too many pixels. The message has the largest size that works.
     TooLarge,
-    /// A folder cannot be linked or read. The message says why.
+    /// A folder cannot be linked, read or written. The message says why.
     FolderRefused,
+    /// The interface did not draw the diagram in time.
+    LayoutTimeout,
     /// The data was made by a newer version of the app.
     TooNew,
     Damaged,
@@ -97,7 +99,9 @@ impl From<ImportError> for AppError {
         match error {
             ImportError::Project(error) => error.into(),
             ImportError::NoImage => Self::new(AppErrorCode::NotFound, error.to_string()),
-            ImportError::Name(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            ImportError::Name(_) | ImportError::Copied(_) => {
+                Self::new(AppErrorCode::InvalidValue, error.to_string())
+            }
             _ => Self::new(AppErrorCode::ImageRefused, error.to_string()),
         }
     }
@@ -107,6 +111,7 @@ impl From<SyncError> for AppError {
     fn from(error: SyncError) -> Self {
         match error {
             SyncError::Project(error) => error.into(),
+            SyncError::FileName(_) => Self::new(AppErrorCode::InvalidValue, error.to_string()),
             _ => Self::new(AppErrorCode::FolderRefused, error.to_string()),
         }
     }
@@ -160,7 +165,9 @@ impl From<DocumentError> for AppError {
             DocumentError::Changed { .. } => {
                 Self::new(AppErrorCode::DocumentChanged, error.to_string())
             }
-            DocumentError::TooLarge => Self::new(AppErrorCode::InvalidValue, error.to_string()),
+            DocumentError::TooLarge | DocumentError::Marks(_) => {
+                Self::new(AppErrorCode::InvalidValue, error.to_string())
+            }
             DocumentError::Project(error) => error.into(),
         }
     }
@@ -197,8 +204,13 @@ impl From<AgentError> for AppError {
             AgentError::Import(ImportError::Project(error)) => return error.into(),
             // with what to do, for the agent
             AgentError::Import(_) => AppErrorCode::ImageRefused,
+            AgentError::Stale(_) => AppErrorCode::DocumentChanged,
+            AgentError::Section(_) => AppErrorCode::NotFound,
+            AgentError::Document(error) => return error.into(),
             AgentError::Project(error) => return error.into(),
             AgentError::Kit(error) => return error.into(),
+            AgentError::Export(error) => return error.into(),
+            AgentError::Folder(error) => return error.into(),
             AgentError::Db(error) => return error.into(),
         };
         Self::new(code, error.to_string())

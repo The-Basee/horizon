@@ -1,5 +1,5 @@
 import type { Diagram, ItemId, Point } from '@/ipc'
-import { findRoute } from './router.ts'
+import { findRoute, throughEverything } from './router.ts'
 import { enters, grow, overlaps, segmentsOf, union } from './shapes.ts'
 import type { Geometry, Rect, Route } from './types.ts'
 
@@ -7,9 +7,19 @@ import type { Geometry, Rect, Route } from './types.ts'
 const CLEARANCE = 8
 /** Where a label can be on a part of its arrow. */
 const LABEL_PLACES = [0.5, 0.35, 0.65, 0.2, 0.8]
+/** Between an arrow and a label that has no room on it. */
+const BESIDE = 2
 
-/** Draws again the arrows of what changed its place, and those that it is now in the way of. */
-export function reroute(diagram: Diagram, geometry: Geometry, changed: Set<ItemId>): Geometry {
+/**
+ * Draws the arrows that have no path, and those that what changed its place is now in the way of.
+ * `loose`: the items whose own arrows are drawn again too.
+ */
+export function reroute(
+  diagram: Diagram,
+  geometry: Geometry,
+  changed: Set<ItemId>,
+  loose = changed,
+): Geometry {
   const { boxes, groups, routes } = geometry
   const titles = Object.fromEntries(Object.entries(groups).map(([id, { title }]) => [id, title]))
   const rectOf = (id: ItemId) => boxes[id] ?? groups[id]?.frame
@@ -23,7 +33,7 @@ export function reroute(diagram: Diagram, geometry: Geometry, changed: Set<ItemI
 
   const isOld = (id: ItemId, from: ItemId, to: ItemId) => {
     const route = routes[id]
-    if (!route || changed.has(from) || changed.has(to)) return true
+    if (!route?.points.length || loose.has(from) || loose.has(to)) return true
     return isInTheWay(withoutEnds(route))
   }
   const connections = diagram.connections ?? []
@@ -69,6 +79,23 @@ export function reroute(diagram: Diagram, geometry: Geometry, changed: Set<ItemI
   return { ...geometry, bounds, routes: next }
 }
 
+/** The arrows of these items as simple lines, over what is there: quick enough to follow the pointer. */
+export function simpleLines(diagram: Diagram, geometry: Geometry, moved: Set<ItemId>): Geometry {
+  const { boxes, groups } = geometry
+  const routes = { ...geometry.routes }
+  for (const { id, from, to } of diagram.connections ?? []) {
+    const [start, end] = [from, to].map((item) => boxes[item] ?? groups[item]?.frame)
+    if (!start || !end || !(moved.has(from) || moved.has(to))) continue
+    const points = throughEverything(start, end)
+    const label = routes[id]?.label
+    routes[id] = {
+      points,
+      ...(label && { label: { ...label, rect: labelPlace(points, label.rect, []) } }),
+    }
+  }
+  return { ...geometry, routes }
+}
+
 const endsOf = (points: Point[]) => [points[0], points.at(-1)].flatMap((point) => point ?? [])
 
 /** An arrow touches its own items: only what is between them can be in the way. */
@@ -85,7 +112,10 @@ function withoutEnds(route: Route): Route {
   return { ...route, points }
 }
 
-/** On the longest part of the arrow that has a free place, first one that the label does not hide. */
+/**
+ * On the longest part of the arrow that has a free place, first one that the label does not hide. When there is none,
+ * just beside the arrow.
+ */
 function labelPlace(points: Point[], { w, h }: Rect, taken: Rect[]): Rect {
   const parts = segmentsOf(points)
     .map(({ a, b }) => {
@@ -93,14 +123,16 @@ function labelPlace(points: Point[], { w, h }: Rect, taken: Rect[]): Rect {
       return { a, b, length, isLong: length > (a.y === b.y ? w : h) + 2 * CLEARANCE }
     })
     .sort((a, b) => Number(b.isLong) - Number(a.isLong) || b.length - a.length)
-  const places = parts.flatMap(({ a, b }) =>
-    LABEL_PLACES.map((at) => ({
-      x: Math.round(a.x + (b.x - a.x) * at - w / 2),
-      y: Math.round(a.y + (b.y - a.y) * at - h / 2),
-      w,
-      h,
-    })),
-  )
+  const placesAt = (side: number) =>
+    parts.flatMap(({ a, b }) =>
+      LABEL_PLACES.map((at) => ({
+        x: Math.round(a.x + (b.x - a.x) * at - w / 2 + (a.y === b.y ? 0 : side * (w / 2 + BESIDE))),
+        y: Math.round(a.y + (b.y - a.y) * at - h / 2 + (a.y === b.y ? side * (h / 2 + BESIDE) : 0)),
+        w,
+        h,
+      })),
+    )
+  const places = [0, -1, 1].flatMap(placesAt)
   const free = places.find((place) => !taken.some((rect) => overlaps(rect, place)))
   return free ?? places[0] ?? { x: 0, y: 0, w, h }
 }

@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { create } from 'zustand'
+import type { ShortcutId } from '@/lib/shortcuts'
 
 /** One line of "Search or run". */
 export type Command = {
@@ -8,6 +9,8 @@ export type Command = {
   label: string
   group: 'Go to' | 'Actions'
   icon: LucideIcon
+  /** Its keys are shown beside it. */
+  shortcut?: ShortcutId
   run: () => void
 }
 

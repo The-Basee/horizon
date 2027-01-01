@@ -157,7 +157,7 @@ fn exists(db: &Connection, diagram: ItemId) -> Result<bool, DbError> {
         .exists([diagram.to_string()])?)
 }
 
-fn check(marks: &[Mark]) -> Result<(), DrawingError> {
+pub(crate) fn check(marks: &[Mark]) -> Result<(), DrawingError> {
     if marks.len() > MAX_MARKS {
         return Err(DrawingError::Refused("a drawing has at most 2,000 marks"));
     }

@@ -4,7 +4,7 @@ use std::fs::{self, File};
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use super::{ImportError, MAX_BYTES};
+use super::{ImportError, MAX_BYTES, zip::MAX_ZIP};
 
 const PICTURES: [&str; 5] = ["svg", "png", "jpg", "jpeg", "webp"];
 
@@ -37,24 +37,36 @@ fn pictures_of(folder: &Path) -> Vec<PathBuf> {
     pictures
 }
 
-fn is_picture(path: &Path) -> bool {
+pub(crate) fn is_picture(path: &Path) -> bool {
     path.extension()
         .and_then(|end| end.to_str())
         .is_some_and(|end| PICTURES.contains(&end.to_ascii_lowercase().as_str()))
 }
 
-/// The content of a file. Of one that is too large, only enough for the import to refuse it.
+/// The content of an image. Of one that is too large, only enough for the import to refuse it.
 ///
 /// # Errors
 /// `Unreadable` when it is not a file, or cannot be read.
 pub fn read_file(path: &Path) -> Result<Vec<u8>, ImportError> {
+    read_most(path, MAX_BYTES)
+}
+
+/// The same, for a ZIP.
+///
+/// # Errors
+/// Those of `read_file`.
+pub fn read_zip(path: &Path) -> Result<Vec<u8>, ImportError> {
+    read_most(path, MAX_ZIP)
+}
+
+fn read_most(path: &Path, most: usize) -> Result<Vec<u8>, ImportError> {
     // a pipe or a device never ends
     if !path.is_file() {
         return Err(ImportError::Unreadable);
     }
     let mut data = Vec::new();
     File::open(path)
-        .and_then(|file| file.take(MAX_BYTES as u64 + 1).read_to_end(&mut data))
+        .and_then(|file| file.take(most as u64 + 1).read_to_end(&mut data))
         .map_err(|_| ImportError::Unreadable)?;
     Ok(data)
 }

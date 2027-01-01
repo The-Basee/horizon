@@ -1,10 +1,13 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import type { Mark } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { drawnPicture } from '@/lib/drawn-picture'
 import { cornersOf, markArrowPath, pencilPath } from './mark-path.ts'
 import { SceneFile } from './scene-file.tsx'
+
+// jsdom has a real canvas, and its widths come from the fonts of the computer
+vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
 
 const at = (x: number, y: number) => ({ x, y })
 const MARKS: Mark[] = [
@@ -60,6 +63,16 @@ it('takes the space of the drawing alone when there is no component', () => {
     h: 48,
   })
   expect(drawnPicture({ diagram: {}, geometry: EMPTY }, []).geometry.bounds).toEqual(EMPTY.bounds)
+})
+
+it('title_in_bounds: a title that is too wide takes two lines, then is cut', () => {
+  const geometry = { ...EMPTY, bounds: { x: 0, y: 0, w: 184, h: 60 } }
+  const title = 'Questions on every company document of the last ten years'
+
+  const { heading } = drawnPicture({ diagram: { title, subtitle: ' ' }, geometry }, [])
+
+  // without a canvas, a letter of 24 px is 14.4 wide: 12 of them fit
+  expect(heading).toEqual({ title: ['Questions on', 'every compa…'], subtitle: [] })
 })
 
 it('turns an elbow along its longer side, and not when it is flat', () => {

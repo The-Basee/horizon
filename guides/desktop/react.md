@@ -36,6 +36,7 @@ export function ProjectRow({ project, onOpen }: ProjectRowProps) {
 | react to an action of the person | the event handler |
 | reset state when an id changes | `key={id}` |
 | follow something outside React (a Tauri event, a DOM API, a timer) | `useEffect` with cleanup, or `useSyncExternalStore` |
+| listen to the keys of the whole window in the editor | `useLayoutEffect` with cleanup: after the drawing, the first key could be lost |
 
 Hooks obey the rules of hooks and list every dependency (**checked**).
 

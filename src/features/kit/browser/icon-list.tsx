@@ -1,5 +1,6 @@
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef } from 'react'
 import type { AssetKey, KitIcon } from '@/ipc'
+import { formOfPack } from '@/lib/form-of-pack'
 import { iconOf } from '@/scene/picture'
 import { themes } from '@/scene/theme'
 import { loadAssets, useAssetStore } from '@/stores/asset-store'
@@ -75,7 +76,7 @@ export function IconList({ sections, selected, onSelect, onAdd }: IconListProps)
       }
       onScroll={handleScroll}
       onKeyDown={handleKeyDown}
-      className="min-h-0 flex-1 overflow-y-auto px-9 outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      className="min-h-0 flex-1 overflow-y-auto px-4 outline-hidden sm:px-9 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
     >
       {shown.map((section) => (
         // biome-ignore lint/a11y/useSemanticElements: a group of options, not of fields
@@ -109,6 +110,7 @@ export function IconList({ sections, selected, onSelect, onAdd }: IconListProps)
                   name={icon.name}
                   icon={iconOf(assets, icon.key, themes.dark)}
                   isSelected={icon.key === selected}
+                  isLarge={formOfPack(icon.pack) !== undefined}
                   onClick={() => onSelect(icon.key)}
                   onDoubleClick={() => onAdd(icon)}
                 />

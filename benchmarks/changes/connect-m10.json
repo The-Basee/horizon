@@ -1,0 +1,11 @@
+{
+  "direction": "TB",
+  "benchmark": "m10-machine-learning",
+  "operations": [
+    {
+      "op": "connect",
+      "from": "Training jobs",
+      "to": "Support desk"
+    }
+  ]
+}

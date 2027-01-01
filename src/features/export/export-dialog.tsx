@@ -3,7 +3,7 @@ import { Copy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Choices } from '@/ipc'
-import { shortcut } from '@/lib/platform'
+import { keysOf } from '@/lib/shortcuts'
 import { pageOf, SceneFile } from '@/scene/scene-file'
 import { useAssetStore } from '@/stores/asset-store'
 import { Choice } from './choice'
@@ -123,7 +123,7 @@ export function ExportDialog(props: ExportDialogProps) {
           <Button
             variant="secondary"
             disabled={isStopped}
-            title={`Everything at 2×, without this window: ${shortcut('Shift+C')}`}
+            title={`Everything at 2×, without this window: ${keysOf('copyImage')}`}
             onClick={() => work.copy(picture, choices)}
           >
             <Copy />

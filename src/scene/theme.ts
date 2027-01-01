@@ -57,7 +57,8 @@ const dark: Theme = {
   iconWellBottom: paint(colors.iconWellBottom),
   iconSquare: paint(colors.starlight),
   name: paint(colors.starlight),
-  subtitle: paint(colors.textTertiary),
+  // the tertiary text of the design has 4.3:1 on a card: this is the same grey with 4.6:1
+  subtitle: paint('#868a9d'),
   caption: paint(colors.textSecondary),
   arrow: paint(colors.arrow),
   groups: {

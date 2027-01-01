@@ -5,7 +5,8 @@ import { beforeEach, expect, it } from 'vitest'
 import { lineUp } from '@/test/fake-layout'
 import { Preview } from './preview'
 
-const show = (text: string) => render(<Preview text={text} live={null} />).container
+const show = (text: string) =>
+  render(<Preview text={text} live={null} onShow={() => {}} />).container
 let opened: unknown[]
 
 beforeEach(() => {
@@ -79,13 +80,13 @@ it('shows the diagram as it is now', () => {
     const diagram = { components: [{ id: 'a', name }] }
     return { diagram, geometry: lineUp(diagram, 1) }
   }
-  const { rerender } = render(<Preview text={text} live={live('API')} />)
+  const { rerender } = render(<Preview text={text} live={live('API')} onShow={() => {}} />)
   expect(screen.getByRole('img', { name: 'Architecture' })).toHaveTextContent('API')
 
-  rerender(<Preview text={text} live={live('Gateway')} />)
+  rerender(<Preview text={text} live={live('Gateway')} onShow={() => {}} />)
   expect(screen.getByRole('img', { name: 'Architecture' })).toHaveTextContent('Gateway')
 
-  rerender(<Preview text={text} live={null} />)
+  rerender(<Preview text={text} live={null} onShow={() => {}} />)
   expect(screen.getByText('No picture of the diagram yet')).toBeVisible()
 })
 

@@ -139,14 +139,14 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
 | `add_group` | `name`, and optional `ref`, `icon`, `group`, `color`, `border`, `direction` | `group` is the group that holds the new one |
 | `update_group` | `target`, `patch`: `name`, `icon`, `color`, `border`, `direction` | |
 | `remove_group` | `target`, optional `content` | `keep_members` (default) or `with_content` |
-| `move_to_group` | `target`, `group` | `group` is always written; `null` is the top level |
+| `move_to_group` | `target`, `group` | `group` is always written; `null` is the top level. A component that changes its group loses its pin |
 | `connect` | `from`, `to`, and optional `ref`, `kind`, `label` | |
 | `update_connection` | `target`, `patch`: `from`, `to`, `kind`, `label` | |
 | `disconnect` | `target` | |
 | `set_diagram` | optional `title`, `subtitle`, `direction`, `show_legend` | |
 | `pin` | `target`, `position` | not offered to agents |
 | `unpin` | `target` | not offered to agents |
-| `relayout` | none | not offered to agents; changes nothing, makes Tidy up undoable |
+| `relayout` | none | not offered to agents; changes no item: the next layout starts from nothing, and undo brings the places back |
 
 - **Pointing to an item:** `target`, `group`, `from` and `to` are one text. A UUID is an id. Anything else is a `ref` created by an earlier
   operation of the same batch.

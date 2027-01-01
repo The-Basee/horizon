@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import type { ProjectSummary } from '@/ipc'
+import type { ItemId, ProjectSummary } from '@/ipc'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { openDrawing } from '@/stores/drawing-store'
 import { useProjectStore } from '@/stores/project-store'
@@ -11,11 +11,18 @@ import { useFolder } from '../link/use-folder'
 import { useShownStore } from '../shown-store'
 import { Separator } from './separator'
 
-/** Read the first time a document is shown: its editor is large. */
+/** Read after the canvas is there: the editor is large. */
 const DocumentPage = lazy(async () => {
   const { DocumentPage } = await import('@/features/document')
   return { default: DocumentPage }
 })
+const HiddenDocument = lazy(async () => {
+  const { HiddenDocument } = await import('@/features/document')
+  return { default: HiddenDocument }
+})
+
+const showItem = (wantedItem: ItemId) => useShownStore.setState({ wantedItem })
+const forgetLink = () => useShownStore.setState({ wantedLink: null })
 
 interface ViewsProps {
   project: ProjectSummary
@@ -41,8 +48,15 @@ export function Views({ project, isPanelOpen, onLeave }: ViewsProps) {
         ? { picture: { ...EMPTY, diagram: diagram ?? {} }, isCurrent: true }
         : { picture, isCurrent: picture !== null && picture.diagram === diagram },
     )
-    return () => useShownStore.setState({ picture: null, isCurrent: false })
+    return () =>
+      useShownStore.setState({
+        picture: null,
+        isCurrent: false,
+        wantedItem: null,
+        wantedLink: null,
+      })
   }, [state.kind, picture, diagram])
+  const wantedLink = useShownStore((store) => store.wantedLink)
   /** The width while the mouse moves the separator. */
   const [moving, setMoving] = useState<number | null>(null)
   const width = moving ?? document_width
@@ -57,7 +71,11 @@ export function Views({ project, isPanelOpen, onLeave }: ViewsProps) {
 
   return (
     <div ref={row} tabIndex={-1} className="flex min-h-0 flex-1 outline-hidden">
-      {view === 'canvas' ? null : (
+      {view === 'canvas' ? (
+        <Suspense fallback={null}>
+          <HiddenDocument projectId={id} />
+        </Suspense>
+      ) : (
         <div
           style={view === 'both' ? { width: `${width}%` } : undefined}
           className={cn(
@@ -66,7 +84,13 @@ export function Views({ project, isPanelOpen, onLeave }: ViewsProps) {
           )}
         >
           <Suspense fallback={null}>
-            <DocumentPage projectId={id} live={picture} />
+            <DocumentPage
+              projectId={id}
+              live={picture}
+              onShow={showItem}
+              wanted={wantedLink}
+              onWanted={forgetLink}
+            />
           </Suspense>
         </div>
       )}

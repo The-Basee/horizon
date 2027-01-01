@@ -1,0 +1,9 @@
+{
+  "benchmark": "l2-multi-region",
+  "operations": [
+    {
+      "op": "remove_component",
+      "target": "Primary database"
+    }
+  ]
+}

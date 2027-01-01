@@ -1,0 +1,386 @@
+{
+  "pack": "illustrations",
+  "name": "Illustrations",
+  "entries": [
+    {
+      "key": "illustration:person",
+      "name": "Person",
+      "aliases": [
+        "individual",
+        "human",
+        "man",
+        "woman",
+        "visitor"
+      ],
+      "category": "people",
+      "light": "person.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:team",
+      "name": "Team",
+      "aliases": [
+        "group of people",
+        "staff",
+        "employees",
+        "colleagues"
+      ],
+      "category": "people",
+      "light": "team.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:developer",
+      "name": "Developer",
+      "aliases": [
+        "programmer",
+        "software engineer",
+        "coder"
+      ],
+      "category": "people",
+      "light": "developer.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:administrator",
+      "name": "Administrator",
+      "aliases": [
+        "admin",
+        "moderator",
+        "security officer"
+      ],
+      "category": "people",
+      "light": "administrator.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:analyst",
+      "name": "Analyst",
+      "aliases": [
+        "data analyst",
+        "data scientist",
+        "business analyst"
+      ],
+      "category": "people",
+      "light": "analyst.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:support-agent",
+      "name": "Support agent",
+      "aliases": [
+        "customer support",
+        "call center",
+        "help desk",
+        "operator"
+      ],
+      "category": "people",
+      "light": "support-agent.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:doctor",
+      "name": "Doctor",
+      "aliases": [
+        "physician",
+        "nurse",
+        "patient care"
+      ],
+      "category": "people",
+      "light": "doctor.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:teacher",
+      "name": "Teacher",
+      "aliases": [
+        "professor",
+        "trainer",
+        "instructor"
+      ],
+      "category": "people",
+      "light": "teacher.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:student",
+      "name": "Student",
+      "aliases": [
+        "learner",
+        "pupil",
+        "graduate"
+      ],
+      "category": "people",
+      "light": "student.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:shopper",
+      "name": "Shopper",
+      "aliases": [
+        "buyer"
+      ],
+      "category": "people",
+      "light": "shopper.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:laptop",
+      "name": "Laptop",
+      "aliases": [
+        "notebook computer",
+        "portable computer"
+      ],
+      "category": "device",
+      "light": "laptop.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:desktop-computer",
+      "name": "Desktop computer",
+      "aliases": [
+        "workstation",
+        "monitor",
+        "screen",
+        "pc"
+      ],
+      "category": "device",
+      "light": "desktop-computer.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:smartphone",
+      "name": "Smartphone",
+      "aliases": [
+        "mobile phone",
+        "cell phone"
+      ],
+      "category": "device",
+      "light": "smartphone.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:tablet",
+      "name": "Tablet",
+      "aliases": [
+        "touch screen"
+      ],
+      "category": "device",
+      "light": "tablet.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:smartwatch",
+      "name": "Smartwatch",
+      "aliases": [
+        "wearable",
+        "fitness tracker"
+      ],
+      "category": "device",
+      "light": "smartwatch.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:printer",
+      "name": "Printer",
+      "aliases": [
+        "office printer"
+      ],
+      "category": "device",
+      "light": "printer.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:security-camera",
+      "name": "Security camera",
+      "aliases": [
+        "surveillance camera",
+        "cctv",
+        "ip camera"
+      ],
+      "category": "device",
+      "light": "security-camera.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:card-reader",
+      "name": "Card reader",
+      "aliases": [
+        "payment terminal",
+        "point of sale",
+        "pos terminal"
+      ],
+      "category": "device",
+      "light": "card-reader.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:office",
+      "name": "Office",
+      "aliases": [
+        "office building",
+        "headquarters",
+        "company"
+      ],
+      "category": "building",
+      "light": "office.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:data-center",
+      "name": "Data center",
+      "aliases": [
+        "datacenter",
+        "server room",
+        "on premises"
+      ],
+      "category": "building",
+      "light": "data-center.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:warehouse",
+      "name": "Warehouse",
+      "aliases": [
+        "depot",
+        "distribution center",
+        "fulfillment center"
+      ],
+      "category": "building",
+      "light": "warehouse.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:shop",
+      "name": "Shop",
+      "aliases": [
+        "store",
+        "retail store"
+      ],
+      "category": "building",
+      "light": "shop.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:hospital",
+      "name": "Hospital",
+      "aliases": [
+        "clinic",
+        "health center"
+      ],
+      "category": "building",
+      "light": "hospital.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:school",
+      "name": "School",
+      "aliases": [
+        "university",
+        "campus"
+      ],
+      "category": "building",
+      "light": "school.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:home",
+      "name": "Home",
+      "aliases": [
+        "house",
+        "residence"
+      ],
+      "category": "place",
+      "light": "home.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:city",
+      "name": "City",
+      "aliases": [
+        "town",
+        "smart city",
+        "skyline"
+      ],
+      "category": "place",
+      "light": "city.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:map",
+      "name": "Map",
+      "aliases": [
+        "location",
+        "place",
+        "position"
+      ],
+      "category": "place",
+      "light": "map.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:delivery-truck",
+      "name": "Delivery truck",
+      "aliases": [
+        "lorry",
+        "van",
+        "shipping"
+      ],
+      "category": "thing",
+      "light": "delivery-truck.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:parcel",
+      "name": "Parcel",
+      "aliases": [
+        "package",
+        "box",
+        "shipment"
+      ],
+      "category": "thing",
+      "light": "parcel.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    },
+    {
+      "key": "illustration:robot",
+      "name": "Robot",
+      "aliases": [
+        "automation"
+      ],
+      "category": "thing",
+      "light": "robot.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/illustrations",
+      "licence": "MIT"
+    }
+  ]
+}

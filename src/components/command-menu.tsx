@@ -9,7 +9,8 @@ import {
   CommandList,
 } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { isMac } from '@/lib/platform'
+import { Kbd } from '@/components/ui/kbd'
+import { isShortcut, keysOf } from '@/lib/shortcuts'
 import { useCommandStore } from '@/stores/command-store'
 
 /** Searches the names only: the value of a line is its id, which the person never sees. */
@@ -24,8 +25,7 @@ export function CommandMenu() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const isShortcut = isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey
-      if (!isShortcut || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return
+      if (!isShortcut(event, 'commands')) return
       event.preventDefault()
       setIsOpen(!useCommandStore.getState().isOpen)
     }
@@ -52,7 +52,7 @@ export function CommandMenu() {
               if (items.length === 0) return null
               return (
                 <CommandGroup key={group} heading={group}>
-                  {items.map(({ id, label, icon: Icon, run }) => (
+                  {items.map(({ id, label, icon: Icon, shortcut, run }) => (
                     <CommandItem
                       key={id}
                       value={id}
@@ -64,7 +64,8 @@ export function CommandMenu() {
                       className="gap-3 px-2.5 py-2 font-medium data-selected:bg-accent"
                     >
                       <Icon className="text-muted-foreground" />
-                      <span className="truncate">{label}</span>
+                      <span className="min-w-0 flex-1 truncate">{label}</span>
+                      {shortcut ? <Kbd aria-hidden>{keysOf(shortcut)}</Kbd> : null}
                     </CommandItem>
                   ))}
                 </CommandGroup>

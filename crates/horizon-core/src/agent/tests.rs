@@ -531,3 +531,158 @@ fn a_refusal_shows_the_ids_the_agent_sent() {
         "{text}"
     );
 }
+
+fn drawn(svg: &str) -> Drawn {
+    Drawn {
+        revision: 1,
+        svg: svg.to_owned(),
+        defects: Vec::new(),
+    }
+}
+
+fn subject_of(bench: &Bench, project: &ProjectSummary) -> Subject {
+    subject(&bench.db, &project.id.to_string()).unwrap()
+}
+
+#[test]
+fn a_large_picture_is_made_smaller_for_the_agent() {
+    let bench = Bench::real();
+    let project = new_project(&bench, "Shop");
+    send(&bench, &project, example()).unwrap();
+    let subject = subject_of(&bench, &project);
+    let page = |width: u32, height: u32| {
+        format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"/>"#)
+    };
+
+    for (width, height, size) in [
+        (4000, 1000, "1600x400"),
+        (100, 3200, "50x1600"),
+        (300, 200, "600x400"),
+    ] {
+        let rendered = render(&subject, &drawn(&page(width, height))).unwrap();
+        assert_eq!(
+            rendered.text,
+            format!("{size} px, revision 1, components=2")
+        );
+        // the first bytes of every PNG
+        assert!(rendered.png.unwrap().starts_with("iVBORw0KGgo"));
+    }
+}
+
+#[test]
+fn a_letter_without_a_font_is_said() {
+    let bench = Bench::real();
+    let project = new_project(&bench, "Shop");
+    let page = r#"<svg xmlns="http://www.w3.org/2000/svg" width="90" height="40"><text y="20">漢</text></svg>"#;
+
+    let rendered = render(&subject_of(&bench, &project), &drawn(page)).unwrap();
+
+    assert!(rendered.text.ends_with("drawn: 漢"), "{}", rendered.text);
+}
+
+#[test]
+fn check_names_what_is_wrong_and_what_is_forgotten() {
+    let bench = Bench::real();
+    let project = new_project(&bench, "Shop");
+    send(
+        &bench,
+        &project,
+        json!([
+            { "op": "add_component", "ref": "api", "name": "REST API", "icon": "go" },
+            { "op": "add_component", "ref": "db", "name": "Data" },
+            { "op": "add_component", "name": "Redis" },
+            { "op": "add_group", "name": "Workers" },
+            { "op": "connect", "from": "api", "to": "db", "label": "SQL" },
+            { "op": "connect", "from": "db", "to": "api" }
+        ]),
+    )
+    .unwrap();
+    let mut subject = subject_of(&bench, &project);
+    let diagram = &mut subject.diagram;
+    // the pack of a cloud that is on another computer
+    let data = diagram.components.iter_mut().find(|it| it.name == "Data");
+    data.unwrap().asset = Some("aws:gone".to_owned().into());
+    let redis = diagram.components.iter_mut().find(|it| it.name == "Redis");
+    redis.unwrap().asset = Some("gone".to_owned().into());
+    let id = |name: &str| {
+        diagram
+            .components
+            .iter()
+            .find(|it| it.name == name)
+            .unwrap()
+            .id
+    };
+    let link = |label: Option<&str>| {
+        let mut all = diagram.connections.iter();
+        all.find(|it| it.label.as_deref() == label).unwrap().id
+    };
+    let defects = [
+        Defect {
+            code: "LABEL_OVERLAP".to_owned(),
+            items: vec![id("REST API"), link(Some("SQL"))],
+        },
+        Defect {
+            code: "ROUTES_ON_TOP".to_owned(),
+            items: vec![link(None)],
+        },
+    ];
+
+    let checked = check(&bench.db, Some(&bench.kit), &subject, &defects).unwrap();
+
+    assert_eq!(
+        serde_json::to_value(&checked).unwrap(),
+        json!({
+            "ok": false,
+            "revision": 1,
+            "layout_defects": [
+                { "code": "LABEL_OVERLAP", "items": ["REST API", "SQL"] },
+                { "code": "ROUTES_ON_TOP", "items": ["Data > REST API"] }
+            ],
+            "suggestions": [
+                "\"Redis\" has no connection",
+                "Group \"Workers\" is empty",
+                "\"Data\": its icon aws:gone is missing. Keep it: the person can import the official AWS pack on the Kit page",
+                "\"Redis\": its icon gone is missing. Find another one with search_kit"
+            ]
+        })
+    );
+    let many = vec![defects[1].clone(); 23];
+    let checked = check(&bench.db, None, &subject, &many).unwrap();
+    assert_eq!(checked.layout_defects.len(), 20);
+    assert!(checked.suggestions[0].starts_with("3 more layout defects"));
+}
+
+#[test]
+fn tidy_keeps_pins() {
+    let bench = Bench::real();
+    let project = new_project(&bench, "Shop");
+    let edited = send(&bench, &project, example()).unwrap();
+    let api = subject_of(&bench, &project).diagram.components[0].id;
+    let pin = Operation::Pin {
+        target: api.to_string().into(),
+        position: Point { x: 40, y: 80 },
+    };
+    let request = ops::BatchRequest {
+        diagram_id: project.diagram_id,
+        actor: Actor::User,
+        operations: vec![pin],
+        expected_revision: None,
+    };
+    ops::apply_batch(&bench.db, &bench.kit, request).unwrap();
+    ops::save_layout(&bench.db, project.diagram_id, 2, "{}").unwrap();
+    let before = read(&bench.db, &project).unwrap();
+    assert!(before.geometry.is_some());
+
+    let agent = Actor::Agent("claude-code".to_owned());
+    let subject = subject_of(&bench, &project);
+    let tidied = tidy_diagram(&bench.db, &bench.kit, &subject, agent).unwrap();
+
+    let after = read(&bench.db, &project).unwrap();
+    assert_eq!((edited.revision, tidied.revision), (1, 3));
+    assert_eq!(after.diagram, before.diagram);
+    assert!(after.diagram.components.iter().any(|it| it.pin.is_some()));
+    // the next layout starts from nothing
+    assert_eq!((after.geometry, after.previous), (None, None));
+    ops::undo(&bench.db, project.diagram_id).unwrap().unwrap();
+    assert_eq!(read(&bench.db, &project).unwrap().geometry, before.geometry);
+}

@@ -80,7 +80,7 @@ it('toolbar_table: a table stands apart from the text around it', () => {
 /** What GitHub makes of the text that an action writes. */
 function shown(action: Action, before: string) {
   const text = run(action, before).replace(/\[\[|\]\]|\|\|/g, '')
-  return render(<Preview text={text} live={null} />).container
+  return render(<Preview text={text} live={null} onShow={() => {}} />).container
 }
 
 it.each<[string, Action, string, string, number]>([

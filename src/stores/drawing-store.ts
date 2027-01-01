@@ -1,14 +1,17 @@
 import { create } from 'zustand'
 import { commands, errorMessage, type Mark } from '@/ipc'
 
+/** The drawing before a change, or after it, and when that change was made. */
+type Step = { marks: Mark[]; at: number }
+
 type DrawingState = {
   /** After an error nothing can be drawn: a save would replace what could not be read. */
   status: 'loading' | 'ready' | 'error'
   diagramId: string | null
   marks: Mark[]
   /** What Undo and Redo go back to, since the project was opened. */
-  past: Mark[][]
-  future: Mark[][]
+  past: Step[]
+  future: Step[]
   /** Why the drawing was not read or not saved. */
   failure: string | null
   change: (marks: Mark[]) => void
@@ -52,16 +55,26 @@ export const useDrawingStore = create<DrawingState>()((set, get) => {
     past: [],
     future: [],
     change: (marks) =>
-      show({ marks, past: [...get().past, get().marks].slice(-UNDO_STEPS), future: [] }),
+      show({
+        marks,
+        past: [...get().past, { marks: get().marks, at: Date.now() }].slice(-UNDO_STEPS),
+        future: [],
+      }),
     undo: () => {
       const { past, marks, future } = get()
       const before = past.at(-1)
-      if (before) show({ marks: before, past: past.slice(0, -1), future: [marks, ...future] })
+      if (!before) return
+      show({
+        marks: before.marks,
+        past: past.slice(0, -1),
+        future: [{ marks, at: before.at }, ...future],
+      })
     },
     redo: () => {
       const { past, marks, future } = get()
       const [after, ...rest] = future
-      if (after) show({ marks: after, past: [...past, marks], future: rest })
+      if (after)
+        show({ marks: after.marks, past: [...past, { marks, at: after.at }], future: rest })
     },
     forgetFailure: () => set({ failure: null }),
   }

@@ -224,6 +224,13 @@ impl Work<'_> {
                         ),
                     ));
                 }
+                // the place was chosen for the group that it leaves
+                if self.holder(item) != group
+                    && let Some(component) =
+                        self.diagram.components.iter_mut().find(|it| it.id == item)
+                {
+                    component.pin = None;
+                }
                 self.move_to(item, group);
             }
             Operation::Connect {

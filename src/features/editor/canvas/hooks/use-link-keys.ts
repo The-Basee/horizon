@@ -1,35 +1,10 @@
-import { type KeyboardEvent, useEffect } from 'react'
-import type { Diagram, ItemId } from '@/ipc'
+import type { KeyboardEvent } from 'react'
+import type { ItemId } from '@/ipc'
 import { takesKeys } from '@/lib/takes-keys'
 import { useToolStore } from '../../draw/tool-store'
-import type { Save } from '../../panel/hooks/use-save'
 
-interface LinkKeysOptions {
-  diagram: Diagram
-  selection: ItemId[]
-  save: Save
-  /** After the selected links are deleted. */
-  onDeleted: () => void
-  onLink: (from: ItemId, to: ItemId) => void
-}
-
-/** Links without a pointer: with the arrow, Enter on one item and then on another. Delete removes the selected links. */
-export function useLinkKeys({ diagram, selection, save, onDeleted, onLink }: LinkKeysOptions) {
-  useEffect(() => {
-    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.defaultPrevented || takesKeys(event.target)) return
-      if (event.key !== 'Delete' && event.key !== 'Backspace') return
-      const links = (diagram.connections ?? []).filter(({ id }) => selection.includes(id))
-      if (links.length === 0) return
-      event.preventDefault()
-      void save(links.map(({ id }) => ({ op: 'disconnect', target: id }))).then(
-        (isSaved) => isSaved && onDeleted(),
-      )
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [diagram, selection, save, onDeleted])
-
+/** Links without a pointer: with the arrow, Enter on one item and then on another. */
+export function useLinkKeys(onLink: (from: ItemId, to: ItemId) => void) {
   return (event: KeyboardEvent) => {
     const { tool, linkFrom } = useToolStore.getState()
     const node = event.target instanceof Element ? event.target.closest('.react-flow__node') : null

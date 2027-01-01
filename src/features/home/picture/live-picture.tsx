@@ -53,8 +53,8 @@ export function LivePicture({ diagram }: { diagram: Diagram }) {
   return (
     <div ref={room} aria-hidden className="absolute inset-0">
       <div
-        className="absolute end-0 top-0 origin-top-right"
-        style={{ width, height, transform: `scale(${scale})` }}
+        className="absolute top-1/2 left-1/2"
+        style={{ width, height, transform: `translate(-50%, -50%) scale(${scale})` }}
       >
         {groups.map(({ group, column, row, rows: count }) => (
           <div

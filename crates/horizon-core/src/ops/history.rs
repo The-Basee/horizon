@@ -6,13 +6,16 @@ use serde::{Serialize, de::IgnoredAny};
 use specta::Type;
 
 use super::apply::{Applied, apply};
-use super::{IconLookup, OpError, Operation, Patch};
+use super::changes::describe;
+use super::{Change, IconLookup, OpError, Operation, Patch};
 use crate::db::{Db, DbError, diagram};
 use crate::model::{Diagram, ErrorCode, Field, ItemId, Problem};
 use crate::projects::now;
 
 /// The batches of a diagram that undo can go back over.
 const MAX_HISTORY: u32 = 200;
+/// The layouts of a diagram that are kept: undo goes further, without the exact places.
+const MAX_LAYOUTS: u32 = 50;
 
 /// Who made a change.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -71,6 +74,8 @@ pub struct BatchResult {
 pub struct HistoryStep {
     pub revision: u32,
     pub changed_ids: Vec<ItemId>,
+    /// The batch that was taken back or done again, and who made it.
+    pub change: Change,
 }
 
 /// Why nothing was applied.
@@ -98,15 +103,42 @@ pub fn apply_batch(
     kit: &dyn IconLookup,
     request: BatchRequest,
 ) -> Result<BatchResult, ApplyError> {
+    if let Actor::Agent(_) = request.actor {
+        check_offered(&request.operations)?;
+    }
+    apply_all(db, kit, request)
+}
+
+/// Tidy up for an agent: every place is computed again, and what the person pinned stays. One step of undo.
+///
+/// # Errors
+/// `Refused` when there is no such diagram, or the error of the database.
+pub(crate) fn tidy(
+    db: &Db,
+    kit: &dyn IconLookup,
+    diagram_id: ItemId,
+    actor: Actor,
+) -> Result<BatchResult, ApplyError> {
+    let request = BatchRequest {
+        diagram_id,
+        actor,
+        operations: vec![Operation::Relayout {}],
+        expected_revision: None,
+    };
+    apply_all(db, kit, request)
+}
+
+fn apply_all(
+    db: &Db,
+    kit: &dyn IconLookup,
+    request: BatchRequest,
+) -> Result<BatchResult, ApplyError> {
     let BatchRequest {
         diagram_id,
         actor,
         operations,
         expected_revision,
     } = request;
-    if let Actor::Agent(_) = actor {
-        check_offered(&operations)?;
-    }
     db.write(|db| {
         let (before, revision) = diagram::load(db, diagram_id)?.ok_or_else(|| {
             refused(
@@ -127,6 +159,7 @@ pub fn apply_batch(
                 changed_ids: Vec::new(),
             });
         }
+        let is_relayout = (operations.iter()).any(|it| matches!(it, Operation::Relayout {}));
         let Applied {
             diagram: after,
             created,
@@ -134,6 +167,9 @@ pub fn apply_batch(
             .map_err(ApplyError::Refused)?;
 
         let result = save_batch(db, diagram_id, &actor, (&before, &after), revision + 1)?;
+        if is_relayout {
+            keep_layout(db, diagram_id, result.revision, None)?;
+        }
         Ok(BatchResult { created, ..result })
     })
 }
@@ -192,7 +228,8 @@ pub fn undo(db: &Db, diagram_id: ItemId) -> Result<Option<HistoryStep>, DbError>
     step(
         db,
         diagram_id,
-        "SELECT id, inverse FROM batches WHERE diagram_id = ?1 AND undone = 0 ORDER BY revision DESC LIMIT 1",
+        "SELECT id, actor, created_at, forward, inverse, revision - 1 AS same FROM batches
+         WHERE diagram_id = ?1 AND undone = 0 ORDER BY revision DESC LIMIT 1",
         true,
     )
 }
@@ -205,7 +242,8 @@ pub fn redo(db: &Db, diagram_id: ItemId) -> Result<Option<HistoryStep>, DbError>
     step(
         db,
         diagram_id,
-        "SELECT id, forward FROM batches WHERE diagram_id = ?1 AND undone = 1 ORDER BY revision LIMIT 1",
+        "SELECT id, actor, created_at, forward, inverse, revision AS same FROM batches
+         WHERE diagram_id = ?1 AND undone = 1 ORDER BY revision LIMIT 1",
         false,
     )
 }
@@ -217,27 +255,46 @@ fn step(
     undone: bool,
 ) -> Result<Option<HistoryStep>, DbError> {
     db.write(|db| {
-        let Some((_, revision)) = diagram::load(db, diagram_id)? else {
+        let Some((now_shown, revision)) = diagram::load(db, diagram_id)? else {
             return Ok(None);
         };
-        let found: Option<(String, String)> = db
+        let found = db
             .prepare_cached(next)?
             .query_row([diagram_id.to_string()], |row| {
-                Ok((row.get(0)?, row.get(1)?))
+                let change = Change {
+                    id: diagram::word(row, "id")?,
+                    text: String::new(),
+                    actor: row.get("actor")?,
+                    at: row.get("created_at")?,
+                };
+                let patches: (String, String) = (row.get("forward")?, row.get("inverse")?);
+                let same: u32 = row.get("same")?;
+                Ok((change, patches, same))
             })
             .optional()?;
-        let Some((batch, patch)) = found else {
+        let Some((mut change, (forward, inverse), same)) = found else {
             return Ok(None);
         };
+        let read = |text: &str| serde_json::from_str::<Patch>(text).map_err(|_| DbError::Damaged);
+        let (forward, inverse) = (read(&forward)?, read(&inverse)?);
+        change.text = describe(&forward, &inverse, &now_shown);
+        let patch = if undone { inverse } else { forward };
         let revision = revision + 1;
-        let patch: Patch = serde_json::from_str(&patch).map_err(|_| DbError::Damaged)?;
         diagram::save(db, diagram_id, &patch, revision)?;
         db.prepare_cached("UPDATE batches SET undone = ?2 WHERE id = ?1")?
-            .execute((batch, undone))?;
+            .execute((change.id.to_string(), undone))?;
+        // the diagram is again what it was at that revision, so its places are too
+        db.prepare_cached(
+            "INSERT INTO layouts (diagram_id, revision, diagram, geometry)
+             SELECT diagram_id, ?3, diagram, geometry FROM layouts
+             WHERE diagram_id = ?1 AND revision = ?2 AND geometry IS NOT NULL",
+        )?
+        .execute((diagram_id.to_string(), same, revision))?;
         touch(db, diagram_id, now())?;
         Ok(Some(HistoryStep {
             revision,
             changed_ids: patch.changed_ids(),
+            change,
         }))
     })
 }
@@ -277,8 +334,8 @@ impl Batch {
     }
 }
 
-fn json(patch: &Patch) -> Result<String, DbError> {
-    serde_json::to_string(patch)
+fn json(value: &impl Serialize) -> Result<String, DbError> {
+    serde_json::to_string(value)
         .map_err(|error| rusqlite::Error::ToSqlConversionFailure(Box::new(error)).into())
 }
 
@@ -330,6 +387,15 @@ pub struct DiagramView {
     pub revision: u32,
     /// The saved places, as the JSON text the layout wrote. `null` when they are missing or older than the diagram.
     pub geometry: Option<String>,
+    /// Without `geometry`: what the new layout stays close to. `null` when everything must be placed again.
+    pub previous: Option<SavedLayout>,
+}
+
+/// The last places that were saved, with the diagram they were computed for.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
+pub struct SavedLayout {
+    pub diagram: Diagram,
+    pub geometry: String,
 }
 
 /// The largest layout that is saved, in bytes.
@@ -344,14 +410,32 @@ pub fn read_diagram(db: &Db, id: ItemId) -> Result<Option<DiagramView>, DbError>
         let Some((diagram, revision)) = diagram::load(db, id)? else {
             return Ok(None);
         };
-        let geometry = db
-            .prepare_cached("SELECT geometry FROM layouts WHERE diagram_id = ?1 AND revision = ?2")?
-            .query_row((id.to_string(), revision), |row| row.get(0))
+        let last: Option<(u32, Option<String>, Option<String>)> = db
+            .prepare_cached(
+                "SELECT revision, diagram, geometry FROM layouts WHERE diagram_id = ?1
+                 ORDER BY revision DESC LIMIT 1",
+            )?
+            .query_row([id.to_string()], |row| {
+                Ok((row.get(0)?, row.get(1)?, row.get(2)?))
+            })
             .optional()?;
+        let (geometry, previous) = match last {
+            Some((saved, _, geometry)) if saved == revision => (geometry, None),
+            Some((_, Some(before), Some(geometry))) => {
+                // written by another version of the app: everything is placed again
+                let before = serde_json::from_str(&before).ok();
+                (
+                    None,
+                    before.map(|diagram| SavedLayout { diagram, geometry }),
+                )
+            }
+            _ => (None, None),
+        };
         Ok(Some(DiagramView {
             diagram,
             revision,
             geometry,
+            previous,
         }))
     })
 }
@@ -374,12 +458,38 @@ pub fn save_layout(db: &Db, id: ItemId, revision: u32, geometry: &str) -> Result
         ));
     }
     db.write(|db| {
-        db.prepare_cached(
-            "INSERT INTO layouts (diagram_id, revision, geometry)
-             SELECT id, revision, ?3 FROM diagrams WHERE id = ?1 AND revision = ?2
-             ON CONFLICT (diagram_id) DO UPDATE SET revision = excluded.revision, geometry = excluded.geometry",
-        )?
-        .execute((id.to_string(), revision, geometry))?;
+        match diagram::load(db, id)? {
+            Some((diagram, now)) if now == revision => {
+                keep_layout(db, id, revision, Some((&json(&diagram)?, geometry)))?;
+            }
+            _ => {}
+        }
         Ok(())
     })
+}
+
+/// Without places, the next layout starts again from nothing. The oldest ones go.
+fn keep_layout(
+    db: &Sqlite,
+    id: ItemId,
+    revision: u32,
+    places: Option<(&str, &str)>,
+) -> Result<(), DbError> {
+    let id = id.to_string();
+    db.prepare_cached(
+        "INSERT INTO layouts (diagram_id, revision, diagram, geometry) VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT DO UPDATE SET diagram = excluded.diagram, geometry = excluded.geometry",
+    )?
+    .execute((
+        &id,
+        revision,
+        places.map(|(diagram, _)| diagram),
+        places.map(|(_, geometry)| geometry),
+    ))?;
+    db.prepare_cached(
+        "DELETE FROM layouts WHERE diagram_id = ?1 AND revision <=
+           (SELECT revision FROM layouts WHERE diagram_id = ?1 ORDER BY revision DESC LIMIT 1 OFFSET ?2)",
+    )?
+    .execute((&id, MAX_LAYOUTS))?;
+    Ok(())
 }

@@ -69,7 +69,7 @@ impl Bench {
 
     /// The icons Horizon ships.
     pub fn real() -> Self {
-        let packs = ["generic", "interface", "tech"].map(|pack| {
+        let packs = ["generic", "illustrations", "interface", "tech"].map(|pack| {
             let file = format!(
                 "{}/../../kit/packs/{pack}/pack.json",
                 env!("CARGO_MANIFEST_DIR")
@@ -106,7 +106,7 @@ impl Bench {
     }
 
     /// Adds a component with each of these icons.
-    fn draw(&self, project: ItemId, icons: &[&str]) -> Result<(), ApplyError> {
+    pub fn draw(&self, project: ItemId, icons: &[&str]) -> Result<(), ApplyError> {
         for icon in icons {
             let operation = json!({ "op": "add_component", "name": "A", "icon": icon });
             let request = BatchRequest {
@@ -612,6 +612,47 @@ fn a_name_finds_its_icon_only_when_it_is_exact() {
 }
 
 #[test]
+fn an_agent_sees_each_illustration_by_its_name() {
+    let bench = Bench::real();
+    let KitList { icons, .. } = bench.kit.list(&bench.db, None).unwrap();
+    let mut drawn = icons;
+    drawn.retain(|icon| icon.pack.as_deref() == Some(ILLUSTRATIONS));
+    assert_eq!(drawn.len(), 30);
+
+    // an agent is given 3 icons for a text
+    let hidden: Vec<_> = drawn
+        .iter()
+        .filter(|icon| {
+            let hits = bench.kit.search(&bench.db, &icon.name, None, 3).unwrap();
+            hits.iter().all(|hit| hit.key != icon.key)
+        })
+        .map(|icon| &icon.name)
+        .collect();
+    assert!(hidden.is_empty(), "{hidden:?}");
+}
+
+#[test]
+fn an_illustration_is_found_after_its_equals_and_never_given_to_a_name() {
+    let bench = Bench::new(&[
+        (
+            "illustrations",
+            vec![
+                icon("illustration:phone", "Phone", &[]),
+                icon("illustration:doctor", "Doctor", &[]),
+            ],
+        ),
+        ("interface", vec![icon("lucide:phone", "Phone", &[])]),
+        ("tech", vec![icon("phone", "Phone", &[])]),
+    ]);
+
+    let hits = bench.kit.search(&bench.db, "phone", None, 5).unwrap();
+    let packs: Vec<_> = hits.iter().filter_map(|hit| hit.pack.as_deref()).collect();
+    assert_eq!(packs, ["tech", "interface", "illustrations"]);
+    assert_eq!(bench.names("doctor", None), ["Doctor"]);
+    assert_eq!(bench.kit.named(&["doctor".to_owned()]), [None]);
+}
+
+#[test]
 fn the_list_has_every_icon_and_only_those_of_the_project() {
     let bench = Bench::new(&[
         ("generic", vec![icon("user", "User", &[])]),
@@ -632,11 +673,27 @@ fn the_list_has_every_icon_and_only_those_of_the_project() {
         .collect();
     assert_eq!(
         packs,
-        [("tech", "TECH", true), ("generic", "GENERIC", false)]
+        [
+            ("tech", "TECH", true),
+            ("generic", "GENERIC", false),
+            ("clouds", "Clouds", true)
+        ]
     );
     let names: Vec<_> = icons.iter().map(|icon| &*icon.name).collect();
     assert_eq!(names, ["User", "Redis", "Go", "Our logo"]);
     assert_eq!(icons[1].licence.as_deref(), Some("MIT"));
     assert_eq!((&icons[3].key, &icons[3].pack), (&own, &None));
     assert_eq!(bench.kit.list(&bench.db, None).unwrap().icons.len(), 3);
+}
+
+#[test]
+fn only_a_logo_is_a_technology() {
+    let bench = Bench::real();
+    let technology = |key: &str| bench.kit.technology(&AssetKey::Kit(key.to_owned()));
+    assert_eq!(technology("postgresql").as_deref(), Some("PostgreSQL"));
+    for generic in ["user", "no such icon"] {
+        assert_eq!(technology(generic), None);
+    }
+    let added = bench.import(bench.project(), "Our logo", "");
+    assert_eq!(bench.kit.technology(&added), None);
 }

@@ -1,5 +1,5 @@
 import '@xyflow/react/style.css'
-import { Background, ReactFlow } from '@xyflow/react'
+import { Background, ReactFlow, useKeyPress } from '@xyflow/react'
 import {
   type Dispatch,
   type RefObject,
@@ -10,47 +10,74 @@ import {
 } from 'react'
 import type { ItemId } from '@/ipc'
 import { drawnPicture } from '@/lib/drawn-picture'
+import { isMac } from '@/lib/platform'
 import { SceneDefs } from '@/scene/scene-defs'
+import { wholeBounds } from '@/scene/scene-file'
 import { themes } from '@/scene/theme'
 import { useDrawingStore } from '@/stores/drawing-store'
 import tokens from '../../../../docs/design/tokens.json'
+import { AgentOutlines } from '../agent-changes/agent-outlines'
 import { DrawLayer } from '../draw/draw-layer'
-import { selectMark, takeTool } from '../draw/tool-store'
+import { rectOf } from '../draw/item-at'
+import { selectMark, takeTool, useToolStore } from '../draw/tool-store'
+import { GroupOutline } from '../groups/group-outline'
 import type { Link, Save } from '../panel/hooks/use-save'
-import { tidyUp } from './arrange'
+import { FitAfterTidy } from '../tidy/fit-after-tidy'
+import { pinnedIn } from './arrange'
 import { ComponentNode } from './component-node'
+import { ConflictOutline } from './conflict-outline'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
 import { useArrange } from './hooks/use-arrange'
 import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
+import { usePinKey } from './hooks/use-pin-key'
 import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
+import { SelectionBox } from './selection-box'
+import { Surroundings } from './surroundings'
 import type { ConnectionEdge as FlowEdge, FlowNode, Picture } from './to-flow'
 import { ViewControls } from './view-controls'
 import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
+import { WantedItem } from './wanted-item'
 
 const nodeTypes = { component: ComponentNode, frame: FrameNode }
 const edgeTypes = { connection: ConnectionEdge }
 
-/** The texts of React Flow also speak of deleting, which comes with E2.6. */
+/** The texts of React Flow also speak of keys that Horizon does not have. */
 const TEXTS = {
   'node.a11yDescription.default': 'Press Enter to select it.',
   'edge.a11yDescription.default': '',
 }
+
+/** The wheel of the mouse, pressed: it moves the board with any tool. */
+const MIDDLE_BUTTON = [1]
+
+/** Held, a box can start on a group or a component too. */
+const BOX_KEY = isMac ? 'Meta' : 'Control'
 
 interface FlowCanvasProps {
   picture: Picture
   /** What the canvas fills, already on the screen: its size decides the first view. */
   pane: RefObject<HTMLDivElement | null>
   selection: ItemId[]
+  /** What touches because of the pins. */
+  conflicting: ItemId[]
   onSelect: Dispatch<SetStateAction<ItemId[]>>
   /** A new item, to bring into view when it has its place. */
   newId: ItemId | null
   onRevealed: () => void
+  /** The item whose name or label is written on the canvas. */
+  renaming: ItemId | null
+  onRename: (id: ItemId | null) => void
   save: Save
   link: Link
+  /** Places everything again, and releases these. */
+  onTidyUp: (released?: ItemId[]) => void
+  isTidying: boolean
+  /** The picture is a new one, that Tidy up or a new direction made. */
+  isTidied: boolean
 }
 
 /**
@@ -61,22 +88,36 @@ export function FlowCanvas({
   picture: saved,
   pane,
   selection,
+  conflicting,
   onSelect,
   newId,
   onRevealed,
+  renaming,
+  onRename,
   save,
   link,
+  onTidyUp,
+  isTidying,
+  isTidied,
 }: FlowCanvasProps) {
-  const [renaming, setRenaming] = useState<ItemId | null>(null)
   const endRenaming = useCallback(
     (isWithKey: boolean) => {
-      setRenaming(null)
+      onRename(null)
       if (isWithKey) pane.current?.focus()
     },
-    [pane],
+    [pane, onRename],
   )
-  const { shown: picture, isMoving, handlers } = useArrange({ picture: saved, selection, save })
-  const flow = useMovement(picture, isMoving)
+  const {
+    shown: picture,
+    isMoving,
+    target,
+    marksBy,
+    handlers,
+  } = useArrange({ picture: saved, selection, save })
+  const flow = useMovement(picture, isMoving, isTidying)
+  usePinKey(saved, selection, save)
+  const isSpaceDown = useKeyPress('Space', { target: window, preventDefault: false })
+  const isHand = useToolStore(({ tool }) => tool === 'hand' || (tool === 'select' && isSpaceDown))
   const nodes = useMemo(
     () =>
       flow.nodes.map(
@@ -97,11 +138,12 @@ export function FlowCanvas({
       ),
     [flow.edges, selection],
   )
-  const { boxes } = picture.geometry
   const marks = useDrawingStore((state) => state.marks)
-  const { bounds } = useMemo(() => drawnPicture(picture, marks).geometry, [picture, marks])
-  const arranged = tidyUp(saved.diagram)
-  const newBox = newId ? boxes[newId] : undefined
+  const drawn = useMemo(() => drawnPicture(picture, marks), [picture, marks])
+  const bounds = useMemo(() => wholeBounds(drawn), [drawn])
+  const pinned = pinnedIn(saved.diagram)
+  const targetRect = target ? rectOf(picture.geometry, target) : undefined
+  const newBox = newId ? rectOf(picture.geometry, newId) : undefined
   const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
     const size = { width, height }
@@ -115,15 +157,9 @@ export function FlowCanvas({
     if (!id) return
     onSelect([id])
     // its label comes first, and can stay empty
-    setRenaming(id)
+    onRename(id)
   }
-  const handleKeyDown = useLinkKeys({
-    diagram: picture.diagram,
-    selection,
-    save,
-    onDeleted: leaveSelection,
-    onLink: handleLink,
-  })
+  const handleKeyDown = useLinkKeys(handleLink)
   const handleSelects = (selects: { id: string; selected: boolean }[]) => {
     if (selects.length === 0) return
     const { nodes, edges } = flow
@@ -151,8 +187,12 @@ export function FlowCanvas({
       onNodesChange={(changes) => handleSelects(changes.getByType('select'))}
       onEdgesChange={(changes) => handleSelects(changes.getByType('select'))}
       onPaneClick={() => selectMark(null)}
-      onNodeDoubleClick={(_, { id }) => setRenaming(id)}
-      onEdgeDoubleClick={(_, { id }) => setRenaming(id)}
+      onNodeClick={({ shiftKey }, { id }) => {
+        // React Flow leaves the others selected. The end of a drag is not a click
+        if (!shiftKey && selection.length > 1) onSelect([id])
+      }}
+      onNodeDoubleClick={(_, { id }) => onRename(id)}
+      onEdgeDoubleClick={(_, { id }) => onRename(id)}
       onKeyDownCapture={handleKeyDown}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
@@ -160,6 +200,8 @@ export function FlowCanvas({
       defaultViewport={opening.view}
       minZoom={ZOOM.smallest}
       maxZoom={ZOOM.largest}
+      selectionOnDrag
+      panOnDrag={isHand || MIDDLE_BUTTON}
       panOnScroll
       panOnScrollSpeed={1}
       zoomOnDoubleClick={false}
@@ -168,7 +210,7 @@ export function FlowCanvas({
       nodesConnectable={false}
       edgesFocusable={false}
       deleteKeyCode={null}
-      selectionKeyCode={null}
+      selectionKeyCode={BOX_KEY}
       multiSelectionKeyCode="Shift"
       panActivationKeyCode={null}
       ariaLabelConfig={TEXTS}
@@ -183,17 +225,26 @@ export function FlowCanvas({
         color="var(--grid-dot)"
         bgColor="transparent"
       />
+      <Surroundings {...drawn} />
+      <SelectionBox picture={picture} selection={selection} onSelect={onSelect} />
       <DrawLayer
         picture={picture}
+        isHand={isHand}
+        movedBy={marksBy}
         onTake={leaveSelection}
         onLink={handleLink}
-        onWriteOn={setRenaming}
+        onWriteOn={onRename}
       />
       <ViewControls
         bounds={bounds}
         openedAt={opening.size}
-        onTidyUp={arranged.length > 0 ? () => void save(arranged) : null}
+        onTidyUp={saved.diagram.components?.length ? () => onTidyUp() : null}
+        onRelease={pinned.length > 0 ? () => onTidyUp(pinned) : null}
       />
+      <AgentOutlines geometry={picture.geometry} />
+      <WantedItem geometry={picture.geometry} onSelect={onSelect} />
+      {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
+      {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       {renaming ? (
         <RenameInPlace
           key={renaming}
@@ -203,6 +254,7 @@ export function FlowCanvas({
           onDone={endRenaming}
         />
       ) : null}
+      {isTidied ? <FitAfterTidy bounds={bounds} /> : null}
       {newBox ? <Reveal rect={newBox} onDone={onRevealed} /> : null}
     </ReactFlow>
   )

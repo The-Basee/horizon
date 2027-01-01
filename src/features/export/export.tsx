@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import type { Diagram } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { drawnPicture } from '@/lib/drawn-picture'
-import { takesKeys } from '@/lib/takes-keys'
+import { asksFor } from '@/lib/shortcuts'
 import { type Command, useCommands } from '@/stores/command-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 import { ExportDialog } from './export-dialog'
@@ -39,7 +39,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
     if (!isOpen || !whole) return null
     const { leftOut, ...cropped } = crop(whole, chosen)
     if (isBlank(cropped)) return null
-    return { leftOut, picture: { ...drawnPicture(cropped, cropped.marks), hasTitle: false } }
+    return { leftOut, picture: { ...drawnPicture(cropped, cropped.marks), heading: undefined } }
   }, [isOpen, whole, chosen])
   const isReady = whole !== null && !isBlank(whole)
   const wait =
@@ -71,11 +71,9 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { target, code, metaKey, ctrlKey, shiftKey, altKey, repeat } = event
-      if (code !== 'KeyC' || !shiftKey || altKey || !(metaKey || ctrlKey)) return
-      if (event.defaultPrevented || takesKeys(target)) return
+      if (!asksFor(event, 'copyImage')) return
       event.preventDefault()
-      if (!repeat) latest.current.copy()
+      if (!event.repeat) latest.current.copy()
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -88,7 +86,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
         ({ id, label, icon, group: 'Actions', run: () => latest.current[id]() }) as const
       return [
         command('open', 'Export', Download),
-        command('copy', 'Copy as image', Copy),
+        { ...command('copy', 'Copy as image', Copy), shortcut: 'copyImage' },
         command('copyMermaid', 'Copy as Mermaid', Workflow),
       ]
     }, [isReady]),
@@ -99,7 +97,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
     <>
       <Button disabled={!isReady} onClick={open}>
         <Download />
-        Export
+        <span className="max-md:sr-only">Export</span>
       </Button>
       {isOpen && whole ? (
         <ExportDialog

@@ -1,5 +1,5 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 import type { AppError, KitIcon, ProjectSummary } from '@/ipc'
@@ -26,6 +26,7 @@ const ICONS = [
   icon('redis', 'Redis', 'database'),
   icon('nginx', 'Nginx', 'network'),
   icon('user', 'User', 'people', { pack: 'generic' }),
+  icon('illustration:doctor', 'Doctor', 'people', { pack: 'illustrations' }),
 ]
 const project = fakeProject({ name: 'payments' })
 
@@ -51,6 +52,8 @@ beforeEach(() => {
           packs: [
             { id: 'tech', name: 'Technologies', has_trademarks: true },
             { id: 'generic', name: 'Generic', has_trademarks: false },
+            { id: 'illustrations', name: 'Illustrations', has_trademarks: false },
+            { id: 'clouds', name: 'Clouds', has_trademarks: true },
           ],
           icons,
         }
@@ -121,6 +124,22 @@ it('adds an icon with the keyboard alone', async () => {
       operations: [{ op: 'add_component', name: 'Redis', subtitle: 'Database', icon: 'redis' }],
       expectedRevision: null,
     },
+  ])
+})
+
+it('shows an illustration larger and without a card, and adds it in its own form', async () => {
+  await open()
+
+  expect(details().getByText('Shown as')).toBeInTheDocument()
+  expect(screen.getByRole('option', { name: 'PostgreSQL' })).not.toHaveAttribute('data-large')
+  await userEvent.click(tab('Illustrations'))
+  expect(screen.getByRole('option', { name: 'Doctor' })).toHaveAttribute('data-large')
+  expect(details().queryByText('Shown as')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Add to payments' }))
+
+  expect(await screen.findByText('Doctor is in payments.')).toBeInTheDocument()
+  expect(sent).toMatchObject([
+    { operations: [{ icon: 'illustration:doctor', form: 'illustration' }] },
   ])
 })
 
@@ -210,4 +229,18 @@ it('says why the kit cannot be read, and tries again', async () => {
   refused = null
   await userEvent.click(screen.getByRole('button', { name: 'Retry' }))
   expect(await screen.findByRole('listbox')).toBeInTheDocument()
+})
+
+it('offers the official packs on the tab of the clouds', async () => {
+  await open(null)
+  await userEvent.click(tab('Clouds'))
+  await userEvent.click(screen.getByRole('button', { name: 'Import the official pack' }))
+  expect(await screen.findByRole('dialog', { name: 'Official cloud icons' })).toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
+
+  icons = [...ICONS, icon('aws:aws-lambda', 'AWS Lambda', 'AWS Compute', { pack: 'clouds' })]
+  await act(() => loadKit(null))
+
+  expect(names()).toEqual(['AWS Lambda'])
+  expect(screen.getByRole('button', { name: 'Official packs' })).toBeInTheDocument()
 })

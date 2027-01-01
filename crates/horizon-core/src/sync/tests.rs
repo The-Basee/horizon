@@ -3,7 +3,7 @@ use std::process::Command;
 use serde_json::json;
 
 use super::*;
-use crate::import::import_asset;
+use crate::import::{self, import_asset};
 use crate::kit::tests::Bench;
 use crate::ops::{BatchRequest, apply_batch, parse, read_diagram, undo};
 
@@ -376,6 +376,36 @@ fn folder_removed_and_a_file_removed() {
     fs::rename(&away, a.folder.path()).unwrap();
     a.sync();
     assert!(a.text(DIAGRAM).contains("Three"));
+}
+
+#[test]
+fn opened_without_the_pack_of_a_cloud_it_keeps_the_icon_and_copies_no_picture() {
+    let a = Linked::new();
+    a.bench
+        .db
+        .write::<_, DbError>(|db| {
+            db.execute(
+                "INSERT INTO cloud_icons VALUES ('aws:aws-lambda', 'AWS Lambda', 'lambda', 'AWS compute',
+                 'image/svg+xml', ?1, 'pack.zip', 'https://example.com')",
+                [ICON.as_bytes()],
+            )?;
+            Ok(())
+        })
+        .unwrap();
+    a.bench.kit.read_clouds(&a.bench.db).unwrap();
+    a.add("One", Some("aws:aws-lambda"));
+    a.sync();
+    assert!(!a.files().iter().any(|name| name.contains("assets")));
+
+    let other = Bench::real();
+    let opened = open_folder(&other.db, a.folder.path()).unwrap();
+    sync(&other.db, opened.id, None).unwrap();
+
+    let copy = read_diagram(&other.db, opened.diagram_id).unwrap().unwrap();
+    assert_eq!(copy.diagram, a.diagram());
+    let key = copy.diagram.components[0].asset.clone().unwrap();
+    assert_eq!(import::cloud_of(&key).as_deref(), Some("AWS"));
+    assert!(other.kit.assets(&other.db, &[key]).unwrap().is_empty());
 }
 
 #[test]

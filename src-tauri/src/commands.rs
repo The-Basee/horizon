@@ -4,11 +4,16 @@
 
 use horizon_core::{
     AppInfo,
+    agent::Drawn,
+    db::Db,
     db::backup::{self, Backup},
-    document::{self, Document},
+    document::{self, ComponentsTable, Document},
     drawing::{self, Mark},
     export::{self, Choices, ExportError, Format, Picture},
-    import::{self, ImportError, ImportedAsset, ProjectImage},
+    import::{
+        self, Cloud, CloudPack, CloudReport, Copied, ImportError, ImportedAsset, ProjectImage,
+        ZipReport,
+    },
     kit::{AssetData, KitHit, KitList},
     model::{AssetKey, ItemId},
     ops::{
@@ -22,17 +27,23 @@ use serde::{Deserialize, Serialize};
 use specta::Type;
 use tauri::{AppHandle, Manager, State, async_runtime::spawn_blocking, image::Image};
 use tauri_plugin_clipboard_manager::ClipboardExt;
-use tauri_plugin_dialog::DialogExt;
+use tauri_plugin_dialog::{DialogExt, FilePath};
+use tauri_specta::Event;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::sync::{
+    Arc,
+    atomic::{AtomicBool, AtomicU32, Ordering},
+};
 
 use crate::agents::{self, AgentSetup};
 use crate::app::App;
 use crate::background::{self, Background};
 use crate::dropped::Dropped;
 use crate::error::{AppError, AppErrorCode};
-use crate::events::{DiagramChanged, DocumentChanged, Saved};
+use crate::events::{DiagramChanged, DocumentChanged, ImportProgress, Saved};
 use crate::folders::{self, Folders};
+use crate::layout_bridge::{Bridge, DrawingRequest};
 use crate::places;
 
 type Answer<T> = Result<T, AppError>;
@@ -171,6 +182,42 @@ pub async fn create_document(app: State<'_, App>, project_id: String) -> Answer<
     Ok(document)
 }
 
+/// The text with its table of the components made again. Nothing is saved: the interface puts it in what is typed.
+#[tauri::command]
+pub async fn components_table(
+    app: State<'_, App>,
+    project_id: String,
+    markdown: String,
+) -> Answer<ComponentsTable> {
+    let id = ItemId::try_from(project_id)?;
+    let kit = app.kit()?;
+    app.run(move |db| document::components_table(db, &kit, id, &markdown))
+        .await
+}
+
+/// Whether the table of the components in `arch.md` follows the diagram by itself.
+#[tauri::command]
+pub async fn set_table_refresh(
+    app: State<'_, App>,
+    id: String,
+    is_on: bool,
+) -> Answer<ProjectSummary> {
+    let id = ItemId::try_from(id)?;
+    app.run(move |db| projects::set_table_refresh(db, id, is_on))
+        .await
+}
+
+/// Whether the person has written something that is not saved yet: agents wait before they change the text.
+#[tauri::command]
+pub fn document_typing(
+    app: State<'_, App>,
+    project_id: String,
+    is_typing: bool,
+) -> Result<(), AppError> {
+    app.typing.set(ItemId::try_from(project_id)?, is_typing);
+    Ok(())
+}
+
 /// Opens the address of a link in the browser or the mail app of the system.
 #[tauri::command]
 pub async fn open_link(address: String) -> Answer<()> {
@@ -211,7 +258,9 @@ pub async fn list_backups(handle: AppHandle, app: State<'_, App>) -> Answer<Vec<
 pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String) -> Answer<()> {
     let folders = backup_folders(&handle)?;
     app.run(move |db| backup::restore(db, &name, &folders, &folders[1]))
-        .await
+        .await?;
+    app.read_clouds();
+    Ok(())
 }
 
 /// The Downloads folder, then the one of the app.
@@ -315,6 +364,18 @@ pub async fn save_layout(
     let id = ItemId::try_from(diagram_id)?;
     app.run(move |db| ops::save_layout(db, id, revision, &geometry))
         .await
+}
+
+/// The diagrams that agents wait for, until each one is answered.
+#[tauri::command]
+pub fn drawing_requests(bridge: State<'_, Bridge>) -> Vec<DrawingRequest> {
+    bridge.requests()
+}
+
+/// `null` when the diagram could not be placed.
+#[tauri::command]
+pub fn answer_drawing(bridge: State<'_, Bridge>, id: u32, drawn: Option<Drawn>) {
+    bridge.answer(id, drawn);
 }
 
 /// What the person drew over a diagram.
@@ -451,6 +512,13 @@ pub async fn import_asset(
         .await
 }
 
+/// What was copied, ready to be pasted in this project. Its images are added when the project does not have them.
+#[tauri::command]
+pub async fn read_copied(app: State<'_, App>, project_id: ItemId, text: String) -> Answer<Copied> {
+    app.run(move |db| import::read_copied(db, project_id, &text))
+        .await
+}
+
 /// The content of a file that was dropped on the window. The event `files-dragged` has its id.
 #[tauri::command]
 pub async fn read_dropped(dropped: State<'_, Dropped>, id: u32) -> Answer<Vec<u8>> {
@@ -459,6 +527,94 @@ pub async fn read_dropped(dropped: State<'_, Dropped>, id: u32) -> Answer<Vec<u8
         .await
         .map_err(|error| AppError::internal(&error))?;
     Ok(data?)
+}
+
+/// Whether the person stopped the import of a ZIP.
+#[derive(Default)]
+pub struct StopImport(Arc<AtomicBool>);
+
+#[tauri::command]
+pub fn stop_import(stop: State<'_, StopImport>) {
+    stop.0.store(true, Ordering::Relaxed);
+}
+
+/// Reads a ZIP and gives it to `work`, with what tells the interface how far it is. `null` when the person stops it.
+async fn open_zip<T: Send + 'static>(
+    handle: &AppHandle,
+    app: &App,
+    file: PathBuf,
+    work: impl FnOnce(&Db, &Path, &[u8], &dyn Fn(u32, u32) -> bool) -> Result<T, ImportError>
+    + Send
+    + 'static,
+) -> Answer<Option<T>> {
+    let stop = handle.state::<StopImport>().0.clone();
+    stop.store(false, Ordering::Relaxed);
+    let handle = handle.clone();
+    let last = AtomicU32::new(u32::MAX);
+    let tell = move |done: u32, total: u32| {
+        let percent = done * 100 / total.max(1);
+        if last.swap(percent, Ordering::Relaxed) != percent
+            && let Err(error) = (ImportProgress { done, total }).emit(&handle)
+        {
+            eprintln!("the interface was not told about an import: {error}");
+        }
+        !stop.load(Ordering::Relaxed)
+    };
+    app.run(move |db| {
+        let data = import::read_zip(&file)?;
+        match work(db, &file, &data, &tell) {
+            Err(ImportError::Stopped) => Ok(None),
+            answer => answer.map(Some),
+        }
+    })
+    .await
+}
+
+/// Adds the images of a ZIP to a project: of a dropped one, or of the one that the person chooses. `null` when they
+/// close the window or stop it.
+#[tauri::command]
+pub async fn import_zip(
+    handle: AppHandle,
+    app: State<'_, App>,
+    dropped: State<'_, Dropped>,
+    project_id: ItemId,
+    dropped_id: Option<u32>,
+) -> Answer<Option<ZipReport>> {
+    let file = match dropped_id {
+        Some(id) => Some(dropped.path(id)?),
+        None => pick_zip(&handle).await?,
+    };
+    let Some(file) = file else { return Ok(None) };
+    open_zip(&handle, &app, file, move |db, _, data, tell| {
+        import::import_zip(db, project_id, data, tell)
+    })
+    .await
+}
+
+/// The clouds whose official icons a person can download, and what is there already.
+#[tauri::command]
+pub async fn list_clouds(app: State<'_, App>) -> Answer<Vec<CloudPack>> {
+    app.run(import::list_clouds).await
+}
+
+/// Adds the icons of the official pack that the person chooses, for every project. `null` when they close the window
+/// or stop it.
+#[tauri::command]
+pub async fn import_cloud(
+    handle: AppHandle,
+    app: State<'_, App>,
+    cloud: Cloud,
+) -> Answer<Option<CloudReport>> {
+    let Some(file) = pick_zip(&handle).await? else {
+        return Ok(None);
+    };
+    let report = open_zip(&handle, &app, file, move |db, file, data, tell| {
+        let name = file.file_stem().unwrap_or_default().to_string_lossy();
+        import::import_cloud(db, cloud, &name, data, tell)
+    })
+    .await?;
+    app.read_clouds();
+    Ok(report)
 }
 
 /// The images a person added to a project, the last one first.
@@ -526,9 +682,22 @@ async fn pick_folder(handle: &AppHandle) -> Answer<Option<PathBuf>> {
     let folder = spawn_blocking(move || dialog.blocking_pick_folder())
         .await
         .map_err(|error| AppError::internal(&error))?;
-    folder
-        .map(|folder| {
-            folder
+    path_of(folder)
+}
+
+/// The same, for a ZIP.
+async fn pick_zip(handle: &AppHandle) -> Answer<Option<PathBuf>> {
+    let dialog = handle.dialog().file().add_filter("ZIP", &["zip"]);
+    let file = spawn_blocking(move || dialog.blocking_pick_file())
+        .await
+        .map_err(|error| AppError::internal(&error))?;
+    path_of(file)
+}
+
+fn path_of(chosen: Option<FilePath>) -> Answer<Option<PathBuf>> {
+    chosen
+        .map(|chosen| {
+            chosen
                 .into_path()
                 .map_err(|error| AppError::internal(&error))
         })
