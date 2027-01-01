@@ -16,7 +16,7 @@ permissions:
 concurrency:
   # a push does not stop a run that a person started
   group: systems-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 jobs:
   rust-tests:
     strategy: &systems

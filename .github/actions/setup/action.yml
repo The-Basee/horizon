@@ -33,6 +33,8 @@ runs:
           command -v rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none
           # what was built stays for the next job, and starts again over 20 GB
           target="$HOME/horizon-target"
+          # one for each runner of the server: two jobs in the same folder would wait for each other
+          [ "$RUNNER_NAME" = srv2266886 ] || target="$target-$RUNNER_NAME"
           mkdir -p "$target"
           [ "$(du -sm "$target" | cut -f1)" -lt 20000 ] || rm -rf "$target"
           echo "CARGO_TARGET_DIR=$target" >> "$GITHUB_ENV"
