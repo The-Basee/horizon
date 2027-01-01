@@ -3,9 +3,18 @@ allowBuilds:
   '@scarf/scarf': false
   '@swc/core': true
   core-js: false
+  edgedriver: false
   esbuild: true
+  geckodriver: false
   lightningcss: true
   msw: false
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - lucide-react@1.97.0
+audit:
+  ignore:
+    # slow on a page made to harm. Only webdriverio brings them, through cheerio, and it only reads our own page in the
+    # tests. Look again when cheerio has newer ones, and before 2027-07
+    - GHSA-wp8c-jm64-5g84
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr

@@ -85,6 +85,8 @@ struct Entry {
 const INTERFACE: &str = "interface";
 /// The pack of the logos.
 const TECHNOLOGIES: &str = "tech";
+/// The pack of the large drawings, which are too small to be read on a card.
+const ILLUSTRATIONS: &str = "illustrations";
 
 impl Entry {
     /// `aliases` has one on each line.
@@ -109,9 +111,13 @@ impl Entry {
         }
     }
 
-    /// Among equal matches, a generic component or a technology goes before these.
-    fn is_interface(&self) -> bool {
-        self.hit.pack.as_deref() == Some(INTERFACE)
+    /// Among equal matches: a generic component or a technology goes before an interface icon, and an illustration is last.
+    fn place(&self) -> u8 {
+        match self.hit.pack.as_deref() {
+            Some(INTERFACE) => 1,
+            Some(ILLUSTRATIONS) => 2,
+            _ => 0,
+        }
     }
 
     fn points(&self, text: &str) -> Option<usize> {
@@ -192,7 +198,7 @@ impl Kit {
             })?
             .collect::<Result<Vec<_>, _>>()?;
         // among equal matches, the first one is taken
-        entries.sort_by_key(Entry::is_interface);
+        entries.sort_by_key(Entry::place);
         let mut by_key: HashMap<String, usize> = entries
             .iter()
             .enumerate()
@@ -312,7 +318,8 @@ impl Kit {
         Ok(found)
     }
 
-    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed.
+    /// The icon that has each of these names, one of its aliases or its key, in the same order. Nothing is guessed,
+    /// and an illustration is never given: the name becomes a card.
     #[must_use]
     pub fn named(&self, names: &[String]) -> Vec<Option<AssetKey>> {
         let clouds = self.clouds();
@@ -327,6 +334,7 @@ impl Kit {
                 self.entries
                     .iter()
                     .chain(clouds.iter())
+                    .filter(|entry| entry.hit.pack.as_deref() != Some(ILLUSTRATIONS))
                     .find(|entry| entry.points(&text) == Some(EXACT))
                     .map(|entry| entry.hit.key.clone())
             })
@@ -438,7 +446,7 @@ impl Kit {
             (
                 Reverse(points),
                 is_shipped,
-                entry.is_interface(),
+                entry.place(),
                 entry.name.clone(),
             )
         });

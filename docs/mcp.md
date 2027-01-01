@@ -22,6 +22,9 @@ their rules: [the contract](contract.md). The exact descriptions and JSON Schema
 For a new diagram: `open_project`, `search_kit`, `edit_diagram`. For a change: `open_project`, `get_diagram`, `edit_diagram`.
 After an edit: `check_diagram` and `render_diagram`.
 
+Two prompts give these steps to a client that shows prompts: `draw_architecture` for a new diagram, `update_architecture` after a change in
+the code. [`docs/agents/`](agents/README.md) has the same steps as a skill for Claude Code and a rule for Cursor.
+
 ## Projects
 
 ```text
@@ -42,6 +45,7 @@ After an edit: `check_diagram` and `render_diagram`.
 ```
 
 The first word is the key to write in `icon`. The pictures the person added to the project are found too.
+A component with a key that starts with `illustration:` also needs `"form": "illustration"`: the drawing is too small to read on a card.
 
 When nothing fits, `import_asset` adds a picture that the agent draws or takes from the code, as the text of an SVG. It answers the same
 way, `project:0193... "Warehouse robot"`, and the key can be used at once. In place of the text, `path` names an SVG, PNG, JPG or WebP

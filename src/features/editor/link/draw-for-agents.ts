@@ -66,8 +66,10 @@ async function draw(diagramId: ItemId, layout: LayoutClient): Promise<Drawn | nu
     const result = await layout.layout(diagram, revision, last)
     if (!result.ok) return null
     geometry = result.geometry
-    // not saved: it is computed again the next time
-    await commands.saveLayout(diagramId, revision, JSON.stringify(geometry)).catch(() => {})
+    if (!result.isRough) {
+      // not saved: it is computed again the next time
+      await commands.saveLayout(diagramId, revision, JSON.stringify(geometry)).catch(() => {})
+    }
   }
   const { assets } = useAssetStore.getState()
   return {

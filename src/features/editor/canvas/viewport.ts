@@ -28,6 +28,16 @@ export function isFitted(view: Viewport, bounds: Rect, pane: Size): boolean {
   )
 }
 
+export function isInView({ x, y, w, h }: Rect, view: Viewport, pane: Size): boolean {
+  const [left, top] = [x * view.zoom + view.x, y * view.zoom + view.y]
+  return (
+    left >= 0 &&
+    top >= 0 &&
+    left + w * view.zoom <= pane.width &&
+    top + h * view.zoom <= pane.height
+  )
+}
+
 /** The view moved just enough to show an item, or `null` when it is already whole on the screen. */
 export function reveal(item: Rect, { x, y, zoom }: Viewport, pane: Size): Viewport | null {
   const step = (start: number, length: number, available: number) => {

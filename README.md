@@ -44,7 +44,7 @@ You describe. Horizon draws.
 </p>
 
 - **Automatic layout.** Components, groups, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
-- **A complete kit.** Technologies, clouds and generic components, found by typing their name. You can also import your own icons, without a limit.
+- **A complete kit.** Technologies, clouds, generic components and illustrations, found by typing their name. You can also import your own icons, without a limit.
 - **Made for AI agents.** A local MCP server lets Claude Code, Cursor and other clients build and edit the diagram. The agent never has to guess a position.
 - **`arch.md` beside the diagram.** The explanation and the picture stay together, in your repository.
 - **Ready to present.** Export to PNG, SVG or PDF, or copy the image straight into your slides.
@@ -59,7 +59,13 @@ You describe. Horizon draws.
 
 ## A look at the app
 
-These pictures are the design we are building, not the finished app.
+An AI agent draws Horizon's own architecture, in the real app:
+
+<p align="center">
+  <img src="docs/assets/agent-draws.webp" alt="An AI agent adds components, groups and arrows to a diagram, and Horizon places them as they arrive" width="100%">
+</p>
+
+The next pictures are the design that the app follows.
 
 <p align="center">
   <img src="docs/assets/screenshot-editor.webp" alt="The editor: the document on the left and the diagram on the right" width="100%">
@@ -76,17 +82,39 @@ These pictures are the design we are building, not the finished app.
   <img src="docs/assets/screenshot-export.webp" alt="Export: PNG, SVG or PDF, with a size and a background, or copied as an image" width="100%">
 </p>
 
+## Your first diagram
+
+1. Choose **New project**, type its name, press `Enter`.
+2. Press `A` and type `React`, `Enter`. Again for `Go` and for `PostgreSQL`.
+3. Press `R` and drag from one to the next. Type what passes, such as `SQL`.
+4. Press `Ctrl+Shift+C`: the picture is copied.
+5. Paste it in your slides.
+
+Guides: [first diagram](docs/guides/first-diagram.md) · [the kit and your own icons](docs/guides/kit.md) · [AI agents](docs/guides/agents.md) ·
+[a diagram beside your code](docs/guides/linked-folder.md) · [add an icon to the kit](docs/guides/add-icons.md)
+
+## Connect an AI agent
+
+Open **Connect an AI agent** in the app and copy the line for your client. Then ask it: "Draw the architecture of this project with Horizon."
+[The guide](docs/guides/agents.md) also has a skill for Claude Code and a rule for Cursor.
+
+## What works, and what does not yet
+
+| Works | Not yet |
+|---|---|
+| Diagrams by hand, by text or by an AI agent, with automatic layout | A light theme |
+| 2,400 icons, and yours | AWS, Azure and Google Cloud icons without a download of your own: their terms do not allow it |
+| `arch.md` and the diagram in your repository | Several people in one diagram at the same time |
+| PNG, SVG, PDF and copy as image | Signed installers, and updates by themselves |
+| Import from Mermaid | Export to Mermaid files: it is copied as text |
+
 ## How it is built
 
-```mermaid
-flowchart LR
-  dev([Developer]) --> ui[Interface: React]
-  agent([AI agent]) -->|MCP| mcp[horizon-mcp]
-  mcp --> core[Core: Rust]
-  ui <--> core
-  core --> db[(SQLite)]
-  core --> folder[Your repository: arch.md, SVG, JSON]
-```
+<p align="center">
+  <img src="docs/assets/how-it-is-built.png" alt="The developer draws in the interface, and an AI agent goes through horizon-mcp. Both reach the core, which writes the projects in SQLite, and arch.md and the SVG in your repository" width="100%">
+</p>
+
+An agent drew it with Horizon: `pnpm readme:film` makes it again, with the animation above.
 
 **Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow and ELK. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
 
@@ -102,7 +130,7 @@ flowchart LR
   <a href="https://github.com/The-Basee/horizon/releases"><img src="docs/assets/download-linux.svg" alt="Download for Linux" width="192"></a>
 </p>
 
-V0 is not released yet. Its installers will appear on the [releases page](https://github.com/The-Basee/horizon/releases). Until then, run Horizon from the source.
+V0 is not released yet. Its installers will appear on the [releases page](https://github.com/The-Basee/horizon/releases), and [install Horizon](docs/install.md) explains the warning that each system shows. Until then, run Horizon from the source.
 
 ## Run it from the source
 
@@ -122,7 +150,8 @@ The first start compiles the Rust side and takes a few minutes. The next ones ta
 |---|---|
 | `pnpm check` | Everything a pull request needs: format, lint, architecture, types, tests, build |
 | `pnpm test` | The tests of the interface and of the Rust crates |
-| `pnpm tauri build --debug` | The installable app, with debug information |
+| `pnpm tauri build --debug` | The app with debug information, without the program for AI agents |
+| `pnpm installers` | The installers for this system, in `target/release/bundle/`. It needs `pnpm kit:build` first |
 
 CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its jobs, to run one of them alone:
 
@@ -134,7 +163,11 @@ CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its job
 | `rust-tests` | `cargo test --workspace --locked` |
 | `build` | `pnpm tauri build --debug --no-bundle` |
 
-Linux jobs run on our own server, one at a time. The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
+Linux jobs run on our own server, as many at a time as it has runners. The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
+
+To release a version, change `version` in `Cargo.toml` (the only place that holds it), run `cargo check`, and merge. Then
+`gh workflow run release.yml -f dry_run=true` builds the installers of the three systems, installs each one and uses it. A tag, `v0.1.0`,
+does the same and makes a draft release with the SHA-256 sums, that a person reads and publishes. These minutes are paid too.
 
 `cargo: command not found`? Open a new terminal, or run `. "$HOME/.cargo/env"`. "Port 1420 is already in use"? Another copy of Horizon is running.
 
@@ -151,7 +184,10 @@ How to report a problem: [SECURITY.md](SECURITY.md). What was tested, and what i
 
 ## Licence
 
-[MIT](LICENSE). The icons and the libraries we ship keep their own licences.
+[MIT](LICENSE). What others wrote keeps its own licence: [THIRD-PARTY.md](THIRD-PARTY.md), also in the app under "About Horizon". Names and logos
+of other companies belong to their owners. There is no partnership with any of them.
+
+To take part: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <p align="center">
   <picture>

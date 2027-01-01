@@ -11,6 +11,8 @@ const COMMANDS: &[&str] = &[
     "duplicate_project",
     "delete_project",
     "open_project",
+    "get_project_on_screen",
+    "save_project_on_screen",
     "save_view",
     "set_table_refresh",
     "list_trash",

@@ -4,6 +4,7 @@ import { IconPicture } from '@/components/icon-picture'
 import { Button } from '@/components/ui/button'
 import type { KitIcon, KitPack } from '@/ipc'
 import { categoryName } from '@/lib/category-name'
+import { formOfPack } from '@/lib/form-of-pack'
 import { iconOf } from '@/scene/picture'
 import { themes } from '@/scene/theme'
 import { useAssetStore } from '@/stores/asset-store'
@@ -69,16 +70,21 @@ export function IconDetails({ icon, pack, projectName, isAdding, added, onAdd }:
       >
         {projectName === null ? 'Open a project first.' : news?.text}
       </p>
-      <h3 className="mt-5 mb-2 font-medium text-muted-foreground text-xs max-md:hidden">
-        Shown as
-      </h3>
-      <DiagramComponent
-        name={name}
-        subtitle={category ? kind : undefined}
-        icon={picture ? <IconPicture icon={picture} /> : <Shapes aria-hidden />}
-        hasLightSquare={picture?.hasSquare}
-        className="shrink-0 max-md:hidden"
-      />
+      {/* an illustration has no card: it is added as the picture above */}
+      {formOfPack(icon.pack) ? null : (
+        <>
+          <h3 className="mt-5 mb-2 font-medium text-muted-foreground text-xs max-md:hidden">
+            Shown as
+          </h3>
+          <DiagramComponent
+            name={name}
+            subtitle={category ? kind : undefined}
+            icon={picture ? <IconPicture icon={picture} /> : <Shapes aria-hidden />}
+            hasLightSquare={picture?.hasSquare}
+            className="shrink-0 max-md:hidden"
+          />
+        </>
+      )}
       <dl className="mt-5 max-md:hidden">
         {rows.map(({ label, text, full }) => (
           <div key={label} className="flex min-h-9 justify-between gap-4 border-b py-[7.5px]">

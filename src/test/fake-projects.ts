@@ -28,7 +28,7 @@ export const fakeProject = (change: Partial<ProjectSummary> = {}): ProjectSummar
 /** What `arch.md` says. */
 export const documentText = { text: '# Architecture' }
 
-/** A Rust side that keeps projects in memory. The first name is the last opened. */
+/** A Rust side that keeps projects in memory. The first name is the last opened. `screen` is what the app opens on. */
 export function fakeProjects(...names: string[]) {
   let next = 1
   const id = (n: number) => `01931b9e-7c1a-7000-8000-${String(n).padStart(12, '0')}`
@@ -49,6 +49,7 @@ export function fakeProjects(...names: string[]) {
   let projects = names.map(make)
   let trash: ProjectSummary[] = []
   const calls: string[] = []
+  const screen: { project: string | null } = { project: null }
   const refused: { with?: AppError } = {}
 
   const pick = (list: ProjectSummary[], args: unknown) => {
@@ -79,6 +80,8 @@ export function fakeProjects(...names: string[]) {
               at: Date.now(),
             },
           ]
+        case 'app_info':
+          return { version: '0.1.0' }
         case 'export_choices':
           return { format: 'png', size: 2, has_sky: true }
         case 'get_drawing':
@@ -90,6 +93,7 @@ export function fakeProjects(...names: string[]) {
         case 'list_kit':
           return { packs: [], icons: [] }
         case 'search_kit':
+        case 'list_backups':
           return []
         case 'create_project': {
           const made = make((args as { name: string }).name)
@@ -126,10 +130,15 @@ export function fakeProjects(...names: string[]) {
         }
         case 'open_project':
           return pick(projects, args)
+        case 'get_project_on_screen':
+          return screen.project
+        case 'save_project_on_screen':
+          screen.project = (args as { id: string | null }).id
+          return null
       }
     },
     { shouldMockEvents: true },
   )
   useProjectStore.setState(useProjectStore.getInitialState(), true)
-  return { calls, refused }
+  return { calls, refused, screen }
 }

@@ -28,6 +28,10 @@ mod place {
         /// # Errors
         /// When the system does not say where the files of the person are.
         pub fn of_this_person() -> io::Result<Self> {
+            #[cfg(feature = "e2e")]
+            if let Some(folder) = std::env::var_os("HORIZON_DATA_DIR") {
+                return Ok(Self::in_folder(PathBuf::from(folder).join("agent")));
+            }
             Ok(Self::in_folder(home()?))
         }
 
@@ -79,7 +83,7 @@ mod place {
         let missing = || io::Error::new(io::ErrorKind::NotFound, "HOME is not set");
         if cfg!(target_os = "macos") {
             let home = variable("HOME").ok_or_else(missing)?;
-            return Ok(home.join("Library/Application Support/com.thebase.horizon/agent"));
+            return Ok(home.join("Library/Application Support/io.github.the-basee.horizon/agent"));
         }
         if let Some(folder) = variable("XDG_RUNTIME_DIR") {
             return Ok(folder.join("horizon"));
@@ -87,7 +91,7 @@ mod place {
         let data = variable("XDG_DATA_HOME")
             .or_else(|| variable("HOME").map(|home| home.join(".local/share")))
             .ok_or_else(missing)?;
-        Ok(data.join("com.thebase.horizon/agent"))
+        Ok(data.join("io.github.the-basee.horizon/agent"))
     }
 }
 
@@ -110,6 +114,10 @@ mod place {
         /// # Errors
         /// When the system does not say who the person is.
         pub fn of_this_person() -> io::Result<Self> {
+            #[cfg(feature = "e2e")]
+            if let Some(folder) = std::env::var_os("HORIZON_DATA_DIR") {
+                return Ok(Self::in_folder(PathBuf::from(folder).join("agent")));
+            }
             let person = std::env::var("USERNAME").map_err(io::Error::other)?;
             Ok(Self(format!(r"\\.\pipe\horizon-{person}")))
         }

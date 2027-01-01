@@ -114,8 +114,11 @@ it('adds to the selection with Shift, and a click leaves only one', async () => 
 it('holds the board while Space is down', async () => {
   await open()
 
-  fireEvent.keyDown(window, { key: ' ', code: 'Space' })
-  expect(screen.getByTestId('hand')).toBeInTheDocument()
+  // the canvas listens a moment after it is shown
+  await waitFor(() => {
+    fireEvent.keyDown(window, { key: ' ', code: 'Space' })
+    expect(screen.getByTestId('hand')).toBeInTheDocument()
+  })
 
   fireEvent.keyUp(window, { key: ' ', code: 'Space' })
   expect(screen.queryByTestId('hand')).toBeNull()

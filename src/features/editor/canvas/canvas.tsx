@@ -25,6 +25,7 @@ import { AlreadyTidy, PinQuestion, TidyProposal } from '../tidy/tidy-notices'
 import { useProposal } from '../tidy/use-proposal'
 import { useTidy } from '../tidy/use-tidy'
 import { ConflictNotice } from './conflict-notice'
+import { DiagramText } from './diagram-text'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
@@ -34,6 +35,7 @@ import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { MissingPacks } from './missing-packs'
 import { Notice } from './notice'
+import { SplitNotice } from './split-notice'
 import { EMPTY } from './to-flow'
 
 interface CanvasProps {
@@ -133,6 +135,14 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
         aria-busy={isLoading}
         className="@container relative min-w-0 flex-1 outline-hidden"
       >
+        {state.kind === 'shown' && picture && !isLoading ? (
+          <DiagramText
+            diagram={picture.diagram}
+            selection={selection}
+            onSelect={setSelection}
+            onClose={focusCanvas}
+          />
+        ) : null}
         {isLoading ? (
           <Middle>
             {/* most diagrams are there before it is seen */}
@@ -227,6 +237,11 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           <div role="status" className="flex max-w-full flex-col items-center gap-2">
             <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
             <MissingPacks projectId={projectId} diagram={diagram ?? {}} onDone={focusCanvas} />
+            <SplitNotice
+              key={diagramId}
+              count={diagram?.components?.length ?? 0}
+              onClose={focusCanvas}
+            />
             {state.kind === 'shown' && state.hasFailed ? (
               <Notice>
                 <span>The layout could not be updated. Your changes are saved.</span>

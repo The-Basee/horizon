@@ -77,7 +77,8 @@ ELK placed everything again.
 - Text widths can differ by a fraction of a pixel between systems, so a geometry is not always the same on two of them. On one system, the
   same diagram always gives the same geometry.
 - `libavoid.wasm` is not in the `exports` of its package: an import by the package name fails in Vite.
-- ELK runs in its own worker, from the file `elk-worker.min.js` of the package, copied to the app without a change. Our code sends it
+- ELK runs in its own worker, from the file `elk-worker.min.js` of the package, copied to the app without a change. The page starts
+  it, and not our worker: on Windows, a worker that another worker starts does not find its file. Our code sends it
   its messages (`src/layout/elk.ts`), so no code of ELK is bundled with ours. Its licence is EPL-2.0: O5.4 adds the notices.
 
 ## Where the engine differs from the proposed way of L1.1

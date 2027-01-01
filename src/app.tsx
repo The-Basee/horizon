@@ -4,6 +4,7 @@ import {
   Bot,
   FileUp,
   FolderOpen,
+  Info,
   LayoutTemplate,
   Plus,
   Shapes,
@@ -26,8 +27,8 @@ import {
   useMermaidStore,
 } from '@/features/import-mermaid'
 import { ImportDialog, Kit } from '@/features/kit'
-import { Backups } from '@/features/settings'
-import type { Template } from '@/ipc'
+import { About, Backups } from '@/features/settings'
+import { commands, type Template } from '@/ipc'
 import { isMac } from '@/lib/platform'
 import { projectLook } from '@/lib/project-look'
 import { asksFor } from '@/lib/shortcuts'
@@ -37,6 +38,11 @@ import { loadKit, useKitStore } from '@/stores/kit-store'
 import { followProjects, useProjectStore } from '@/stores/project-store'
 import { followQuit } from '@/stores/quit-store'
 
+/** The app opens there the next time. `null` is Home. */
+const rememberPlace = (projectId: string | null) =>
+  // without it, the app opens where it did before
+  void commands.saveProjectOnScreen(projectId).catch(() => {})
+
 export function App() {
   const [place, setPlace] = useState<Place>('home')
   /** The project that was open last: the Kit page adds to it. */
@@ -45,8 +51,11 @@ export function App() {
   const setIsSearchOpen = useCommandStore((state) => state.setIsOpen)
   const { status, projects, trash, createProject, openProject, openFolder } = useProjectStore()
   const [isSplashOpen, setIsSplashOpen] = useState(true)
+  /** The project of the last time is open, or there is none. */
+  const [isPlaceKnown, setIsPlaceKnown] = useState(false)
   const pastedMermaid = useMermaidStore((state) => state.text)
   const [isBackupOpen, setIsBackupOpen] = useState(false)
+  const [isAboutOpen, setIsAboutOpen] = useState(false)
   const closeSplash = useCallback(() => setIsSplashOpen(false), [])
 
   useEffect(followProjects, [])
@@ -75,10 +84,31 @@ export function App() {
       setNewProjectId(null)
       setPlace({ projectId })
       setLastProjectId(projectId)
+      rememberPlace(projectId)
       void openProject(projectId)
     },
     [openProject],
   )
+  const goHome = useCallback(() => {
+    setPlace('home')
+    rememberPlace(null)
+  }, [])
+  // the editor looks at its project when it opens, so the list comes first. Without a list, Home says why.
+  useEffect(() => {
+    if (status === 'loading' || isPlaceKnown) return
+    let isStopped = false
+    const last = status === 'ready' ? commands.getProjectOnScreen() : Promise.resolve(null)
+    void last
+      .catch(() => null)
+      .then((projectId) => {
+        if (isStopped) return
+        if (projectId) open(projectId)
+        setIsPlaceKnown(true)
+      })
+    return () => {
+      isStopped = true
+    }
+  }, [status, isPlaceKnown, open])
   const createAndOpen = useCallback(
     async (template?: Template, name = 'Untitled') => {
       const project = await createProject(name, template)
@@ -102,7 +132,7 @@ export function App() {
           label: 'Home',
           group: 'Go to',
           icon: LayoutTemplate,
-          run: () => setPlace('home'),
+          run: goHome,
         },
         {
           id: 'go-kit',
@@ -154,8 +184,15 @@ export function App() {
           icon: Archive,
           run: () => setIsBackupOpen(true),
         },
+        {
+          id: 'about',
+          label: 'About Horizon',
+          group: 'Actions',
+          icon: Info,
+          run: () => setIsAboutOpen(true),
+        },
       ],
-      [createAndOpen, openLinked],
+      [createAndOpen, openLinked, goHome],
     ),
   )
   useCommands(
@@ -177,7 +214,11 @@ export function App() {
       {isMac ? null : <WindowButtons />}
       <Sidebar
         place={place}
-        onOpen={(next) => (typeof next === 'object' ? open(next.projectId) : setPlace(next))}
+        onOpen={(next) => {
+          if (typeof next === 'object') open(next.projectId)
+          else if (next === 'home') goHome()
+          else setPlace(next)
+        }}
         onSearch={() => setIsSearchOpen(true)}
         projects={projects.map(({ id, name, folder }) => ({
           id,
@@ -215,7 +256,7 @@ export function App() {
               key={place.projectId}
               projectId={place.projectId}
               isNew={place.projectId === newProjectId}
-              onLeave={() => setPlace('home')}
+              onLeave={goHome}
             />
           ) : (
             <Home onOpen={open} onNew={createAndOpen} onOpenFolder={openLinked} />
@@ -241,8 +282,11 @@ export function App() {
       {isBackupOpen ? (
         <Backups onClose={() => setIsBackupOpen(false)} onRestored={() => location.reload()} />
       ) : null}
+      {isAboutOpen ? <About onClose={() => setIsAboutOpen(false)} /> : null}
       {/* an answer or a refusal: either way the core has spoken, and Home shows which */}
-      {isSplashOpen ? <Splash isReady={status !== 'loading'} onDone={closeSplash} /> : null}
+      {isSplashOpen || !isPlaceKnown ? (
+        <Splash isReady={isPlaceKnown} onDone={closeSplash} />
+      ) : null}
     </WindowSky>
   )
 }

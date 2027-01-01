@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import type { Rect } from '@/layout'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { TIDY_MS } from '../canvas/hooks/use-movement'
-import { DURATION_MS, fitTo, reveal } from '../canvas/viewport'
+import { DURATION_MS, fitTo, isInView } from '../canvas/viewport'
 
 /** Shows the whole diagram once it is in place, only when a part of it is out of view. Inside React Flow. */
 export function FitAfterTidy({ bounds }: { bounds: Rect }) {
@@ -14,7 +14,7 @@ export function FitAfterTidy({ bounds }: { bounds: Rect }) {
     const isStill = prefersReducedMotion()
     const timer = setTimeout(
       () => {
-        if (reveal(bounds, getViewport(), pane))
+        if (!isInView(bounds, getViewport(), pane))
           void setViewport(fitTo(bounds, pane), { duration: isStill ? 0 : DURATION_MS })
       },
       isStill ? 0 : TIDY_MS,

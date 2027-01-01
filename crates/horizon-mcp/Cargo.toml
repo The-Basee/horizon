@@ -7,6 +7,10 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[features]
+# the end-to-end tests and scripts/perf.mjs give the folder of the data, and the socket is in it
+e2e = []
+
 [dependencies]
 horizon-core.workspace = true
 interprocess.workspace = true

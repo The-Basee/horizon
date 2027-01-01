@@ -12,7 +12,7 @@ use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig};
 use rmcp::service::RequestContext;
-use rmcp::{RoleServer, ServerHandler, tool, tool_handler, tool_router};
+use rmcp::{RoleServer, ServerHandler, prompt_handler, tool, tool_handler, tool_router};
 use serde::Serialize;
 use serde_json::Value;
 
@@ -33,7 +33,7 @@ pub struct Tools {
     tool_router: ToolRouter<Self>,
 }
 
-#[tool_router]
+#[tool_router(vis = "pub")]
 impl Tools {
     pub fn new(app: Client) -> Self {
         Self {
@@ -81,7 +81,8 @@ impl Tools {
                        pictures the person added. Answers the 3 best icons for each text, as `key \"Name\"`. Use it \
                        before edit_diagram, with all the texts in one call (30 at most), and write the key in \"icon\". \
                        A product can be missing: send its general word in the same call too, such as \"s3\" and \
-                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null.\n\
+                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null. \
+                       A component whose key starts with `illustration:` also needs \"form\": \"illustration\".\n\
                        Example: {\"project_id\": \"0193...\", \"texts\": [\"next.js\", \"postgres\", \"sqs\", \"message queue\"]}",
         annotations(title = "Search icons", read_only_hint = true, open_world_hint = false)
     )]
@@ -359,14 +360,20 @@ fn explain(method: &str, failure: &Failure) -> String {
 }
 
 #[tool_handler(router = self.tool_router)]
+#[prompt_handler(router = crate::prompts::router())]
 impl ServerHandler for Tools {
     fn get_info(&self) -> ServerConfig {
-        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
-            .with_server_info(Implementation::new(
-                env!("CARGO_PKG_NAME"),
-                env!("CARGO_PKG_VERSION"),
-            ))
-            .with_instructions(INSTRUCTIONS)
+        ServerConfig::new(
+            ServerCapabilities::builder()
+                .enable_tools()
+                .enable_prompts()
+                .build(),
+        )
+        .with_server_info(Implementation::new(
+            env!("CARGO_PKG_NAME"),
+            env!("CARGO_PKG_VERSION"),
+        ))
+        .with_instructions(INSTRUCTIONS)
     }
 }
 

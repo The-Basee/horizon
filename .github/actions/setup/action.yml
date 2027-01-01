@@ -23,6 +23,9 @@ runs:
       with:
         node-version: 24
     - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      with:
+        # of this runner alone: two jobs that install pnpm in the same folder break each other
+        dest: ${{ runner.temp }}/setup-pnpm
     # rustup reads the version from rust-toolchain.toml
     - if: inputs.rust == 'true'
       shell: bash
@@ -32,7 +35,8 @@ runs:
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           command -v rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none
           # what was built stays for the next job, and starts again over 20 GB
-          target="$HOME/horizon-target"
+          # one for each runner of the server: a program built for the files of the other one would read and write there
+          target="$HOME/horizon-target-$RUNNER_NAME"
           mkdir -p "$target"
           [ "$(du -sm "$target" | cut -f1)" -lt 20000 ] || rm -rf "$target"
           echo "CARGO_TARGET_DIR=$target" >> "$GITHUB_ENV"

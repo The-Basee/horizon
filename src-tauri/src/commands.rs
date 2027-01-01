@@ -44,6 +44,7 @@ use crate::error::{AppError, AppErrorCode};
 use crate::events::{DiagramChanged, DocumentChanged, ImportProgress, Saved};
 use crate::folders::{self, Folders};
 use crate::layout_bridge::{Bridge, DrawingRequest};
+use crate::places;
 
 type Answer<T> = Result<T, AppError>;
 
@@ -60,10 +61,7 @@ pub fn app_info() -> AppInfo {
 /// What to paste in an AI client.
 #[tauri::command]
 pub fn agent_setup(handle: AppHandle) -> Answer<AgentSetup> {
-    let data = handle
-        .path()
-        .app_data_dir()
-        .map_err(|error| AppError::internal(&error))?;
+    let data = places::data(&handle).map_err(|error| AppError::internal(&error))?;
     agents::setup(&data).map_err(|error| AppError::internal(&error))
 }
 
@@ -138,6 +136,18 @@ pub async fn delete_project_forever(app: State<'_, App>, id: String) -> Answer<(
 pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSummary> {
     let id = ItemId::try_from(id)?;
     app.run(move |db| projects::open(db, id)).await
+}
+
+/// The project that was on the screen when the app stopped. `null` for Home, and when it is gone or in the trash.
+#[tauri::command]
+pub async fn get_project_on_screen(app: State<'_, App>) -> Answer<Option<ItemId>> {
+    app.run(projects::on_screen).await
+}
+
+/// What the app opens on the next time. `null` is Home.
+#[tauri::command]
+pub async fn save_project_on_screen(app: State<'_, App>, id: Option<ItemId>) -> Answer<()> {
+    app.run(move |db| projects::set_on_screen(db, id)).await
 }
 
 /// Remembers what an open project shows. `document_width` is in percent.
@@ -267,20 +277,12 @@ pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String
 
 /// The Downloads folder, then the one of the app.
 fn backup_folders(handle: &AppHandle) -> Answer<[PathBuf; 2]> {
-    let data = handle
-        .path()
-        .app_data_dir()
-        .map_err(|error| AppError::internal(&error))?;
+    let data = places::data(handle).map_err(|error| AppError::internal(&error))?;
     Ok([downloads(handle)?, data.join("backups")])
 }
 
 fn downloads(handle: &AppHandle) -> Answer<PathBuf> {
-    let paths = handle.path();
-    // some Linux systems have no Downloads folder
-    paths
-        .download_dir()
-        .or_else(|_| paths.home_dir())
-        .map_err(|error| AppError::internal(&error))
+    places::downloads(handle).map_err(|error| AppError::internal(&error))
 }
 
 #[tauri::command]
@@ -685,6 +687,9 @@ fn image_id(key: AssetKey) -> Answer<ItemId> {
 
 /// Asks for a folder in the window of the system. The interface never sends a path.
 async fn pick_folder(handle: &AppHandle) -> Answer<Option<PathBuf>> {
+    if let Some(folder) = places::picked() {
+        return Ok(Some(folder));
+    }
     let dialog = handle.dialog().file();
     let folder = spawn_blocking(move || dialog.blocking_pick_folder())
         .await

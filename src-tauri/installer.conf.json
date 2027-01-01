@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeBuildCommand": "pnpm build && node scripts/bundle-mcp.mjs"
+  },
+  "bundle": {
+    "targets": ["dmg", "nsis", "appimage", "deb", "rpm"],
+    "publisher": "The Base",
+    "homepage": "https://github.com/The-Basee/horizon",
+    "shortDescription": "Draws system design diagrams from a description",
+    "category": "DeveloperTool",
+    "externalBin": ["../target/bundled/horizon-mcp"],
+    "resources": { "../kit/kit.db": "kit.db" },
+    "macOS": {
+      "signingIdentity": "-",
+      "minimumSystemVersion": "13.3"
+    },
+    "windows": {
+      "bundleVCRuntime": true,
+      "nsis": { "installerHooks": "installer.nsh" }
+    }
+  }
+}
