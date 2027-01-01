@@ -54,7 +54,23 @@ pub fn keep_program(data: &Path) -> io::Result<()> {
     if is_app_image() {
         copy_program(&beside_the_app()?, data)?;
     }
+    #[cfg(unix)]
+    if let Some(image) = env::var_os("APPIMAGE") {
+        link_app(Path::new(&image), data)?;
+    }
     Ok(())
+}
+
+/// The program starts the app that is beside it: for the copy, a link to the file of the `AppImage`.
+#[cfg(unix)]
+fn link_app(image: &Path, data: &Path) -> io::Result<()> {
+    let new = data.join("horizon.new");
+    match fs::remove_file(&new) {
+        Err(error) if error.kind() != io::ErrorKind::NotFound => return Err(error),
+        _ => {}
+    }
+    std::os::unix::fs::symlink(image, &new)?;
+    fs::rename(new, data.join("horizon"))
 }
 
 fn copy_program(from: &Path, data: &Path) -> io::Result<()> {
@@ -149,6 +165,17 @@ mod tests {
         fs::create_dir(&moved).unwrap();
         fs::copy(&program, moved.join(PROGRAM)).unwrap();
         assert_eq!(place(&moved.join(PROGRAM)), ProgramPlace::Temporary);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn the_copy_finds_the_app_image_that_ran_last() {
+        let folder = tempfile::tempdir().unwrap();
+        for version in ["Horizon_1.AppImage", "Horizon_2.AppImage"] {
+            let image = folder.path().join(version);
+            link_app(&image, folder.path()).unwrap();
+            assert_eq!(fs::read_link(folder.path().join("horizon")).unwrap(), image);
+        }
     }
 
     #[test]

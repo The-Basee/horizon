@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 import type { Choices, Diagram, Mark } from '@/ipc'
+import { useAssetStore } from '@/stores/asset-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 import { lineUp } from '@/test/fake-layout'
 import { Export } from './export'
@@ -11,7 +12,7 @@ const diagram: Diagram = {
   title: 'Shop',
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API' },
+    { id: 'api', name: 'REST API', icon: 'aws:api-gateway' },
   ],
   connections: [{ id: 'https', from: 'web', to: 'api' }],
 }
@@ -28,6 +29,7 @@ let rust: { saved: Choices; sent: [string, Sent][]; error: unknown }
 beforeEach(() => {
   rust = { saved: { format: 'png', size: 2, has_sky: true }, sent: [], error: null }
   useDrawingStore.setState({ status: 'ready', marks: [note] })
+  useAssetStore.setState(useAssetStore.getInitialState(), true)
   mockIPC((command, args) => {
     if (command === 'export_choices') return rust.saved
     if (command === 'save_export_choices') rust.saved = (args as { choices: Choices }).choices
@@ -138,4 +140,43 @@ it('waits for the layout', async () => {
   await press('Export')
   expect(screen.getByRole('button', { name: 'Export PNG' })).toBeDisabled()
   expect(rust.sent).toEqual([])
+})
+
+it('names what has no icon before the file is saved, and still saves it', async () => {
+  useAssetStore.setState({ missing: ['aws:api-gateway'] })
+  show(['web'])
+  await press('Export')
+
+  const warning = '1 icon is missing: \u2068REST API\u2069.'
+  expect(screen.getByText(warning)).toBeVisible()
+  expect(screen.getByRole('dialog')).toHaveAccessibleDescription(expect.stringContaining(warning))
+  copyKeys()
+  expect(await screen.findByText('Image copied.')).toBeVisible()
+  await pick('Selection')
+  expect(screen.queryByText(warning)).toBeNull()
+
+  await pick('Everything')
+  await press('Export PNG')
+  expect(await screen.findByText(/^Saved as shop.pdf/)).toBeVisible()
+  expect(rust.sent).toHaveLength(2)
+})
+
+it('says that an icon is missing after a copy with the keyboard', async () => {
+  useAssetStore.setState({ missing: ['aws:api-gateway'] })
+  show()
+  copyKeys()
+
+  expect(
+    await screen.findByText(/^Image copied. 1 icon is missing: \u2068REST API\u2069./),
+  ).toBeVisible()
+})
+
+it('says nothing about an icon that is there, or that is still loading', async () => {
+  useAssetStore.setState({ missing: ['aws:of-another-project'] })
+  show()
+  copyKeys()
+  expect(await screen.findByText('Image copied.')).toBeVisible()
+
+  await press('Export')
+  expect(screen.queryByText(/missing/)).toBeNull()
 })

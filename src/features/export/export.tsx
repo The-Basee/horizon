@@ -6,12 +6,14 @@ import type { Diagram } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { drawnPicture } from '@/lib/drawn-picture'
 import { asksFor } from '@/lib/shortcuts'
+import { useAssetStore } from '@/stores/asset-store'
 import { type Command, useCommands } from '@/stores/command-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 import { ExportDialog } from './export-dialog'
 import { useChoices } from './hooks/use-choices'
 import { useExport } from './hooks/use-export'
 import { crop, isBlank } from './lib/crop'
+import { missingIcons } from './lib/missing-icons'
 import { OutcomeLine } from './outcome-line'
 
 interface ExportProps {
@@ -57,7 +59,16 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
   const copy = () => {
     if (!whole || !isReady || work.isWorking) return
     if (wait) work.say({ text: wait, isProblem: true })
-    else void work.copy(whole, { ...choices, size: 2 })
+    else {
+      const { missing } = useAssetStore.getState()
+      // the dialog already says it, of the same picture
+      const isSaid = isOpen && !isPart
+      void work.copy(
+        whole,
+        { ...choices, size: 2 },
+        isSaid ? null : missingIcons(whole.diagram, missing),
+      )
+    }
   }
   // the listener and the commands stay, and do what the last drawing knows
   const latest = useRef({ open, copy, copyMermaid: () => {} })

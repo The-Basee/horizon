@@ -83,7 +83,7 @@ mod place {
         let missing = || io::Error::new(io::ErrorKind::NotFound, "HOME is not set");
         if cfg!(target_os = "macos") {
             let home = variable("HOME").ok_or_else(missing)?;
-            return Ok(home.join("Library/Application Support/com.thebase.horizon/agent"));
+            return Ok(home.join("Library/Application Support/io.github.the-basee.horizon/agent"));
         }
         if let Some(folder) = variable("XDG_RUNTIME_DIR") {
             return Ok(folder.join("horizon"));
@@ -91,7 +91,7 @@ mod place {
         let data = variable("XDG_DATA_HOME")
             .or_else(|| variable("HOME").map(|home| home.join(".local/share")))
             .ok_or_else(missing)?;
-        Ok(data.join("com.thebase.horizon/agent"))
+        Ok(data.join("io.github.the-basee.horizon/agent"))
     }
 }
 

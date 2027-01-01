@@ -57,10 +57,11 @@ export function useExport() {
           (page_scale ?? 1) < 1 ? ' The page was made smaller: no PDF is so long.' : ''
         return { text: `Saved as ${name}.${smaller}${missingText(missing)}`, file: name }
       }),
-    copy: (picture: Drawn, choices: Choices) =>
+    /** `warning` is what the person has not read yet. */
+    copy: (picture: Drawn, choices: Choices, warning?: string | null) =>
       run(async () => {
         const missing = await commands.copyPicture(await svgOf(picture, choices), choices.size)
-        return { text: `Image copied.${missingText(missing)}` }
+        return { text: `Image copied.${warning ? ` ${warning}` : ''}${missingText(missing)}` }
       }),
     copyMermaid: ({ diagram }: Drawn) =>
       run(async () => {
