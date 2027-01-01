@@ -13,11 +13,10 @@ const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const DIAGRAM: Diagram = {
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API', group: 'server' },
+    { id: 'api', name: 'REST API' },
   ],
-  groups: [{ id: 'server', name: 'Server' }],
 }
-/** The components are at 0 and 300, 184 wide and 60 high, and the group is at 0, 200. */
+/** The components are at 0 and 300, 184 wide and 60 high. */
 const GEOMETRY = lineUp(DIAGRAM, 1)
 
 let rust: { diagram: Diagram; batches: Operation[][]; error: unknown }
@@ -149,7 +148,7 @@ it('pins what is selected with Shift+P, then releases it. P alone is the pencil'
     { op: 'unpin', target: 'web' },
   ])
   // the ones that are not pinned yet come first
-  expect(togglePins({ diagram, geometry: GEOMETRY }, ['web', 'server'])).toEqual([
+  expect(togglePins({ diagram, geometry: GEOMETRY }, ['web', 'api'])).toEqual([
     { op: 'pin', target: 'api', position: { x: 300, y: 0 } },
   ])
 })
@@ -188,39 +187,9 @@ it('says nothing when the pins agree', async () => {
   expect(screen.queryByTestId('pin-conflict')).not.toBeInTheDocument()
 })
 
-it('changes the group of what is dropped in or out of it', () => {
-  const inside = {
-    ...GEOMETRY,
-    boxes: { ...GEOMETRY.boxes, web: { x: 10, y: 220, w: 184, h: 60 } },
-  }
-  const picture = { diagram: DIAGRAM, geometry: inside }
-
-  // one component: the person chose the group, and not the place
-  expect(arrange(picture, ['web'], { x: 100, y: 250 })).toEqual([
-    { op: 'move_to_group', target: 'web', group: 'server' },
-  ])
-  // several, or with the keys: they stay as they were put. The layout of this test draws the API out of its group
-  expect(arrange(picture, ['web', 'api'])).toEqual([
-    { op: 'move_to_group', target: 'web', group: 'server' },
-    { op: 'move_to_group', target: 'api', group: null },
-    { op: 'pin', target: 'web', position: { x: 10, y: 220 } },
-    { op: 'pin', target: 'api', position: { x: 300, y: 0 } },
-  ])
-  const linked = { ...DIAGRAM, connections: [{ id: 'a', from: 'web', to: 'server' }] }
-  expect(arrange({ diagram: linked, geometry: inside }, ['web'])[0]).toMatchObject({ op: 'pin' })
-})
-
-it('sends the pin again when the group changes, because Rust removes it', () => {
-  const diagram = pinned({ api: { x: 300, y: 0 } })
-
-  expect(arrange({ diagram, geometry: GEOMETRY }, ['api'])).toEqual([
-    { op: 'move_to_group', target: 'api', group: null },
-    { op: 'pin', target: 'api', position: { x: 300, y: 0 } },
-  ])
-})
-
-it('pins what a group holds when the group is moved', () => {
-  expect(arrange({ diagram: DIAGRAM, geometry: GEOMETRY }, ['server'])).toEqual([
+it('pins each one that was moved', () => {
+  expect(arrange({ diagram: DIAGRAM, geometry: GEOMETRY }, ['web', 'api'])).toEqual([
+    { op: 'pin', target: 'web', position: { x: 0, y: 0 } },
     { op: 'pin', target: 'api', position: { x: 300, y: 0 } },
   ])
 })

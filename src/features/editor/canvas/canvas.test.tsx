@@ -80,14 +80,14 @@ it('shows the components and the connections', async () => {
   expect(screen.getByRole('img', { name: 'Web app to REST API: HTTPS' })).toBeInTheDocument()
 })
 
-it('shows the title over the diagram and the legend under it, without a new layout', async () => {
+it('shows the legend under the diagram, and no title over it, without a new layout', async () => {
   const diagram = { title: 'Shop', components: [WEB, API], connections: [HTTPS], show_legend: true }
   holds(diagram, 3, JSON.stringify(lineUp(diagram, 3)))
   open()
 
-  expect(await screen.findByRole('img', { name: 'Shop' })).toBeInTheDocument()
-  expect(screen.getByText('Shop')).toBeInTheDocument()
-  expect(screen.getByText('Request')).toBeInTheDocument()
+  await component('Web app')
+  expect(await screen.findByText('Request')).toBeInTheDocument()
+  expect(screen.queryByText('Shop')).not.toBeInTheDocument()
   expect(layout.asked).toEqual([])
 })
 
@@ -272,7 +272,7 @@ it('moves with the wheel, zooms with Ctrl and the wheel, and stops at 400% and 1
 })
 
 it('moves with Shift and the arrows, and zooms with + and -, around the middle', async () => {
-  holds({ groups: [{ id: 'data', name: 'Data' }], components: [WEB] }, 1)
+  holds({ components: [WEB] }, 1)
   render(<input aria-label="Name" />)
   open()
   const web = await component('Web app')
@@ -404,7 +404,7 @@ it('adds an image that is dropped on it, changes the icon of a component, and sa
   ).toBeInTheDocument()
   expect(batches).toMatchObject([
     { op: 'update_component', target: 'web', patch: { icon: 'project:a.svg' } },
-    { op: 'add_component', name: 'b.svg', icon: 'project:b.svg', group: null },
+    { op: 'add_component', name: 'b.svg', icon: 'project:b.svg' },
     { op: 'add_component', icon: 'project:Pasted image.svg' },
   ])
 })

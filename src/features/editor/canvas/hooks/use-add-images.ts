@@ -3,15 +3,12 @@ import {
   type ImageFile,
   importFiles,
   pastedFiles,
-  type Under,
   useDroppedFiles,
   useImportStore,
 } from '@/features/kit'
 import type { ItemId } from '@/ipc'
-import type { Geometry } from '@/layout'
 import { takesKeys } from '@/lib/takes-keys'
 import { useDiagramStore } from '@/stores/diagram-store'
-import { around } from '../../add/operations'
 import type { Send } from '../../panel/hooks/use-save'
 import { type DropTarget, hintOf, operationsFor, targetAt } from '../drop-target'
 
@@ -19,8 +16,6 @@ interface AddImagesOptions {
   /** The canvas on the page. */
   pane: RefObject<HTMLElement | null>
   projectId: string
-  geometry: Geometry | null
-  selection: ItemId[]
   send: Send
   onAdded: (ids: ItemId[]) => void
 }
@@ -29,14 +24,7 @@ interface AddImagesOptions {
  * Images dropped or pasted on the canvas: they join the project, then the diagram. Answers what a drop would do now,
  * or `null` when nothing is held over the canvas.
  */
-export function useAddImages({
-  pane,
-  projectId,
-  geometry,
-  selection,
-  send,
-  onAdded,
-}: AddImagesOptions): string | null {
+export function useAddImages({ pane, projectId, send, onAdded }: AddImagesOptions): string | null {
   const [hint, setHint] = useState<string | null>(null)
 
   const add = async (files: ImageFile[], target: DropTarget) => {
@@ -62,8 +50,7 @@ export function useAddImages({
     const files = pastedFiles(event.clipboardData)
     if (!files) return
     event.preventDefault()
-    const { group } = around(useDiagramStore.getState().diagram ?? {}, selection)
-    void files.then((images) => add(images, { kind: 'components', group }))
+    void files.then((images) => add(images, { kind: 'components' }))
   }
   const lastPaste = useRef(handlePaste)
   useEffect(() => {
@@ -75,14 +62,17 @@ export function useAddImages({
     return () => window.removeEventListener('paste', listener)
   }, [])
 
-  const targetOf = ({ element, y }: Under) => targetAt(element, y, geometry)
   useDroppedFiles(pane, {
     onOver: (under) => {
       // one import at a time
       const isRefused = !under || useImportStore.getState().progress !== null
-      setHint(isRefused ? null : hintOf(targetOf(under), useDiagramStore.getState().diagram ?? {}))
+      setHint(
+        isRefused
+          ? null
+          : hintOf(targetAt(under.element), useDiagramStore.getState().diagram ?? {}),
+      )
     },
-    onDrop: (files, under) => void add(files, targetOf(under)),
+    onDrop: (files, under) => void add(files, targetAt(under.element)),
   })
 
   return hint

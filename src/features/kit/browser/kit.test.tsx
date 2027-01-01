@@ -127,20 +127,16 @@ it('adds an icon with the keyboard alone', async () => {
   ])
 })
 
-it('shows an illustration larger and without a card, and adds it in its own form', async () => {
+it('shows an illustration larger in the list, and adds it as any other', async () => {
   await open()
 
-  expect(details().getByText('Shown as')).toBeInTheDocument()
   expect(screen.getByRole('option', { name: 'PostgreSQL' })).not.toHaveAttribute('data-large')
   await userEvent.click(tab('Illustrations'))
   expect(screen.getByRole('option', { name: 'Doctor' })).toHaveAttribute('data-large')
-  expect(details().queryByText('Shown as')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Add to payments' }))
 
   expect(await screen.findByText('Doctor is in payments.')).toBeInTheDocument()
-  expect(sent).toMatchObject([
-    { operations: [{ icon: 'illustration:doctor', form: 'illustration' }] },
-  ])
+  expect(sent).toMatchObject([{ operations: [{ icon: 'illustration:doctor' }] }])
 })
 
 it('says why an icon was not added', async () => {

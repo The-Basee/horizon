@@ -5,6 +5,18 @@ use std::{
 
 use super::{Diagram, ErrorCode, Field, ItemId, MAX_COMPONENTS, Problem};
 
+/// The sides that the picture of a component can have.
+const SIZES: std::ops::RangeInclusive<u16> = 24..=512;
+
+pub(crate) fn check_size(size: Option<u16>, problems: &mut Vec<Problem>) {
+    if size.is_some_and(|size| !SIZES.contains(&size)) {
+        problems.push(Problem::new(
+            ErrorCode::InvalidValue,
+            format!("a size is from {} to {} pixels", SIZES.start(), SIZES.end()),
+        ));
+    }
+}
+
 impl Diagram {
     /// Cleans the texts, then checks every rule a diagram must respect. Icons are not checked: that needs the kit.
     ///
@@ -44,6 +56,7 @@ impl Diagram {
                 Field::Name.clean_in(&mut component.name, problems);
                 Field::Subtitle.clean_in_option(&mut component.subtitle, problems);
                 Field::Note.clean_in_option(&mut component.note, problems);
+                check_size(component.size, problems);
             });
         }
         for connection in &mut self.connections {
@@ -245,6 +258,7 @@ mod tests {
             asset: None,
             group_id: group.map(id),
             form: Default::default(),
+            size: None,
             note: None,
             pin: None,
         }

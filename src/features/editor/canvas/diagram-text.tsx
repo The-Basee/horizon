@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { Component, Diagram, Group, ItemId } from '@/ipc'
+import type { Component, Diagram, ItemId } from '@/ipc'
 
 interface DiagramTextProps {
   diagram: Diagram
@@ -10,22 +10,19 @@ interface DiagramTextProps {
   onClose: () => void
 }
 
-/** What a component is, where it is and what it talks to: "REST API, Go, in Server. Connects to PostgreSQL, SQL." */
-export function describe(diagram: Diagram, { id, name, subtitle, group }: Component): string {
-  const nameOf = (id: ItemId) =>
-    [...(diagram.components ?? []), ...(diagram.groups ?? [])].find((item) => item.id === id)?.name
+/** What a component is and what it talks to: "REST API, Go. Connects to PostgreSQL, SQL." */
+export function describe(diagram: Diagram, { id, name, subtitle }: Component): string {
+  const nameOf = (id: ItemId) => diagram.components?.find((item) => item.id === id)?.name
   const links = (diagram.connections ?? [])
     .filter(({ from }) => from === id)
     .map(({ to, label }) => [nameOf(to), label].filter(Boolean).join(', '))
-  const place = group && `in ${nameOf(group)}`
-  const first = `${[name, subtitle, place].filter(Boolean).join(', ')}.`
+  const first = `${[name, subtitle].filter(Boolean).join(', ')}.`
   return links.length > 0 ? `${first} Connects to ${links.join('; ')}.` : first
 }
 
-/** The diagram in words, in the order of its groups. Hidden until the keyboard comes to it, and made when it opens. */
+/** The diagram in words. Hidden until the keyboard comes to it, and made when it opens. */
 export function DiagramText({ diagram, selection, onSelect, onClose }: DiagramTextProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const { components = [], groups = [] } = diagram
 
   const line = (id: ItemId, text: string) => (
     <button
@@ -37,24 +34,6 @@ export function DiagramText({ diagram, selection, onSelect, onClose }: DiagramTe
       {text}
     </button>
   )
-  const inside = (holder?: ItemId) => {
-    const isHere = (item: Component | Group) => (item.group ?? undefined) === holder
-    const [parts, frames] = [components.filter(isHere), groups.filter(isHere)]
-    if (parts.length + frames.length === 0) return null
-    return (
-      <ul className="ps-3">
-        {parts.map((component) => (
-          <li key={component.id}>{line(component.id, describe(diagram, component))}</li>
-        ))}
-        {frames.map(({ id, name }) => (
-          <li key={id}>
-            {line(id, `${name}, group`)}
-            {inside(id)}
-          </li>
-        ))}
-      </ul>
-    )
-  }
 
   if (!isOpen) {
     return (
@@ -84,7 +63,11 @@ export function DiagramText({ diagram, selection, onSelect, onClose }: DiagramTe
       <Button autoFocus variant="secondary" onClick={close}>
         Close the text
       </Button>
-      {inside()}
+      <ul className="ps-3">
+        {diagram.components?.map((component) => (
+          <li key={component.id}>{line(component.id, describe(diagram, component))}</li>
+        ))}
+      </ul>
     </section>
   )
 }

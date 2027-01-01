@@ -8,13 +8,13 @@ Each Must requirement of [PRD V0](../PRD-V0.md) §5, and a test that fails when 
 | Requirement | Checked by |
 |---|---|
 | FR-EDT-001 | `src/features/editor/add/add-component.test.tsx` › `places and selects a PostgreSQL component with A, postg, Enter` |
-| FR-EDT-002 | `src/features/editor/panel/details-panel.test.tsx` › `changes the icon on the canvas, and not the name`, `src/components/components.test.tsx` › `shows the name, the subtitle and the state of a component` |
+| FR-EDT-002 | `src/features/editor/panel/details-panel.test.tsx` › `changes the icon on the canvas, and not the name`, `src/components/components.test.tsx` › `shows the name and the subtitle of a component` |
 | FR-EDT-003 | `src/features/editor/draw/link.test.tsx` › `links two components with the arrow, and then writes on the link`, `src/features/editor/draw/link.test.tsx` › `links with the keyboard, and deletes the link` |
 | FR-EDT-004 | `src/scene/scene.test.tsx` › `matches the reference picture of the design`, `src/scene/arrow-path.test.ts` › `are at both ends of a two-way arrow` |
-| FR-EDT-005 | `src/features/editor/groups/groups.test.ts` › `nests a group, but never in itself or in what it holds`, `src/features/editor/groups/groups.test.ts` › `free_color` |
+| FR-EDT-005 | `src/features/editor/canvas/old-groups.test.ts` › `makes a rectangle with a name of each group, the outer one first, and an arrow of its connections` |
 | FR-EDT-006 | `crates/horizon-core/src/ops/apply_tests.rs` › `undo_restores_exactly`, `src/features/editor/selection/editing.test.tsx` › `undo_names_agent` |
 | FR-EDT-007 | The dark theme: `src/scene/contrast.test.ts` › `passes 4.5:1 in`. The light one is not in V0: D-V12 in PRD V0 §13 |
-| FR-EDT-008 | `src/features/editor/canvas/canvas.test.tsx` › `shows the title over the diagram and the legend under it, without a new layout` |
+| FR-EDT-008 | `src/features/editor/canvas/canvas.test.tsx` › `shows the legend under the diagram, and no title over it, without a new layout` |
 | FR-EDT-009 | `src/features/editor/canvas/selection-box.test.tsx` › `selects with a box, without the arrows, and does not move the board`, `src/features/editor/selection/editing.test.tsx` › `copies to another project, with the connections and the images, and new ids`, `src/features/editor/canvas/viewport.test.ts` › `shows the whole diagram in the middle` |
 | FR-LAY-001 | `src/features/editor/canvas/canvas.test.tsx` › `computes a layout that is missing or old, and saves it with its revision` |
 | FR-LAY-002 | `benchmarks/layout.test.ts` › `has no defect in 100 random diagrams` |
@@ -36,7 +36,7 @@ Each Must requirement of [PRD V0](../PRD-V0.md) §5, and a test that fails when 
 | FR-IMP-003 | `crates/horizon-core/src/kit/tests.rs` › `five_thousand_in_30_ms` |
 | FR-IMP-004 | `crates/horizon-core/src/import/tests.rs` › `attacks_are_cleaned_or_refused_and_nothing_is_read_or_sent`, `e2e/import.test.ts` › `imports a logo, uses it, and refuses an attack` |
 | FR-IMP-005 | `crates/horizon-core/src/import/tests.rs` › `a_file_that_is_not_an_image_says_why`, `crates/horizon-core/src/import/tests.rs` › `a_large_file_is_read_only_up_to_its_refusal` |
-| FR-IMP-006 | `src/features/editor/add/operations.test.ts` › `gives an illustration its own form`, `src/features/editor/canvas/drop-target.test.ts` › `changes one icon, or adds a component for each image up to the limit` |
+| FR-IMP-006 | `src/features/editor/canvas/drop-target.test.ts` › `changes one icon, or adds a component for each image up to the limit` |
 | FR-DOC-001 | `src/features/editor/views/views.test.tsx` › `shows the diagram, the document, or both` |
 | FR-DOC-002 | `crates/horizon-core/src/document/mod.rs` › `exact_bytes`, `e2e/folder.test.ts` › `follows the files of a linked folder, and keeps both sides of a conflict` |
 | FR-DOC-003 | `src/features/document/document-page.test.tsx` › `opens as GitHub shows it`, `src/features/document/preview/preview.test.tsx` › `shows tables and checklists, and Mermaid as code` |

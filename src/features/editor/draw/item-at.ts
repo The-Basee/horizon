@@ -1,30 +1,17 @@
-import type { Diagram, ItemId, Point } from '@/ipc'
+import type { ItemId, Point } from '@/ipc'
 import type { Geometry, Rect } from '@/layout'
-import { parentsOf } from '@/layout/tree'
 
 const holds = ({ x, y, w, h }: Rect, at: Point) =>
   at.x >= x && at.x <= x + w && at.y >= y && at.y <= y + h
 
-/** Where a component or a group is drawn. */
-export function rectOf({ boxes, groups }: Geometry, id: ItemId): Rect | undefined {
-  return boxes[id] ?? groups[id]?.frame
-}
+/** Where a component is drawn. */
+export const rectOf = ({ boxes }: Geometry, id: ItemId): Rect | undefined => boxes[id]
 
-/** The component under a point, or else the innermost group. */
-export function itemAt(
-  { boxes, groups }: Pick<Geometry, 'boxes' | 'groups'>,
-  at: Point,
-): ItemId | null {
-  const under = (rects: [ItemId, Rect][]) =>
-    rects
-      .filter(([, rect]) => holds(rect, at))
-      .sort(([, a], [, b]) => a.w * a.h - b.w * b.h)[0]?.[0]
-  return (
-    under(Object.entries(boxes)) ??
-    under(Object.entries(groups).map(([id, { frame }]) => [id, frame])) ??
-    null
-  )
-}
+/** The component under a point, the smallest one first. */
+export const itemAt = ({ boxes }: Pick<Geometry, 'boxes'>, at: Point): ItemId | null =>
+  Object.entries(boxes)
+    .filter(([, rect]) => holds(rect, at))
+    .sort(([, a], [, b]) => a.w * a.h - b.w * b.h)[0]?.[0] ?? null
 
 /** The connection whose label or line is at most `reach` from a point. */
 export function connectionAt({ routes }: Geometry, at: Point, reach: number): ItemId | null {
@@ -43,12 +30,4 @@ export function connectionAt({ routes }: Geometry, at: Point, reach: number): It
       }),
   )
   return found?.[0] ?? null
-}
-
-/** An arrow links two items, or a component with itself, but never a group with itself or what it holds: Rust refuses that. */
-export function canLink(diagram: Diagram, from: ItemId | null, to: ItemId | null): boolean {
-  if (!from || !to) return false
-  if (from === to) return !diagram.groups?.some(({ id }) => id === from)
-  const parents = parentsOf(diagram)
-  return !parents.get(from)?.includes(to) && !parents.get(to)?.includes(from)
 }

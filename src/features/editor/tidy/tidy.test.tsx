@@ -12,9 +12,8 @@ const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const DIAGRAM: Diagram = {
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API', group: 'server' },
+    { id: 'api', name: 'REST API' },
   ],
-  groups: [{ id: 'server', name: 'Server' }],
 }
 const PINNED: Diagram = {
   ...DIAGRAM,
@@ -74,10 +73,6 @@ const tellWindow = () =>
 
 function applied(diagram: Diagram, operation: Operation): Diagram {
   if (operation.op === 'set_diagram') return { ...diagram, direction: operation.direction }
-  if (operation.op === 'update_group') {
-    const { direction } = operation.patch
-    return { ...diagram, groups: diagram.groups?.map((group) => ({ ...group, direction })) }
-  }
   if (operation.op !== 'unpin') return diagram
   const { target } = operation
   const components = diagram.components?.map((it) => (it.id === target ? { ...it, pin: null } : it))
@@ -158,14 +153,12 @@ it('asks about the pins after a new direction, and can release them', async () =
   expect(screen.queryByText(/stayed in place/)).not.toBeInTheDocument()
 })
 
-it('asks only about the pins of the group that turned, and can keep them', async () => {
+it('can keep the pins after a new direction', async () => {
   await open(PINNED)
-  fireEvent.click(await screen.findByRole('group', { name: /Server/ }))
-  await screen.findByRole('heading', { name: 'Group' })
 
   await choose('Top to bottom')
 
-  expect(await screen.findByText('1 pinned component stayed in place')).toBeVisible()
+  expect(await screen.findByText('2 pinned components stayed in place')).toBeVisible()
   await userEvent.click(screen.getByRole('button', { name: 'Keep pins' }))
   expect(screen.queryByText(/stayed in place/)).not.toBeInTheDocument()
   expect(batches).toHaveLength(1)

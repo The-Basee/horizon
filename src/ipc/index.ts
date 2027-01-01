@@ -49,6 +49,7 @@ export {
   type KitPack,
   type Mark,
   type Operation,
+  type Placed,
   type Point,
   type ProjectImage,
   type ProjectSummary,

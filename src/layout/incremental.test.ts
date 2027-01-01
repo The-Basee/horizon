@@ -64,8 +64,9 @@ it('puts something new after what it is connected to, in the direction of the di
 
     expect(movedItems(before, after)).toEqual([])
     const [db, cache] = [cornerOf(after, 'db'), cornerOf(after, 'cache')]
-    if (direction === 'LR') expect(cache.x).toBeGreaterThan(db.x + 184)
-    else expect(cache.y).toBeGreaterThan(db.y + 60)
+    const { w = 0, h = 0 } = after.boxes.db ?? {}
+    if (direction === 'LR') expect(cache.x).toBeGreaterThan(db.x + w)
+    else expect(cache.y).toBeGreaterThan(db.y + h)
   }
 })
 

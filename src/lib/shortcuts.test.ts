@@ -35,8 +35,8 @@ it('works on other keyboards', () => {
   expect(isShortcut(press('/', { shiftKey: true }), 'add')).toBe(true)
   expect(isShortcut(press('&', { code: 'Digit1', ctrlKey: true }), 'document')).toBe(true)
   expect(isShortcut(press('q', { code: 'KeyA' }), 'add')).toBe(false)
-  // Arabic: another letter on the key of the G
-  expect(isShortcut(press('ل', { code: 'KeyG' }), 'group')).toBe(true)
+  // Arabic: another letter on the key of the Q
+  expect(isShortcut(press('ض', { code: 'KeyQ' }), 'quickEntry')).toBe(true)
 })
 
 it('shows the keys', () => {

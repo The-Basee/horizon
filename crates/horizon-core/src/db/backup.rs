@@ -450,6 +450,7 @@ mod tests {
              DROP TABLE cloud_icons;
              DROP INDEX assets_hash;
              ALTER TABLE assets DROP COLUMN category;
+             ALTER TABLE components DROP COLUMN size;
             PRAGMA user_version = 1;
              ALTER TABLE projects DROP COLUMN view;
              ALTER TABLE projects DROP COLUMN document_width;

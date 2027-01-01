@@ -17,8 +17,6 @@ const DB = { id: 'db', name: 'Main store', subtitle: 'Orders', icon: 'postgresql
 const API = { id: 'api', name: 'REST API' }
 const WEB = { id: 'web', name: 'Web app' }
 const SQL = { id: 'sql', from: 'api', to: 'db', label: 'SQL' }
-const SERVER = { id: 'server', name: 'Server' }
-const CLOUD = { id: 'cloud', name: 'Cloud' }
 
 /** The Rust side: it applies the batches that the panel sends, as the core does. */
 let rust: {
@@ -74,21 +72,14 @@ function patched<Item extends { id: string }>(items: Item[] = [], id: string, pa
 }
 
 function applied(diagram: Diagram, operation: Operation): Diagram {
-  const { components, groups, connections } = diagram
+  const { components, connections } = diagram
   switch (operation.op) {
     case 'update_component':
       return { ...diagram, components: patched(components, operation.target, operation.patch) }
-    case 'update_group':
-      return { ...diagram, groups: patched(groups, operation.target, operation.patch) }
     case 'update_connection':
       return { ...diagram, connections: patched(connections, operation.target, operation.patch) }
     case 'disconnect':
       return { ...diagram, connections: [] }
-    case 'move_to_group':
-      return {
-        ...diagram,
-        components: patched(components, operation.target, { group: operation.group }),
-      }
     case 'pin':
     case 'unpin': {
       const pin = operation.op === 'pin' ? operation.position : null
@@ -238,6 +229,16 @@ it('saves a text when the person leaves it, as one step', async () => {
 
   expect(rust.batches).toEqual(renamed('Orders'))
   expect(await node('Orders')).toBeInTheDocument()
+})
+
+it('saves a text while the person writes, for an app that closes before they leave it', async () => {
+  await open({ components: [DB] })
+  await node('Main store')
+
+  await type('Title', 'Payments')
+
+  await waitFor(() => expect(rust.batches).toEqual([[{ op: 'set_diagram', title: 'Payments' }]]))
+  expect(text('Title')).toHaveFocus()
 })
 
 it('saves with Enter, and not again when the field is left', async () => {
@@ -455,51 +456,6 @@ it('says why a change was refused, and keeps what was typed', async () => {
   expect(await node('Orders')).toBeInTheDocument()
 })
 
-it('changes the form, and asks for an icon before an illustration without one', async () => {
-  await open({ components: [API] }, 'REST API')
-
-  await userEvent.click(details().getByRole('radio', { name: 'Icon' }))
-  await waitFor(() => expect(details().getByRole('radio', { name: 'Icon' })).toBeChecked())
-  await userEvent.click(details().getByRole('radio', { name: 'Illustration' }))
-  await userEvent.keyboard('postg')
-  await screen.findByRole('option', { name: /PostgreSQL/ })
-  await userEvent.keyboard('{Enter}')
-
-  await waitFor(() => expect(rust.batches).toHaveLength(2))
-  const both = { form: 'illustration', icon: 'postgresql' }
-  expect(rust.batches).toEqual([
-    [{ op: 'update_component', target: 'api', patch: { form: 'icon' } }],
-    [{ op: 'update_component', target: 'api', patch: both }],
-  ])
-})
-
-it('keeps the form when no icon is chosen for the illustration', async () => {
-  await open({ components: [API] }, 'REST API')
-
-  await userEvent.click(details().getByRole('radio', { name: 'Illustration' }))
-  await screen.findByRole('option', { name: 'No icon' })
-  await userEvent.keyboard('{Escape}')
-
-  expect(rust.batches).toEqual([])
-  expect(details().getByRole('radio', { name: 'Card' })).toBeChecked()
-})
-
-it('moves a component to a group and out of it', async () => {
-  await open({ components: [DB], groups: [CLOUD, { ...SERVER, group: 'cloud' }] }, 'Main store')
-
-  await choose('Group', 'Cloud / Server')
-  await waitFor(() =>
-    expect(details().getByRole('combobox', { name: 'Group' })).toHaveTextContent('Cloud / Server'),
-  )
-  await choose('Group', 'No group')
-
-  await waitFor(() => expect(rust.batches).toHaveLength(2))
-  expect(rust.batches).toEqual([
-    [{ op: 'move_to_group', target: 'db', group: 'server' }],
-    [{ op: 'move_to_group', target: 'db', group: null }],
-  ])
-})
-
 it('keeps a component in place, and gives it back to the layout', async () => {
   await open({ components: [DB] }, 'Main store')
 
@@ -545,50 +501,6 @@ it('selects an arrow that is clicked, then a component in its place', async () =
   expect(text('Name')).toHaveValue('REST API')
 })
 
-it('changes the name, icon, colour and direction of a group', async () => {
-  await open({ components: [DB], groups: [SERVER] }, 'Server')
-  expect(details().getByRole('heading', { name: 'Group' })).toBeInTheDocument()
-
-  await type('Name', 'Backend{Enter}')
-  await userEvent.click(details().getByRole('button', { name: 'Icon' }))
-  await userEvent.keyboard('red')
-  await screen.findByRole('option', { name: /Redis/ })
-  await userEvent.keyboard('{Enter}')
-  await userEvent.click(details().getByRole('radio', { name: 'Green' }))
-  await waitFor(() => expect(details().getByText('Green')).toBeInTheDocument())
-  await choose('Direction', 'Top to bottom')
-  await waitFor(() =>
-    expect(details().getByRole('combobox', { name: 'Direction' })).toHaveTextContent('Top to'),
-  )
-  await choose('Direction', 'Same as the diagram')
-
-  await waitFor(() => expect(rust.batches).toHaveLength(5))
-  const patches = [
-    { name: 'Backend' },
-    { icon: 'redis' },
-    { color: 'green' },
-    { direction: 'TB' },
-    { direction: null },
-  ]
-  expect(rust.batches).toEqual(
-    patches.map((patch) => [{ op: 'update_group', target: 'server', patch }]),
-  )
-})
-
-it('gives a group a ready style in one step', async () => {
-  await open({ components: [DB], groups: [SERVER] }, 'Server')
-
-  await choose('Style', 'Trust boundary')
-
-  const patch = { icon: 'lucide:shield', color: 'red', border: 'dashed' }
-  await waitFor(() =>
-    expect(rust.batches).toEqual([[{ op: 'update_group', target: 'server', patch }]]),
-  )
-  await waitFor(() =>
-    expect(details().getByRole('combobox', { name: 'Style' })).toHaveTextContent('Trust boundary'),
-  )
-})
-
 it('changes the diagram when nothing is selected', async () => {
   await open({ components: [DB] })
   await node('Main store')
@@ -630,31 +542,6 @@ it('reverses a connection and deletes it with the keyboard alone', async () => {
   expect(screen.getByRole('complementary', { name: 'Details' })).toHaveFocus()
 })
 
-it('shows "Mixed" for several items that differ, and changes only what is chosen', async () => {
-  const icon = { ...DB, form: 'icon' as const }
-  await open({ components: [icon, { ...API, group: 'server' }], groups: [SERVER] })
-  await press('Main store')
-  // React Flow listens to the key itself
-  fireEvent.keyDown(document, { key: 'Shift' })
-  await press('REST API')
-  fireEvent.keyUp(document, { key: 'Shift' })
-
-  expect(await details().findByRole('heading', { name: '2 items' })).toBeInTheDocument()
-  expect(details().getAllByText('Mixed')).toHaveLength(2)
-  for (const form of details().getAllByRole('radio')) expect(form).not.toBeChecked()
-  expect(details().queryByRole('textbox')).not.toBeInTheDocument()
-  expect(rust.batches).toEqual([])
-
-  await userEvent.click(details().getByRole('radio', { name: 'Icon' }))
-  await choose('Group', 'Server')
-
-  await waitFor(() => expect(rust.batches).toHaveLength(2))
-  expect(rust.batches).toEqual([
-    [{ op: 'update_component', target: 'api', patch: { form: 'icon' } }],
-    [{ op: 'move_to_group', target: 'db', group: 'server' }],
-  ])
-})
-
 it('renames in place with a double click', async () => {
   await open({ components: [DB] })
 
@@ -676,19 +563,6 @@ it('keeps the name when the rename in place ends with Escape', async () => {
   expect(inPlace()).toBeUndefined()
   expect(text('Name')).toHaveValue('Main store')
   expect(rust.batches).toEqual([])
-})
-
-it('renames a group in place', async () => {
-  await open({ components: [DB], groups: [SERVER] })
-
-  await press('Server', 'doubleClick')
-  await userEvent.keyboard('Backend{Enter}')
-
-  await waitFor(() =>
-    expect(rust.batches).toEqual([
-      [{ op: 'update_group', target: 'server', patch: { name: 'Backend' } }],
-    ]),
-  )
 })
 
 it('says on the canvas too that an agent changed the name that is being typed', async () => {

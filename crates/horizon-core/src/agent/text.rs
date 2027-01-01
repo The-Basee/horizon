@@ -111,7 +111,7 @@ pub(super) fn diagram(project: &ProjectSummary, diagram: &Diagram, revision: u32
         field(&mut text, "subtitle", item.subtitle.as_deref().map(quoted));
         field(&mut text, "icon", item.asset.as_ref().map(word));
         field(&mut text, "group", item.group_id.map(|id| ids.write(id)));
-        field(&mut text, "form", unless_default(&item.form));
+        field(&mut text, "size", item.size.map(|size| size.to_string()));
         field(&mut text, "note", item.note.as_deref().map(quoted));
         if item.pin.is_some() {
             text.push_str(" pinned");
@@ -172,20 +172,7 @@ pub(super) fn warnings(diagram: &Diagram) -> Vec<String> {
     limited(alone, "components have no connection")
 }
 
-/// The groups that hold nothing.
-pub(super) fn empty_groups(diagram: &Diagram) -> Vec<String> {
-    let inside = diagram.components.iter().map(|item| item.group_id);
-    let used: HashSet<ItemId> = inside
-        .chain(diagram.groups.iter().map(|group| group.parent_id))
-        .flatten()
-        .collect();
-    let empty = (diagram.groups.iter())
-        .filter(|group| !used.contains(&group.id))
-        .map(|group| format!("Group {} is empty", quoted(&group.name)));
-    limited(empty, "groups are empty")
-}
-
-/// The first ones, then how many more there are: `3 more groups are empty`.
+/// The first ones, then how many more there are: `3 more components have no connection`.
 pub(super) fn limited(all: impl Iterator<Item = String>, what: &str) -> Vec<String> {
     let mut lines: Vec<String> = all.collect();
     if lines.len() > MAX_WARNINGS {

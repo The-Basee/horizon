@@ -10,8 +10,6 @@ type Dropped = {
   /** Not in the drawing yet. `null` once something was added. */
   mark: Mark | null
   from: ItemId
-  /** The group where it ends. */
-  group: ItemId | null
   /** On the screen. */
   at: Point
 }

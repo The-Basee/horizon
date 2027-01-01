@@ -18,10 +18,9 @@ const TYPE = 'application/x-horizon+json'
 const DIAGRAM: Diagram = {
   components: [
     { id: 'web', name: 'Web app', icon: 'project:logo' },
-    { id: 'api', name: 'REST API', group: 'server', icon: 'nodejs', pin: { x: 5, y: 5 } },
+    { id: 'api', name: 'REST API', icon: 'nodejs', pin: { x: 5, y: 5 } },
     { id: 'db', name: 'Orders' },
   ],
-  groups: [{ id: 'server', name: 'Server' }],
   connections: [
     { id: 'https', from: 'web', to: 'api', label: 'HTTPS' },
     { id: 'sql', from: 'api', to: 'db' },
@@ -56,17 +55,13 @@ function change(next: Diagram, actor: string, count: number) {
 }
 
 function apply(diagram: Diagram, operation: Operation): Diagram {
-  const { components = [], groups = [], connections = [] } = diagram
+  const { components = [], connections = [] } = diagram
   const without = <Item extends { id: string }>(items: Item[], id: string) =>
     items.filter((item) => item.id !== id)
   switch (operation.op) {
     case 'add_component': {
       const { op: _, ref, ...rest } = operation
       return { ...diagram, components: [...components, { ...rest, id: `new-${ref}` } as never] }
-    }
-    case 'add_group': {
-      const { op: _, ref, ...rest } = operation
-      return { ...diagram, groups: [...groups, { ...rest, id: `new-${ref}` } as never] }
     }
     case 'connect': {
       const { from, to } = operation
@@ -82,8 +77,6 @@ function apply(diagram: Diagram, operation: Operation): Diagram {
           ({ from, to }) => from !== operation.target && to !== operation.target,
         ),
       }
-    case 'remove_group':
-      return { ...diagram, groups: without(groups, operation.target) }
     case 'disconnect':
       return { ...diagram, connections: without(connections, operation.target) }
     default:
@@ -257,9 +250,9 @@ it('copies to another project, with the connections and the images, and new ids'
   const written = listenToCopies()
   await open()
   ctrl('a')
-  await waitFor(() => expect(selected()).toHaveLength(4))
+  await waitFor(() => expect(selected()).toHaveLength(3))
   ctrl('c')
-  expect(written['text/plain']).toBe('Server\nWeb app\nREST API\nOrders')
+  expect(written['text/plain']).toBe('Web app\nREST API\nOrders')
   expect(JSON.parse(written[TYPE] ?? '')).toMatchObject({
     horizon: 1,
     assets: [{ id: 'project:logo', name: 'Our logo', aliases: ['brand'], data: 'data:,light' }],
@@ -285,8 +278,8 @@ it('copies to another project, with the connections and the images, and new ids'
     'nodejs',
     undefined,
   ])
-  const ids = [...(now().components ?? []), ...(now().groups ?? [])].map(({ id }) => id)
-  expect(ids.filter((id) => ['web', 'api', 'db', 'server'].includes(id))).toEqual([])
+  const ids = (now().components ?? []).map(({ id }) => id)
+  expect(ids.filter((id) => ['web', 'api', 'db'].includes(id))).toEqual([])
   expect(JSON.stringify(rust.batches)).not.toContain('pin')
 })
 
@@ -304,18 +297,6 @@ it('duplicates only the connections between what is chosen, and selects the copi
   await waitFor(() => expect(selected()).toEqual(['new-copy-web', 'new-copy-api']))
 })
 
-it('puts what is pasted in the group that is selected', async () => {
-  const written = listenToCopies()
-  await open()
-  await choose('Orders')
-  ctrl('c')
-  await choose('Server')
-  paste(written)
-
-  await waitFor(() => expect(rust.batches).toHaveLength(1))
-  expect(rust.batches[0]).toMatchObject([{ op: 'add_component', name: 'Orders', group: 'server' }])
-})
-
 it('pastes from a clipboard that keeps only plain text', async () => {
   const writeText = vi.fn(async () => undefined)
   vi.stubGlobal('navigator', { userAgent: '', clipboard: { writeText } })
@@ -327,18 +308,14 @@ it('pastes from a clipboard that keeps only plain text', async () => {
   await waitFor(() => expect(rust.batches).toHaveLength(1))
 })
 
-it('cuts: the copy stays, and a group leaves with all it holds', async () => {
+it('cuts: the copy stays', async () => {
   const written = listenToCopies()
   await open()
-  await choose('Server')
+  await choose('Orders')
   ctrl('x')
 
-  await waitFor(() =>
-    expect(rust.batches).toEqual([
-      [{ op: 'remove_group', target: 'server', content: 'with_content' }],
-    ]),
-  )
-  expect(written['text/plain']).toBe('Server\nREST API')
+  await waitFor(() => expect(rust.batches).toEqual([[{ op: 'remove_component', target: 'db' }]]))
+  expect(written['text/plain']).toBe('Orders')
 })
 
 it('says why something that is not trusted was not pasted', async () => {

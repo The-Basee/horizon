@@ -6,7 +6,6 @@ import type { Assets } from './picture.tsx'
 import { Scene } from './scene.tsx'
 import { Sky } from './sky.tsx'
 import { type ThemeName, themes } from './theme.ts'
-import { type Heading, headingHeight } from './title.tsx'
 
 const MARGIN = 32
 
@@ -19,20 +18,13 @@ interface SceneFileProps {
   marks?: Mark[]
   /** With `none`, what is behind the picture is seen. */
   background?: 'plain' | 'sky' | 'none'
-  /** The title over the diagram. A part of a diagram has none. */
-  heading?: Heading
 }
 
-type Placed = Pick<SceneFileProps, 'diagram' | 'geometry' | 'heading'>
+type Placed = Pick<SceneFileProps, 'diagram' | 'geometry'>
 
-/** The space of the diagram, its title above and its legend under it. */
-export function wholeBounds({ diagram, geometry: { bounds }, heading }: Placed): Rect {
-  const above = heading ? headingHeight(heading) : 0
-  return {
-    ...bounds,
-    y: bounds.y - above,
-    h: bounds.h + above + legendHeight(legendOf(diagram)),
-  }
+/** The space of the diagram, and its legend under it. */
+export function wholeBounds({ diagram, geometry: { bounds } }: Placed): Rect {
+  return { ...bounds, h: bounds.h + legendHeight(legendOf(diagram)) }
 }
 
 /** The whole picture, with its margin. */
@@ -41,7 +33,7 @@ export function pageOf(picture: Placed): Rect {
   return { x: x - MARGIN, y: y - MARGIN, w: w + 2 * MARGIN, h: h + 2 * MARGIN }
 }
 
-/** A diagram as a whole SVG, with its title, its legend and a margin: what the exported files are made from. */
+/** A diagram as a whole SVG, with its legend and a margin: what the exported files are made from. */
 export function SceneFile({
   diagram,
   geometry,
@@ -49,9 +41,8 @@ export function SceneFile({
   assets,
   marks = [],
   background = 'plain',
-  heading,
 }: SceneFileProps) {
-  const page = pageOf({ diagram, geometry, heading })
+  const page = pageOf({ diagram, geometry })
   const { x, y, w: width, h: height } = page
   const names = (diagram.components ?? []).map(({ name }) => name)
   return (
@@ -67,7 +58,7 @@ export function SceneFile({
         <rect {...{ x, y, width, height }} fill={themes[theme].background.color} />
       )}
       {background === 'sky' ? <Sky page={page} theme={themes[theme]} /> : null}
-      <Scene {...{ diagram, geometry, theme, assets }} idPrefix="p" heading={heading} />
+      <Scene {...{ diagram, geometry, theme, assets }} idPrefix="p" />
       <Legend kinds={legendOf(diagram)} bounds={geometry.bounds} theme={themes[theme]} />
       {marks.map((mark) => (
         <MarkShape key={mark.id} mark={mark} theme={themes[theme]} />

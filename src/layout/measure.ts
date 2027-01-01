@@ -60,7 +60,7 @@ export function measureDiagram(diagram: Diagram, measure: MeasureText, tokens: T
       measure(text, part)
 
   for (const component of diagram.components ?? []) {
-    const width = textWidth(tokens)
+    const width = widthOf(component, tokens)
     const name = wrap(component.name, { width, maxLines: 2, measure: as('name') })
     const subtitle = wrap(component.subtitle ?? '', {
       width,
@@ -97,25 +97,23 @@ export function measureDiagram(diagram: Diagram, measure: MeasureText, tokens: T
   return sizes
 }
 
-/** The width of the text in a card, and of an illustration. The drawing needs the same value. */
-export function textWidth({ card }: Tokens): number {
-  return card.width - 2 * card.padding - card.iconWell - card.gap
-}
+/** The least width of a component, and the side of its picture until the person changes it. */
+const defaultSize = ({ card }: Tokens) => card.width - 2 * card.padding - card.iconWell - card.gap
 
-function boxSize({ form = 'card' }: Component, text: TextLines, tokens: Tokens): Size {
-  const { card } = tokens
+/** The side of the picture of a component. The drawing needs the same value. */
+export const pictureSize = ({ size }: Component, tokens: Tokens): number =>
+  size ?? defaultSize(tokens)
+
+/** A large picture gives its width to the text. */
+const widthOf = (component: Component, tokens: Tokens) =>
+  Math.max(defaultSize(tokens), pictureSize(component, tokens))
+
+function boxSize(component: Component, text: TextLines, tokens: Tokens): Size {
   const lines =
     text.name.length * styleOf('name', tokens).line +
     text.subtitle.length * styleOf('subtitle', tokens).line
-  switch (form) {
-    case 'card':
-      return { w: card.width, h: Math.max(card.height, 2 * card.padding + lines) }
-    // the picture, then the text under it: the design has no size for these two yet (E1.1)
-    case 'icon':
-      return { w: textWidth(tokens), h: card.iconWell + card.gap + lines }
-    case 'illustration':
-      return { w: textWidth(tokens), h: textWidth(tokens) + card.gap + lines }
-    default:
-      return form satisfies never
+  return {
+    w: widthOf(component, tokens),
+    h: pictureSize(component, tokens) + tokens.card.gap + lines,
   }
 }

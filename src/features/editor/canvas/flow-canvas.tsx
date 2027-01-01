@@ -1,11 +1,13 @@
 import '@xyflow/react/style.css'
-import { Background, ReactFlow, useKeyPress } from '@xyflow/react'
+import { Background, ReactFlow, type ReactFlowInstance, useKeyPress } from '@xyflow/react'
 import {
   type Dispatch,
+  type MouseEvent,
   type RefObject,
   type SetStateAction,
   useCallback,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 import type { ItemId } from '@/ipc'
@@ -20,19 +22,20 @@ import { AgentOutlines } from '../agent-changes/agent-outlines'
 import { DrawLayer } from '../draw/draw-layer'
 import { rectOf } from '../draw/item-at'
 import { selectMark, takeTool, useToolStore } from '../draw/tool-store'
-import { GroupOutline } from '../groups/group-outline'
+import { writeAt } from '../draw/write-at'
 import type { Link, Save } from '../panel/hooks/use-save'
 import { FitAfterTidy } from '../tidy/fit-after-tidy'
 import { pinnedIn } from './arrange'
 import { ComponentNode } from './component-node'
 import { ConflictOutline } from './conflict-outline'
 import { ConnectionEdge } from './connection-edge'
-import { FrameNode } from './frame-node'
 import { FullText } from './full-text'
 import { useArrange } from './hooks/use-arrange'
 import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
 import { usePinKey } from './hooks/use-pin-key'
+import { useResize } from './hooks/use-resize'
+import { LogoHandles } from './logo-handles'
 import { RenameInPlace } from './rename-in-place'
 import { Reveal } from './reveal'
 import { SCENE_IDS } from './scene-ids'
@@ -43,7 +46,7 @@ import { ViewControls } from './view-controls'
 import { fitTo, SMALLEST_AT_OPENING, ZOOM } from './viewport'
 import { WantedItem } from './wanted-item'
 
-const nodeTypes = { component: ComponentNode, frame: FrameNode }
+const nodeTypes = { component: ComponentNode }
 const edgeTypes = { connection: ConnectionEdge }
 
 /** The texts of React Flow also speak of keys that Horizon does not have. */
@@ -55,7 +58,7 @@ const TEXTS = {
 /** The wheel of the mouse, pressed: it moves the board with any tool. */
 const MIDDLE_BUTTON = [1]
 
-/** Held, a box can start on a group or a component too. */
+/** Held, a box can start on a component too. */
 const BOX_KEY = isMac ? 'Meta' : 'Control'
 
 interface FlowCanvasProps {
@@ -109,12 +112,16 @@ export function FlowCanvas({
     [pane, onRename],
   )
   const {
-    shown: picture,
+    shown: arranged,
     isMoving,
-    target,
     marksBy,
     handlers,
   } = useArrange({ picture: saved, selection, save })
+  const {
+    shown: picture,
+    drag: dragCorner,
+    box: logoBox,
+  } = useResize({ picture: arranged, selection, save })
   const flow = useMovement(picture, isMoving, isTidying)
   usePinKey(saved, selection, save)
   const isSpaceDown = useKeyPress('Space', { target: window, preventDefault: false })
@@ -139,11 +146,11 @@ export function FlowCanvas({
       ),
     [flow.edges, selection],
   )
+  const board = useRef<ReactFlowInstance<FlowNode, FlowEdge>>(null)
   const marks = useDrawingStore((state) => state.marks)
   const drawn = useMemo(() => drawnPicture(picture, marks), [picture, marks])
   const bounds = useMemo(() => wholeBounds(drawn), [drawn])
   const pinned = pinnedIn(saved.diagram)
-  const targetRect = target ? rectOf(picture.geometry, target) : undefined
   const newBox = newId ? rectOf(picture.geometry, newId) : undefined
   const [opening] = useState(() => {
     const { clientWidth: width = 0, clientHeight: height = 0 } = pane.current ?? {}
@@ -179,6 +186,13 @@ export function FlowCanvas({
     })
   }
 
+  /** On an empty place, it writes there. */
+  const handleDoubleClick = ({ target, clientX, clientY }: MouseEvent) => {
+    if (isHand || !(target as Element).classList.contains('react-flow__pane')) return
+    const at = board.current?.screenToFlowPosition({ x: clientX, y: clientY })
+    if (at) writeAt(at)
+  }
+
   return (
     <ReactFlow
       aria-label="Diagram"
@@ -195,6 +209,10 @@ export function FlowCanvas({
       onNodeDoubleClick={(_, { id }) => onRename(id)}
       onEdgeDoubleClick={(_, { id }) => onRename(id)}
       onKeyDownCapture={handleKeyDown}
+      onDoubleClick={handleDoubleClick}
+      onInit={(instance) => {
+        board.current = instance
+      }}
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       zIndexMode="manual"
@@ -245,7 +263,6 @@ export function FlowCanvas({
       <AgentOutlines geometry={picture.geometry} />
       <WantedItem geometry={picture.geometry} onSelect={onSelect} />
       {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
-      {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
       <FullText picture={picture} pane={pane} isMoving={isMoving} renaming={renaming} />
       {renaming ? (
         <RenameInPlace
@@ -255,6 +272,9 @@ export function FlowCanvas({
           save={save}
           onDone={endRenaming}
         />
+      ) : null}
+      {logoBox && !isMoving && !isHand && !renaming ? (
+        <LogoHandles box={logoBox} onDrag={dragCorner} />
       ) : null}
       {isTidied ? <FitAfterTidy bounds={bounds} /> : null}
       {newBox ? <Reveal rect={newBox} onDone={onRevealed} /> : null}

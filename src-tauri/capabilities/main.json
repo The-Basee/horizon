@@ -70,6 +70,7 @@
     "allow-open-folder",
     "allow-unlink-folder",
     "allow-sync-folder",
+    "allow-replace-groups",
     "allow-resolve-file",
     "allow-quit",
     "allow-keep-open"

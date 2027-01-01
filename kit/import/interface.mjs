@@ -25,6 +25,9 @@ function resolved(release, slug, field) {
   })
 }
 
+/** Drawn again in the generic pack, under another key. */
+const replaced = new Set(json(new URL('packs/generic/pack.json', root)).entries.flatMap(({ renamed_from = [] }) => renamed_from))
+
 const release = mkdtempSync(join(tmpdir(), 'lucide-'))
 let made
 try {
@@ -41,7 +44,7 @@ try {
     .flatMap((file) => {
       const slug = file.slice(0, -'.json'.length)
       const { aliases = [], deprecated } = json(join(icons, file))
-      if (deprecated) return []
+      if (deprecated || replaced.has(`lucide:${slug}`)) return []
       const categories = resolved(release, slug, 'categories')
       const shapes = readFileSync(join(icons, `${slug}.svg`), 'utf8')
         .replace(/^[^>]*>/, '')

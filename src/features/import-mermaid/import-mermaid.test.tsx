@@ -61,7 +61,7 @@ it('makes a project from a flowchart', async () => {
   expect(button('Create a project')).toBeDisabled()
 
   paste('---\ntitle: Store\n---\nflowchart LR\n subgraph s [Server]\n a[Go]\n end\n a -.-> b[Mail]')
-  expect(await screen.findByText('2 components, 1 group, 1 connection.')).toBeInTheDocument()
+  expect(await screen.findByText('2 components, 1 rectangle, 1 connection.')).toBeInTheDocument()
   expect(await screen.findByRole('img', { name: 'Preview' })).toBeInTheDocument()
   await userEvent.click(button('Create a project'))
 

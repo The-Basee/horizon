@@ -76,7 +76,7 @@ export function useQuickEntry({ projectId, apply, onAdded }: QuickEntryOptions) 
       if (now.questions.some(({ chosen }) => !chosen)) return false
       if (now.operations.length > 0) {
         const created = await apply(now.operations)
-        const added = now.used.flatMap(({ id, isGroup }) => (isGroup ? [] : (created[id] ?? [])))
+        const added = now.used.flatMap(({ id }) => created[id] ?? [])
         if (added.length > 0) onAdded(added)
       }
       change('')

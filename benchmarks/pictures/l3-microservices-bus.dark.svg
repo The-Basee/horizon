@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -86 4489 1465" width="4489" height="1465">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 3460 2376" width="3460" height="2376">
 <title>Food delivery</title>
 <desc>Baskets, Fraud, Ratings, Promotions, Sign in, Analytics, Baskets, Notifications, Money, Bank, Orders, Search, Menus, Positions, Customer app, Routes, Payouts, Payments, Push, Tickets, Support console, Orders, Wallet, Prices, Restaurant tablet, E-mail, Maps, Arrival time, Data lake, Courier app, People, API gateway, Tracking, Dispatch, Event bus, Menus, Profiles, SMS</desc>
-<rect x="-32" y="-86" width="4489" height="1465" fill="#0a0a0d">
+<rect x="-32" y="-32" width="3460" height="2376" fill="#0a0a0d">
 </rect>
 <g>
 <defs>
@@ -23,1066 +23,835 @@
 </filter>
 </defs>
 <g>
-<rect x="2283.5" y="882.5" width="241" height="349" rx="21.5" fill="#f472b6" fill-opacity="0.06" stroke="#f472b6" stroke-opacity="0.32" stroke-width="1">
+<rect x="1737.5" y="1514.5" width="169" height="685" rx="21.5" fill="#f472b6" fill-opacity="0.06" stroke="#f472b6" stroke-opacity="0.32" stroke-width="1">
 </rect>
-<text x="2299" y="905" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">People</text>
+<text x="1753" y="1537" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">People</text>
 </g>
 <g>
-<rect x="3089.5" y="354.5" width="211" height="429" rx="21.5" fill="#8f9ccc" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="6 4">
+<rect x="2360.5" y="544.5" width="139" height="849" rx="21.5" fill="#8f9ccc" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="6 4">
 </rect>
-<text x="3105" y="377" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Outside</text>
+<text x="2376" y="567" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Outside</text>
 </g>
 <g>
-<rect x="4143.5" y="73.5" width="281" height="589" rx="21.5" fill="#4ade80" fill-opacity="0.06" stroke="#4ade80" stroke-opacity="0.32" stroke-width="1">
+<rect x="3186.5" y="57.5" width="209" height="1177" rx="21.5" fill="#4ade80" fill-opacity="0.06" stroke="#4ade80" stroke-opacity="0.32" stroke-width="1">
 </rect>
-<text x="4159" y="96" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Data</text>
+<text x="3202" y="80" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Data</text>
 </g>
 <g>
-<rect x="2014.5" y="499.5" width="823" height="221" rx="21.5" fill="#fbbf24" fill-opacity="0.06" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="1">
+<rect x="1563.5" y="840.5" width="545" height="428" rx="21.5" fill="#fbbf24" fill-opacity="0.06" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="1">
 </rect>
-<text x="2030" y="522" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Delivery</text>
+<text x="1579" y="863" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Delivery</text>
 </g>
 <g>
-<rect x="281.5" y="510.5" width="949" height="281" rx="21.5" fill="#60a5fa" fill-opacity="0.06" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1">
+<rect x="209.5" y="911.5" width="661" height="512" rx="21.5" fill="#60a5fa" fill-opacity="0.06" stroke="#60a5fa" stroke-opacity="0.32" stroke-width="1">
 </rect>
-<text x="297" y="533" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Ordering</text>
+<text x="225" y="934" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Ordering</text>
 </g>
 <g>
-<rect x="2182.5" y="174.5" width="488" height="292" rx="21.5" fill="#a78bfa" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1">
+<rect x="1669.5" y="258.5" width="334" height="548" rx="21.5" fill="#a78bfa" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1">
 </rect>
-<text x="2198" y="197" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Paying</text>
+<text x="1685" y="281" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Paying</text>
 </g>
 <g>
-<rect x="3391.5" y="886.5" width="211" height="349" rx="21.5" fill="#2dd4bf" fill-opacity="0.06" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1">
+<rect x="2578.5" y="1514.5" width="139" height="685" rx="21.5" fill="#2dd4bf" fill-opacity="0.06" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1">
 </rect>
-<text x="3407" y="909" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Clients</text>
+<text x="2594" y="1537" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" fill="#a2a5b7" fill-opacity="1">Clients</text>
 </g>
 <g fill="none">
-<path d="M184 1095L198.5 1095Q200 1095 200 1093.5L200 1093.5Q200 1092 201.5 1092L1945 1092Q1957 1092 1957 1080L1957 1040Q1957 1028 1969 1028L2325 1028" stroke="#a2a5b7" stroke-width="2">
+<path d="M112 1949L127.5 1949Q128 1949 128 1948.5L128 1948.5Q128 1948 128.5 1948L1494 1948Q1506 1948 1506 1936L1506 1798Q1506 1786 1518 1786L1779 1786" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2311 1034L2325 1028L2311 1022" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2511 933L2871 933Q2883 933 2883 921L2883 786Q2883 774 2895 774L3020 774Q3032 774 3032 762L3032 592Q3032 580 3044 580L3101 580" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M3087 586L3101 580L3087 574" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1765 1792L1779 1786L1765 1780" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 1105L1957 1105Q1969 1105 1969 1093L1969 1050Q1969 1038 1981 1038L2295 1038Q2307 1038 2307 1050L2307 1179Q2307 1188 2316 1188L2325 1188" stroke="#a2a5b7" stroke-width="2">
+<path d="M1893 1586L2142 1586Q2154 1586 2154 1574L2154 1334Q2154 1322 2166 1322L2303 1322Q2315 1322 2315 1310L2315 992Q2315 980 2327 980L2372 980" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2311 1194L2325 1188L2311 1182" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2620 666L2931 666Q2943 666 2943 654L2943 512Q2943 500 2955 500L3101 500" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M3087 506L3101 500L3087 494" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2358 986L2372 980L2358 974" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M4225.82 369L4221.41 369Q4217 369 4217 364.59L4217 286Q4217 274 4205 274L4110 274Q4098 274 4098 262L4098 183Q4098 171 4086 171L2866 171Q2859 171 2859 164L2859 164Q2859 157 2852 157L1988.5 157Q1981 157 1981 164.5L1981 164.5Q1981 172 1973.5 172L1756 172Q1744 172 1744 184L1744 592Q1744 604 1732 604L1716 604" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M112 1961L1506 1961Q1518 1961 1518 1949L1518 1808Q1518 1796 1530 1796L1749 1796Q1761 1796 1761 1808L1761 2105Q1761 2114 1770 2114L1779 2114" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M4217.59 372.53L4225.82 369L4217.59 365.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1718 654L1792 654Q1804 654 1804 642L1804 624Q1804 612 1816 612L1969 612Q1981 612 1981 624L1981 725Q1981 737 1993 737L2919 737Q2931 737 2931 725L2931 567Q2931 555 2919 555L2824 555" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M1732 648L1718 654L1732 660" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1765 2120L1779 2114L1765 2108" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2511 948L2883 948Q2895 948 2895 936L2895 799Q2895 787 2907 787L3032 787Q3044 787 3044 775L3044 672Q3044 660 3056 660L3101 660" stroke="#a2a5b7" stroke-width="2">
+<path d="M1963 1172L2202 1172Q2214 1172 2214 1160L2214 828Q2214 816 2226 816L2372 816" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M3087 666L3101 660L3087 654" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2230 585L1969 585Q1957 585 1957 597L1957 631Q1957 643 1945 643L1826.5 643Q1816 643 1816 653.5L1816 653.5Q1816 664 1805.5 664L1716 664" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M2216 591L2230 585L2216 579" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2358 822L2372 816L2358 810" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M3957 837L4074 837Q4086 837 4086 825L4086 401Q4086 389 4098 389L4225 389" stroke="#a2a5b7" stroke-width="2">
+<path d="M3268.82 633L3264.41 633Q3260 633 3260 628.59L3260 459Q3260 447 3248 447L3165 447Q3153 447 3153 435L3153 267Q3153 255 3141 255L2137 255Q2130 255 2130 248L2130 248Q2130 241 2123 241L1537.5 241Q1530 241 1530 248.5L1530 248.5Q1530 256 1522.5 256L1305 256Q1293 256 1293 268L1293 1140Q1293 1152 1281 1152L1265 1152" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M4211 395L4225 389L4211 383" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M479 689L489 689Q499 689 499 699L499 743Q499 755 511 755L1504 755Q1516 755 1516 767L1516 957Q1516 969 1528 969L1957 969Q1969 969 1969 957L1969 842Q1969 830 1981 830L2012 830" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M1998 836L2012 830L1998 824" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3260.59 636.53L3268.82 633L3260.59 629.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2511 1108L2919 1108Q2931 1108 2931 1096L2931 838Q2931 826 2943 826L3349 826Q3358 826 3358 817L3358 817Q3358 808 3367 808L3615 808Q3624 808 3624 799L3624 799Q3624 790 3633 790L4062 790Q4074 790 4074 778L4074 391Q4074 379 4086 379L4165 379Q4177 379 4177 391L4177 527Q4177 539 4189 539L4225 539" stroke="#a2a5b7" stroke-width="2">
+<path d="M1267 1202L1341 1202Q1353 1202 1353 1190L1353 1172Q1353 1160 1365 1160L1518 1160Q1530 1160 1530 1172L1530 1273Q1530 1285 1542 1285L2190 1285Q2202 1285 2202 1273L2202 936Q2202 924 2190 924L2095 924" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M4211 545L4225 539L4211 533" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2380 226L2385 226Q2390 226 2390 221L2390 218Q2390 210 2398 210L2856 210Q2859 210 2859 213L2859 213Q2859 216 2862 216L4074 216Q4086 216 4086 228L4086 272Q4086 284 4098 284L4225 284" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M4211 290L4225 284L4211 278" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1281 1196L1267 1202L1281 1208" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M3771 827L3757 827Q3745 827 3745 815L3745 762Q3745 750 3733 750L3346 750Q3334 750 3334 762L3334 788Q3334 800 3322 800L3080 800Q3068 800 3068 788L3068 773Q3068 761 3056 761L1792 761Q1780 761 1780 749L1780 716Q1780 704 1768 704L1716 704" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M1893 1622L2154 1622Q2166 1622 2166 1610L2166 1347Q2166 1335 2178 1335L2315 1335Q2327 1335 2327 1323L2327 1156Q2327 1144 2339 1144L2372 1144" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M3757 833L3771 827L3757 821" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2026 676L1958 676Q1957 676 1957 675L1957 675Q1957 674 1956 674L1716 674" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M2012 682L2026 676L2012 670" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2358 1150L2372 1144L2358 1138" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1718 644L1780 644Q1792 644 1792 632L1792 495Q1792 483 1804 483L2859 483Q2871 483 2871 471L2871 273Q2871 261 2859 261L2390.5 261Q2390 261 2390 261.5L2390 261.5Q2390 262 2389.5 262L2380 262" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M1717 1007L1518 1007Q1506 1007 1506 1019L1506 1179Q1506 1191 1494 1191L1375.5 1191Q1365 1191 1365 1201.5L1365 1201.5Q1365 1212 1354.5 1212L1265 1212" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M1732 638L1718 644L1732 650" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M3589 1192L3612 1192Q3624 1192 3624 1204L3624 1253Q3624 1265 3612 1265L3322.5 1265Q3322 1265 3322 1264.5L3322 1264.5Q3322 1264 3321.5 1264L1966 1264Q1957 1264 1957 1255L1957 1255Q1957 1246 1948 1246L248 1246Q236 1246 236 1234L236 1137Q236 1125 224 1125L186 1125" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M200 1119L186 1125L200 1131" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1703 1013L1717 1007L1703 1001" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1031.82 725L1027.41 725Q1023 725 1023 729.41L1023 765Q1023 777 1011 777L272 777Q260 777 260 789L260 1055Q260 1067 272 1067L1492 1067Q1504 1067 1504 1055L1504 726Q1504 714 1516 714L1532 714" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M3000 1402L3117 1402Q3129 1402 3129 1390L3129 693Q3129 681 3141 681L3268 681" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1023.59 728.53L1031.82 725L1023.59 721.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M184 1075L224 1075Q236 1075 236 1063L236 655Q236 643 248 643L565 643" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M551 649L565 643L551 637" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3254 687L3268 681L3254 675" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1013 623L1018 623Q1023 623 1023 628L1023 700.59Q1023 705 1027.41 705L1031.82 705" stroke="#a2a5b7" stroke-width="2">
+<path d="M335 1258L345 1258Q355 1258 355 1268L355 1375Q355 1387 367 1387L864 1387Q876 1387 888 1387L1125 1387Q1137 1387 1137 1399L1137 1589Q1137 1601 1149 1601L1506 1601Q1518 1601 1518 1589L1518 1446Q1518 1434 1530 1434L1561 1434" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1023.59 708.53L1031.82 705L1023.59 701.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2325.82 1098L2321.41 1098Q2317 1098 2317 1093.59L2317 1030Q2317 1018 2305 1018L1969 1018Q1957 1018 1957 1006L1957 956Q1957 944 1945 944L1744 944Q1732 944 1732 932L1732 752Q1732 744 1724 744L1716 744" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M2317.59 1101.53L2325.82 1098L2317.59 1094.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1547 1440L1561 1434L1547 1428" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M479 594L484 594Q489 594 489 599L489 611Q489 623 501 623L565 623" stroke="#a2a5b7" stroke-width="2">
+<path d="M1893 1950L2190 1950Q2202 1950 2202 1938L2202 1448Q2202 1436 2214 1436L2739 1436Q2751 1436 2751 1424L2751 1416Q2751 1404 2763 1404L2860 1404Q2872 1404 2872 1392L2872 1325Q2872 1313 2884 1313L3105 1313Q3117 1313 3117 1301L3117 683Q3117 671 3129 671L3208 671Q3220 671 3220 683L3220 973Q3220 985 3232 985L3268 985" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M551 629L565 623L551 617" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2380 250L2855.5 250Q2859 250 2859 246.5L2859 246.5Q2859 243 2862.5 243L3056 243Q3068 243 3068 255L3068 398Q3068 410 3080 410L3101 410" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M3087 416L3101 410L3087 404" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3254 991L3268 985L3254 979" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M3589 952L3648 952Q3660 952 3660 964L3660 1327Q3660 1339 3648 1339L212 1339Q200 1339 200 1327L200 1162.06Q200 1155 192.94 1155L185.88 1155" stroke="#a2a5b7" stroke-width="2">
+<path d="M1795 323L1997 323Q2009 323 2021 323L2154 323Q2166 323 2166 335L2166 367Q2166 379 2178 379L3129 379Q3141 379 3141 391L3141 445Q3141 457 3153 457L3268 457" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M199.06 1149.35L185.88 1155L199.06 1160.65" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M3589 1112L3624 1112Q3636 1112 3636 1124L3636 1296Q3636 1308 3624 1308L224 1308Q212 1308 212 1296L212 1157Q212 1145 200 1145L186 1145" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M200 1139L186 1145L200 1151" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3254 463L3268 457L3254 451" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 1065L212 1065Q224 1065 224 1053L224 588Q224 576 236 576L293 576" stroke="#a2a5b7" stroke-width="2">
+<path d="M2886 1378L2545 1378Q2533 1378 2533 1390L2533 1398Q2533 1410 2521 1410L2315 1410Q2303 1410 2303 1398L2303 1321Q2303 1309 2291 1309L1341 1309Q1329 1309 1329 1297L1329 1264Q1329 1252 1317 1252L1265 1252" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M279 582L293 576L279 570" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2380 342L2847 342Q2859 342 2859 330L2859 280Q2859 268 2871 268L4062 268Q4074 268 4074 280L4074 287Q4074 299 4086 299L4225 299" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M4211 305L4225 299L4211 293" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2872 1384L2886 1378L2872 1372" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2824 575L2895 575Q2907 575 2907 563L2907 363Q2907 351 2919 351L3032 351Q3044 351 3044 339L3044 336Q3044 324 3056 324L4195 324Q4207 324 4207 336L4207 440Q4207 449 4216 449L4225 449" stroke="#a2a5b7" stroke-width="2">
+<path d="M1575 1125L1530 1125Q1518 1125 1518 1137L1518 1210Q1518 1222 1506 1222L1265 1222" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M4211 455L4225 449L4211 443" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M479 570L1252 570Q1264 570 1264 558L1264 158Q1264 146 1276 146L1945 146Q1957 146 1957 158L1957 232Q1957 244 1969 244L2194 244" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M2180 250L2194 244L2180 238" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1561 1131L1575 1125L1561 1119" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M3589 1042L3636 1042Q3648 1042 3648 1054L3648 1265Q3648 1277 3636 1277L236 1277Q224 1277 224 1265L224 1147Q224 1135 212 1135L186 1135" stroke="#a2a5b7" stroke-width="2">
+<path d="M1267 1192L1329 1192Q1341 1192 1341 1180L1341 836Q1341 824 1353 824L2130 824Q2142 824 2142 812L2142 403Q2142 391 2130 391L2021 391Q2009 391 1997 391L1814 391Q1805 391 1805 400L1805 404Q1805 409 1800 409L1795 409" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M200 1129L186 1135L200 1141" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2012 810L1969 810Q1957 810 1957 798L1957 748Q1957 736 1945 736L1804 736Q1792 736 1792 724L1792 706Q1792 694 1780 694L1716 694" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M1998 816L2012 810L1998 804" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1281 1186L1267 1192L1281 1198" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 1045L192 1045Q200 1045 200 1037L200 22Q200 10 212 10L1981 10Q1993 10 1993 22L1993 532Q1993 544 2005 544L2624.5 544Q2630 544 2630 549.5L2630 550.59Q2630 555 2634.41 555L2638.82 555" stroke="#a2a5b7" stroke-width="2">
+<path d="M2704 2114L2727 2114Q2739 2114 2739 2126L2739 2217Q2739 2229 2727 2229L1515 2229Q1506 2229 1506 2220L1506 2220Q1506 2211 1497 2211L176 2211Q164 2211 164 2199L164 1995Q164 1983 152 1983L114 1983" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2630.59 558.53L2638.82 555L2630.59 551.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1718 714L1756 714Q1768 714 1768 726L1768 776Q1768 788 1780 788L1962 788Q1969 788 1969 781L1969 781Q1969 774 1976 774L2859 774Q2871 774 2871 786L2871 1166Q2871 1178 2859 1178L2511 1178" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M1732 708L1718 714L1732 720" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 1977L114 1983L128 1989" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2380 238L2396.5 238Q2400 238 2400 234.5L2400 234.5Q2400 231 2403.5 231L2451 231Q2463 231 2463 243L2463 287.59Q2463 292 2467.41 292L2471.82 292" stroke="#a2a5b7" stroke-width="2">
+<path d="M743.82 1329L739.41 1329Q735 1329 735 1333.41L735 1397Q735 1409 723 1409L212 1409Q204 1409 196 1409L196 1409Q188 1409 188 1417L188 1911Q188 1923 200 1923L1113 1923Q1125 1923 1125 1911L1125 1274Q1125 1262 1137 1262L1153 1262" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M2463.59 295.53L2471.82 292L2463.59 288.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M479 558L1240 558Q1252 558 1252 546L1252 145Q1252 133 1264 133L1497 133Q1504 133 1504 126L1504 126Q1504 119 1511 119L4112 119Q4122 119 4122 129L4122 129Q4122 139 4132 139L4225 139" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M4211 145L4225 139L4211 133" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M735.59 1332.53L743.82 1329L735.59 1325.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2380 433L2883 433Q2895 433 2895 421L2895 338Q2895 326 2907 326L3020 326Q3032 326 3032 338L3032 418Q3032 430 3044 430L3101 430" stroke="#a2a5b7" stroke-width="2">
+<path d="M112 1927L152 1927Q164 1927 164 1915L164 1176Q164 1164 176 1164L192 1164Q204 1164 216 1164L421 1164" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M3087 436L3101 430L3087 424" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2416 575L2638 575" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M2624 581L2638 575L2624 569" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M407 1170L421 1164L407 1158" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2471.82 312L2467.41 312Q2463 312 2463 316.41L2463 370Q2463 382 2451 382L1780 382Q1768 382 1768 394L1768 612Q1768 624 1756 624L1716 624" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M725 1116L730 1116Q735 1116 735 1121L735 1276.59Q735 1281 739.41 1281L743.82 1281" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2463.59 315.53L2471.82 312L2463.59 308.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M3589 1022L3733 1022Q3745 1022 3745 1010L3745 859Q3745 847 3757 847L3771 847" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M3757 853L3771 847L3757 841" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M735.59 1284.53L743.82 1281L735.59 1277.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M3403 1192L3334 1192Q3322 1192 3322 1180L3322 762Q3322 750 3310 750L3287 750" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M1779.82 1926L1775.41 1926Q1771 1926 1771 1921.59L1771 1788Q1771 1776 1759 1776L1518 1776Q1506 1776 1506 1764L1506 1588Q1506 1576 1494 1576L1293 1576Q1281 1576 1281 1564L1281 1300Q1281 1292 1273 1292L1265 1292" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M3389 1198L3403 1192L3389 1186" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2416 595L2421 595Q2426 595 2426 600L2426 651.59Q2426 656 2430.41 656L2434.82 656" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M2426.59 659.53L2434.82 656L2426.59 652.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1771.59 1929.53L1779.82 1926L1771.59 1922.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2511 963L2895 963Q2907 963 2907 951L2907 812Q2907 800 2919 800L3044 800Q3056 800 3056 788L3056 752Q3056 740 3068 740L3101 740" stroke="#a2a5b7" stroke-width="2">
+<path d="M335 1062L340 1062Q345 1062 345 1067L345 1104Q345 1116 357 1116L421 1116" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M3087 746L3101 740L3087 734" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2212 676L2434 676" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M2420 682L2434 676L2420 670" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M407 1122L421 1116L407 1110" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M751 623L827 623" stroke="#a2a5b7" stroke-width="2">
+<path d="M1795 380L1997 380Q2009 380 2021 380L2142 380Q2154 380 2154 392L2154 394Q2154 406 2166 406L2303 406Q2315 406 2315 418L2315 616Q2315 628 2327 628L2372 628" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M813 629L827 623L813 617" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2511 1198L2931 1198Q2943 1198 2943 1186L2943 851Q2943 839 2955 839L3612 839Q3624 839 3624 851L3624 871Q3624 883 3636 883L4086 883Q4098 883 4098 871L4098 411Q4098 399 4110 399L4155 399Q4167 399 4167 411L4167 542Q4167 554 4179 554L4225 554" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M4211 560L4225 554L4211 548" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M2358 634L2372 628L2358 622" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 1055L200 1055Q212 1055 212 1043L212 99Q212 87 224 87L1302 87" stroke="#a2a5b7" stroke-width="2">
+<path d="M2704 1622L2763 1622Q2775 1622 2775 1634L2775 2292Q2775 2304 2763 2304L140 2304Q128 2304 128 2292L128 2023.06Q128 2016 120.94 2016L113.88 2016" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1288 93L1302 87L1288 81" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1718 684L1793.5 684Q1804 684 1804 694.5L1804 694.5Q1804 705 1814.5 705L1957 705Q1969 705 1969 717L1969 737Q1969 749 1981 749L2847 749Q2859 749 2859 737L2859 718Q2859 706 2847 706L2229.5 706Q2222 706 2222 698.5L2222 696Q2222 691 2217 691L2212 691" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M1732 678L1718 684L1732 690" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M127.06 2010.35L113.88 2016L127.06 2021.65" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 1085L236 1085Q248 1085 248 1073L248 701Q248 689 260 689L293 689" stroke="#a2a5b7" stroke-width="2">
+<path d="M2704 1950L2739 1950Q2751 1950 2751 1962L2751 2261Q2751 2273 2739 2273L152 2273Q140 2273 140 2261L140 2017Q140 2005 128 2005L114 2005" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M279 695L293 689L279 683" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M751 643L756 643Q761 643 761 648L761 653Q761 663 771 663L1276 663Q1288 663 1288 651L1288 226Q1288 214 1300 214L1492 214Q1504 214 1504 202L1504 183Q1504 171 1516 171L1726 171Q1732 171 1732 165L1732 165Q1732 159 1738 159L1961.5 159Q1969 159 1969 151.5L1969 151.5Q1969 144 1976.5 144L4098 144Q4110 144 4110 156L4110 207Q4110 219 4122 219L4225 219" stroke="#a2a5b7" stroke-width="2">
-</path>
-<path d="M4211 225L4225 219L4211 213" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 1999L114 2005L128 2011" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M184 1115L198.5 1115Q200 1115 200 1116.5L200 1116.5Q200 1118 201.5 1118L2325 1118" stroke="#a2a5b7" stroke-width="2">
+<path d="M112 1916L140 1916Q152 1916 152 1904L152 1031Q152 1019 164 1019L221 1019" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2311 1124L2325 1118L2311 1112" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M3403 952L3382 952Q3370 952 3370 940L3370 742Q3370 730 3358 730L3287 730" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M3389 958L3403 952L3389 946" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M207 1025L221 1019L207 1013" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M479 704L484 704Q489 704 489 709L489 754Q489 766 501 766L1240 766Q1252 766 1252 778L1252 1042Q1252 1054 1264 1054L1504 1054Q1516 1054 1516 1066L1516 1067Q1516 1079 1528 1079L1969 1079Q1981 1079 1981 1091L1981 1239Q1981 1251 1993 1251L3321.5 1251Q3322 1251 3322 1251.5L3322 1251.5Q3322 1252 3322.5 1252L4098 1252Q4110 1252 4110 1240L4110 631Q4110 619 4122 619L4225 619" stroke="#a2a5b7" stroke-width="2">
+<path d="M1795 556L1997 556Q2009 556 2021 556L2118 556Q2130 556 2130 544L2130 443Q2130 431 2142 431L3117 431Q3129 431 3129 443L3129 481Q3129 493 3141 493L3268 493" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M4211 625L4225 619L4211 613" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1718 724L1744 724Q1756 724 1756 736L1756 854Q1756 866 1768 866L2847 866Q2859 866 2859 878L2859 1006Q2859 1018 2847 1018L2511 1018" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M1732 718L1718 724L1732 730" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3254 499L3268 493L3254 487" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2194 342L1768 342Q1756 342 1756 354L1756 602Q1756 614 1744 614L1716 614" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M2095 972L2166 972Q2178 972 2178 960L2178 526Q2178 514 2190 514L3093 514Q3105 514 3105 526L3105 527Q3105 539 3117 539L3238 539Q3250 539 3250 551L3250 788Q3250 797 3259 797L3268 797" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M2180 348L2194 342L2180 336" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2194 423L1792 423Q1780 423 1780 435L1780 622Q1780 634 1768 634L1716 634" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M2180 429L2194 423L2180 417" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3254 803L3268 797L3254 791" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2212 661L2217 661Q2222 661 2222 656L2222 637Q2222 625 2234 625L2907 625Q2919 625 2919 613L2919 376Q2919 364 2931 364L3044 364Q3056 364 3056 352L3056 349Q3056 337 3068 337L3311 337Q3322 337 3322 348L3322 348Q3322 359 3333 359L4050 359Q4062 359 4062 347L4062 346Q4062 334 4074 334L4185 334Q4197 334 4197 346L4197 457Q4197 469 4209 469L4225 469" stroke="#a2a5b7" stroke-width="2">
+<path d="M335 1005L864 1005Q876 1005 888 1005L892 1005Q904 1005 904 993L904 242Q904 230 916 230L1494 230Q1506 230 1506 242L1506 354Q1506 366 1518 366L1681 366" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M4211 475L4225 469L4211 463" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M1530 674L479 674" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M1516 680L1530 674L1516 668" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1667 372L1681 366L1667 360" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2380 413L2871 413Q2883 413 2883 401L2883 311Q2883 299 2895 299L4054.5 299Q4062 299 4062 306.5L4062 306.5Q4062 314 4069.5 314L4225 314" stroke="#a2a5b7" stroke-width="2">
+<path d="M2704 1810L2751 1810Q2763 1810 2763 1822L2763 2230Q2763 2242 2751 2242L164 2242Q152 2242 152 2230L152 2006Q152 1994 140 1994L114 1994" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M4211 320L4225 314L4211 308" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-</path>
-</g>
-<g fill="none">
-<path d="M2325 948L1993 948Q1981 948 1981 936L1981 917Q1981 905 1969 905L1756 905Q1744 905 1744 893L1744 746Q1744 734 1732 734L1716 734" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
-</path>
-<path d="M2311 954L2325 948L2311 942" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 1988L114 1994L128 2000" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M2511 1038L2907 1038Q2919 1038 2919 1026L2919 825Q2919 813 2931 813L3334 813Q3346 813 3346 801L3346 789Q3346 777 3358 777L4050 777Q4062 777 4062 765L4062 381Q4062 369 4074 369L4175 369Q4187 369 4187 381L4187 512Q4187 524 4199 524L4225 524" stroke="#a2a5b7" stroke-width="2">
+<path d="M1561 1386L1518 1386Q1506 1386 1506 1374L1506 1296Q1506 1284 1494 1284L1353 1284Q1341 1284 1341 1272L1341 1254Q1341 1242 1329 1242L1265 1242" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
 </path>
-<path d="M4211 530L4225 524L4211 518" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1547 1392L1561 1386L1547 1380" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g fill="none">
-<path d="M1530.12 634L1523.06 634Q1516 634 1516 626.94L1516 193Q1516 181 1504 181L1288 181Q1276 181 1276 193L1276 570Q1276 582 1264 582L479 582" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+<path d="M112 1894L120 1894Q128 1894 128 1886L128 22Q128 10 140 10L1530 10Q1542 10 1542 22L1542 912Q1542 924 1554 924L1981 924" stroke="#a2a5b7" stroke-width="2">
 </path>
-<path d="M1516.94 639.65L1530.12 634L1516.94 628.35" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1967 930L1981 924L1967 918" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1267 1262L1305 1262Q1317 1262 1317 1274L1317 1324Q1317 1336 1329 1336L1511 1336Q1518 1336 1518 1329L1518 1329Q1518 1322 1525 1322L2130 1322Q2142 1322 2142 1334L2142 2078Q2142 2090 2130 2090L1893 2090" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1281 1256L1267 1262L1281 1268" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1795 352L1800.5 352Q1805 352 1805 356.5L1805 356.5Q1805 361 1809.5 361L1856 361Q1868 361 1868 373L1868 445.59Q1868 450 1872.41 450L1876.82 450" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1868.59 453.53L1876.82 450L1868.59 446.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M335 976L868 976Q876 976 884 976L884 976Q892 976 892 968L892 229Q892 217 904 217L1118 217Q1125 217 1125 210L1125 210Q1125 203 1132 203L3093 203Q3105 203 3105 191L3105 177Q3105 165 3117 165L3268 165" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 171L3268 165L3254 159" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1795 745L1997 745Q2009 745 2021 745L2154 745Q2166 745 2166 733L2166 501Q2166 489 2178 489L2291 489Q2303 489 2303 501L2303 664Q2303 676 2315 676L2372 676" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2358 682L2372 676L2358 670" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1831 983L1967.5 983Q1973 983 1973 977.5L1973 976.41Q1973 972 1977.41 972L1981.82 972" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1973.59 975.53L1981.82 972L1973.59 968.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1876.82 498L1872.41 498Q1868 498 1868 502.41L1868 626Q1868 638 1856 638L1676 638Q1664 638 1652 638L1329 638Q1317 638 1317 650L1317 1160Q1317 1172 1305 1172L1265 1172" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1868.59 501.53L1876.82 498L1868.59 494.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2704 1762L2848 1762Q2860 1762 2860 1750L2860 1438Q2860 1426 2872 1426L2886 1426" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2872 1432L2886 1426L2872 1420" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2590 2114L2533 2114Q2521 2114 2521 2102L2521 1344Q2521 1332 2509 1332L2486 1332" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2576 2120L2590 2114L2576 2108" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1831 1031L1836 1031Q1841 1031 1841 1036L1841 1143.59Q1841 1148 1845.41 1148L1849.82 1148" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1841.59 1151.53L1849.82 1148L1841.59 1144.47" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1893 1658L2166 1658Q2178 1658 2178 1646L2178 1360Q2178 1348 2190 1348L2327 1348Q2339 1348 2339 1336L2339 1320Q2339 1308 2351 1308L2372 1308" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M2358 1314L2372 1308L2358 1302" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1689 1125L1699 1125Q1709 1125 1709 1135L1709 1184Q1709 1196 1721 1196L1849 1196" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1835 1202L1849 1196L1835 1190" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M535 1116L611 1116" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M597 1122L611 1116L597 1110" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1893 2138L2202 2138Q2214 2138 2214 2126L2214 1479Q2214 1467 2226 1467L2860.5 1467Q2872 1467 2872 1478.5L2872 1478.5Q2872 1490 2883.5 1490L3129 1490Q3141 1490 3141 1478L3141 703Q3141 691 3153 691L3198 691Q3210 691 3210 703L3210 1009Q3210 1021 3222 1021L3268 1021" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 1027L3268 1021L3254 1015" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M112 1905L128 1905Q140 1905 140 1893L140 141Q140 129 152 129L942 129" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M928 135L942 129L928 123" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1267 1232L1342.5 1232Q1353 1232 1353 1242.5L1353 1242.5Q1353 1253 1363.5 1253L1506 1253Q1518 1253 1518 1265L1518 1285Q1518 1297 1530 1297L2118 1297Q2130 1297 2130 1285L2130 1266Q2130 1254 2118 1254L1711 1254Q1699 1254 1699 1242L1699 1166Q1699 1161 1694 1161L1689 1161" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1281 1226L1267 1232L1281 1238" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M112 1938L164 1938Q176 1938 176 1926L176 1270Q176 1258 188 1258L195.5 1258Q204 1258 212.5 1258L221 1258" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M207 1264L221 1258L207 1252" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M535 1164L540 1164Q545 1164 545 1169L545 1186Q545 1198 557 1198L864 1198Q876 1198 888 1198L916 1198Q928 1198 928 1186L928 310Q928 298 940 298L1113 298Q1125 298 1125 286L1125 267Q1125 255 1137 255L1275 255Q1281 255 1281 249L1281 249Q1281 243 1287 243L1510.5 243Q1518 243 1518 235.5L1518 235.5Q1518 228 1525.5 228L3153 228Q3165 228 3165 240L3165 317Q3165 329 3177 329L3268 329" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 335L3268 329L3254 323" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M112 1972L127 1972Q128 1972 128 1973L128 1973Q128 1974 129 1974L1779 1974" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M1765 1980L1779 1974L1765 1968" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M2590 1622L2569 1622Q2557 1622 2557 1610L2557 1296Q2557 1284 2545 1284L2486 1284" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M2576 1628L2590 1622L2576 1616" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M335 1294L340 1294Q345 1294 345 1299L345 1386Q345 1398 357 1398L868 1398Q876 1398 884 1398L884 1398Q892 1398 892 1406L892 1898Q892 1910 904 1910L1269 1910Q1281 1910 1281 1922L1281 1923Q1281 1935 1293 1935L1518 1935Q1530 1935 1530 1947L1530 2204Q1530 2216 1542 2216L3141 2216Q3153 2216 3153 2204L3153 1161Q3153 1149 3165 1149L3268 1149" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 1155L3268 1149L3254 1143" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1267 1272L1293 1272Q1305 1272 1305 1284L1305 1486Q1305 1498 1317 1498L2118 1498Q2130 1498 2130 1510L2130 1750Q2130 1762 2118 1762L1893 1762" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1281 1266L1267 1272L1281 1278" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1681 556L1672.5 556Q1664 556 1655.5 556L1317 556Q1305 556 1305 568L1305 1150Q1305 1162 1293 1162L1265 1162" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1667 562L1681 556L1667 550" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1681 721L1672.5 721Q1664 721 1655.5 721L1341 721Q1329 721 1329 733L1329 1170Q1329 1182 1317 1182L1265 1182" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1667 727L1681 721L1667 715" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1689 1089L2178 1089Q2190 1089 2190 1077L2190 539Q2190 527 2202 527L2510 527Q2521 527 2521 538L2521 538Q2521 549 2532 549L3228 549Q3240 549 3240 561L3240 833Q3240 845 3252 845L3268 845" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 851L3268 845L3254 839" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1151 1222L888 1222Q876 1222 864 1222L335 1222" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1137 1228L1151 1222L1137 1216" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1795 697L1997 697Q2009 697 2021 697L2142 697Q2154 697 2154 685L2154 474Q2154 462 2166 462L3105 462Q3117 462 3117 474L3117 517Q3117 529 3129 529L3268 529" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 535L3268 529L3254 523" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1779 1622L1542 1622Q1530 1622 1530 1610L1530 1549Q1530 1537 1518 1537L1305 1537Q1293 1537 1293 1525L1293 1294Q1293 1282 1281 1282L1265 1282" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1765 1628L1779 1622L1765 1616" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1893 1810L2178 1810Q2190 1810 2190 1798L2190 1435Q2190 1423 2202 1423L2536 1423Q2545 1423 2545 1414L2545 1414Q2545 1405 2554 1405L2732 1405Q2739 1405 2739 1398L2739 1398Q2739 1391 2746 1391L2848 1391Q2860 1391 2860 1379L2860 1312Q2860 1300 2872 1300L3093 1300Q3105 1300 3105 1288L3105 673Q3105 661 3117 661L3218 661Q3230 661 3230 673L3230 937Q3230 949 3242 949L3268 949" stroke="#a2a5b7" stroke-width="2">
+</path>
+<path d="M3254 955L3268 949L3254 943" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</g>
+<g fill="none">
+<path d="M1151.12 1182L1144.06 1182Q1137 1182 1137 1174.94L1137 277Q1137 265 1125 265L928 265Q916 265 916 277L916 1021Q916 1033 904 1033L888 1033Q876 1033 864 1033L335 1033" stroke="#a2a5b7" stroke-width="2" stroke-dasharray="6 4">
+</path>
+<path d="M1137.94 1187.65L1151.12 1182L1137.94 1176.35" stroke="#a2a5b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </path>
 </g>
 <g>
-<rect x="3158" y="161" width="75" height="18" rx="6" fill="#0a0a0d">
+<rect x="2393" y="245" width="75" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3195.5" y="174" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Every event</text>
+<text x="2430.5" y="258" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Every event</text>
 </g>
 <g>
-<rect x="1859" y="602" width="55" height="18" rx="6" fill="#0a0a0d">
+<rect x="1408" y="1150" width="55" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="615" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Position</text>
+<text x="1435.5" y="1163" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Position</text>
 </g>
 <g>
-<rect x="1859" y="633" width="55" height="18" rx="6" fill="#0a0a0d">
+<rect x="1408" y="1181" width="55" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="646" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Position</text>
+<text x="1435.5" y="1194" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Position</text>
 </g>
 <g>
-<rect x="4001" y="827" width="45" height="18" rx="6" fill="#0a0a0d">
+<rect x="3044" y="1392" width="45" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="4023.5" y="840" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Query</text>
+<text x="3066.5" y="1405" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Query</text>
 </g>
 <g>
-<rect x="1602" y="959" width="45" height="18" rx="6" fill="#0a0a0d">
+<rect x="1187" y="1591" width="45" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1624.5" y="972" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Query</text>
+<text x="1209.5" y="1604" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Query</text>
 </g>
 <g>
-<rect x="3480" y="798" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2631" y="1426" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497" y="811" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2648" y="1439" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="3480" y="206" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2631" y="369" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497" y="219" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2648" y="382" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="1849" y="664" width="75" height="18" rx="6" fill="#0a0a0d">
+<rect x="1398" y="1212" width="75" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="677" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Order ready</text>
+<text x="1435.5" y="1225" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Order ready</text>
 </g>
 <g>
-<rect x="1869" y="473" width="35" height="18" rx="6" fill="#0a0a0d">
+<rect x="1418" y="814" width="35" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="486" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Paid</text>
+<text x="1435.5" y="827" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Paid</text>
 </g>
 <g>
-<rect x="1862" y="1236" width="49" height="18" rx="6" fill="#0a0a0d">
+<rect x="1411" y="2201" width="49" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="1249" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+<text x="1435.5" y="2214" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
 </g>
 <g>
-<rect x="723" y="1057" width="67" height="18" rx="6" fill="#0a0a0d">
+<rect x="507" y="1913" width="67" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="756.5" y="1070" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">First order</text>
+<text x="540.5" y="1926" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">First order</text>
 </g>
 <g>
-<rect x="1854" y="934" width="66" height="18" rx="6" fill="#0a0a0d">
+<rect x="1403" y="1566" width="66" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1887" y="947" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Late order</text>
+<text x="1436" y="1579" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Late order</text>
 </g>
 <g>
-<rect x="509" y="614" width="38" height="18" rx="6" fill="#0a0a0d">
+<rect x="365" y="1107" width="38" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="528" y="627" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Lock</text>
+<text x="384" y="1120" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Lock</text>
 </g>
 <g>
-<rect x="2969" y="233" width="38" height="18" rx="6" fill="#0a0a0d">
+<rect x="2240" y="396" width="38" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="2988" y="246" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Card</text>
+<text x="2259" y="409" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Card</text>
 </g>
 <g>
-<rect x="1862" y="1329" width="49" height="18" rx="6" fill="#0a0a0d">
+<rect x="1411" y="2294" width="49" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="1342" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+<text x="1435.5" y="2307" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
 </g>
 <g>
-<rect x="1862" y="1298" width="49" height="18" rx="6" fill="#0a0a0d">
+<rect x="1411" y="2263" width="49" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="1311" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+<text x="1435.5" y="2276" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
 </g>
 <g>
-<rect x="3480" y="258" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2631" y="421" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497" y="271" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2648" y="434" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="1599" y="136" width="51" height="18" rx="6" fill="#0a0a0d">
+<rect x="1184" y="220" width="51" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1624.5" y="149" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Charge</text>
+<text x="1209.5" y="233" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Charge</text>
 </g>
 <g>
-<rect x="1862" y="1267" width="49" height="18" rx="6" fill="#0a0a0d">
+<rect x="1411" y="2232" width="49" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="1280" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
+<text x="1435.5" y="2245" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">HTTPS</text>
 </g>
 <g>
-<rect x="1866" y="726" width="41" height="18" rx="6" fill="#0a0a0d">
+<rect x="1415" y="1274" width="41" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="739" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Index</text>
+<text x="1435.5" y="1287" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Index</text>
 </g>
 <g>
-<rect x="1360" y="0" width="72" height="18" rx="6" fill="#0a0a0d">
+<rect x="991" y="0" width="72" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1396" y="13" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">WebSocket</text>
+<text x="1027" y="13" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">WebSocket</text>
 </g>
 <g>
-<rect x="1852" y="778" width="70" height="18" rx="6" fill="#0a0a0d">
+<rect x="1401" y="1326" width="70" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1887" y="791" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">New rating</text>
+<text x="1436" y="1339" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">New rating</text>
 </g>
 <g>
-<rect x="2410" y="221" width="43" height="18" rx="6" fill="#0a0a0d">
+<rect x="1815" y="351" width="43" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="2431.5" y="234" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Score</text>
+<text x="1836.5" y="364" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Score</text>
 </g>
 <g>
-<rect x="2971" y="109" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2242" y="193" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="2988" y="122" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2259" y="206" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="2959" y="316" width="57" height="18" rx="6" fill="#0a0a0d">
+<rect x="2230" y="479" width="57" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="2987.5" y="329" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Transfer</text>
+<text x="2258.5" y="492" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Transfer</text>
 </g>
 <g>
-<rect x="2497" y="566" width="62" height="18" rx="6" fill="#0a0a0d">
+<rect x="1876" y="974" width="62" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="2528" y="579" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">New time</text>
+<text x="1907" y="987" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">New time</text>
 </g>
 <g>
-<rect x="3676" y="1012" width="53" height="18" rx="6" fill="#0a0a0d">
+<rect x="2791" y="1752" width="53" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3702.5" y="1025" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Reports</text>
+<text x="2817.5" y="1765" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Reports</text>
 </g>
 <g>
-<rect x="2286" y="667" width="76" height="18" rx="6" fill="#0a0a0d">
+<rect x="1737" y="1187" width="76" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="2324" y="680" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Best courier</text>
+<text x="1775" y="1200" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Best courier</text>
 </g>
 <g>
-<rect x="771" y="614" width="38" height="18" rx="6" fill="#0a0a0d">
+<rect x="555" y="1107" width="38" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="790" y="627" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Total</text>
+<text x="574" y="1120" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Total</text>
 </g>
 <g>
-<rect x="3480" y="829" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2631" y="1457" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497" y="842" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2648" y="1470" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="734" y="77" width="44" height="18" rx="6" fill="#0a0a0d">
+<rect x="518" y="119" width="44" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="756" y="90" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Token</text>
+<text x="540" y="132" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Token</text>
 </g>
 <g>
-<rect x="1844" y="695" width="85" height="18" rx="6" fill="#0a0a0d">
+<rect x="1393" y="1243" width="85" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="708" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Courier found</text>
+<text x="1435.5" y="1256" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Courier found</text>
 </g>
 <g>
-<rect x="1839" y="856" width="95" height="18" rx="6" fill="#0a0a0d">
+<rect x="1388" y="1488" width="95" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="869" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Profile changed</text>
+<text x="1435.5" y="1501" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Profile changed</text>
 </g>
 <g>
-<rect x="1862" y="332" width="50" height="18" rx="6" fill="#0a0a0d">
+<rect x="1411" y="546" width="50" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1887" y="345" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Refund</text>
+<text x="1436" y="559" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Refund</text>
 </g>
 <g>
-<rect x="1856" y="413" width="62" height="18" rx="6" fill="#0a0a0d">
+<rect x="1405" y="711" width="62" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1887" y="426" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Delivered</text>
+<text x="1436" y="724" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Delivered</text>
 </g>
 <g>
-<rect x="3449" y="341" width="97" height="34" rx="6" fill="#0a0a0d">
+<rect x="2600" y="531" width="97" height="34" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497.5" y="354" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Couriers around</text>
-<text x="3497.5" y="370" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">the restaurant</text>
+<text x="2648.5" y="544" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Couriers around</text>
+<text x="2648.5" y="560" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">the restaurant</text>
 </g>
 <g>
-<rect x="1351" y="664" width="91" height="18" rx="6" fill="#0a0a0d">
+<rect x="981" y="1212" width="91" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1396.5" y="677" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Menu changed</text>
+<text x="1026.5" y="1225" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Menu changed</text>
 </g>
 <g>
-<rect x="3480" y="289" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2631" y="452" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497" y="302" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2648" y="465" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="1832" y="887" width="109" height="34" rx="6" fill="#0a0a0d">
+<rect x="1381" y="1519" width="109" height="34" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1886.5" y="900" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Everything a</text>
-<text x="1886.5" y="916" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">person must know</text>
+<text x="1435.5" y="1532" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Everything a</text>
+<text x="1435.5" y="1548" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">person must know</text>
 </g>
 <g>
-<rect x="3480" y="767" width="34" height="18" rx="6" fill="#0a0a0d">
+<rect x="2631" y="1395" width="34" height="18" rx="6" fill="#0a0a0d">
 </rect>
-<text x="3497" y="780" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
+<text x="2648" y="1408" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">SQL</text>
 </g>
 <g>
-<rect x="1314" y="163" width="165" height="34" rx="6" fill="#0a0a0d">
+<rect x="944" y="247" width="165" height="34" rx="6" fill="#0a0a0d">
 </rect>
-<text x="1396.5" y="176" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Order placed, accepted,</text>
-<text x="1396.5" y="192" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">ready, delivered or cancelled</text>
+<text x="1026.5" y="260" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">Order placed, accepted,</text>
+<text x="1026.5" y="276" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">ready, delivered or cancelled</text>
 </g>
 <g>
-<rect x="571" y="613" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="423" y="1068" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="567" y="603" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="567.5" y="603.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="580" y="615" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="598" y="638.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
-<text x="628" y="637.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Baskets</text>
+<text x="479" y="1140.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
+<text x="479" y="1206.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Baskets</text>
 </g>
 <g>
-<rect x="2477" y="282" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="1878" y="402" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2473" y="272" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2473.5" y="272.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2486" y="284" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2504" y="307.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">F</text>
-<text x="2534" y="306.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Fraud</text>
+<text x="1934" y="474.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">F</text>
+<text x="1934" y="540.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Fraud</text>
 </g>
 <g>
-<rect x="2331" y="1168" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2327" y="1158" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="1781" y="2042" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2327.5" y="1158.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2340" y="1170" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2358" y="1193.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
-<text x="2388" y="1192.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Ratings</text>
+<text x="1837" y="2114.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="1837" y="2180.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Ratings</text>
 </g>
 <g>
-<rect x="1037" y="695" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="1033" y="685" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="745" y="1233" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="1033.5" y="685.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="1046" y="697" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="1064" y="720.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="1094" y="719.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Promotions</text>
+<text x="801" y="1305.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="801" y="1371.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Promotions</text>
 </g>
 <g>
-<rect x="1308" y="67" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="1304" y="57" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="1304.5" y="57.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="944" y="57" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="1317" y="69" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="1335" y="92.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
-<text x="1365" y="91.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Sign in</text>
+<text x="1000" y="129.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="1000" y="195.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Sign in</text>
 </g>
 <g>
-<rect x="3777" y="817" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="3773" y="807" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="3773.5" y="807.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="2888" y="1330" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3786" y="819" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3804" y="842.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
-<text x="3834" y="841.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Analytics</text>
+<text x="2944" y="1402.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="2944" y="1468.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Analytics</text>
 </g>
 <g>
-<rect x="4231" y="199" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="4227" y="189" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="4227.5" y="189.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="4240" y="201" width="36" height="36" rx="9" fill="url(#p-well)">
+<rect x="3270" y="257" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<text x="4258" y="224.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
-<text x="4288" y="223.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Baskets</text>
+<text x="3326" y="329.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
+<text x="3326" y="395.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Baskets</text>
 </g>
 <g>
-<rect x="2331" y="928" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="1781" y="1550" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2327" y="918" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2327.5" y="918.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2340" y="930" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2358" y="953.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">N</text>
-<text x="2388" y="952.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Notifications</text>
+<text x="1837" y="1622.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">N</text>
+<text x="1837" y="1688.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Notifications</text>
 </g>
 <g>
-<rect x="4231" y="279" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="4227" y="269" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="3270" y="421" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="4227.5" y="269.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="4240" y="281" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="4258" y="304.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
-<text x="4288" y="303.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Money</text>
+<text x="3326" y="493.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="3326" y="559.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Money</text>
 </g>
 <g>
-<rect x="3107" y="400" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="3103" y="390" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="3103.5" y="390.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="2374" y="580" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3116" y="402" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3134" y="425.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
-<text x="3164" y="424.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Bank</text>
+<text x="2430" y="652.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">B</text>
+<text x="2430" y="718.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Bank</text>
 </g>
 <g>
-<rect x="299" y="556" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="295" y="546" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="295.5" y="546.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="223" y="947" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="308" y="558" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="326" y="581.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">O</text>
-<text x="356" y="580.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Orders</text>
+<text x="279" y="1019.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">O</text>
+<text x="279" y="1085.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Orders</text>
 </g>
 <g>
-<rect x="2018" y="800" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2014" y="790" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2014.5" y="790.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2027" y="802" width="36" height="36" rx="9" fill="url(#p-well)">
+<rect x="1563" y="1338" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<text x="2045" y="825.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
-<text x="2075" y="824.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Search</text>
+<text x="1619" y="1410.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="1619" y="1476.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Search</text>
 </g>
 <g>
-<rect x="4231" y="599" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="3270" y="1077" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="4227" y="589" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="4227.5" y="589.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="4240" y="601" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="4258" y="624.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
-<text x="4288" y="623.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Menus</text>
+<text x="3326" y="1149.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="3326" y="1215.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Menus</text>
 </g>
 <g>
-<rect x="4231" y="439" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="3270" y="749" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="4227" y="429" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="4227.5" y="429.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="4240" y="441" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="4258" y="464.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="4288" y="463.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Positions</text>
+<text x="3326" y="821.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="3326" y="887.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Positions</text>
 </g>
 <g>
-<rect x="3409" y="1172" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="3405" y="1162" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="2592" y="2042" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3405.5" y="1162.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3418" y="1174" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3436" y="1197.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
-<text x="3466" y="1196.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Customer app</text>
+<text x="2648" y="2114.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
+<text x="2648" y="2180.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Customer app</text>
 </g>
 <g>
-<rect x="2440" y="646" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2436" y="636" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="1851" y="1100" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2436.5" y="636.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2449" y="648" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2467" y="671.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
-<text x="2497" y="670.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Routes</text>
+<text x="1907" y="1172.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="1907" y="1238.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Routes</text>
 </g>
 <g>
-<rect x="2200" y="403" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2196" y="393" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2196.5" y="393.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="1683" y="649" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2209" y="405" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2227" y="428.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="2257" y="427.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Payouts</text>
+<text x="1739" y="721.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="1739" y="787.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Payouts</text>
 </g>
 <g>
-<rect x="2200" y="224" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2196" y="214" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2196.5" y="214.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2209" y="226" width="36" height="36" rx="9" fill="url(#p-well)">
+<rect x="1683" y="294" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<text x="2227" y="249.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="2257" y="248.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Payments</text>
+<text x="1739" y="366.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="1739" y="432.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Payments</text>
 </g>
 <g>
-<rect x="3107" y="720" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="2374" y="1236" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3103" y="710" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="3103.5" y="710.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3116" y="722" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3134" y="745.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="3164" y="744.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Push</text>
+<text x="2430" y="1308.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="2430" y="1374.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Push</text>
 </g>
 <g>
-<rect x="2331" y="1088" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2327" y="1078" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="1781" y="1878" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2327.5" y="1078.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2340" y="1090" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2358" y="1113.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">T</text>
-<text x="2388" y="1112.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Tickets</text>
+<text x="1837" y="1950.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">T</text>
+<text x="1837" y="2016.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Tickets</text>
 </g>
 <g>
-<rect x="3409" y="1012" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="3405" y="1002" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="2592" y="1714" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3405.5" y="1002.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3418" y="1014" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3436" y="1037.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
-<text x="3466" y="1036.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Support console</text>
+<text x="2648" y="1786.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="2648" y="1852.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Support console</text>
 </g>
 <g>
-<rect x="4231" y="119" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="4227" y="109" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="4227.5" y="109.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="3270" y="93" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="4240" y="121" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="4258" y="144.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">O</text>
-<text x="4288" y="143.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Orders</text>
+<text x="3326" y="165.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">O</text>
+<text x="3326" y="231.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Orders</text>
 </g>
 <g>
-<rect x="2200" y="322" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2196" y="312" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2196.5" y="312.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="1683" y="484" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2209" y="324" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2227" y="347.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">W</text>
-<text x="2257" y="346.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Wallet</text>
+<text x="1739" y="556.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">W</text>
+<text x="1739" y="622.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Wallet</text>
 </g>
 <g>
-<rect x="833" y="603" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="829" y="593" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="829.5" y="593.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="842" y="605" width="36" height="36" rx="9" fill="url(#p-well)">
+<rect x="613" y="1044" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<text x="860" y="628.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="890" y="627.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Prices</text>
+<text x="669" y="1116.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="669" y="1182.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Prices</text>
 </g>
 <g>
-<rect x="3409" y="1092" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="2592" y="1878" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3405" y="1082" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="3405.5" y="1082.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3418" y="1094" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3436" y="1117.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
-<text x="3466" y="1116.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Restaurant tablet</text>
+<text x="2648" y="1950.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">R</text>
+<text x="2648" y="2016.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Restaurant tablet</text>
 </g>
 <g>
-<rect x="3107" y="640" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="2374" y="1072" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3103" y="630" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="3103.5" y="630.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3116" y="642" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3134" y="665.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">E</text>
-<text x="3164" y="664.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">E-mail</text>
+<text x="2430" y="1144.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">E</text>
+<text x="2430" y="1210.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">E-mail</text>
 </g>
 <g>
-<rect x="3107" y="480" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="3103" y="470" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="2374" y="744" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3103.5" y="470.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3116" y="482" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3134" y="505.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
-<text x="3164" y="504.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Maps</text>
+<text x="2430" y="816.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="2430" y="882.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Maps</text>
 </g>
 <g>
-<rect x="2236" y="565" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2232" y="555" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2232.5" y="555.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="1719" y="935" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2245" y="567" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2263" y="590.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
-<text x="2293" y="589.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Arrival time</text>
+<text x="1775" y="1007.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="1775" y="1073.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Arrival time</text>
 </g>
 <g>
-<rect x="4231" y="359" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="4227" y="349" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="4227.5" y="349.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="4240" y="361" width="36" height="36" rx="9" fill="url(#p-well)">
+<rect x="3270" y="585" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<text x="4258" y="384.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">D</text>
-<text x="4288" y="383.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Data lake</text>
+<text x="3326" y="657.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">D</text>
+<text x="3326" y="723.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Data lake</text>
 </g>
 <g>
-<rect x="3409" y="932" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="2592" y="1550" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3405" y="922" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="3405.5" y="922.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3418" y="934" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3436" y="957.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
-<text x="3466" y="956.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Courier app</text>
+<text x="2648" y="1622.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">C</text>
+<text x="2648" y="1688.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Courier app</text>
 </g>
 <g>
-<rect x="4231" y="519" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="3270" y="913" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="4227" y="509" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="4227.5" y="509.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="4240" y="521" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="4258" y="544.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="4288" y="543.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">People</text>
+<text x="3326" y="985.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="3326" y="1051.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">People</text>
 </g>
 <g>
-<rect x="4" y="1045" width="176" height="122" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="0" y="1035" width="184" height="130" rx="14" fill="#1a1c27">
+<rect x="0" y="1883" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="0.5" y="1035.5" width="183" height="129" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="13" y="1082" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="31" y="1105.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
-<text x="61" y="1104.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">API gateway</text>
+<text x="56" y="1955.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">A</text>
+<text x="56" y="2021.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">API gateway</text>
 </g>
 <g>
-<rect x="2644" y="545" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2640" y="535" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="1983" y="876" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2640.5" y="535.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2653" y="547" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2671" y="570.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">T</text>
-<text x="2701" y="569.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Tracking</text>
+<text x="2039" y="948.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">T</text>
+<text x="2039" y="1014.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Tracking</text>
 </g>
 <g>
-<rect x="2032" y="656" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="2028" y="646" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2028.5" y="646.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="1577" y="1053" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2041" y="658" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2059" y="681.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">D</text>
-<text x="2089" y="680.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Dispatch</text>
+<text x="1633" y="1125.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">D</text>
+<text x="1633" y="1191.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Dispatch</text>
 </g>
 <g>
-<rect x="1536" y="604" width="176" height="152" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="1532" y="594" width="184" height="160" rx="14" fill="#1a1c27">
-</rect>
-<rect x="1532.5" y="594.5" width="183" height="159" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+<rect x="1153" y="1150" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="1545" y="656" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="1563" y="679.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">E</text>
-<text x="1593" y="678.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Event bus</text>
+<text x="1209" y="1222.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">E</text>
+<text x="1209" y="1288.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Event bus</text>
 </g>
 <g>
-<rect x="299" y="669" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="295" y="659" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="295.5" y="659.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="308" y="671" width="36" height="36" rx="9" fill="url(#p-well)">
+<rect x="223" y="1186" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<text x="326" y="694.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
-<text x="356" y="693.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Menus</text>
+<text x="279" y="1258.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">M</text>
+<text x="279" y="1324.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Menus</text>
 </g>
 <g>
-<rect x="2331" y="1008" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
+<rect x="1781" y="1714" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="2327" y="998" width="184" height="60" rx="14" fill="#1a1c27">
-</rect>
-<rect x="2327.5" y="998.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="2340" y="1010" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="2358" y="1033.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
-<text x="2388" y="1032.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">Profiles</text>
+<text x="1837" y="1786.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">P</text>
+<text x="1837" y="1852.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">Profiles</text>
 </g>
 <g>
-<rect x="3107" y="560" width="176" height="52" rx="10" fill="#000000" fill-opacity="0.4" filter="url(#p-shadow)">
-</rect>
-<rect x="3103" y="550" width="184" height="60" rx="14" fill="#1a1c27">
+<rect x="2374" y="908" width="112" height="112" rx="14" fill="url(#p-well)">
 </rect>
-<rect x="3103.5" y="550.5" width="183" height="59" rx="13.5" fill="url(#p-sheen)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
-</rect>
-<rect x="3116" y="562" width="36" height="36" rx="9" fill="url(#p-well)">
-</rect>
-<text x="3134" y="585.09" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
-<text x="3164" y="584.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" fill="#eeeeef" fill-opacity="1">SMS</text>
-</g>
-<g>
-<text x="0" y="-30.27" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.48" fill="#eeeeef" fill-opacity="1">Food delivery</text>
+<text x="2430" y="980.37" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="45" font-weight="600" text-anchor="middle" fill="#a2a5b7" fill-opacity="1">S</text>
+<text x="2430" y="1046.73" font-family="Inter Variable, Inter, Noto Sans Arabic, sans-serif" font-size="13" font-weight="500" text-anchor="middle" fill="#eeeeef" fill-opacity="1">SMS</text>
 </g>
 </g>
 </svg>

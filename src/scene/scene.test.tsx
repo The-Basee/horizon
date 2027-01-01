@@ -22,9 +22,7 @@ type Drawing = { diagram: Diagram; geometry: Geometry; theme?: ThemeName; assets
 
 /** The whole file, with one element on each line. */
 function draw({ theme = 'dark', assets = {}, ...drawing }: Drawing): string {
-  const { title, subtitle } = drawing.diagram
-  const heading = { title: title ? [title] : [], subtitle: subtitle ? [subtitle] : [] }
-  const picture = renderToStaticMarkup(<SceneFile {...drawing} {...{ theme, assets, heading }} />)
+  const picture = renderToStaticMarkup(<SceneFile {...drawing} {...{ theme, assets }} />)
   return `${picture.replaceAll('><', '>\n<')}\n`
 }
 
@@ -178,45 +176,31 @@ describe('a component', () => {
   })
 
   it.each([
-    ['card', 36, 20],
-    ['icon', 36, 27],
-    ['illustration', 112, 84],
-  ] as const)(
-    'of the form %s has a light square behind an icon that needs one',
-    (form, side, size) => {
-      const drawing = one({ form, icon: 'go' }, { x: 0, y: 0, w: 184, h: 144 })
-      const squares = (background: 'none' | 'light') => {
-        const page = parse(draw({ ...drawing, assets: { go: { ...ICON, background } } }))
-        expect(page.querySelectorAll('image')).toHaveLength(1)
-        return [...page.querySelectorAll(`rect[fill="${themes.dark.iconSquare.color}"]`)].map(
-          (square) => [
-            Number(square.getAttribute('width')),
-            Number(page.querySelector('image')?.getAttribute('width')),
-          ],
-        )
-      }
+    [36, 27],
+    [null, 84],
+  ])('of the size %s has a light square behind an icon that needs one', (chosen, size) => {
+    const side = chosen ?? 112
+    const drawing = one({ size: chosen, icon: 'go' }, { x: 0, y: 0, w: 184, h: 144 })
+    const squares = (background: 'none' | 'light') => {
+      const page = parse(draw({ ...drawing, assets: { go: { ...ICON, background } } }))
+      expect(page.querySelectorAll('image')).toHaveLength(1)
+      return [...page.querySelectorAll(`rect[fill="${themes.dark.iconSquare.color}"]`)].map(
+        (square) => [
+          Number(square.getAttribute('width')),
+          Number(page.querySelector('image')?.getAttribute('width')),
+        ],
+      )
+    }
 
-      expect(squares('none')).toEqual([])
-      expect(squares('light')).toEqual([[side, size]])
-    },
-  )
-
-  it('has its name in the middle without a subtitle', () => {
-    const nameY = (svg: string) =>
-      [...parse(svg).querySelectorAll('text')]
-        .find(({ textContent }) => textContent === 'Orders')
-        ?.getAttribute('y')
-
-    // the middle of the card is at 30, and the baseline of 13 px is 4.73 lower
-    expect(nameY(draw(one({})))).toBe('34.73')
-    expect(nameY(draw(one({ subtitle: 'Go' })))).toBe('26.73')
+    expect(squares('none')).toEqual([])
+    expect(squares('light')).toEqual([[side, size]])
   })
 
   it.each([
-    ['icon', 36],
-    ['illustration', 112],
-  ] as const)('of the form %s has its picture above its name, without a box', (form, size) => {
-    const drawing = one({ form, icon: 'go' }, { x: 0, y: 0, w: 112, h: size + 32 })
+    [36, 36],
+    [null, 112],
+  ])('of the size %s has its picture above its name, without a box', (chosen, size) => {
+    const drawing = one({ size: chosen, icon: 'go' }, { x: 0, y: 0, w: 112, h: size + 32 })
 
     const page = parse(draw({ ...drawing, assets: { go: ICON } }))
 
@@ -266,17 +250,6 @@ describe('a right-to-left text', () => {
     expect(texts).toContain('\u2067قاعدة PostgreSQL 16\u2069')
     expect(texts).toContain('Main database')
   })
-
-  it('has no space added between its letters', () => {
-    const title = (text: string) => {
-      const { diagram, geometry } = one({})
-      const page = parse(draw({ diagram: { ...diagram, title: text }, geometry }))
-      return [...page.querySelectorAll('text')].at(-1)
-    }
-
-    expect(title('Clinic')?.getAttribute('letter-spacing')).toBe('-0.48')
-    expect(title('عيادة')?.hasAttribute('letter-spacing')).toBe(false)
-  })
 })
 
 describe('a dashed arrow', () => {
@@ -304,7 +277,7 @@ describe('a dashed arrow', () => {
 })
 
 describe('the order', () => {
-  it('is frames from outside to inside, arrows, labels, components, title', () => {
+  it('is frames from outside to inside, arrows, labels, components, and no title', () => {
     const groups: Group[] = [
       { id: 'in', name: 'Inside', group: 'out' },
       { id: 'out', name: 'Outside' },
@@ -331,7 +304,7 @@ describe('the order', () => {
       },
     })
 
-    expect(textsOf(svg)).toEqual(['Outside', 'Inside', 'Again', 'O', 'Orders', 'Shop'])
+    expect(textsOf(svg)).toEqual(['Outside', 'Inside', 'Again', 'O', 'Orders'])
     expect(svg.indexOf('Inside')).toBeLessThan(svg.indexOf('<path'))
     expect(svg.lastIndexOf('<path')).toBeLessThan(svg.indexOf('Again'))
   })

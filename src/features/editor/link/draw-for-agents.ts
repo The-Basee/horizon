@@ -4,6 +4,7 @@ import { createLayout, type Geometry, type LayoutClient } from '@/layout'
 import { checkLayout } from '@/layout/check/check-layout'
 import { drawnPicture } from '@/lib/drawn-picture'
 import { loadIcons, useAssetStore } from '@/stores/asset-store'
+import { replaceGroups } from '../canvas/old-groups'
 
 /**
  * Draws the diagrams that agents wait for, one after the other. None has to be open, and the window can be hidden.
@@ -59,6 +60,7 @@ async function draw(diagramId: ItemId, layout: LayoutClient): Promise<Drawn | nu
   // an icon that is not found is a letter
   await loadIcons(diagram)
   let geometry: Geometry
+  let isRough: boolean | undefined
   if (saved) {
     geometry = JSON.parse(saved)
   } else {
@@ -66,10 +68,15 @@ async function draw(diagramId: ItemId, layout: LayoutClient): Promise<Drawn | nu
     const result = await layout.layout(diagram, revision, last)
     if (!result.ok) return null
     geometry = result.geometry
-    if (!result.isRough) {
+    isRough = result.isRough
+    if (!isRough) {
       // not saved: it is computed again the next time
       await commands.saveLayout(diagramId, revision, JSON.stringify(geometry)).catch(() => {})
     }
+  }
+  if (diagram.groups?.length) {
+    await replaceGroups(diagramId, revision, { diagram, geometry }, isRough)
+    return draw(diagramId, layout)
   }
   const { assets } = useAssetStore.getState()
   return {

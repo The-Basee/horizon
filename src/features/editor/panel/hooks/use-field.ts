@@ -9,6 +9,8 @@ import {
 } from 'react'
 import { fitText, lengthOf } from '../fit-text'
 
+/** After the last key, in milliseconds. */
+const PAUSE = 300
 /** How much of its limit a text has when its count appears. */
 const NEAR = 0.8
 
@@ -31,6 +33,8 @@ interface FieldOptions {
   limit: number
   /** An empty text keeps the old value. */
   isRequired?: boolean
+  /** Also saves while the person types: the app can close before they leave the field. */
+  isLive?: boolean
   /** Enter saved it, or Escape brought the old value back. */
   onDone?: () => void
 }
@@ -43,7 +47,7 @@ const isOver = ({ text, seen, isSent }: Draft, value: string) =>
  * A text that is saved when the person leaves it or presses Enter, and comes back with Escape. What they typed is
  * never replaced by a change made elsewhere.
  */
-export function useField({ value, save, limit, isRequired = false, onDone }: FieldOptions) {
+export function useField({ value, save, limit, isRequired = false, isLive, onDone }: FieldOptions) {
   const [draft, setDraft] = useState<Draft | null>(null)
   // at once, where the state waits for the next drawing: Enter, then the blur that it causes, save one time
   const latest = useRef<Draft | null>(null)
@@ -80,8 +84,33 @@ export function useField({ value, save, limit, isRequired = false, onDone }: Fie
   })
   useLayoutEffect(() => () => void lastCommit.current(), [])
 
-  const write = (text: string) =>
+  const savePause = async () => {
+    const { current } = latest
+    const text = current?.text.trim() ?? ''
+    if (!current || current.isSent || text === value || (isRequired && text === '')) return
+    // what is typed stays as it is, with its last space
+    put({ ...current, seen: [...current.seen, text] })
+    await save(text)
+  }
+  const lastPause = useRef(savePause)
+  useLayoutEffect(() => {
+    lastPause.current = savePause
+  })
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const write = (text: string) => {
     put({ text, seen: latest.current?.seen ?? [value], isSent: false })
+    clearTimeout(timer.current)
+    if (isLive) timer.current = setTimeout(() => void lastPause.current(), PAUSE)
+  }
+  /** What was there before the person typed, also when a part of it was saved. */
+  const cancel = () => {
+    const [first, ...ours] = latest.current?.seen ?? []
+    put(null)
+    clearTimeout(timer.current)
+    if (first !== undefined && first !== value && ours.includes(value)) void save(first)
+  }
   const writeFitted = (element: TextElement) => {
     const { text, caret } = fitText(
       element.value,
@@ -123,7 +152,7 @@ export function useField({ value, save, limit, isRequired = false, onDone }: Fie
         if (event.nativeEvent.isComposing || event.keyCode === 229) return
         if (event.key !== 'Enter' && event.key !== 'Escape') return
         event.preventDefault()
-        if (event.key === 'Escape') put(null)
+        if (event.key === 'Escape') cancel()
         else if (!(await commit())) return
         onDone?.()
       },
