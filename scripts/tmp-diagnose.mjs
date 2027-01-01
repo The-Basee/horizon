@@ -31,11 +31,16 @@ ws.onmessage = ({ data }) => {
   if (m.method === 'Log.entryAdded') console.log('LOG', p.entry.level, p.entry.text.slice(0, 400), p.entry.url)
   if (m.method === 'Runtime.consoleAPICalled') console.log('CONSOLE', JSON.stringify(p.args).slice(0, 400))
   if (m.method === 'Network.loadingFailed') console.log('NETWORK', p.type, p.errorText, p.blockedReason, p.corsErrorStatus)
-  if (m.method === 'Network.responseReceived' && p.response.status >= 400) console.log('STATUS', p.response.status, p.response.url)
+  if (m.method === 'Network.responseReceived' && p.response.status >= 400) console.log('STATUS', p.response.status, p.response.url, p.response.remoteIPAddress, p.response.remotePort, JSON.stringify(p.response.headers))
 }
 await watch()
 const text = await call('open_project', { name: 'Diagnose', create: true })
 const project_id = text.match(/[0-9a-f]{8}-[0-9a-f-]{27}/)[0]
 await call('edit_diagram', { project_id, operations: [{ op: 'add_component', ref: 'a', name: 'REST API', icon: 'go' }, { op: 'add_component', ref: 'b', name: 'PostgreSQL 16', icon: 'postgresql' }, { op: 'connect', from: 'a', to: 'b', label: 'SQL' }] })
-for (let i = 0; i < 3; i++) { await call('render_diagram', { project_id }); await wait(2000) }
+const e = `(async()=>{const u='/assets/elk-worker.min-CrqHDrIe.js';const out={};
+const r=await fetch(u);out.page_fetch=[r.status,(await r.text()).length,[...r.headers].join(' ; ')];
+out.page_worker=await new Promise((d)=>{const w=new Worker(u);w.onmessage=(m)=>d('answers '+JSON.stringify(m.data).slice(0,80));w.onerror=(x)=>d('error '+x.message);w.postMessage({id:1,cmd:'register',algorithms:['layered']});setTimeout(()=>d('silent'),5000)});
+return JSON.stringify(out)})()`
+console.log('CHECK', (await cdp('Runtime.evaluate', { expression: e, awaitPromise: true })).result?.result?.value)
+for (let i = 0; i < 1; i++) { await call('render_diagram', { project_id }); await wait(2000) }
 process.exit(0)
