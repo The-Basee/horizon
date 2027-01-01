@@ -32,9 +32,8 @@ it('lets an agent start the app and draw, and the person sees it', async () => {
   const edited = await agent.call('edit_diagram', {
     project_id,
     operations: [
-      { op: 'add_group', ref: 'server', name: 'Server' },
-      { op: 'add_component', ref: 'api', name: 'REST API', icon: 'go', group: 'server' },
-      { op: 'add_component', ref: 'db', name: 'Orders', icon: 'postgresql', group: 'server' },
+      { op: 'add_component', ref: 'api', name: 'REST API', icon: 'go' },
+      { op: 'add_component', ref: 'db', name: 'Orders', icon: 'postgresql' },
       { op: 'connect', from: 'api', to: 'db' },
     ],
   })
