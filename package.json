@@ -28,6 +28,7 @@
     "bench": "node scripts/bench.mjs",
     "e2e:build": "vite build && cargo build --package horizon --package horizon-mcp --features horizon/e2e,tauri/custom-protocol",
     "e2e": "vitest run --config e2e/vitest.config.ts",
+    "readme:film": "node scripts/film.mjs",
     "format": "biome check --write . && cargo fmt --all",
     "format:check": "biome check --error-on-warnings . && cargo fmt --all --check",
     "prepare": "test -e .git && git config core.hooksPath .githooks || true",

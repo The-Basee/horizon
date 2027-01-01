@@ -13,7 +13,7 @@ Each Must requirement of [PRD V0](../PRD-V0.md) §5, and a test that fails when 
 | FR-EDT-004 | `src/scene/scene.test.tsx` › `matches the reference picture of the design`, `src/scene/arrow-path.test.ts` › `are at both ends of a two-way arrow` |
 | FR-EDT-005 | `src/features/editor/groups/groups.test.ts` › `nests a group, but never in itself or in what it holds`, `src/features/editor/groups/groups.test.ts` › `free_color` |
 | FR-EDT-006 | `crates/horizon-core/src/ops/apply_tests.rs` › `undo_restores_exactly`, `src/features/editor/selection/editing.test.tsx` › `undo_names_agent` |
-| FR-EDT-007 | **Open.** Only the dark theme exists, as the owner asked. `src/scene/contrast.test.ts` › `passes 4.5:1 in` covers it. The release needs a decision in PRD V0 §13 |
+| FR-EDT-007 | The dark theme: `src/scene/contrast.test.ts` › `passes 4.5:1 in`. The light one is not in V0: D-V12 in PRD V0 §13 |
 | FR-EDT-008 | `src/features/editor/canvas/canvas.test.tsx` › `shows the title over the diagram and the legend under it, without a new layout` |
 | FR-EDT-009 | `src/features/editor/canvas/selection-box.test.tsx` › `selects with a box, without the arrows, and does not move the board`, `src/features/editor/selection/editing.test.tsx` › `copies to another project, with the connections and the images, and new ids`, `src/features/editor/canvas/viewport.test.ts` › `shows the whole diagram in the middle` |
 | FR-LAY-001 | `src/features/editor/canvas/canvas.test.tsx` › `computes a layout that is missing or old, and saves it with its revision` |
@@ -45,7 +45,7 @@ Each Must requirement of [PRD V0](../PRD-V0.md) §5, and a test that fails when 
 | FR-DOC-006 | `crates/horizon-core/src/sync/tests.rs` › `the_picture_is_written_when_it_changed`, `src/features/document/preview/preview.test.tsx` › `shows the diagram as it is now` |
 | FR-EXP-001 | `crates/horizon-core/src/export/tests.rs` › `png_size_is_exact`, `crates/horizon-core/src/export/tests.rs` › `svg_has_no_text_or_link`, `crates/horizon-core/src/export/pdf.rs` › `page_size` |
 | FR-EXP-002 | `src/features/export/export.test.tsx` › `copies everything at 2× with the keyboard, in one step` |
-| FR-EXP-003 | `crates/horizon-core/src/export/tests.rs` › `transparent_background`. **Open** for the light theme: see FR-EDT-007 |
+| FR-EXP-003 | `crates/horizon-core/src/export/tests.rs` › `transparent_background`. The light theme is not in V0: D-V12 |
 | FR-EXP-004 | `crates/horizon-core/src/export/tests.rs` › `svg_has_no_text_or_link`, `crates/horizon-core/src/export/tests.rs` › `a_file_of_the_computer_is_never_read` |
 | FR-EXP-005 | `src/features/export/export.test.tsx` › `exports the selection only, and says what is left out` |
 | FR-MCP-001 | `crates/horizon-mcp/tests/link.rs` › `handshake_and_stdout_only_protocol` |

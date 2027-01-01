@@ -41,6 +41,7 @@ agent, a linked folder with a conflict, an import, and a stop by force.
 - This build has the feature `e2e`, which listens to `HORIZON_DATA_DIR`. It is never shipped.
 - A failure leaves its picture and its log in `e2e/results/`, and CI keeps them.
 - `E2E_UPDATE=1 pnpm e2e` writes the reference pictures again. Look at them before you commit.
+- `pnpm readme:film` uses the same build to make the animation and the diagram of the README again. It needs ffmpeg.
 - Find things by what a person reads (`e2e/lib/hands.ts`), and wait for a state, never for a time.
 
 ## Rules
