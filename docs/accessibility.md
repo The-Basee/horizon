@@ -35,4 +35,4 @@ on the page of the agents could not be reached with the keyboard. Corrected.
 - **VoiceOver and NVDA.** Nobody has listened to the app with them yet.
 - **A larger text of its own.** The app has no setting for it, and the zoom of the page is off on purpose: only the canvas zooms. It follows
   the scale of the system.
-- **Resizing and moving on the canvas with the keyboard.** The layout places everything; the arrow keys move what is selected.
+- **Drawing with the keyboard.** A shape, a line by hand, and their size need a pointer. Components, arrows and texts do not.
