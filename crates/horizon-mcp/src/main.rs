@@ -1,6 +1,7 @@
 //! The bridge between an AI client and the app. It passes messages and never opens the database.
 //! stdout belongs to the protocol: anything else goes to stderr.
 
+mod prompts;
 mod tools;
 
 use std::error::Error;
