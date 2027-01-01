@@ -138,6 +138,18 @@ pub async fn open_project(app: State<'_, App>, id: String) -> Answer<ProjectSumm
     app.run(move |db| projects::open(db, id)).await
 }
 
+/// The project that was on the screen when the app stopped. `null` for Home, and when it is gone or in the trash.
+#[tauri::command]
+pub async fn get_project_on_screen(app: State<'_, App>) -> Answer<Option<ItemId>> {
+    app.run(projects::on_screen).await
+}
+
+/// What the app opens on the next time. `null` is Home.
+#[tauri::command]
+pub async fn save_project_on_screen(app: State<'_, App>, id: Option<ItemId>) -> Answer<()> {
+    app.run(move |db| projects::set_on_screen(db, id)).await
+}
+
 /// Remembers what an open project shows. `document_width` is in percent.
 #[tauri::command]
 pub async fn save_view(
