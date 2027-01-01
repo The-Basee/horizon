@@ -1,4 +1,5 @@
 import type { Diagram } from '@/ipc'
+import { cut } from '@/lib/cut'
 import { LIMITS } from '@/lib/text-limits'
 import type { Flowchart } from './read-flowchart'
 
@@ -51,13 +52,4 @@ export function toDiagram(flowchart: Flowchart, icons: Map<string, string>): Dia
       label: label ? cut(label, LIMITS.label) : null,
     })),
   }
-}
-
-const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-
-function cut(text: string, longest: number): string {
-  const letters = [...graphemes.segment(text)]
-  if (letters.length <= longest) return text
-  const start = letters.slice(0, longest - 1).map(({ segment }) => segment)
-  return `${start.join('').trimEnd()}…`
 }
