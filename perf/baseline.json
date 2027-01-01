@@ -1,0 +1,21 @@
+{
+  "Apple M3": {
+    "commit": "05ce790",
+    "computer": "Apple M3",
+    "values": {
+      "start": 1494,
+      "open40": 191,
+      "drag40": 53.2,
+      "search": 65,
+      "png40": 672,
+      "pan100": 59.4,
+      "zoom100": 58.1,
+      "agentClosed": 262.6,
+      "agentOpen": 277,
+      "layout": 50.1,
+      "change": 64.8,
+      "memory": 307
+    },
+    "calculation": 265
+  }
+}
