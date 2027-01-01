@@ -5,8 +5,9 @@ import { type Page, type Place, until } from './app.ts'
 
 /** What a person does, found by what they read. */
 
+/** The first one: a project has its button in the sidebar and in its title. */
 const button = (page: Page, name: string) =>
-  page.$(`//button[@aria-label="${name}" or normalize-space()="${name}"]`)
+  page.$(`(//button[@aria-label="${name}" or normalize-space()="${name}"])[1]`)
 
 export async function press(page: Page, name: string) {
   const found = button(page, name)
@@ -14,15 +15,20 @@ export async function press(page: Page, name: string) {
   await found.click()
 }
 
-/** An item of the diagram. */
+/** An item of the diagram, selected or not. */
 export const item = (page: Page, name: string) =>
-  page.$(`//*[@aria-label="Diagram"]//*[@aria-label="${name}"]`)
+  page.$(
+    `//*[@aria-label="Diagram"]//*[@aria-label="${name}" or starts-with(@aria-label, "${name}, ")]`,
+  )
 
 export async function newProject(page: Page, name: string) {
   await press(page, 'New project')
-  const field = page.$('[aria-label="Project name"]')
-  await field.waitForDisplayed()
-  await field.setValue(name)
+  await until('the name can be written', () =>
+    page.execute(() => document.activeElement?.getAttribute('aria-label') === 'Project name'),
+  )
+  // the driver does not always see that the name is selected: one more Backspace changes nothing
+  await page.keys(Array.from('Untitled', () => 'Backspace'))
+  await page.keys(name)
   await page.keys('Enter')
   await button(page, name).waitForDisplayed()
 }
@@ -40,16 +46,14 @@ export async function add(page: Page, name: string) {
   await item(page, name).waitForDisplayed()
 }
 
-/** Take the arrow with R, then pull it from one component to the other. */
+/** Press R, then Enter on one component and on the other: a drag would miss what the layout still moves. */
 export async function connect(page: Page, from: string, to: string) {
   await page.keys('r')
-  await page
-    .action('pointer')
-    .move({ origin: await item(page, from).getElement() })
-    .down()
-    .move({ origin: await item(page, to).getElement(), duration: 100 })
-    .up()
-    .perform()
+  for (const end of [from, to]) {
+    const found = await item(page, end).getElement()
+    await page.execute((element) => (element as unknown as HTMLElement).focus(), found)
+    await page.keys('Enter')
+  }
   await item(page, `${from} to ${to}`).waitForExist()
   // its label comes first, and stays empty
   await page.keys('Escape')

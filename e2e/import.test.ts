@@ -30,7 +30,7 @@ it('imports a logo, uses it, and refuses an attack', async () => {
     ATTACK,
   )
   await page.$('p*=1 added to this project').waitForExist()
-  expect(await page.$('li*=attack.svg').getText()).toMatch(/entities/)
+  expect(await page.$('//li[contains(., "attack.svg")]').getText()).toMatch(/entities/)
   await page.keys('Escape')
   await page.keys('Escape')
   await page.$('[role=dialog]').waitForExist({ reverse: true })

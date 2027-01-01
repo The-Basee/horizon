@@ -8,12 +8,18 @@ it('lets an agent start the app and draw, and the person sees it', async () => {
   const agent = await openAgent(place)
 
   expect(await agent.tools()).toEqual([
+    'check_diagram',
     'edit_diagram',
+    'export_diagram',
     'get_diagram',
+    'get_document',
     'import_asset',
     'list_projects',
     'open_project',
+    'render_diagram',
     'search_kit',
+    'tidy_diagram',
+    'update_document',
   ])
   // nobody opened the app
   const opened = await agent.call('open_project', { name: 'Online store', create: true })

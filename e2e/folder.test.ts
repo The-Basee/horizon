@@ -21,16 +21,18 @@ it('follows the files of a linked folder, and keeps both sides of a conflict', a
   await newProject(page, 'Online store')
   await add(page, 'Redis')
   await press(page, 'Link to a folder')
+  // the file of the diagram and its picture, and nothing else
+  const changed = (state: string) =>
+    ['json', 'svg'].map((end) => `${state} horizon/diagram.${end}`).join('\n')
+  const status = () => git('status', '--porcelain', '-uall').trim()
   await until('the diagram is in the folder', () => read().includes('"Redis"'))
-  expect(git('status', '--porcelain', '-uall').trim().split('\n')).toEqual([
-    '?? horizon/diagram.json',
-  ])
+  await until('its picture too', () => status() === changed('??'))
   git('add', '.')
 
   // somebody changes the file
   writeFileSync(file, read().replace('"Redis"', '"Sessions"'))
   await item(page, 'Sessions').waitForExist()
-  expect(git('status', '--porcelain').trim()).toBe('AM horizon/diagram.json')
+  await until('the picture follows', () => status() === changed('AM'))
 
   // the folder is away while both sides change
   renameSync(code, `${code}-away`)
@@ -39,7 +41,7 @@ it('follows the files of a linked folder, and keeps both sides of a conflict', a
   const away = join(`${code}-away`, 'horizon/diagram.json')
   writeFileSync(away, readFileSync(away, 'utf8').replace('"Sessions"', '"Baskets"'))
   renameSync(`${code}-away`, code)
-  await page.$('*=changed here and in the folder').waitForExist()
+  await page.$('//*[contains(text(), "changed here and in the folder")]').waitForExist()
   expect(read()).toContain('"Baskets"')
 
   await press(page, 'Keep mine')

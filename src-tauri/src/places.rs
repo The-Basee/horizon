@@ -3,7 +3,7 @@
 
 use std::path::PathBuf;
 
-use tauri::path::Result;
+use tauri::Result;
 use tauri::{Manager, Runtime};
 
 #[cfg(feature = "e2e")]

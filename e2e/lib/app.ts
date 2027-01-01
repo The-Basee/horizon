@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, openSync, rmSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { onTestFailed, onTestFinished } from 'vitest'
+import { onTestFinished } from 'vitest'
 import { remote } from 'webdriverio'
 
 /** Where the two programs are: `pnpm e2e:build` puts them there. */
@@ -62,10 +62,13 @@ export async function newPlace(name: string, extra: Record<string, string> = {})
   const pages: Page[] = []
   let app: ChildProcess | undefined
 
-  onTestFailed(async () => {
-    await pages.at(-1)?.saveScreenshot(join(RESULTS, `${name}.png`))
-  })
-  onTestFinished(async () => {
+  onTestFinished(async ({ task }) => {
+    if (task.result?.state === 'fail') {
+      await pages
+        .at(-1)
+        ?.saveScreenshot(join(RESULTS, `${name}.png`))
+        .catch(() => {})
+    }
     await quit()
     rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   })

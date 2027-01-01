@@ -194,7 +194,9 @@ pub fn run() -> tauri::Result<()> {
             tray::start(app);
             #[cfg(target_os = "macos")]
             tray::replace_quit(app)?;
-            if std::env::args().any(|option| option == background::OPTION) {
+            // a hidden window cannot be driven by the tests
+            if !cfg!(feature = "e2e") && std::env::args().any(|option| option == background::OPTION)
+            {
                 background::stay(app);
             } else {
                 background::show(app);
