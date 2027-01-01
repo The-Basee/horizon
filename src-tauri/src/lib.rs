@@ -126,8 +126,7 @@ pub fn export_bindings(path: &Path) -> Result<(), Error> {
 }
 
 /// `kit.db`: a debug build, even an installed one, reads the one `pnpm dev` left in the source folder. A release build
-/// reads the one beside the app.
-/// shortcut: the installers do not hold it yet, add it to the resources of the bundle in O5.1
+/// reads the one of its installer.
 fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
     if cfg!(debug_assertions) {
         Ok(Path::new(env!("CARGO_MANIFEST_DIR")).join("../kit/kit.db"))

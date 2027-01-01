@@ -45,6 +45,7 @@ Why, and where each piece goes: [architecture](guides/desktop/architecture.md) Â
 | `guides` | the rules, written once |
 | `docs/contract.md` | the diagram, the operations, the errors and `diagram.json`, with examples |
 | `docs/mcp.md` | the tools of the MCP server: what an agent sends and reads |
+| `docs/install.md` | how a person installs, updates and removes the app, and the warning of each system |
 | `docs/security.md` | what can come from outside, what was tried with it, and what is not protected |
 | `docs/issues` | the work plan: every issue, its blockers, its GitHub number |
 
@@ -64,6 +65,7 @@ A folder appears with its first file: the issue that needs it creates it.
 | `pnpm generate:bindings` | write `src/ipc/bindings.ts` and `docs/diagram.schema.json` after a command or a shared type changes |
 | `pnpm dlx shadcn@4.24.1 add <component>` | add a UI primitive |
 | `pnpm tauri build --debug` | build the installable app; the content policy only applies there |
+| `pnpm installers` | build the installers of this system, with `horizon-mcp` and `kit.db` inside |
 | `node scripts/sync-ai.mjs` | copy `.claude/` to the other AI tool folders |
 
 `cargo` must be on the PATH (`. "$HOME/.cargo/env"` after installing Rust with rustup).

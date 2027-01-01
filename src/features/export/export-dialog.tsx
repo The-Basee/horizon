@@ -9,6 +9,7 @@ import { useAssetStore } from '@/stores/asset-store'
 import { Choice } from './choice'
 import type { useExport } from './hooks/use-export'
 import type { Drawn } from './lib/crop'
+import { missingIcons } from './lib/missing-icons'
 import { OutcomeLine } from './outcome-line'
 
 const SIZES = ['1', '2', '3'] as const
@@ -33,7 +34,8 @@ export function ExportDialog(props: ExportDialogProps) {
   const { picture, wait, leftOut, include, hasSelection, onInclude } = props
   const { choices, onChoose, work, onClose } = props
   const { format, size, has_sky } = choices
-  const assets = useAssetStore((state) => state.assets)
+  const { assets, missing } = useAssetStore()
+  const warning = missingIcons(picture.diagram, missing)
   const page = pageOf(picture)
   const isPng = format === 'png'
   const pixels = [page.w, page.h].map((side) => Math.round(side * size)).join(' × ')
@@ -58,7 +60,7 @@ export function ExportDialog(props: ExportDialogProps) {
         <div className="flex min-h-0 flex-col gap-4.5 overflow-y-auto border-s px-6 py-6">
           <DialogTitle className="font-semibold text-2xl leading-7.5">Export</DialogTitle>
           <DialogDescription className="sr-only">
-            Choose how the picture will be, then copy it or save it.
+            Choose how the picture will be, then copy it or save it. {warning}
           </DialogDescription>
           <Choice
             label="Format"
@@ -101,8 +103,9 @@ export function ExportDialog(props: ExportDialogProps) {
           />
           <div
             role="status"
-            className="flex min-h-14 flex-1 flex-col items-start gap-1.5 text-muted-foreground text-xs"
+            className="flex min-h-14 shrink-0 grow flex-col items-start gap-1.5 text-muted-foreground text-xs"
           >
+            {warning ? <span className="wrap-anywhere text-foreground">{warning}</span> : null}
             {work.outcome ? (
               <OutcomeLine outcome={work.outcome} onShow={work.show} />
             ) : (
