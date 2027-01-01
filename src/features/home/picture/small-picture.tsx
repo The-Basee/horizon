@@ -1,4 +1,3 @@
-import { cn } from 'cn'
 import { Box } from 'lucide-react'
 import type { Diagram } from '@/ipc'
 import { iconOf } from '@/scene/picture'
@@ -8,8 +7,9 @@ import { place } from './place'
 import { pathOf, route, type Sizes } from './route'
 
 const TILE = 34
-/** The icon in the middle of a tile. */
-const ICON = { x: 8.9, y: 8.9, width: 16.2, height: 16.2 }
+/** The icon in the middle of its place, and inside a light square when it needs one. */
+const ICON = { x: 3, y: 3, width: 28, height: 28 }
+const ICON_IN_SQUARE = { x: 7, y: 7, width: 20, height: 20 }
 const SIZES: Sizes = {
   width: TILE,
   height: TILE,
@@ -58,17 +58,11 @@ export function SmallPicture({ diagram }: { diagram: Diagram }) {
               key={id}
               transform={`translate(${column * SIZES.columnStep} ${row * SIZES.rowStep})`}
             >
-              <rect
-                width={TILE}
-                height={TILE}
-                rx={8}
-                className={cn(
-                  'stroke-[0.74] stroke-input',
-                  icon?.hasSquare ? 'fill-foreground' : 'fill-card',
-                )}
-              />
+              {icon?.hasSquare ? (
+                <rect width={TILE} height={TILE} rx={8} className="fill-foreground" />
+              ) : null}
               {icon ? (
-                <image {...ICON} href={icon.href} />
+                <image {...(icon.hasSquare ? ICON_IN_SQUARE : ICON)} href={icon.href} />
               ) : (
                 <Box {...ICON} className="text-muted-foreground" />
               )}

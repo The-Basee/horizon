@@ -42,11 +42,6 @@ it('puts what calls before what is called, and the groups of one column under ea
     db: [2, 0],
     stripe: [2, 1],
   })
-  expect(place(diagram).groups.map(({ group, row, rows }) => [group.id, row, rows])).toEqual([
-    ['server', 0, 2],
-    ['data', 0, 1],
-    ['external', 1, 1],
-  ])
 })
 
 it('ends on a loop, and leaves no empty column', () => {
@@ -61,7 +56,7 @@ it('ends on a loop, and leaves no empty column', () => {
 })
 
 it('has nothing to place in an empty diagram', () => {
-  expect(place({})).toMatchObject({ columns: 0, rows: 0, groups: [] })
+  expect(place({})).toMatchObject({ columns: 0, rows: 0 })
 })
 
 const sizes = { width: 10, height: 10, columnStep: 30, rowStep: 20, turn: 5, radius: 2 }

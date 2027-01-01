@@ -1,22 +1,19 @@
-import type { Component, Connection, Diagram, Group } from '@/ipc'
+import type { Component, Connection, Diagram } from '@/ipc'
 
 export type Cell = { column: number; row: number }
-export type PlacedGroup = Cell & { group: Group; rows: number }
 export type Places = {
   columns: number
   rows: number
   cells: Map<string, Cell>
-  groups: PlacedGroup[]
 }
 
 /**
- * Puts each component in a cell of a grid: what calls is before what is called, and a group is a piece of a column.
+ * Puts each component in a cell of a grid: what calls is before what is called, and what an older group holds stays together.
  *
  * shortcut: only for the pictures of Home, use the geometry of the layout engine (L1.1) when it exists.
  */
 export function place(diagram: Diagram): Places {
   const groups = new Map((diagram.groups ?? []).map((group) => [group.id, group]))
-  // a picture shows the outer groups only
   const outer = (id: string): string => {
     const holder = groups.get(id)?.group
     return holder ? outer(holder) : id
@@ -31,7 +28,6 @@ export function place(diagram: Diagram): Places {
 
   const columnOf = columns([...blocks.keys()], diagram.connections ?? [], blockOf)
   const cells = new Map<string, Cell>()
-  const placed: PlacedGroup[] = []
   const filled: number[] = []
   for (const [block, components] of blocks) {
     const column = columnOf.get(block) ?? 0
@@ -39,11 +35,9 @@ export function place(diagram: Diagram): Places {
     components.forEach(({ id }, index) => {
       cells.set(id, { column, row: row + index })
     })
-    const group = groups.get(block)
-    if (group) placed.push({ group, column, row, rows: components.length })
     filled[column] = row + components.length
   }
-  return { columns: filled.length, rows: Math.max(0, ...filled), cells, groups: placed }
+  return { columns: filled.length, rows: Math.max(0, ...filled), cells }
 }
 
 /** One column after the furthest block that leads to it. A connection that closes a loop is not counted. */
