@@ -1,10 +1,10 @@
 import type { Flowchart } from './read-flowchart'
 
-/** For example "14 components, 3 groups, 16 connections. Ignored: 4 styles, 2 links." */
+/** For example "14 components, 3 rectangles, 16 connections. Ignored: 4 styles, 2 links." */
 export function summary({ components, groups, connections, ignored }: Flowchart): string {
   const found = [
     count(components.length, 'component'),
-    ...(groups.length > 0 ? [count(groups.length, 'group')] : []),
+    ...(groups.length > 0 ? [count(groups.length, 'rectangle')] : []),
     count(connections.length, 'connection'),
   ]
   const left = (['styles', 'links', 'connections'] as const)
