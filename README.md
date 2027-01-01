@@ -134,7 +134,7 @@ CI runs the same steps on Linux for each pull request, and `pnpm bench`. Its job
 | `rust-tests` | `cargo test --workspace --locked` |
 | `build` | `pnpm tauri build --debug --no-bundle` |
 
-Linux jobs run on our own server, one at a time. The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
+Linux jobs run on our own server, as many at a time as it has runners. The last two also run on macOS and Windows when a person starts them: `gh workflow run systems.yml --ref <branch>`. Those minutes are paid.
 
 `cargo: command not found`? Open a new terminal, or run `. "$HOME/.cargo/env"`. "Port 1420 is already in use"? Another copy of Horizon is running.
 

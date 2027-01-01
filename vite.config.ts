@@ -17,5 +17,7 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['{src,site,benchmarks}/**/*.test.{ts,tsx}'],
     setupFiles: ['src/test/setup.ts'],
+    // one jsdom for each worker and not for each file: half the time
+    pool: 'vmThreads',
   },
 })
