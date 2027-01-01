@@ -21,6 +21,8 @@
     "kit:import:interface": "node kit/import/interface.mjs",
     "kit:coverage": "node kit/import/coverage.mjs",
     "kit:build": "cargo run --quiet --package kit-build",
+    "licences": "node scripts/third-party.mjs",
+    "licences:check": "node scripts/third-party.mjs --check",
     "test": "vitest run && cargo test --workspace",
     "bench": "node scripts/bench.mjs",
     "format": "biome check --write . && cargo fmt --all",
