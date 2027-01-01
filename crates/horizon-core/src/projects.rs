@@ -13,6 +13,7 @@ use crate::db::{Db, DbError, diagram};
 use crate::document;
 use crate::model::{AssetKey, Diagram, Field, FileError, ItemId, Problem, read_file};
 use crate::ops::Patch;
+use crate::settings;
 
 /// What an open project shows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -386,6 +387,34 @@ pub fn open(db: &Db, id: ItemId) -> Result<ProjectSummary, ProjectError> {
     })
 }
 
+/// The setting that holds the project on the screen, or `null` on Home.
+const ON_SCREEN: &str = "project_on_screen";
+
+/// The project that was on the screen when the app stopped. `None` when it was Home, or when the project is deleted or
+/// in the trash.
+///
+/// # Errors
+/// The error of the database.
+pub fn on_screen(db: &Db) -> Result<Option<ItemId>, DbError> {
+    db.read(|db| {
+        let Some(Some(id)) = settings::read::<Option<ItemId>>(db, ON_SCREEN)? else {
+            return Ok(None);
+        };
+        let is_there = db
+            .prepare_cached("SELECT 1 FROM projects WHERE id = ?1 AND deleted_at IS NULL")?
+            .exists([id.to_string()])?;
+        Ok(is_there.then_some(id))
+    })
+}
+
+/// `None` is Home.
+///
+/// # Errors
+/// The error of the database.
+pub fn set_on_screen(db: &Db, id: Option<ItemId>) -> Result<(), DbError> {
+    db.write(|db| settings::write(db, ON_SCREEN, &id))
+}
+
 /// Copies the diagram, the document and the pictures, with new ids. The history and the linked folder are not copied.
 ///
 /// # Errors
@@ -560,6 +589,28 @@ mod tests {
         assert_eq!(listed(&db), ["A", "B"]);
         open(&db, b.id).unwrap();
         assert_eq!(listed(&db), ["B", "A"]);
+    }
+
+    #[test]
+    fn the_project_on_the_screen_comes_back_unless_it_is_gone() {
+        let (db, folder) = store();
+        let project = create(&db, "A", None).unwrap();
+        assert_eq!(on_screen(&db).unwrap(), None);
+
+        set_on_screen(&db, Some(project.id)).unwrap();
+        drop(db);
+        let db = Db::open(folder.path()).unwrap();
+        assert_eq!(on_screen(&db).unwrap(), Some(project.id));
+
+        delete(&db, project.id).unwrap();
+        assert_eq!(on_screen(&db).unwrap(), None);
+        delete_forever(&db, project.id).unwrap();
+        assert_eq!(on_screen(&db).unwrap(), None);
+
+        let other = create(&db, "B", None).unwrap();
+        set_on_screen(&db, Some(other.id)).unwrap();
+        set_on_screen(&db, None).unwrap();
+        assert_eq!(on_screen(&db).unwrap(), None);
     }
 
     #[test]

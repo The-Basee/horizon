@@ -8,7 +8,7 @@ use tauri::{AppHandle, Manager, WebviewWindow};
 use tauri_specta::Event;
 
 use crate::events::{AgentsChanged, Quitting};
-use crate::tray;
+use crate::{place, tray};
 
 /// Given by `horizon-mcp` when it starts the app for an agent.
 pub const OPTION: &str = "--background";
@@ -46,6 +46,7 @@ pub fn show(app: &AppHandle) {
     #[cfg(target_os = "macos")]
     report(app.set_activation_policy(tauri::ActivationPolicy::Regular));
     if let Some(window) = window(app) {
+        report(place::maximize_once(&window));
         report(window.show());
         report(window.unminimize());
         report(window.set_focus());
@@ -69,6 +70,7 @@ pub fn stay(app: &AppHandle) {
 
 /// Stops when the interface has saved the last text, or after `LAST_SAVE` when it does not answer.
 pub fn quit(app: &AppHandle) {
+    place::remember(app);
     let turn = next_quit(app);
     report(Quitting.emit(app));
     let app = app.clone();

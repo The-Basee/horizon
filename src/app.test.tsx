@@ -1,5 +1,5 @@
 import { mockIPC } from '@tauri-apps/api/mocks'
-import { render, screen, waitForElementToBeRemoved, within } from '@testing-library/react'
+import { render, screen, waitFor, waitForElementToBeRemoved, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it } from 'vitest'
 import { events } from '@/ipc'
@@ -146,4 +146,61 @@ it('shows an agent that connects, and forgets it when it leaves', async () => {
   clients = []
   await events.agentsChanged.emit()
   expect(await screen.findByRole('button', { name: 'Connect an AI agent' })).toBeInTheDocument()
+})
+
+it('opens the project that was on the screen the last time, in its last view', async () => {
+  const first = render(<App />)
+  await userEvent.click(await screen.findByRole('button', { name: 'store' }))
+  await screen.findByRole('heading', { level: 1, name: 'store' })
+  await userEvent.click(screen.getByRole('radio', { name: 'Both' }))
+  await waitFor(() => expect(rust.calls).toContain('save_view'))
+  // it is not the one to go back to
+  await userEvent.click(screen.getByRole('button', { name: /^Kit/ }))
+  first.unmount()
+
+  render(<App />)
+
+  expect(await screen.findByRole('heading', { level: 1, name: 'store' })).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'Both' })).toBeChecked()
+  // a wide window has them open with the canvas alone: the view was not known too late
+  expect(screen.getByRole('button', { name: /^Details/, pressed: false })).toBeInTheDocument()
+})
+
+it('opens on Home when the person was there', async () => {
+  const first = render(<App />)
+  await userEvent.click(await screen.findByRole('button', { name: 'store' }))
+  await screen.findByRole('heading', { level: 1, name: 'store' })
+  await userEvent.click(screen.getByRole('button', { name: 'Home' }))
+  first.unmount()
+
+  render(<App />)
+
+  expect(
+    await screen.findByRole('heading', { name: 'Pick up where you left off' }),
+  ).toBeInTheDocument()
+  expect(rust.screen.project).toBeNull()
+})
+
+it('opens on Home without an error when the last project is not known', async () => {
+  mockIPC((command) => {
+    if (command === 'get_project_on_screen') throw { code: 'INTERNAL', message: 'no', problems: [] }
+    return command === 'list_kit' ? null : []
+  })
+  render(<App />)
+
+  await waitForElementToBeRemoved(() => screen.queryByTestId('splash'), { timeout: 3000 })
+  expect(screen.getByRole('button', { current: 'page' })).toHaveAccessibleName('Home')
+  expect(screen.queryByText('no')).toBeNull()
+})
+
+it('says on Home that the projects cannot be read, and not that the last one is in the trash', async () => {
+  mockIPC((command) => {
+    if (command === 'get_project_on_screen') return '01931b9e-7c1a-7000-8000-000000000001'
+    if (command === 'list_projects') throw { code: 'INTERNAL', message: 'no', problems: [] }
+    return command === 'list_kit' ? null : []
+  })
+  render(<App />)
+
+  expect(await screen.findByRole('button', { name: 'Try again' })).toBeInTheDocument()
+  expect(screen.queryByText('This project is in the trash.')).toBeNull()
 })
