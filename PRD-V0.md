@@ -140,7 +140,7 @@ One screen that shows, for each known client, the exact command or configuration
 
 ### 5.2 Desktop app (APP)
 
-- **FR-APP-001 [M]** The app shall install and run on macOS (Apple silicon and Intel), Windows 10 or later, and Linux (AppImage and `.deb`).
+- **FR-APP-001 [M]** The app shall install and run on macOS (Apple silicon and Intel), Windows 10 or later, and Linux (AppImage, `.deb` and `.rpm`).
 - **FR-APP-002 [M]** After installation, every feature shall work with no network connection. The app itself makes no network request.
 - **FR-APP-003 [M]** Only one copy of the app shall run at a time. Opening it again shows the existing window.
 - **FR-APP-004 [M]** WHEN an agent calls the MCP server and the app is closed, the system shall start the app in the background and answer the call.
@@ -389,6 +389,7 @@ V0 keeps **SC-001 to SC-006** of `PRD.md` §4.2, and adds:
 | D-V9 | Team | V0 is released without a paid signature, with instructions for the warning of each system | Apple's account costs $99 per year and Windows needs its own certificate. First feedback comes first |
 | D-V10 | Team | The identifier of the app is `io.github.the-basee.horizon` | It names the data folder, so it can never change after a release. It follows our GitHub organisation, and needs no domain |
 | D-V11 | Team | The AppImage may take 100 MB. The other installers keep 60 MB | An AppImage carries its own web view and system libraries. The first one built took 91 MB, about 13 MB of it Horizon |
+| D-V12 | YacineMK | V0 has only a dark theme. The light theme of FR-EDT-007 and FR-EXP-003 comes after it | The design was made and checked for dark only. Exports can have a transparent background, for a light page |
 
 ---
 

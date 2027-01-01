@@ -6,12 +6,12 @@ import { prefersReducedMotion } from '@/lib/reduced-motion'
 type Moment = 1 | 2 | 3 | 4
 
 /** When the next moment starts. While the app loads, the third one waits. */
-const LOADING_MS = { 1: 100, 2: 900, 3: undefined, 4: 700 }
-/** An app that is ready waits for one short movement, that a key or a click ends. */
-const READY_MS = { 1: 50, 2: 450, 3: 450, 4: 650 }
+const LOADING_MS = { 1: 100, 2: 900, 3: undefined, 4: 450 }
+/** Under one second in all: Home has to be usable 2 s after the start. A key or a click ends it. */
+const READY_MS = { 1: 50, 2: 250, 3: 250, 4: 400 }
 
 /** How long what moves takes. Longer than its moment, so that one movement runs into the next without a stop. */
-const MOVE_MS = { 1: 0, 2: 1000, 3: 900, 4: 650 }
+const MOVE_MS = { 1: 0, 2: 1000, 3: 900, 4: 400 }
 
 const ARRIVES = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const EASE = { 1: 'linear', 2: ARRIVES, 3: ARRIVES, 4: 'cubic-bezier(0.65, 0, 0.35, 1)' }

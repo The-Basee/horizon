@@ -65,6 +65,7 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
       if (isOld) return
       if (!result.ok) return fail()
       show(result.geometry)
+      if (result.isRough) return
       // not saved: the layout is computed again when the diagram is opened again
       commands.saveLayout(diagramId, revision, JSON.stringify(result.geometry)).catch(() => {})
     }, fail)

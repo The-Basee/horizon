@@ -7,7 +7,8 @@ Take the file for your computer from the [releases page](https://github.com/The-
 | Mac with Apple silicon (M1 or newer), macOS 13.3 or newer | `Horizon_<version>_aarch64.dmg` |
 | Mac with an Intel processor, macOS 13.3 or newer | `Horizon_<version>_x64.dmg` |
 | Windows 10 or 11 | `Horizon_<version>_x64-setup.exe` |
-| Ubuntu 22.04, Debian 12 or newer | `Horizon_<version>_amd64.deb` |
+| Ubuntu 22.04, Linux Mint 21, Debian 12 or newer | `Horizon_<version>_amd64.deb` |
+| Fedora | `Horizon-<version>-1.x86_64.rpm` |
 | Another Linux | `Horizon_<version>_amd64.AppImage` |
 
 Horizon is free, and its installers are not signed: a signature is paid for each year. So each system shows a warning the first time. Check the
@@ -63,6 +64,12 @@ The `.deb`:
 sudo apt install ./Horizon_*_amd64.deb
 ```
 
+The `.rpm`:
+
+```bash
+sudo dnf install ./Horizon-*.x86_64.rpm
+```
+
 The AppImage needs no installation:
 
 ```bash
@@ -90,7 +97,7 @@ when it is open, and the small program that AI agents use too: start your AI cli
 | --- | --- |
 | macOS | Drag Horizon from **Applications** to the Trash |
 | Windows | **Settings**, **Apps**, **Installed apps**, Horizon, **Uninstall** |
-| Linux | `sudo apt remove horizon`, or delete the AppImage |
+| Linux | `sudo apt remove horizon`, `sudo dnf remove horizon`, or delete the AppImage |
 
 If an AI agent used Horizon, remove it there too. In Claude Code: `claude mcp remove horizon`.
 

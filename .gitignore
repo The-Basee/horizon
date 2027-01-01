@@ -15,3 +15,4 @@ src-tauri/gen/schemas/
 !.env.example
 .claude/worktrees/
 .claude/settings.local.json
+e2e/results/

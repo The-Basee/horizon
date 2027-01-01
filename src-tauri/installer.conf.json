@@ -4,7 +4,7 @@
     "beforeBuildCommand": "pnpm build && node scripts/bundle-mcp.mjs"
   },
   "bundle": {
-    "targets": ["dmg", "nsis", "appimage", "deb"],
+    "targets": ["dmg", "nsis", "appimage", "deb", "rpm"],
     "publisher": "The Base",
     "homepage": "https://github.com/The-Basee/horizon",
     "shortDescription": "Draws system design diagrams from a description",

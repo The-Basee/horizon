@@ -47,9 +47,11 @@ it('starts without them after 2 s, and says when they arrive', async () => {
 
   fonts.onLate(onReady)
   expect(onReady).not.toHaveBeenCalled()
+  expect(fonts.isLate()).toBe(true)
   resolve()
   await vi.advanceTimersByTimeAsync(0)
   expect(onReady).toHaveBeenCalledOnce()
+  expect(fonts.isLate()).toBe(false)
 })
 
 it('goes on with the font of the system when the files cannot be read', async () => {
@@ -62,4 +64,5 @@ it('goes on with the font of the system when the files cannot be read', async ()
 
   expect(onStart).toHaveBeenCalledOnce()
   expect(onReady).not.toHaveBeenCalled()
+  expect(fonts.isLate()).toBe(false)
 })

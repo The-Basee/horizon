@@ -59,7 +59,13 @@ You describe. Horizon draws.
 
 ## A look at the app
 
-These pictures are the design we are building, not the finished app.
+An AI agent draws Horizon's own architecture, in the real app:
+
+<p align="center">
+  <img src="docs/assets/agent-draws.webp" alt="An AI agent adds components, groups and arrows to a diagram, and Horizon places them as they arrive" width="100%">
+</p>
+
+The next pictures are the design that the app follows.
 
 <p align="center">
   <img src="docs/assets/screenshot-editor.webp" alt="The editor: the document on the left and the diagram on the right" width="100%">
@@ -104,15 +110,11 @@ Open **Connect an AI agent** in the app and copy the line for your client. Then 
 
 ## How it is built
 
-```mermaid
-flowchart LR
-  dev([Developer]) --> ui[Interface: React]
-  agent([AI agent]) -->|MCP| mcp[horizon-mcp]
-  mcp --> core[Core: Rust]
-  ui <--> core
-  core --> db[(SQLite)]
-  core --> folder[Your repository: arch.md, SVG, JSON]
-```
+<p align="center">
+  <img src="docs/assets/how-it-is-built.png" alt="The developer draws in the interface, and an AI agent goes through horizon-mcp. Both reach the core, which writes the projects in SQLite, and arch.md and the SVG in your repository" width="100%">
+</p>
+
+An agent drew it with Horizon: `pnpm readme:film` makes it again, with the animation above.
 
 **Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow and ELK. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
 

@@ -86,6 +86,19 @@ fn png_size_is_exact() {
 }
 
 #[test]
+fn each_icon_has_a_layer_of_its_own_size() {
+    let icon = format!(r#"<image width="20" height="20" href="{DOT}"/>"#);
+
+    let picture = read(&page(4000, 4000, &icon));
+
+    let [usvg::Node::Group(layer)] = picture.tree.root().children() else {
+        panic!("{:?}", picture.tree.root().children());
+    };
+    assert!(layer.isolate());
+    assert!(layer.layer_bounding_box().width() <= 20.0);
+}
+
+#[test]
 fn transparent_background() {
     let corner = |content| {
         pixels(&read(&page(10, 10, content)), 1.0)
