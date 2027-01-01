@@ -110,4 +110,4 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 - The window comes back with its size and place, and the app opens on the project that was open, or on Home when it is gone.
 - A deleted project stays in the trash for **30** days. Before a database upgrade, a copy is made (FR-DAT-003).
 - Speed: **40** components and **60** connections laid out in **1 s**; kit search in **100 ms**; PNG at 2× in **3 s**; start in **2 s**.
-  Installer at most **60 MB**.
+  Installer at most **60 MB**, and **100 MB** for the AppImage.
