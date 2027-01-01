@@ -13,9 +13,10 @@
       ],
       "category": "people",
       "light": "user.svg",
-      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "dark": "user-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/stick-figures.excalidrawlib",
       "licence": "MIT",
-      "terms_url": null,
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE",
       "renamed_from": [
         "lucide:user",
         "lucide:user-round"
@@ -32,9 +33,10 @@
       ],
       "category": "people",
       "light": "users.svg",
-      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "dark": "users-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/stick-figures.excalidrawlib",
       "licence": "MIT",
-      "terms_url": null,
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE",
       "renamed_from": [
         "lucide:users",
         "lucide:users-round"
@@ -52,9 +54,10 @@
       ],
       "category": "client",
       "light": "browser.svg",
-      "source": "npm:lucide-static@1.97.0#globe",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
+      "dark": "browser-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
+      "licence": "MIT",
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "mobile-app",
@@ -67,9 +70,10 @@
       ],
       "category": "client",
       "light": "mobile-app.svg",
-      "source": "npm:lucide-static@1.97.0#smartphone",
-      "licence": "ISC AND MIT",
-      "terms_url": "https://lucide.dev/license"
+      "dark": "mobile-app-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
+      "licence": "MIT",
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "server",
@@ -99,9 +103,10 @@
       ],
       "category": "compute",
       "light": "service.svg",
-      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "dark": "service-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
       "licence": "MIT",
-      "terms_url": null,
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE",
       "renamed_from": [
         "lucide:box",
         "lucide:package"
@@ -217,9 +222,10 @@
       ],
       "category": "data",
       "light": "database.svg",
-      "source": "npm:lucide-static@1.97.0#database",
-      "licence": "ISC AND MIT",
-      "terms_url": "https://lucide.dev/license"
+      "dark": "database-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
+      "licence": "MIT",
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "cache",
@@ -230,9 +236,10 @@
       ],
       "category": "data",
       "light": "cache.svg",
-      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "dark": "cache-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
       "licence": "MIT",
-      "terms_url": null
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "queue",
@@ -245,9 +252,10 @@
       ],
       "category": "messaging",
       "light": "queue.svg",
-      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "dark": "queue-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
       "licence": "MIT",
-      "terms_url": null
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "topic",
@@ -261,9 +269,10 @@
       ],
       "category": "messaging",
       "light": "topic.svg",
-      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "dark": "topic-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
       "licence": "MIT",
-      "terms_url": null
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "object-storage",
@@ -289,9 +298,10 @@
       ],
       "category": "data",
       "light": "file.svg",
-      "source": "npm:lucide-static@1.97.0#file-text",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
+      "dark": "file-dark.svg",
+      "source": "https://github.com/excalidraw/excalidraw-libraries/blob/main/libraries/youritjang/software-architecture.excalidrawlib",
+      "licence": "MIT",
+      "terms_url": "https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE"
     },
     {
       "key": "scheduler",
