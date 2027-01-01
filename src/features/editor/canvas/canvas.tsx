@@ -35,6 +35,7 @@ import { ImportNotice } from './import-notice'
 import { Middle } from './middle'
 import { MissingPacks } from './missing-packs'
 import { Notice } from './notice'
+import { SplitNotice } from './split-notice'
 import { EMPTY } from './to-flow'
 
 interface CanvasProps {
@@ -236,6 +237,11 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           <div role="status" className="flex max-w-full flex-col items-center gap-2">
             <ImportNotice projectId={projectId} hint={hint} onClose={focusCanvas} />
             <MissingPacks projectId={projectId} diagram={diagram ?? {}} onDone={focusCanvas} />
+            <SplitNotice
+              key={diagramId}
+              count={diagram?.components?.length ?? 0}
+              onClose={focusCanvas}
+            />
             {state.kind === 'shown' && state.hasFailed ? (
               <Notice>
                 <span>The layout could not be updated. Your changes are saved.</span>

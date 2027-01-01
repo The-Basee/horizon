@@ -66,6 +66,10 @@ codegen-units = 1
 lto = true
 strip = true
 
+# what scripts/perf.mjs measures: a release, in a folder of its own, so that it is never taken for one to ship
+[profile.perf]
+inherits = "release"
+
 # the kit draws 2,400 icons, twice each: without this, two minutes
 [profile.dev.package]
 kit-build.opt-level = 3

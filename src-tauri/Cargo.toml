@@ -14,6 +14,8 @@ name = "horizon_lib"
 [features]
 # only for the end-to-end tests, never shipped: it opens a port that drives the window, and takes its folders from the tests
 e2e = ["dep:tauri-plugin-wdio-webdriver", "horizon-mcp/e2e"]
+# only for scripts/perf.mjs, never shipped: the script gives the folder of the data and plays the person in the window
+perf = ["horizon-mcp/e2e"]
 
 [build-dependencies]
 tauri-build.workspace = true

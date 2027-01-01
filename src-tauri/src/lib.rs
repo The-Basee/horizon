@@ -10,6 +10,8 @@ mod error;
 mod events;
 mod folders;
 mod layout_bridge;
+#[cfg(feature = "perf")]
+mod perf;
 #[cfg(target_os = "linux")]
 mod pinch;
 mod place;
@@ -144,14 +146,14 @@ pub fn run() -> tauri::Result<()> {
     let registered = registered();
     let builder = tauri::Builder::default();
     // first, so that a second copy stops before it does anything
-    #[cfg(not(feature = "e2e"))]
+    #[cfg(not(any(feature = "e2e", feature = "perf")))]
     let builder = builder.plugin(tauri_plugin_single_instance::init(|app, options, _| {
         // two agents may start the app at the same moment: that is not a person who opens it
         if !options.iter().any(|option| option == background::OPTION) {
             background::show(app);
         }
     }));
-    // the tests run several copies at the same time, each with its own data
+    // a measured copy runs beside the one of the person, and the tests run several copies at the same time, each with its own data
     #[cfg(feature = "e2e")]
     let builder = builder.plugin(tauri_plugin_wdio_webdriver::init());
     let app = builder
@@ -185,7 +187,10 @@ pub fn run() -> tauri::Result<()> {
             app.manage(Dropped::default());
             app.manage(commands::StopImport::default());
             if let Some(config) = app.config().app.windows.first() {
-                let window = WebviewWindowBuilder::from_config(app.handle(), config)?
+                let window = WebviewWindowBuilder::from_config(app.handle(), config)?;
+                #[cfg(feature = "perf")]
+                let window = perf::play(window)?;
+                let window = window
                     // on Linux, a pasted image can be read in no other way
                     .enable_clipboard_access()
                     // macOS draws its buttons over the interface. Elsewhere the interface has its own, in place of a bar
