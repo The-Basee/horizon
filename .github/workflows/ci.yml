@@ -9,8 +9,8 @@ permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-# Linux jobs run on our own server, one at a time. With systems.yml, these jobs run every step of `pnpm check`
+  cancel-in-progress: true
+# Linux jobs run on our own server, as many at a time as it has runners. With systems.yml, these jobs run every step of `pnpm check`
 jobs:
   check:
     runs-on: [self-hosted, Linux]

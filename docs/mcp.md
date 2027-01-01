@@ -22,6 +22,9 @@ their rules: [the contract](contract.md). The exact descriptions and JSON Schema
 For a new diagram: `open_project`, `search_kit`, `edit_diagram`. For a change: `open_project`, `get_diagram`, `edit_diagram`.
 After an edit: `check_diagram` and `render_diagram`.
 
+Two prompts give these steps to a client that shows prompts: `draw_architecture` for a new diagram, `update_architecture` after a change in
+the code. [`docs/agents/`](agents/README.md) has the same steps as a skill for Claude Code and a rule for Cursor.
+
 ## Projects
 
 ```text
