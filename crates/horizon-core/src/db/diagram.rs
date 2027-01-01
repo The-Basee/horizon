@@ -51,7 +51,7 @@ pub(crate) fn load(db: &Sqlite, id: ItemId) -> Result<Option<(Diagram, u32)>, Db
         .collect::<Result<_, _>>()?;
     diagram.components = db
         .prepare_cached(
-            "SELECT id, group_id, name, subtitle, asset_id, form, note, pinned_x, pinned_y
+            "SELECT id, group_id, name, subtitle, asset_id, form, size, note, pinned_x, pinned_y
              FROM components WHERE diagram_id = ?1 ORDER BY id",
         )?
         .query_map([&key], |row| {
@@ -63,6 +63,7 @@ pub(crate) fn load(db: &Sqlite, id: ItemId) -> Result<Option<(Diagram, u32)>, Db
                 asset: word(row, "asset_id")?,
                 group_id: word(row, "group_id")?,
                 form: word(row, "form")?,
+                size: row.get("size")?,
                 note: row.get("note")?,
                 pin: x.zip(y).map(|(x, y)| Point { x, y }),
             })
@@ -120,10 +121,10 @@ pub(crate) fn save(db: &Sqlite, id: ItemId, patch: &Patch, revision: u32) -> Res
         add_item(db, &diagram, component.id, "component")?;
         db.prepare_cached(
             "INSERT INTO components
-               (id, diagram_id, group_id, name, subtitle, asset_id, form, note, pinned_x, pinned_y)
-             VALUES (:id, :diagram, :group, :name, :subtitle, :asset, :form, :note, :x, :y)
+               (id, diagram_id, group_id, name, subtitle, asset_id, form, size, note, pinned_x, pinned_y)
+             VALUES (:id, :diagram, :group, :name, :subtitle, :asset, :form, :size, :note, :x, :y)
              ON CONFLICT (id) DO UPDATE SET group_id = :group, name = :name, subtitle = :subtitle,
-               asset_id = :asset, form = :form, note = :note, pinned_x = :x, pinned_y = :y",
+               asset_id = :asset, form = :form, size = :size, note = :note, pinned_x = :x, pinned_y = :y",
         )?
         .execute(named_params! {
             ":id": component.id.to_string(),
@@ -133,6 +134,7 @@ pub(crate) fn save(db: &Sqlite, id: ItemId, patch: &Patch, revision: u32) -> Res
             ":subtitle": component.subtitle,
             ":asset": text(&component.asset),
             ":form": text(&component.form),
+            ":size": component.size,
             ":note": component.note,
             ":x": component.pin.map(|pin| pin.x),
             ":y": component.pin.map(|pin| pin.y),

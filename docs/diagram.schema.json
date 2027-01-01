@@ -84,6 +84,7 @@
       "type": "object",
       "properties": {
         "form": {
+          "description": "Not used any more: every component is a picture with its name under it. Older files still have it.",
           "$ref": "#/$defs/Form"
         },
         "group": {
@@ -132,6 +133,16 @@
               "type": "null"
             }
           ]
+        },
+        "size": {
+          "description": "The side of its picture, from 24 to 512 pixels. Absent: 112.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0
         },
         "subtitle": {
           "description": "At most 120 visible characters.",
@@ -187,7 +198,7 @@
       ]
     },
     "Form": {
-      "description": "How a component is drawn.",
+      "description": "How a component was drawn before every one was a picture.",
       "type": "string",
       "enum": [
         "card",

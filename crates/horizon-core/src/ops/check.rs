@@ -4,7 +4,7 @@ use serde_json::Value;
 
 use super::target::check_ref;
 use super::{MAX_OPERATIONS, OpError, Operation, Target};
-use crate::model::{ErrorCode, Field, Problem};
+use crate::model::{ErrorCode, Field, Problem, check_size};
 
 /// What a `ref` stands for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -204,11 +204,13 @@ impl Operation {
                 name,
                 subtitle,
                 note,
+                size,
                 ..
             } => {
                 Field::Name.clean_in(name, problems);
                 Field::Subtitle.clean_in_option(subtitle, problems);
                 Field::Note.clean_in_option(note, problems);
+                check_size(*size, problems);
             }
             Self::UpdateComponent { patch, .. } => {
                 if let Some(name) = &mut patch.name {
@@ -220,6 +222,7 @@ impl Operation {
                 if let Some(note) = &mut patch.note {
                     Field::Note.clean_in_option(note, problems);
                 }
+                check_size(patch.size.flatten(), problems);
             }
             Self::AddGroup { name, .. } => Field::Name.clean_in(name, problems),
             Self::UpdateGroup { patch, .. } => {

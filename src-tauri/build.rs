@@ -61,6 +61,7 @@ const COMMANDS: &[&str] = &[
     "open_folder",
     "unlink_folder",
     "sync_folder",
+    "replace_groups",
     "resolve_file",
     "quit",
     "keep_open",

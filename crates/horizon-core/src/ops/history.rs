@@ -363,9 +363,13 @@ fn check_offered(operations: &[Operation]) -> Result<(), ApplyError> {
     let errors: Vec<OpError> = (0u32..)
         .zip(operations)
         .filter(|(_, operation)| !operation.offered_to_agents())
-        .map(|(index, _)| {
-            let message =
-                "positions are chosen by Horizon: only the person can pin, unpin or tidy up";
+        .map(|(index, operation)| {
+            let message = match operation {
+                Operation::Pin { .. } | Operation::Unpin { .. } | Operation::Relayout {} => {
+                    "positions are chosen by Horizon: only the person can pin, unpin or tidy up"
+                }
+                _ => "there are no groups: the person draws rectangles around the components",
+            };
             OpError::new(Some(index), Problem::new(ErrorCode::InvalidValue, message))
         })
         .collect();

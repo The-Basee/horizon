@@ -231,6 +231,7 @@ mod tests {
                     asset: self.icon(),
                     group_id: self.pick(&holders),
                     form: self.pick(&[Form::Card, Form::Icon, Form::Illustration]),
+                    size: self.pick(&[None, Some(240)]),
                     note: self.text(),
                     pin: self.pick(&[None, Some(Point { x: -8, y: 640 })]),
                 })

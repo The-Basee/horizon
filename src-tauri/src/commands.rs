@@ -18,7 +18,7 @@ use horizon_core::{
     model::{AssetKey, ItemId},
     ops::{
         self, Actor, ApplyError, BatchRequest, BatchResult, Change, DiagramView, HistoryStep,
-        Operation,
+        Operation, Placed,
     },
     projects::{self, ProjectSummary, Template, View},
     sync::{self, FolderState, Keep},
@@ -376,6 +376,31 @@ pub async fn save_layout(
     let id = ItemId::try_from(diagram_id)?;
     app.run(move |db| ops::save_layout(db, id, revision, &geometry))
         .await
+}
+
+/// Turns the groups of an older diagram into drawings. Answers whether it was done.
+#[tauri::command]
+pub async fn replace_groups(
+    app: State<'_, App>,
+    diagram_id: String,
+    revision: u32,
+    places: Vec<Placed>,
+    marks: Vec<Mark>,
+) -> Answer<bool> {
+    let id = ItemId::try_from(diagram_id)?;
+    let changed_ids = places.iter().map(|place| place.id).collect();
+    let saved = app
+        .run(move |db| ops::replace_groups(db, id, revision, &places, marks))
+        .await?;
+    if let Some(revision) = saved {
+        app.notify(Saved::Diagram(DiagramChanged {
+            diagram_id: id,
+            revision,
+            actor: Actor::User.to_string(),
+            changed_ids,
+        }));
+    }
+    Ok(saved.is_some())
 }
 
 /// The diagrams that agents wait for, until each one is answered.
