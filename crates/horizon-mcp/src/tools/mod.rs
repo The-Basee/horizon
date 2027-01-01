@@ -20,6 +20,9 @@ const INSTRUCTIONS: &str = "\
 Horizon draws architecture diagrams on the computer of the person. You say what the system contains and what talks to \
 what; Horizon chooses every position and arrow path, and the person sees each change in the open app.
 
+A diagram shows technologies. Give each component the real product it runs on, and its logo: PostgreSQL and not \"database\", Kafka and \
+not \"queue\". A general icon is only for what has no product, such as a person.
+
 For a new diagram: open_project, search_kit, then edit_diagram with the whole system in one batch. To change one: \
 open_project, get_diagram, edit_diagram. After an edit, look at it: check_diagram lists what is wrong or forgotten, and \
 render_diagram shows the picture.
@@ -80,8 +83,10 @@ impl Tools {
         description = "Finds icons for components: technologies, cloud services, general shapes, and the \
                        pictures the person added. Answers the 3 best icons for each text, as `key \"Name\"`. Use it \
                        before edit_diagram, with all the texts in one call (30 at most), and write the key in \"icon\". \
-                       A product can be missing: send its general word in the same call too, such as \"s3\" and \
-                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null.\n\
+                       Search the names of products (\"postgres\", \"kafka\", \"nginx\", \"stripe\") and not general \
+                       words, and take the logo of a technology before a general icon. For a service of the team, search \
+                       its language or framework, such as \"go\" or \"spring boot\". A product can be missing: send its general word in the same call too, such as \"s3\" and \
+                       \"object storage\", and use it only then. Keys that start with `lucide:` are general. Never guess a key. When nothing fits, use \"icon\": null.\n\
                        Example: {\"project_id\": \"0193...\", \"texts\": [\"next.js\", \"postgres\", \"sqs\", \"message queue\"]}",
         annotations(title = "Search icons", read_only_hint = true, open_world_hint = false)
     )]

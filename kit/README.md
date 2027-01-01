@@ -81,10 +81,13 @@ The names of the files change between versions. Put the new list in `crates/hori
 
 ## Where the first packs come from
 
-- `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from
-  [Lucide](https://lucide.dev), with the line of 1.75 of the design ([licence](packs/generic/LICENSE-lucide.txt)). The 15 others are drawn
-  for Horizon in the same style: a page of 24, a line of 1.75, round ends.
-- `interface`: all of Lucide except the icons it will remove, made by `pnpm kit:import:interface` at the version of `lucide-react` in
+- `generic`: `user`, `users`, `service`, `database`, `cache`, `queue`, `topic`, `file`, `browser` and `mobile-app` are from the Excalidraw
+  libraries [Software Architecture and Stick Figures](https://libraries.excalidraw.com) of Youri Tjang, MIT
+  ([licence](packs/generic/LICENSE-excalidraw.txt)), drawn with [Rough.js](https://roughjs.com) as Excalidraw does. The `-dark` files have the
+  colours of its dark theme. `server`, `scheduler`, `ai-model` and `api` are from [Lucide](https://lucide.dev), with the line of 1.75 of the
+  design ([licence](packs/generic/LICENSE-lucide.txt)). The others are drawn for Horizon in the same style: a page of 24, a line of 1.75,
+  round ends. What replaced an icon of Lucide has its key in `renamed_from`.
+- `interface`: all of Lucide except the icons it will remove and the ones that `generic` replaces, made by `pnpm kit:import:interface` at the version of `lucide-react` in
   `package.json`. The names it had before, its tags and its categories are words of the search, not names: an agent that writes "storage" does
   not get one of these icons.
 - `illustrations`: 30 drawings made for Horizon: people, devices, buildings and places. A page of 160 by 120, a line of 2.5 with round ends, a
