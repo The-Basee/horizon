@@ -80,3 +80,4 @@ jobs:
       - run: pnpm audit --audit-level high
       - run: cargo audit
       - run: cargo deny check
+      - run: pnpm licences:check

@@ -25,6 +25,7 @@ import { AlreadyTidy, PinQuestion, TidyProposal } from '../tidy/tidy-notices'
 import { useProposal } from '../tidy/use-proposal'
 import { useTidy } from '../tidy/use-tidy'
 import { ConflictNotice } from './conflict-notice'
+import { DiagramText } from './diagram-text'
 import { FlowCanvas } from './flow-canvas'
 import { useAddImages } from './hooks/use-add-images'
 import { useDeletion } from './hooks/use-deletion'
@@ -133,6 +134,14 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
         aria-busy={isLoading}
         className="@container relative min-w-0 flex-1 outline-hidden"
       >
+        {state.kind === 'shown' && picture && !isLoading ? (
+          <DiagramText
+            diagram={picture.diagram}
+            selection={selection}
+            onSelect={setSelection}
+            onClose={focusCanvas}
+          />
+        ) : null}
         {isLoading ? (
           <Middle>
             {/* most diagrams are there before it is seen */}

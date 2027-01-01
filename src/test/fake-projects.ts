@@ -79,6 +79,8 @@ export function fakeProjects(...names: string[]) {
               at: Date.now(),
             },
           ]
+        case 'app_info':
+          return { version: '0.1.0' }
         case 'export_choices':
           return { format: 'png', size: 2, has_sky: true }
         case 'get_drawing':
@@ -90,6 +92,7 @@ export function fakeProjects(...names: string[]) {
         case 'list_kit':
           return { packs: [], icons: [] }
         case 'search_kit':
+        case 'list_backups':
           return []
         case 'create_project': {
           const made = make((args as { name: string }).name)

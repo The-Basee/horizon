@@ -4,6 +4,7 @@ import {
   Bot,
   FileUp,
   FolderOpen,
+  Info,
   LayoutTemplate,
   Plus,
   Shapes,
@@ -26,7 +27,7 @@ import {
   useMermaidStore,
 } from '@/features/import-mermaid'
 import { ImportDialog, Kit } from '@/features/kit'
-import { Backups } from '@/features/settings'
+import { About, Backups } from '@/features/settings'
 import type { Template } from '@/ipc'
 import { isMac } from '@/lib/platform'
 import { projectLook } from '@/lib/project-look'
@@ -47,6 +48,7 @@ export function App() {
   const [isSplashOpen, setIsSplashOpen] = useState(true)
   const pastedMermaid = useMermaidStore((state) => state.text)
   const [isBackupOpen, setIsBackupOpen] = useState(false)
+  const [isAboutOpen, setIsAboutOpen] = useState(false)
   const closeSplash = useCallback(() => setIsSplashOpen(false), [])
 
   useEffect(followProjects, [])
@@ -154,6 +156,13 @@ export function App() {
           icon: Archive,
           run: () => setIsBackupOpen(true),
         },
+        {
+          id: 'about',
+          label: 'About Horizon',
+          group: 'Actions',
+          icon: Info,
+          run: () => setIsAboutOpen(true),
+        },
       ],
       [createAndOpen, openLinked],
     ),
@@ -241,6 +250,7 @@ export function App() {
       {isBackupOpen ? (
         <Backups onClose={() => setIsBackupOpen(false)} onRestored={() => location.reload()} />
       ) : null}
+      {isAboutOpen ? <About onClose={() => setIsAboutOpen(false)} /> : null}
       {/* an answer or a refusal: either way the core has spoken, and Home shows which */}
       {isSplashOpen ? <Splash isReady={status !== 'loading'} onDone={closeSplash} /> : null}
     </WindowSky>

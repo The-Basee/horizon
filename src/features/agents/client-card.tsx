@@ -53,6 +53,8 @@ export function ClientCard({ icon: Icon, name, hint, text, state }: ClientCardPr
       <div className="flex items-center gap-3 rounded-lg bg-background px-3.5 py-2">
         <code
           ref={code}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a long text is read to its end with the arrow keys
+          tabIndex={0}
           className="min-w-0 flex-1 select-text overflow-x-auto whitespace-nowrap font-mono text-[12px] leading-5"
         >
           {text}
