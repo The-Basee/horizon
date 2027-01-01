@@ -38,7 +38,7 @@ In a hackathon, the jury expects a system design diagram. The team has to produc
 You describe. Horizon draws.
 
 <p align="center">
-  <img src="docs/assets/how-it-works.webp" alt="Seven short lines such as 'api > postgres: SQL' become a diagram with groups, icons and labelled arrows" width="100%">
+  <img src="docs/assets/how-it-works.webp" alt="Seven short lines such as 'api > postgres: SQL' become a diagram with icons and labelled arrows" width="100%">
 </p>
 
 - **Automatic layout.** Components, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
