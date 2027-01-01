@@ -26,15 +26,21 @@ function fakeRust(view: Record<string, unknown> = {}) {
     waiting: [] as { id: number; diagram_id: string }[],
     answers: [] as { id: number; drawn: Drawn | null }[],
     saved: [] as unknown[],
+    replaced: 0,
   }
   mockIPC(
     (command, args) => {
       if (command === 'drawing_requests') return [...rust.waiting]
       if (command === 'get_diagram') {
         if ((args as { diagramId: string }).diagramId === 'gone') throw new Error('not found')
+        if (rust.replaced) return { diagram: DIAGRAM, revision: 4 }
         return { diagram: DIAGRAM, revision: 3, ...view }
       }
       if (command === 'get_drawing') return []
+      if (command === 'replace_groups') {
+        rust.replaced += 1
+        return true
+      }
       if (command === 'save_layout') rust.saved.push(args)
       if (command === 'answer_drawing') {
         const answer = args as { id: number; drawn: Drawn | null }
@@ -98,4 +104,14 @@ it('answers every agent, also when a diagram cannot be read or placed', async ()
       { id: 2, drawn: null },
     ]),
   )
+})
+
+it('turns the groups of an older diagram into rectangles before it draws it', async () => {
+  const rust = fakeRust({ diagram: { ...DIAGRAM, groups: [{ id: 'g', name: 'Server' }] } })
+  rust.waiting = [{ id: 1, diagram_id: 'd' }]
+
+  stop = followDrawings()
+
+  await vi.waitFor(() => expect(rust.answers[0]?.drawn?.revision).toBe(4))
+  expect(rust.replaced).toBe(1)
 })
