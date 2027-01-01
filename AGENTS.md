@@ -58,6 +58,7 @@ A folder appears with its first file: the issue that needs it creates it.
 | `pnpm check` | the one gate: AI environment, format, lint, architecture, types, tests, build |
 | `pnpm test` | Vitest, then `cargo test --workspace` |
 | `pnpm bench` | lay out the 20 benchmarks in both directions; fails on a layout defect |
+| `node scripts/perf.mjs` | measure a release build against its limits and the saved values ([perf](perf/README.md)) |
 | `pnpm new:feature <name>` | create an interface feature |
 | `pnpm new:crate lib <name>` | create a Rust library, or a program with `bin` |
 | `pnpm kit:build` | build `kit/kit.db` and `kit/preview.html` from `kit/packs/` ([kit](kit/README.md)) |

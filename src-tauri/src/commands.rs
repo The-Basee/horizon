@@ -60,10 +60,7 @@ pub fn app_info() -> AppInfo {
 /// What to paste in an AI client.
 #[tauri::command]
 pub fn agent_setup(handle: AppHandle) -> Answer<AgentSetup> {
-    let data = handle
-        .path()
-        .app_data_dir()
-        .map_err(|error| AppError::internal(&error))?;
+    let data = crate::data_folder(&handle).map_err(|error| AppError::internal(&error))?;
     agents::setup(&data).map_err(|error| AppError::internal(&error))
 }
 
@@ -267,14 +264,19 @@ pub async fn restore_backup(handle: AppHandle, app: State<'_, App>, name: String
 
 /// The Downloads folder, then the one of the app.
 fn backup_folders(handle: &AppHandle) -> Answer<[PathBuf; 2]> {
-    let data = handle
-        .path()
-        .app_data_dir()
-        .map_err(|error| AppError::internal(&error))?;
+    let data = crate::data_folder(handle).map_err(|error| AppError::internal(&error))?;
     Ok([downloads(handle)?, data.join("backups")])
 }
 
 fn downloads(handle: &AppHandle) -> Answer<PathBuf> {
+    #[cfg(feature = "perf")]
+    return crate::data_folder(handle).map_err(|error| AppError::internal(&error));
+    #[cfg(not(feature = "perf"))]
+    downloads_of_the_person(handle)
+}
+
+#[cfg(not(feature = "perf"))]
+fn downloads_of_the_person(handle: &AppHandle) -> Answer<PathBuf> {
     let paths = handle.path();
     // some Linux systems have no Downloads folder
     paths

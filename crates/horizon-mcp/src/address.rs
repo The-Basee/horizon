@@ -28,6 +28,10 @@ mod place {
         /// # Errors
         /// When the system does not say where the files of the person are.
         pub fn of_this_person() -> io::Result<Self> {
+            #[cfg(feature = "perf")]
+            if let Some(folder) = std::env::var_os("HORIZON_DATA_DIR") {
+                return Ok(Self::in_folder(PathBuf::from(folder).join("agent")));
+            }
             Ok(Self::in_folder(home()?))
         }
 
@@ -110,6 +114,10 @@ mod place {
         /// # Errors
         /// When the system does not say who the person is.
         pub fn of_this_person() -> io::Result<Self> {
+            #[cfg(feature = "perf")]
+            if let Some(folder) = std::env::var_os("HORIZON_DATA_DIR") {
+                return Ok(Self::in_folder(PathBuf::from(folder).join("agent")));
+            }
             let person = std::env::var("USERNAME").map_err(io::Error::other)?;
             Ok(Self(format!(r"\\.\pipe\horizon-{person}")))
         }

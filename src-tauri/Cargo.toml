@@ -11,6 +11,10 @@ publish.workspace = true
 # a library and a program with one name collide on Windows
 name = "horizon_lib"
 
+[features]
+# only for scripts/perf.mjs, never shipped: the script gives the folder of the data and plays the person in the window
+perf = ["horizon-mcp/perf"]
+
 [build-dependencies]
 tauri-build.workspace = true
 

@@ -10,6 +10,8 @@ mod error;
 mod events;
 mod folders;
 mod layout_bridge;
+#[cfg(feature = "perf")]
+mod perf;
 #[cfg(target_os = "linux")]
 mod pinch;
 mod tray;
@@ -132,27 +134,43 @@ fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
     }
 }
 
+#[cfg(not(feature = "perf"))]
+fn data_folder(app: &tauri::AppHandle) -> tauri::Result<PathBuf> {
+    app.path().app_data_dir()
+}
+
+#[cfg(feature = "perf")]
+fn data_folder(_: &tauri::AppHandle) -> tauri::Result<PathBuf> {
+    perf::folder()
+}
+
 /// Opens the app and returns when it stops.
 ///
 /// # Errors
 /// When the window cannot be created, or the system gives no folder for the data.
 pub fn run() -> tauri::Result<()> {
     let registered = registered();
-    let app = tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    let builder = if cfg!(feature = "perf") {
+        // a measured copy runs beside the one of the person
+        builder
+    } else {
         // first, so that a second copy stops before it does anything
-        .plugin(tauri_plugin_single_instance::init(|app, options, _| {
+        builder.plugin(tauri_plugin_single_instance::init(|app, options, _| {
             // two agents may start the app at the same moment: that is not a person who opens it
             if !options.iter().any(|option| option == background::OPTION) {
                 background::show(app);
             }
         }))
+    };
+    let app = builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .invoke_handler(registered.invoke_handler())
         .setup(move |app| {
             registered.mount_events(app)?;
             let handle = app.handle().clone();
-            let folder = app.path().app_data_dir()?;
+            let folder = data_folder(app.handle())?;
             let (folders, changes) = Folders::new();
             let changed = folders.clone();
             let state = App::open(&folder, &kit_file(app)?, move |change| {
@@ -175,7 +193,10 @@ pub fn run() -> tauri::Result<()> {
             app.manage(Dropped::default());
             app.manage(commands::StopImport::default());
             if let Some(window) = app.config().app.windows.first() {
-                WebviewWindowBuilder::from_config(app.handle(), window)?
+                let window = WebviewWindowBuilder::from_config(app.handle(), window)?;
+                #[cfg(feature = "perf")]
+                let window = perf::play(window)?;
+                window
                     // on Linux, a pasted image can be read in no other way
                     .enable_clipboard_access()
                     // macOS draws its buttons over the interface. Elsewhere the interface has its own, in place of a bar

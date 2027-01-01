@@ -7,6 +7,10 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[features]
+# only for scripts/perf.mjs, never shipped: the socket is in the folder that the script gives
+perf = []
+
 [dependencies]
 horizon-core.workspace = true
 interprocess.workspace = true

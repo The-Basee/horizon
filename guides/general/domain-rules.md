@@ -109,4 +109,5 @@ These five rules are the exam of the product (FR-LAY-002). A diagram that breaks
 - Text in any language works in a diagram, Arabic and right-to-left included (E-06). The interface is in English.
 - A deleted project stays in the trash for **30** days. Before a database upgrade, a copy is made (FR-DAT-003).
 - Speed: **40** components and **60** connections laid out in **1 s**; kit search in **100 ms**; PNG at 2× in **3 s**; start in **2 s**.
-  Installer at most **60 MB**.
+  Installer at most **60 MB**. Measured by `node scripts/perf.mjs` ([perf](../../perf/README.md)).
+- Over **100** components the canvas proposes to split the diagram (E-07).

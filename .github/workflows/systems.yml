@@ -49,6 +49,18 @@ jobs:
       - run: pnpm bench
       - run: pnpm build
       - run: pnpm build:site
+  # speed and size against perf/baseline.json: perf/README.md
+  perf:
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: ./.github/actions/setup
+      - run: command -v xvfb-run || { echo "::error::Run this once on the server, sudo apt-get install -y xvfb"; exit 1; }
+      - run: xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" node scripts/perf.mjs
+      # what to save in perf/baseline.json when a change is wanted
+      - if: always()
+        run: cat "${CARGO_TARGET_DIR:-target}/perf/results.json"
   # known problems of what others wrote, and its licences: docs/security.md
   dependencies:
     runs-on: [self-hosted, Linux]
