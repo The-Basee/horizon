@@ -2,9 +2,8 @@ import type { Diagram, ItemId, Mark } from '@/ipc'
 import type { Geometry } from '@/layout'
 import { parentsOf } from '@/layout/tree'
 import { union } from '@/scene/mark-bounds'
-import type { Heading } from '@/scene/title'
 
-export type Drawn = { diagram: Diagram; geometry: Geometry; marks: Mark[]; heading?: Heading }
+export type Drawn = { diagram: Diagram; geometry: Geometry; marks: Mark[] }
 
 const NOWHERE = { x: 0, y: 0, w: 0, h: 0 }
 

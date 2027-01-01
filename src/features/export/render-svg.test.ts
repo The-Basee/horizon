@@ -14,17 +14,21 @@ const drawing = {
   },
   theme: 'dark' as const,
   assets: {},
-  heading: { title: ['Shop & co'], subtitle: [] },
 }
 
-it('writes the title, the names and a margin around the diagram', async () => {
+it('names the picture, and writes a margin around the diagram', async () => {
   const svg = await renderSvg(drawing)
 
   const page = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement
   expect(page.querySelector('title')?.textContent).toBe('Shop & co')
   expect(page.querySelector('desc')?.textContent).toBe('API')
-  // 32 on each side, and the title above
-  expect(page.getAttribute('viewBox')).toBe('-22 -66 248 178')
+  // the title is not in the picture
+  expect([...page.querySelectorAll('text')].map(({ textContent }) => textContent)).toEqual([
+    'A',
+    'API',
+  ])
+  // 32 on each side
+  expect(page.getAttribute('viewBox')).toBe('-22 -12 248 124')
   expect(page.getAttribute('width')).toBe('248')
 })
 

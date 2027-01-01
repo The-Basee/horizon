@@ -8,7 +8,6 @@ import { Label } from './label.tsx'
 import { type Assets, iconOf } from './picture.tsx'
 import { SceneDefs } from './scene-defs.tsx'
 import { type ThemeName, themes } from './theme.ts'
-import { type Heading, Title } from './title.tsx'
 
 interface SceneProps {
   diagram: Diagram
@@ -17,14 +16,13 @@ interface SceneProps {
   assets: Assets
   /** Starts every id, so that two pictures on one page do not mix. */
   idPrefix: string
-  heading?: Heading
 }
 
 /**
  * A whole diagram as SVG elements, for the canvas and for the export: attributes only, no class and
  * no hook. An item that the geometry does not have yet is left out.
  */
-export function Scene({ diagram, geometry, theme: name, assets, idPrefix, heading }: SceneProps) {
+export function Scene({ diagram, geometry, theme: name, assets, idPrefix }: SceneProps) {
   const theme = themes[name]
   const { boxes, groups, routes, text } = geometry
   const parents = parentsOf(diagram)
@@ -63,7 +61,6 @@ export function Scene({ diagram, geometry, theme: name, assets, idPrefix, headin
           />
         ) : null
       })}
-      {heading ? <Title heading={heading} bounds={geometry.bounds} theme={theme} /> : null}
     </g>
   )
 }

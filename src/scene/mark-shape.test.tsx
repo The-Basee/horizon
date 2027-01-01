@@ -65,16 +65,6 @@ it('takes the space of the drawing alone when there is no component', () => {
   expect(drawnPicture({ diagram: {}, geometry: EMPTY }, []).geometry.bounds).toEqual(EMPTY.bounds)
 })
 
-it('title_in_bounds: a title that is too wide takes two lines, then is cut', () => {
-  const geometry = { ...EMPTY, bounds: { x: 0, y: 0, w: 184, h: 60 } }
-  const title = 'Questions on every company document of the last ten years'
-
-  const { heading } = drawnPicture({ diagram: { title, subtitle: ' ' }, geometry }, [])
-
-  // without a canvas, a letter of 24 px is 14.4 wide: 12 of them fit
-  expect(heading).toEqual({ title: ['Questions on', 'every compa…'], subtitle: [] })
-})
-
 it('turns an elbow along its longer side, and not when it is flat', () => {
   const bend = at(50, 20)
   expect(cornersOf({ start: at(0, 0), bend, end: at(100, 40) })).toEqual([at(50, 0), at(50, 40)])
