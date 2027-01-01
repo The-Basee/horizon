@@ -5,8 +5,6 @@
 <p align="center">
   <a href="PRD-V0.md"><strong>PRD V0</strong></a>
   ·
-  <a href="PRD.md">Full product PRD</a>
-  ·
   <a href="docs/issues/README.md">Work plan</a>
   ·
   <a href="https://github.com/The-Basee/horizon/issues">Issues</a>
@@ -43,7 +41,7 @@ You describe. Horizon draws.
   <img src="docs/assets/how-it-works.webp" alt="Seven short lines such as 'api > postgres: SQL' become a diagram with groups, icons and labelled arrows" width="100%">
 </p>
 
-- **Automatic layout.** Components, groups, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
+- **Automatic layout.** Components, arrows and labels are placed for you, without overlaps. What you move by hand stays where you put it.
 - **A complete kit.** Technologies, clouds, generic components and illustrations, found by typing their name. You can also import your own icons, without a limit.
 - **Made for AI agents.** A local MCP server lets Claude Code, Cursor and other clients build and edit the diagram. The agent never has to guess a position.
 - **`arch.md` beside the diagram.** The explanation and the picture stay together, in your repository.
@@ -59,13 +57,7 @@ You describe. Horizon draws.
 
 ## A look at the app
 
-An AI agent draws Horizon's own architecture, in the real app:
-
-<p align="center">
-  <img src="docs/assets/agent-draws.webp" alt="An AI agent adds components, groups and arrows to a diagram, and Horizon places them as they arrive" width="100%">
-</p>
-
-The next pictures are the design that the app follows.
+These pictures are the design that the app follows.
 
 <p align="center">
   <img src="docs/assets/screenshot-editor.webp" alt="The editor: the document on the left and the diagram on the right" width="100%">
@@ -114,7 +106,7 @@ Open **Connect an AI agent** in the app and copy the line for your client. Then 
   <img src="docs/assets/how-it-is-built.png" alt="The developer draws in the interface, and an AI agent goes through horizon-mcp. Both reach the core, which writes the projects in SQLite, and arch.md and the SVG in your repository" width="100%">
 </p>
 
-An agent drew it with Horizon: `pnpm readme:film` makes it again, with the animation above.
+An agent drew it with Horizon: `pnpm readme:film` makes it again.
 
 **Tech stack:** Tauri 2, Rust, SQLite, React, TypeScript, React Flow and ELK. The reasons for each choice are in [PRD V0, section 6](PRD-V0.md#6-tech-stack).
 
