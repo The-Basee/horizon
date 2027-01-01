@@ -69,6 +69,9 @@ jobs:
           path: e2e/results
   # speed and size against perf/baseline.json: perf/README.md
   perf:
+    # after the others, which would make it slower. Also when one of them failed
+    needs: [rust-tests, build, web-tests, dependencies]
+    if: ${{ !cancelled() }}
     runs-on: [self-hosted, Linux]
     timeout-minutes: 60
     steps:

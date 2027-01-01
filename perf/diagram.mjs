@@ -20,7 +20,17 @@ export function operationsFor(count) {
     addGroups(undefined)
     for (const component of components) add('add_component', component)
     for (const { id, from, to, ...connection } of dense.connections)
-      if (kept.has(from) && kept.has(to)) connections.push({ op: 'connect', from: ref(from), to: ref(to), ...connection })
+      if (kept.has(from) && kept.has(to)) connections.push({ op: 'connect', ref: ref(id), from: ref(from), to: ref(to), ...connection })
   }
   return { items, connections }
+}
+
+/** The same diagram as the layout reads it. Each `ref` is its id, until the app gives the real one. */
+export function diagramOf({ items, connections }) {
+  const list = (of, operation) => of.filter(({ op }) => op === operation).map(({ op, ref, ...item }) => ({ id: ref, ...item }))
+  return {
+    groups: list(items, 'add_group'),
+    components: list(items, 'add_component'),
+    connections: list(connections, 'connect'),
+  }
 }

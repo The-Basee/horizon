@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { parseArgs } from 'node:util'
 import { LIMITS, median, problems } from '../perf/compare.mjs'
-import { operationsFor } from '../perf/diagram.mjs'
+import { diagramOf, operationsFor } from '../perf/diagram.mjs'
 
 const { values: options } = parseArgs({
   options: {
@@ -21,11 +21,11 @@ const { values: options } = parseArgs({
 if (process.platform === 'win32') throw new Error('this script finds the processes of the app as macOS and Linux show them')
 
 const RUNS = 5
-/** One start of the app, with all it has to do. */
-const LONGEST_MS = 40_000
 const PROGRAMS = resolve(process.env.CARGO_TARGET_DIR ?? 'target', 'perf')
 const BASELINE = 'perf/baseline.json'
 const computer = process.env.CI ? 'ci' : cpus()[0].model
+/** One start of the app, with all it has to do. The server draws without a graphics card, beside other jobs. */
+const LONGEST_MS = computer === 'ci' ? 300_000 : 40_000
 const run = (command, args) => execFileSync(command, args, { stdio: ['ignore', 'inherit', 'inherit'] })
 const wait = (ms) => new Promise((next) => setTimeout(next, ms))
 
@@ -174,7 +174,7 @@ function calculate() {
 }
 
 async function layouts() {
-  const { layoutInNode, readBenchmark } = await import('../benchmarks/layout.ts')
+  const { readBenchmark } = await import('../benchmarks/layout.ts')
   const { changeNames, layOutChange } = await import('../benchmarks/changes.ts')
   const dense = readBenchmark('l5-dense')
   await layoutInNode(dense)
@@ -184,13 +184,11 @@ async function layouts() {
     await layoutInNode(dense)
     layout.push(performance.now() - start)
   }
-  const slowest = []
-  for (const name of changeNames) {
-    const times = []
-    for (let turn = 0; turn < 3; turn++) times.push((await layOutChange(name)).ms)
-    slowest.push(median(times))
-  }
-  return { layout: median(layout), change: Math.max(...slowest) }
+  // in rounds: something else that runs for a moment is then in one time of a change, and not in all
+  const times = changeNames.map(() => [])
+  for (let turn = 0; turn < RUNS; turn++)
+    for (const [index, name] of changeNames.entries()) times[index].push((await layOutChange(name)).ms)
+  return { layout: median(layout), change: Math.max(...times.map(median)) }
 }
 
 /** The processes of the app. macOS starts the ones of the web view, so they are not its children: they are the new ones. */
@@ -238,7 +236,12 @@ async function measureMemory(minutes, seeded) {
   }
 }
 
-const diagrams = [40, 100, 500].map((count) => ({ count, ...operationsFor(count) }))
+const { layoutInNode } = await import('../benchmarks/layout.ts')
+const diagrams = []
+for (const count of [40, 100, 500]) {
+  const operations = operationsFor(count)
+  diagrams.push({ count, ...operations, geometry: JSON.stringify(await layoutInNode(diagramOf(operations))) })
+}
 const { place: seeded } = await play(null, { kind: 'seed', diagrams })
 
 const now = { commit: execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(), computer, values: {} }
