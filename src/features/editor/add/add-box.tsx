@@ -3,7 +3,7 @@ import { useDiagramStore } from '@/stores/diagram-store'
 import { connectDrop } from '../draw/drop'
 import { useToolStore } from '../draw/tool-store'
 import type { Apply } from '../panel/hooks/use-save'
-import { addOperations, around, NEW } from './operations'
+import { addOperations, NEW } from './operations'
 import { SearchBox } from './search-box'
 
 interface AddBoxProps {
@@ -18,9 +18,10 @@ interface AddBoxProps {
 export function AddBox({ projectId, selection, apply, onAdded, onClose }: AddBoxProps) {
   const diagram = useDiagramStore((state) => state.diagram)
   const dropped = useToolStore((state) => state.dropped)
-  const { group, from } = dropped
-    ? { group: dropped.group, from: [dropped.from] }
-    : around(diagram ?? {}, selection)
+  // an item that was removed meanwhile is left out
+  const from = dropped
+    ? [dropped.from]
+    : selection.filter((id) => diagram?.components?.some((item) => item.id === id))
   return (
     <SearchBox
       mode="add"
@@ -29,7 +30,7 @@ export function AddBox({ projectId, selection, apply, onAdded, onClose }: AddBox
       projectId={projectId}
       connects={dropped ? 'always' : from.length > 0 ? 'with-shift' : 'never'}
       onChoose={async ({ text, hit, isConnected }) => {
-        const operations = addOperations({ text, hit, group, from: isConnected ? from : [] })
+        const operations = addOperations({ text, hit, from: isConnected ? from : [] })
         const { [NEW]: id } = await apply(operations)
         connectDrop()
         if (id) onAdded(id)

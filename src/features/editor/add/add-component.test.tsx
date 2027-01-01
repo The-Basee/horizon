@@ -180,20 +180,6 @@ it('connects from each selected item', async () => {
   ])
 })
 
-it('joins the group of the selected item', async () => {
-  await open({
-    groups: [{ id: 'server', name: 'Server' }],
-    components: [{ ...API, group: 'server' }],
-  })
-  fireEvent.click(await node('API'))
-
-  await userEvent.keyboard('aredis')
-  await option(/Redis/)
-  await userEvent.keyboard('{Enter}')
-
-  await waitFor(() => expect(rust.batches).toMatchObject([[{ group: 'server' }]]))
-})
-
 it('keeps a name that does not exist, as a generic component', async () => {
   await open()
 

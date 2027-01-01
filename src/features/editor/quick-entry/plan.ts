@@ -1,4 +1,4 @@
-import type { Component, Diagram, Group, ItemId, KitHit, Operation } from '@/ipc'
+import type { Component, Diagram, ItemId, KitHit, Operation } from '@/ipc'
 import { nameOf } from '../add/operations'
 import type { Item, Line } from './parse'
 
@@ -11,15 +11,11 @@ export type Choices = Readonly<Record<string, ItemId>>
 export type Entry = {
   id: ItemId
   isNew: boolean
-  isGroup: boolean
   name: string
   /** What finds it: its name, and what was typed for a new one. */
   forms: string[]
   icon: string | null | undefined
   subtitle: string | null | undefined
-  /** Where it is, or where the text puts it. */
-  group: ItemId | null
-  isMoved: boolean
   isRenewed: boolean
 }
 export type Question = { key: string; name: string; candidates: Entry[]; chosen: Entry | undefined }
@@ -29,7 +25,6 @@ export type Plan = {
   used: Entry[]
   /** More than one item has the name: nothing is created before the person chooses. */
   questions: Question[]
-  nameOfGroup: (id: ItemId | null) => string | null
 }
 
 /** Packs of drawings and not of products: what was typed says more than the name of the icon. */
@@ -51,10 +46,7 @@ export function namesOf(lines: Line[]): string[] {
 
 /** One batch for all the lines, so that one undo takes everything back. */
 export function planOf(lines: Line[], diagram: Diagram, hits: Hits, choices: Choices): Plan {
-  const entries = [
-    ...(diagram.groups ?? []).map((group) => known(group, true)),
-    ...(diagram.components ?? []).map((component) => known(component, false)),
-  ]
+  const entries = (diagram.components ?? []).map(known)
   const used = new Set<Entry>()
   const questions = new Map<string, Question>()
 
@@ -65,51 +57,25 @@ export function planOf(lines: Line[], diagram: Diagram, hits: Hits, choices: Cho
     questions.set(key, { key, name, candidates, chosen })
     return chosen ?? candidates[0]
   }
-  const add = (entry: Pick<Entry, 'name' | 'icon' | 'isGroup'>, typed: string): Entry => {
-    const { name, isGroup } = entry
-    const count = entries.filter((other) => other.isNew && other.isGroup === isGroup).length
-    const forms = [normal(typed), normal(name)]
-    const id = `${isGroup ? 'g' : 'c'}${count}`
-    const flags = { isNew: true, isMoved: false, isRenewed: false }
-    const added = { ...entry, id, forms, subtitle: null, group: null, ...flags }
+  const add = (entry: Pick<Entry, 'name' | 'icon'>, typed: string): Entry => {
+    const id = `c${entries.filter(({ isNew }) => isNew).length}`
+    const forms = [normal(typed), normal(entry.name)]
+    const added = { ...entry, id, forms, subtitle: null, isNew: true, isRenewed: false }
     entries.push(added)
     return added
   }
 
-  const groupOf = (name: string): Entry => {
-    const same = entries.filter(({ isGroup, forms }) => isGroup && forms.includes(normal(name)))
-    const group =
-      choose(`group ${normal(name)}`, name, same) ?? add({ name, icon: null, isGroup: true }, name)
-    used.add(group)
-    return group
-  }
-
-  const entryOf = ({ name, subtitle, group: groupName }: Item): Entry => {
-    const group = groupName === null ? null : groupOf(groupName)
+  const entryOf = ({ name, subtitle }: Item): Entry => {
     const hit = hits.get(name)
     const product = hit && !DRAWINGS.includes(hit.pack ?? '') ? hit : null
-    // with a group: what is already in it, then what is in no group
-    const fits = (found: Entry[]) => {
-      if (!group) return found
-      const inside = found.filter((entry) => entry.group === group.id)
-      return inside.length > 0 ? inside : found.filter((entry) => !entry.group && entry !== group)
-    }
     const finalName = nameOf(name, product)
     const asked = [normal(name), normal(finalName)]
-    const byName = fits(entries.filter(({ forms }) => forms.some((form) => asked.includes(form))))
+    const byName = entries.filter(({ forms }) => forms.some((form) => asked.includes(form)))
     // with a version, another component of the same product is not what was asked
-    const byIcon = fits(
-      entries.filter(({ icon }) => finalName === product?.name && icon === product.key),
-    )
+    const byIcon = entries.filter(({ icon }) => finalName === product?.name && icon === product.key)
     const same = byName.length > 0 ? byName : byIcon
-    const entry =
-      choose(`${group?.id ?? ''} ${normal(name)}`, name, same) ??
-      add({ name: finalName, icon: hit?.key, isGroup: false }, name)
-    if (group && entry.group !== group.id) {
-      entry.group = group.id
-      entry.isMoved = true
-    }
-    if (subtitle && !entry.isGroup && entry.subtitle !== subtitle) {
+    const entry = choose(normal(name), name, same) ?? add({ name: finalName, icon: hit?.key }, name)
+    if (subtitle && entry.subtitle !== subtitle) {
       entry.subtitle = subtitle
       entry.isRenewed = true
     }
@@ -126,38 +92,21 @@ export function planOf(lines: Line[], diagram: Diagram, hits: Hits, choices: Cho
     )
   })
   const operations = [
-    ...entries.flatMap(groupOperation),
     ...entries.flatMap(componentOperation),
     ...entries.flatMap(changeOperations),
     ...connections,
   ]
-  const nameOfGroup = (id: ItemId | null) => entries.find((entry) => entry.id === id)?.name ?? null
-  return { operations, used: [...used], questions: [...questions.values()], nameOfGroup }
+  return { operations, used: [...used], questions: [...questions.values()] }
 }
 
-function known(item: Component | Group, isGroup: boolean): Entry {
-  const { id, name, icon, group = null } = item
-  const subtitle = 'subtitle' in item ? item.subtitle : null
-  const flags = { isNew: false, isMoved: false, isRenewed: false }
-  return { id, name, icon, group, subtitle, isGroup, forms: [normal(name)], ...flags }
+function known({ id, name, icon, subtitle }: Component): Entry {
+  return { id, name, icon, subtitle, forms: [normal(name)], isNew: false, isRenewed: false }
 }
 
-function groupOperation({ id, name, isNew, isGroup }: Entry): Operation[] {
-  return isNew && isGroup ? [{ op: 'add_group', ref: id, name }] : []
+function componentOperation({ id, name, subtitle, icon, isNew }: Entry): Operation[] {
+  return isNew ? [{ op: 'add_component', ref: id, name, subtitle, icon }] : []
 }
 
-function componentOperation({ id, name, subtitle, icon, group, ...entry }: Entry): Operation[] {
-  if (!entry.isNew || entry.isGroup) return []
-  return [{ op: 'add_component', ref: id, name, subtitle, icon, group }]
-}
-
-/** After everything new is there: an item can go in a group of the same text. */
-function changeOperations({ id, group, subtitle, ...entry }: Entry): Operation[] {
-  if (entry.isNew && !entry.isGroup) return []
-  return [
-    ...(entry.isMoved ? [{ op: 'move_to_group', target: id, group } as const] : []),
-    ...(entry.isRenewed
-      ? [{ op: 'update_component', target: id, patch: { subtitle } } as const]
-      : []),
-  ]
+function changeOperations({ id, subtitle, isNew, isRenewed }: Entry): Operation[] {
+  return !isNew && isRenewed ? [{ op: 'update_component', target: id, patch: { subtitle } }] : []
 }

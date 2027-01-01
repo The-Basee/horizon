@@ -2,7 +2,7 @@ import { Kbd } from '@/components/ui/kbd'
 import type { ItemId } from '@/ipc'
 import { ItemIcon } from '../panel/item-icon'
 import type { Problem } from './parse'
-import type { Entry, Plan } from './plan'
+import type { Plan } from './plan'
 
 interface PreviewProps {
   id: string
@@ -24,10 +24,6 @@ export function Preview(props: PreviewProps) {
     ? `${hasManyLines ? `Line ${problem.line}, c` : 'C'}olumn ${problem.column}: ${problem.message}.`
     : null
   const connections = plan?.operations.filter(({ op }) => op === 'connect').length ?? 0
-  const detailOf = ({ subtitle, group, isGroup }: Entry) => {
-    const holder = plan?.nameOfGroup(group)
-    return [isGroup && 'group', subtitle, holder && `in ${holder}`].filter(Boolean).join(', ')
-  }
   if (!plan && !where && !failure) return null
   return (
     <div
@@ -58,7 +54,7 @@ export function Preview(props: PreviewProps) {
                 </span>
                 <span className="min-w-0 truncate font-medium">{entry.name}</span>
                 <span className="ms-auto max-w-32 truncate text-muted-foreground text-xs">
-                  {detailOf(entry)}
+                  {entry.subtitle}
                 </span>
               </li>
             ))}
@@ -79,7 +75,7 @@ export function Preview(props: PreviewProps) {
                 >
                   <span className="truncate">{entry.name}</span>
                   <span className="ms-auto max-w-40 truncate text-muted-foreground text-xs">
-                    {detailOf(entry) || 'in no group'}
+                    {entry.subtitle || 'no subtitle'}
                   </span>
                 </button>
               ))}
