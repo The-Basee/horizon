@@ -1,4 +1,5 @@
-//! The window opens where it was, with its size. What is right on the screens of today is a rule of `horizon-core`.
+//! The window opens over the whole screen. Made smaller, it is where it was, with its size: what is right on the screens
+//! of today is a rule of `horizon-core`.
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
@@ -21,8 +22,8 @@ const STILL: Duration = Duration::from_millis(500);
 pub struct Place {
     /// Goes up at each move, so that an older wait ends without an effect.
     moves: AtomicU64,
-    /// Windows shows a window that is maximised: it waits for the first time that it is shown.
-    opens_maximized: AtomicBool,
+    /// It was shown once, over the whole screen. After that, the person decides.
+    was_shown: AtomicBool,
 }
 
 /// Before the window is shown. When this fails, it opens as on the first day.
@@ -34,7 +35,7 @@ pub fn restore(window: &WebviewWindow, config: &WindowConfig) {
 
 fn try_restore(window: &WebviewWindow, config: &WindowConfig) -> Result<(), AppError> {
     let failed = |error| AppError::internal(&error);
-    let WindowPlace { spot, is_maximized } = window::last(&*window.state::<App>().db()?)?;
+    let WindowPlace { spot, .. } = window::last(&*window.state::<App>().db()?)?;
     let screens = window.available_monitors().map_err(failed)?;
     let main = window.primary_monitor().map_err(failed)?;
     if let (Some(spot), Some(main)) = (spot, main.as_ref().or(screens.first())) {
@@ -46,15 +47,17 @@ fn try_restore(window: &WebviewWindow, config: &WindowConfig) -> Result<(), AppE
             .set_size(LogicalSize::new(size.width, size.height))
             .map_err(failed)?;
     }
-    let place = window.state::<Place>();
-    place.opens_maximized.store(is_maximized, Ordering::Relaxed);
     Ok(())
 }
 
-/// Call it each time the window is about to be shown.
+/// Call it each time the window is about to be shown, and not before: Windows shows a window that is maximised.
 pub fn maximize_once(window: &WebviewWindow) -> tauri::Result<()> {
-    let place = window.state::<Place>();
-    if place.opens_maximized.swap(false, Ordering::Relaxed) {
+    let was_shown = window
+        .state::<Place>()
+        .was_shown
+        .swap(true, Ordering::Relaxed);
+    // the speed is compared at one size
+    if !was_shown && !cfg!(feature = "perf") {
         window.maximize()?;
     }
     Ok(())

@@ -111,5 +111,6 @@ export async function expectPicture(page: Page, file: string, reference: string)
     made ?? '',
     wanted ?? '',
   )
+  if (typeof different === 'string') throw new Error(`${file} is not like ${expected}: ${different}`)
   expect(different, `${file} is like ${expected}`).toBeLessThan(0.001)
 }

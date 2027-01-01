@@ -35,16 +35,16 @@ it('lets an agent start the app and draw, and the person sees it', async () => {
       { op: 'add_group', ref: 'server', name: 'Server' },
       { op: 'add_component', ref: 'api', name: 'REST API', icon: 'go', group: 'server' },
       { op: 'add_component', ref: 'db', name: 'Orders', icon: 'postgresql', group: 'server' },
-      { op: 'connect', from: 'api', to: 'db', label: 'SQL' },
+      { op: 'connect', from: 'api', to: 'db' },
     ],
   })
   expect(edited).toContain('revision')
-  expect(await agent.call('get_diagram', { project_id })).toMatch(
-    /"REST API" icon=go[\s\S]*"Orders" icon=postgresql[\s\S]*"SQL"/,
-  )
+  const text = await agent.call('get_diagram', { project_id })
+  expect(text).toMatch(/"REST API" icon=go[\s\S]*"Orders" icon=postgresql/)
+  const [, arrow] = /(#\w+) #\w+ > #\w+/.exec(text) ?? []
 
   await press(page, 'Online store')
-  await item(page, 'REST API to Orders: SQL').waitForExist()
+  await item(page, 'REST API to Orders').waitForExist()
   // it arrives while the person looks
   await agent.call('edit_diagram', {
     project_id,
@@ -54,4 +54,11 @@ it('lets an agent start the app and draw, and the person sees it', async () => {
   // every place is chosen again, whatever came first
   await agent.call('tidy_diagram', { project_id })
   await expectExport(page, place, 'agent.png')
+
+  // after the picture: each web view gives its own width to a text on an arrow
+  await agent.call('edit_diagram', {
+    project_id,
+    operations: [{ op: 'update_connection', target: arrow, patch: { label: 'SQL' } }],
+  })
+  await item(page, 'REST API to Orders: SQL').waitForExist()
 })
