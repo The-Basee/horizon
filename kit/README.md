@@ -81,10 +81,11 @@ The names of the files change between versions. Put the new list in `crates/hori
 
 ## Where the first packs come from
 
-- `generic`: `user`, `browser`, `mobile-app`, `server`, `service`, `database`, `scheduler`, `file`, `ai-model` and `api` are from
-  [Lucide](https://lucide.dev), with the line of 1.75 of the design ([licence](packs/generic/LICENSE-lucide.txt)). The 15 others are drawn
-  for Horizon in the same style: a page of 24, a line of 1.75, round ends.
-- `interface`: all of Lucide except the icons it will remove, made by `pnpm kit:import:interface` at the version of `lucide-react` in
+- `generic`: `browser`, `mobile-app`, `server`, `database`, `scheduler`, `file`, `ai-model` and `api` are from
+  [Lucide](https://lucide.dev), with the line of 1.75 of the design ([licence](packs/generic/LICENSE-lucide.txt)). 15 others are drawn
+  for Horizon in the same style: a page of 24, a line of 1.75, round ends. `user`, `users` and `service` are solid, in blue and violet: a thin
+  line looks empty at the size of a logo. They replace those of Lucide, which are in `renamed_from`.
+- `interface`: all of Lucide except the icons it will remove and the ones that `generic` replaces, made by `pnpm kit:import:interface` at the version of `lucide-react` in
   `package.json`. The names it had before, its tags and its categories are words of the search, not names: an agent that writes "storage" does
   not get one of these icons.
 - `illustrations`: 30 drawings made for Horizon: people, devices, buildings and places. A page of 160 by 120, a line of 2.5 with round ends, a

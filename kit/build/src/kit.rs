@@ -456,7 +456,7 @@ mod tests {
         let interface = packs.iter().find(|pack| pack.pack == "interface").unwrap();
 
         // all but the ones Lucide will remove
-        assert_eq!(interface.entries.len(), 2196);
+        assert_eq!(interface.entries.len(), 2190);
         // a tag of Lucide that stands for others is replaced by them
         let is_marker = |text: &String| text.starts_with('$') && text.len() > 1;
         for entry in &interface.entries {
@@ -470,7 +470,7 @@ mod tests {
 
         assert_eq!(
             count("SELECT count(*) FROM assets WHERE pack = 'generic'"),
-            25
+            26
         );
         assert_eq!(
             count("SELECT count(*) FROM assets WHERE pack = 'tech'"),

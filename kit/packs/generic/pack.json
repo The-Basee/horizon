@@ -9,14 +9,36 @@
         "person",
         "customer",
         "client",
-        "actor",
-        "people"
+        "actor"
       ],
       "category": "people",
       "light": "user.svg",
-      "source": "npm:lucide-static@1.97.0#user",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null,
+      "renamed_from": [
+        "lucide:user",
+        "lucide:user-round"
+      ]
+    },
+    {
+      "key": "users",
+      "name": "Users",
+      "aliases": [
+        "people",
+        "customers",
+        "clients",
+        "audience"
+      ],
+      "category": "people",
+      "light": "users.svg",
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null,
+      "renamed_from": [
+        "lucide:users",
+        "lucide:users-round"
+      ]
     },
     {
       "key": "browser",
@@ -71,13 +93,19 @@
       "aliases": [
         "microservice",
         "module",
-        "component"
+        "component",
+        "product",
+        "package"
       ],
       "category": "compute",
       "light": "service.svg",
-      "source": "npm:lucide-static@1.97.0#box",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
+      "source": "https://github.com/The-Basee/horizon/tree/develop/kit/packs/generic",
+      "licence": "MIT",
+      "terms_url": null,
+      "renamed_from": [
+        "lucide:box",
+        "lucide:package"
+      ]
     },
     {
       "key": "worker",

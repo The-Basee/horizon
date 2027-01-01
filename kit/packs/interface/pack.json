@@ -8559,28 +8559,6 @@
       "terms_url": "https://lucide.dev/license"
     },
     {
-      "key": "lucide:box",
-      "name": "Box",
-      "aliases": [
-        "cube",
-        "package",
-        "container",
-        "storage",
-        "geometry",
-        "3d",
-        "isometric",
-        "shapes",
-        "gaming",
-        "development",
-        "math"
-      ],
-      "category": "shapes",
-      "light": "box.svg",
-      "source": "npm:lucide-static@1.97.0#box",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
-    },
-    {
       "key": "lucide:boxes-linked",
       "name": "Boxes linked",
       "aliases": [
@@ -41550,37 +41528,6 @@
       "terms_url": "https://lucide.dev/license"
     },
     {
-      "key": "lucide:package",
-      "name": "Package",
-      "aliases": [
-        "box",
-        "container",
-        "storage",
-        "sealed",
-        "delivery",
-        "undelivered",
-        "unopened",
-        "packed",
-        "archive",
-        "zip",
-        "module",
-        "shipping",
-        "recipient",
-        "inventory",
-        "logistics",
-        "tracking",
-        "order",
-        "product",
-        "files",
-        "development"
-      ],
-      "category": "files",
-      "light": "package.svg",
-      "source": "npm:lucide-static@1.97.0#package",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
-    },
-    {
       "key": "lucide:paint-bucket",
       "name": "Paint bucket",
       "aliases": [
@@ -62888,33 +62835,6 @@
       "terms_url": "https://lucide.dev/license"
     },
     {
-      "key": "lucide:user-round",
-      "name": "User round",
-      "aliases": [
-        "user 2",
-        "user",
-        "people",
-        "identity",
-        "individual",
-        "personal",
-        "person",
-        "account",
-        "contact",
-        "profile",
-        "member",
-        "client",
-        "participant",
-        "guest",
-        "customer",
-        "username"
-      ],
-      "category": "account",
-      "light": "user-round.svg",
-      "source": "npm:lucide-static@1.97.0#user-round",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
-    },
-    {
       "key": "lucide:user-search",
       "name": "User search",
       "aliases": [
@@ -63112,32 +63032,6 @@
       "terms_url": "https://lucide.dev/license"
     },
     {
-      "key": "lucide:user",
-      "name": "User",
-      "aliases": [
-        "user",
-        "people",
-        "identity",
-        "individual",
-        "personal",
-        "person",
-        "account",
-        "contact",
-        "profile",
-        "member",
-        "client",
-        "participant",
-        "guest",
-        "customer",
-        "username"
-      ],
-      "category": "account",
-      "light": "user.svg",
-      "source": "npm:lucide-static@1.97.0#user",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
-    },
-    {
       "key": "lucide:users-collaboration",
       "name": "Users collaboration",
       "aliases": [
@@ -63318,71 +63212,6 @@
       "category": "account",
       "light": "users-round-plus.svg",
       "source": "npm:lucide-static@1.97.0#users-round-plus",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
-    },
-    {
-      "key": "lucide:users-round",
-      "name": "Users round",
-      "aliases": [
-        "users 2",
-        "user",
-        "people",
-        "identity",
-        "individual",
-        "personal",
-        "person",
-        "account",
-        "contact",
-        "profile",
-        "member",
-        "client",
-        "participant",
-        "guest",
-        "customer",
-        "username",
-        "group",
-        "members",
-        "membership",
-        "community",
-        "audience",
-        "collection"
-      ],
-      "category": "account",
-      "light": "users-round.svg",
-      "source": "npm:lucide-static@1.97.0#users-round",
-      "licence": "ISC",
-      "terms_url": "https://lucide.dev/license"
-    },
-    {
-      "key": "lucide:users",
-      "name": "Users",
-      "aliases": [
-        "user",
-        "people",
-        "identity",
-        "individual",
-        "personal",
-        "person",
-        "account",
-        "contact",
-        "profile",
-        "member",
-        "client",
-        "participant",
-        "guest",
-        "customer",
-        "username",
-        "group",
-        "members",
-        "membership",
-        "community",
-        "audience",
-        "collection"
-      ],
-      "category": "account",
-      "light": "users.svg",
-      "source": "npm:lucide-static@1.97.0#users",
       "licence": "ISC",
       "terms_url": "https://lucide.dev/license"
     },
