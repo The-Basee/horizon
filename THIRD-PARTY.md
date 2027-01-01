@@ -1,4 +1,4 @@
-<!-- written by scripts/third-party.mjs: run pnpm licences -->
+<!-- written by scripts/third-party.mjs: run pnpm licences:update -->
 # What others wrote
 
 Horizon has the [MIT licence](LICENSE). It ships the work below, which keeps its own.
@@ -608,7 +608,7 @@ The logos from gilbarbara/logos are SolidJS, Valkey, Memcached, NATS, LlamaIndex
 | [x11rb-protocol](https://crates.io/crates/x11rb-protocol/0.13.2) | 0.13.2 | MIT OR Apache-2.0 |
 | [xmlwriter](https://crates.io/crates/xmlwriter/0.1.0) | 0.1.0 | MIT |
 | [yoke](https://crates.io/crates/yoke/0.8.4) | 0.8.4 | Unicode-3.0 |
-| [zbus](https://crates.io/crates/zbus/5.19.2) | 5.19.2 | MIT |
+| [zbus](https://crates.io/crates/zbus/5.19.3) | 5.19.3 | MIT |
 | [zbus_names](https://crates.io/crates/zbus_names/4.3.5) | 4.3.5 | MIT |
 | [zcheapstr](https://crates.io/crates/zcheapstr/1.4.0) | 1.4.0 | MIT |
 | [zerocopy](https://crates.io/crates/zerocopy/0.8.66) | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |

@@ -21,7 +21,7 @@
     "kit:import:interface": "node kit/import/interface.mjs",
     "kit:coverage": "node kit/import/coverage.mjs",
     "kit:build": "cargo run --quiet --package kit-build",
-    "licences": "node scripts/third-party.mjs",
+    "licences:update": "node scripts/third-party.mjs",
     "licences:check": "node scripts/third-party.mjs --check",
     "test": "vitest run && cargo test --workspace",
     "test:a11y": "vitest run src/accessibility.test.tsx",

@@ -1,5 +1,5 @@
 // Writes THIRD-PARTY.md: what Horizon ships that others wrote, and their licences. With --check, fails when it is out of
-// date. It needs the packages of pnpm and of cargo. Run: pnpm licences
+// date. It needs the packages of pnpm and of cargo. Run: pnpm licences:update
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -117,7 +117,7 @@ const rust = rustParts().sort(byName)
 const elk = web.find(({ name }) => name === 'elkjs')
 const kit = readFileSync(join(root, 'kit/licences.md'), 'utf8').replace(/^#/gm, '##').trim()
 
-const fresh = `<!-- written by scripts/third-party.mjs: run pnpm licences -->
+const fresh = `<!-- written by scripts/third-party.mjs: run pnpm licences:update -->
 # What others wrote
 
 Horizon has the [MIT licence](LICENSE). It ships the work below, which keeps its own.
@@ -153,7 +153,7 @@ ${texts([...web, ...rust])}
 
 if (process.argv.includes('--check')) {
   if (readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n') !== fresh) {
-    console.error('THIRD-PARTY.md is out of date: run pnpm licences')
+    console.error('THIRD-PARTY.md is out of date: run pnpm licences:update')
     process.exit(1)
   }
   console.log(`THIRD-PARTY.md is up to date: ${web.length + rust.length} packages`)
