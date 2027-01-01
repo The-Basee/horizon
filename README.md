@@ -76,6 +76,32 @@ These pictures are the design we are building, not the finished app.
   <img src="docs/assets/screenshot-export.webp" alt="Export: PNG, SVG or PDF, with a size and a background, or copied as an image" width="100%">
 </p>
 
+## Your first diagram
+
+1. Choose **New project**, type its name, press `Enter`.
+2. Press `A` and type `React`, `Enter`. Again for `Go` and for `PostgreSQL`.
+3. Press `R` and drag from one to the next. Type what passes, such as `SQL`.
+4. Press `Ctrl+Shift+C`: the picture is copied.
+5. Paste it in your slides.
+
+Guides: [first diagram](docs/guides/first-diagram.md) · [the kit and your own icons](docs/guides/kit.md) · [AI agents](docs/guides/agents.md) ·
+[a diagram beside your code](docs/guides/linked-folder.md) · [add an icon to the kit](docs/guides/add-icons.md)
+
+## Connect an AI agent
+
+Open **Connect an AI agent** in the app and copy the line for your client. Then ask it: "Draw the architecture of this project with Horizon."
+[The guide](docs/guides/agents.md) also has a skill for Claude Code and a rule for Cursor.
+
+## What works, and what does not yet
+
+| Works | Not yet |
+|---|---|
+| Diagrams by hand, by text or by an AI agent, with automatic layout | A light theme |
+| 2,400 icons, and yours | AWS, Azure and Google Cloud icons without a download of your own: their terms do not allow it |
+| `arch.md` and the diagram in your repository | Several people in one diagram at the same time |
+| PNG, SVG, PDF and copy as image | Signed installers, and updates by themselves |
+| Import from Mermaid | Export to Mermaid files: it is copied as text |
+
 ## How it is built
 
 ```mermaid
@@ -151,7 +177,10 @@ How to report a problem: [SECURITY.md](SECURITY.md). What was tested, and what i
 
 ## Licence
 
-[MIT](LICENSE). The icons and the libraries we ship keep their own licences.
+[MIT](LICENSE). What others wrote keeps its own licence: [THIRD-PARTY.md](THIRD-PARTY.md), also in the app under "About Horizon". Names and logos
+of other companies belong to their owners. There is no partnership with any of them.
+
+To take part: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <p align="center">
   <picture>
