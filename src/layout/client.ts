@@ -4,7 +4,8 @@ import type { Geometry } from './types.ts'
 
 /** After a failure, the caller keeps the geometry it has: never an empty canvas. */
 export type LayoutResult =
-  | { ok: true; geometry: Geometry }
+  /** `isRough`: measured before the fonts were there. To show, not to save: what comes later would stay close to it. */
+  | { ok: true; geometry: Geometry; isRough?: boolean }
   | { ok: false; code: 'LAYOUT_FAILED' | 'TIMEOUT'; detail: string }
 
 export type LayoutQuestion = {

@@ -26,6 +26,7 @@ scope.onmessage = async ({ data }) => {
   }
   const { request, diagram, ...options } = data
   await fonts.ready
+  const isRough = fonts.isLate()
   fonts.onLate(() => scope.postMessage({ kind: 'fonts_ready' }))
   try {
     if (!elk) throw new Error('no engine')
@@ -33,7 +34,7 @@ scope.onmessage = async ({ data }) => {
     // a new one each time, so that no width measured without the fonts is kept
     const measure = textMeasure(context, fontFamilies, tokens)
     const geometry = await placeDiagram(diagram, { ...options, elk, measure, tokens })
-    scope.postMessage({ kind: 'result', request, result: { ok: true, geometry } })
+    scope.postMessage({ kind: 'result', request, result: { ok: true, geometry, isRough } })
   } catch (error) {
     const detail = error instanceof Error ? error.message : JSON.stringify(error)
     const result = { ok: false, code: 'LAYOUT_FAILED', detail } as const

@@ -71,6 +71,13 @@ export async function exportPng(page: Page, place: Place) {
   return join(place.downloads, name)
 }
 
+/** Until the picture is the right one: on a slow computer, the fonts can arrive after the first layout. */
+export const expectExport = (page: Page, place: Place, reference: string) =>
+  until(`the picture ${reference}`, async () => {
+    await expectPicture(page, await exportPng(page, place), reference)
+    return true
+  })
+
 /** The same picture, not the same bytes: the last digit of a curve is not the same on each system. */
 export async function expectPicture(page: Page, file: string, reference: string) {
   const expected = resolve('e2e/references', reference)
@@ -89,7 +96,9 @@ export async function expectPicture(page: Page, file: string, reference: string)
         return context?.getImageData(0, 0, image.width, image.height)
       }
       const [a, b] = [await pixelsOf(made), await pixelsOf(wanted)]
-      if (!a || !b || a.width !== b.width || a.height !== b.height) return 1
+      if (!a || !b) return 'it cannot be read'
+      if (a.width !== b.width || a.height !== b.height)
+        return `${a.width} × ${a.height}, and not ${b.width} × ${b.height}`
       let count = 0
       for (let at = 0; at < a.data.length; at += 4) {
         const far = [0, 1, 2, 3].some(

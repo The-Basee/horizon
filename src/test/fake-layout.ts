@@ -39,12 +39,13 @@ export function lineUp(
   }
 }
 
-/** Replaces the worker of the layout. `asked` holds the revisions, `previous` what the last one stays close to, and `isBroken` makes it fail. */
+/** Replaces the worker of the layout. `asked` holds the revisions, `previous` what the last one stays close to, `isBroken` makes it fail, and `isRough` is a layout made before the fonts. */
 export function fakeLayout() {
   const layout = {
     asked: [] as number[],
     previous: null as LayoutQuestion['previous'],
     isBroken: false,
+    isRough: false,
   }
   class FakeWorker {
     onmessage: ((event: MessageEvent<LayoutAnswer>) => void) | null = null
@@ -57,7 +58,7 @@ export function fakeLayout() {
       layout.previous = previous
       const result = layout.isBroken
         ? ({ ok: false, code: 'LAYOUT_FAILED', detail: 'why' } as const)
-        : ({ ok: true, geometry: lineUp(diagram, revision) } as const)
+        : ({ ok: true, geometry: lineUp(diagram, revision), isRough: layout.isRough } as const)
       const data = { kind: 'result', request, result } as const
       queueMicrotask(() => this.onmessage?.(new MessageEvent('message', { data })))
     }

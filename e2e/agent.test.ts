@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { openAgent } from './lib/agent.ts'
 import { newPlace } from './lib/app.ts'
-import { expectPicture, exportPng, item, press } from './lib/hands.ts'
+import { expectExport, item, press } from './lib/hands.ts'
 
 it('lets an agent start the app and draw, and the person sees it', async () => {
   const place = await newPlace('agent')
@@ -51,5 +51,7 @@ it('lets an agent start the app and draw, and the person sees it', async () => {
     operations: [{ op: 'add_component', name: 'Cache', icon: 'redis' }],
   })
   await item(page, 'Cache').waitForExist()
-  await expectPicture(page, await exportPng(page, place), 'agent.png')
+  // every place is chosen again, whatever came first
+  await agent.call('tidy_diagram', { project_id })
+  await expectExport(page, place, 'agent.png')
 })

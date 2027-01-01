@@ -128,6 +128,16 @@ it('computes a layout that is missing or old, and saves it with its revision', a
   ])
 })
 
+it('shows a layout made before the fonts, and does not save it', async () => {
+  layout.isRough = true
+  holds({ components: [WEB, API] }, 7)
+  open()
+
+  await component('Web app')
+
+  expect(rust.saved).toEqual([])
+})
+
 it('gives the last places to the layout, which stays close to them', async () => {
   const before = { components: [WEB] }
   holds({ components: [WEB, API] }, 7)
