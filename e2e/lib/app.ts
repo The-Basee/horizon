@@ -16,8 +16,11 @@ export const program = (name: 'horizon' | 'horizon-mcp') => join(PROGRAMS, name 
 
 export type Page = Awaited<ReturnType<typeof remote>>
 
+/** In milliseconds: what is not there after that never comes. */
+const LONGEST = 20_000
+
 /** Asks again until the answer is there. Never waits for a time. */
-export async function until<T>(what: string, ask: () => Promise<T> | T, longest = 20_000) {
+export async function until<T>(what: string, ask: () => Promise<T> | T, longest = LONGEST) {
   const end = Date.now() + longest
   let problem: unknown
   while (Date.now() < end) {
@@ -68,6 +71,11 @@ export async function newPlace(name: string, extra: Record<string, string> = {})
         .at(-1)
         ?.saveScreenshot(join(RESULTS, `${name}.png`))
         .catch(() => {})
+      const isHidden = await pages
+        .at(-1)
+        ?.execute(() => document.visibilityState === 'hidden')
+        .catch(() => false)
+      if (isHidden) console.error(`${name}: the window is not on the screen, so nothing moves in it`)
     }
     await quit()
     rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
@@ -81,6 +89,8 @@ export async function newPlace(name: string, extra: Record<string, string> = {})
         port,
         logLevel: 'error',
         connectionRetryCount: 0,
+        // longer than the 5 seconds between two looks at a linked folder
+        waitforTimeout: LONGEST,
         capabilities: { 'wdio:enforceWebDriverClassic': true },
       }),
     )

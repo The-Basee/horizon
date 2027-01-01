@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { Key } from 'webdriverio'
 import { newPlace } from './lib/app.ts'
 import { add, expectPicture, exportPng, newProject } from './lib/hands.ts'
 
@@ -10,7 +11,7 @@ it('imports a logo, uses it, and refuses an attack', async () => {
   const page = await place.open()
   await newProject(page, 'Online store')
 
-  await page.keys(['Control', 'k'])
+  await page.keys([Key.Ctrl, 'k'])
   const search = page.$('[placeholder="Search or run"]')
   await search.waitForDisplayed()
   await search.setValue('Import images')
