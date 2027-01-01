@@ -14,6 +14,7 @@ use serde::de::{MapAccess, Visitor, value::MapAccessDeserializer};
 use serde::{Deserialize, Deserializer, Serialize};
 use specta::Type;
 
+pub(crate) use check::check_size;
 pub use file::{FORMAT, FileError, MAX_FILE_BYTES, file_schema, read_file, write_file};
 pub use key::{AssetKey, ItemId, NotAnId};
 pub use text::Field;
@@ -80,8 +81,12 @@ pub struct Component {
     /// The group that holds this component. Absent: the top level.
     #[serde(default, rename = "group", skip_serializing_if = "is_default")]
     pub group_id: Option<ItemId>,
+    /// Not used any more: every component is a picture with its name under it. Older files still have it.
     #[serde(default, skip_serializing_if = "is_default")]
     pub form: Form,
+    /// The side of its picture, from 24 to 512 pixels. Absent: 112.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub size: Option<u16>,
     /// At most 500 visible characters.
     #[serde(default, skip_serializing_if = "is_default")]
     pub note: Option<String>,
@@ -106,7 +111,7 @@ pub struct Connection {
     pub label: Option<String>,
 }
 
-/// How a component is drawn.
+/// How a component was drawn before every one was a picture.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, Type, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Form {

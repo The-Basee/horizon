@@ -21,8 +21,8 @@ export function FullText({ picture, pane, isMoving, renaming }: FullTextProps) {
   )
   if (!id || isMoving) return null
   const component = diagram.components?.find((item) => item.id === id)
-  const name = (component ?? diagram.groups?.find((item) => item.id === id))?.name
-  // over the title of a group, and not over the whole frame
-  const rect = geometry.boxes[id] ?? geometry.groups[id]?.title
-  return name && rect ? <Bubble rect={rect} name={name} subtitle={component?.subtitle} /> : null
+  const rect = geometry.boxes[id]
+  return component && rect ? (
+    <Bubble rect={rect} name={component.name} subtitle={component.subtitle} />
+  ) : null
 }

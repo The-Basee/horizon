@@ -5,9 +5,7 @@ import { hasItem } from '../has-item'
 import { ComponentPanel } from './component-panel'
 import { ConnectionPanel } from './connection-panel'
 import { DiagramPanel } from './diagram-panel'
-import { GroupPanel } from './group-panel'
 import type { Save } from './hooks/use-save'
-import { SeveralPanel } from './several-panel'
 
 interface DetailsPanelProps {
   projectId: string
@@ -16,8 +14,6 @@ interface DetailsPanelProps {
   selection: ItemId[]
   onSelect: (selection: ItemId[]) => void
   save: Save
-  /** `null` when the selection cannot be grouped. */
-  onGroup: (() => void) | null
 }
 
 /** What can be changed on the selection, at the side of the canvas. In a narrow window, over it. */
@@ -28,14 +24,12 @@ export function DetailsPanel({
   selection,
   onSelect,
   save,
-  onGroup,
 }: DetailsPanelProps) {
   const panel = useRef<HTMLElement>(null)
   // an item that was removed is not selected any more
   const present = selection.filter((id) => hasItem(diagram, id))
   const [id] = present
   const component = diagram.components?.find((item) => item.id === id)
-  const group = diagram.groups?.find((item) => item.id === id)
   const connection = diagram.connections?.find((item) => item.id === id)
 
   /** What had the focus is about to leave. */
@@ -53,7 +47,7 @@ export function DetailsPanel({
       className="contain-paint flex w-72 shrink-0 flex-col gap-5 overflow-y-auto border-s bg-background p-5 outline-hidden max-[1100px]:absolute max-[1100px]:inset-y-0 max-[1100px]:end-0 max-[1100px]:z-20"
     >
       {present.length > 1 ? (
-        <SeveralPanel diagram={diagram} selection={present} save={save} onGroup={onGroup} />
+        <h2 className="font-medium">{present.length} items</h2>
       ) : component ? (
         <ComponentPanel
           key={id}
@@ -63,14 +57,6 @@ export function DetailsPanel({
           geometry={geometry}
           save={save}
           onOpen={(next) => selectAndFocus([next])}
-        />
-      ) : group ? (
-        <GroupPanel
-          key={id}
-          projectId={projectId}
-          group={group}
-          save={save}
-          onDeleted={() => selectAndFocus([])}
         />
       ) : connection ? (
         <ConnectionPanel

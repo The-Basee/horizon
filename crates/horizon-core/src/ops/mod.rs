@@ -7,9 +7,10 @@ mod changes;
 mod check;
 mod history;
 mod inverse;
+mod old_groups;
 mod target;
 
-use schemars::{JsonSchema, Schema, SchemaGenerator};
+use schemars::JsonSchema;
 use serde::{Deserialize, Deserializer, Serialize};
 use specta::Type;
 
@@ -27,6 +28,7 @@ pub use history::{
 };
 pub(crate) use history::{replace_diagram, tidy, touch};
 pub(crate) use inverse::Patch;
+pub use old_groups::{Placed, replace_groups};
 pub use target::Target;
 
 /// The most operations one batch can hold.
@@ -47,11 +49,17 @@ pub enum Operation {
         /// Absent: the generic look.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         icon: Option<AssetKey>,
-        /// Absent: the top level.
+        /// Absent: the top level. Not told to agents, which make no groups.
         #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[schemars(skip)]
         group: Option<Target>,
+        /// Not used any more.
         #[serde(default, skip_serializing_if = "Option::is_none")]
+        #[schemars(skip)]
         form: Option<Form>,
+        /// The side of its picture, from 24 to 512 pixels. Absent: 112.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        size: Option<u16>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         note: Option<String>,
     },
@@ -65,6 +73,8 @@ pub enum Operation {
     RemoveComponent {
         target: Target,
     },
+    /// Groups are from older diagrams, and the board turns them into rectangles. Not offered to agents.
+    #[schemars(skip)]
     AddGroup {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         r#ref: Option<String>,
@@ -82,25 +92,27 @@ pub enum Operation {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         direction: Option<Direction>,
     },
+    #[schemars(skip)]
     UpdateGroup {
         target: Target,
         #[serde(deserialize_with = "object")]
         #[specta(type = GroupPatch)]
         patch: GroupPatch,
     },
+    #[schemars(skip)]
     RemoveGroup {
         target: Target,
         /// Absent: `keep_members`.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         content: Option<GroupContent>,
     },
+    #[schemars(skip)]
     MoveToGroup {
         /// A component or a group.
         target: Target,
         /// `null`: the top level. Always written, so that a forgotten group is an error.
         #[serde(deserialize_with = "Option::deserialize")]
         #[specta(type = Option<Target>)]
-        #[schemars(schema_with = "target_or_null")]
         group: Option<Target>,
     },
     Connect {
@@ -203,8 +215,12 @@ pub struct ComponentPatch {
     pub icon: Option<Option<AssetKey>>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Form)]
-    #[schemars(with = "Form")]
+    #[schemars(skip)]
     pub form: Option<Form>,
+    /// `null`: 112 pixels.
+    #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
+    #[specta(optional, type = Option<u16>)]
+    pub size: Option<Option<u16>>,
     #[serde(deserialize_with = "sent", skip_serializing_if = "Option::is_none")]
     #[specta(optional, type = Option<String>)]
     pub note: Option<Option<String>>,
@@ -256,11 +272,6 @@ pub struct ConnectionPatch {
     pub label: Option<Option<String>>,
 }
 
-/// Without it, the schema says that the field can be absent, as it does for every other `Option`.
-fn target_or_null(generator: &mut SchemaGenerator) -> Schema {
-    generator.subschema_for::<Option<Target>>()
-}
-
 /// Reads a field that was sent. So `null` is a value, or an error where nothing can be removed, and never "not sent".
 fn sent<'de, T: Deserialize<'de>, D: Deserializer<'de>>(input: D) -> Result<Option<T>, D::Error> {
     T::deserialize(input).map(Some)
@@ -290,18 +301,20 @@ impl OpError {
 }
 
 impl Operation {
-    /// False for the operations only a person can do: positions are never chosen by an agent.
+    /// False for the positions, which only a person chooses, and for the groups of older diagrams.
     #[must_use]
     pub const fn offered_to_agents(&self) -> bool {
         match self {
-            Self::Pin { .. } | Self::Unpin { .. } | Self::Relayout {} => false,
-            Self::AddComponent { .. }
-            | Self::UpdateComponent { .. }
-            | Self::RemoveComponent { .. }
+            Self::Pin { .. }
+            | Self::Unpin { .. }
+            | Self::Relayout {}
             | Self::AddGroup { .. }
             | Self::UpdateGroup { .. }
             | Self::RemoveGroup { .. }
-            | Self::MoveToGroup { .. }
+            | Self::MoveToGroup { .. } => false,
+            Self::AddComponent { .. }
+            | Self::UpdateComponent { .. }
+            | Self::RemoveComponent { .. }
             | Self::Connect { .. }
             | Self::UpdateConnection { .. }
             | Self::Disconnect { .. }
@@ -399,11 +412,9 @@ mod tests {
     }
 
     #[test]
-    fn no_operation_takes_a_size_or_a_path_and_only_pin_takes_a_position() {
+    fn no_operation_takes_a_path_and_only_pin_takes_a_position() {
         for value in every_operation() {
-            for key in [
-                "x", "y", "position", "width", "height", "size", "path", "points",
-            ] {
+            for key in ["x", "y", "position", "width", "height", "path", "points"] {
                 if value["op"] == "pin" && key == "position" {
                     continue;
                 }
@@ -447,14 +458,25 @@ mod tests {
     }
 
     #[test]
-    fn positions_and_relayout_are_not_offered_to_agents() {
+    fn positions_and_groups_are_not_offered_to_agents() {
         let refused: Vec<String> = every_operation()
             .iter()
             .filter(|value| !parse(value).unwrap().offered_to_agents())
             .map(|value| value["op"].as_str().unwrap().to_owned())
             .collect();
 
-        assert_eq!(refused, ["pin", "unpin", "relayout"]);
+        assert_eq!(
+            refused,
+            [
+                "add_group",
+                "update_group",
+                "remove_group",
+                "move_to_group",
+                "pin",
+                "unpin",
+                "relayout"
+            ]
+        );
     }
 
     #[test]

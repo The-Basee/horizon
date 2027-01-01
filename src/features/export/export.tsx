@@ -41,7 +41,7 @@ export function Export({ picture, isCurrent, chosen }: ExportProps) {
     if (!isOpen || !whole) return null
     const { leftOut, ...cropped } = crop(whole, chosen)
     if (isBlank(cropped)) return null
-    return { leftOut, picture: { ...drawnPicture(cropped, cropped.marks), heading: undefined } }
+    return { leftOut, picture: drawnPicture(cropped, cropped.marks) }
   }, [isOpen, whole, chosen])
   const isReady = whole !== null && !isBlank(whole)
   const wait =

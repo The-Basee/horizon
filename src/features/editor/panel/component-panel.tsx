@@ -6,12 +6,9 @@ import type { AssetKey, Component, ComponentPatch, Diagram, ItemId } from '@/ipc
 import type { Geometry } from '@/layout'
 import { withKeys } from '@/lib/shortcuts'
 import { LIMITS } from '@/lib/text-limits'
-import type { Form } from '@/scene/name-rect'
 import { togglePins } from '../canvas/arrange'
 import { useShownStore } from '../shown-store'
 import { ConnectionList } from './connection-list'
-import { FormField } from './form-field'
-import { GroupChoice } from './group-choice'
 import type { Save } from './hooks/use-save'
 import { IconField } from './icon-field'
 import { Preview } from './preview'
@@ -35,19 +32,13 @@ export function ComponentPanel({
   save,
   onOpen,
 }: ComponentPanelProps) {
-  const { id, name, subtitle, icon, form = 'card', note, pin } = component
+  const { id, name, subtitle, icon, note, pin } = component
   const pinId = useId()
-  // an illustration without a picture asks for one, and takes its form together with it
-  const [asking, setAsking] = useState<'icon' | 'illustration' | null>(null)
+  const [isChoosing, setIsChoosing] = useState(false)
   const update = (patch: ComponentPatch) => save([{ op: 'update_component', target: id, patch }])
 
-  const chooseForm = (next: Form) => {
-    if (next === 'illustration' && !icon) setAsking('illustration')
-    else void update({ form: next })
-  }
   const chooseIcon = (next: AssetKey | null) => {
-    if (next === (icon ?? null)) return
-    void update(asking === 'illustration' ? { form: 'illustration', icon: next } : { icon: next })
+    if (next !== (icon ?? null)) void update({ icon: next })
   }
 
   return (
@@ -69,12 +60,10 @@ export function ComponentPanel({
       <IconField
         projectId={projectId}
         icon={icon}
-        isOpen={asking !== null}
-        onOpenChange={(isOpen) => setAsking(isOpen ? 'icon' : null)}
+        isOpen={isChoosing}
+        onOpenChange={setIsChoosing}
         onChoose={chooseIcon}
       />
-      <GroupChoice diagram={diagram} selection={[id]} save={save} />
-      <FormField value={form} icon={icon} onChoose={chooseForm} />
       <div className="flex h-6 items-center justify-between">
         <label htmlFor={pinId}>Keep in place</label>
         <Switch

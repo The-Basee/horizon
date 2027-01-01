@@ -133,7 +133,7 @@ describe('pins that contradict each other', () => {
   }
 
   it('keeps two pins on top of each other, and Fix moves one of them', async () => {
-    const pins = { web: { x: 0, y: 0 }, api: { x: 40, y: 16 } }
+    const pins = { web: { x: 0, y: 0 }, api: { x: 16, y: 104 } }
     const geometry = await layoutInNode(withPins(pins))
     expect(geometry.boxes).toMatchObject(pins)
 
@@ -152,8 +152,8 @@ describe('pins that contradict each other', () => {
     const loose: Diagram = {
       components: [
         { id: 'a', name: 'A', pin: { x: 0, y: 0 } },
-        { id: 'b', name: 'B', pin: { x: 160, y: 0 } },
-        { id: 'c', name: 'C', pin: { x: 320, y: 0 } },
+        { id: 'b', name: 'B', pin: { x: 96, y: 0 } },
+        { id: 'c', name: 'C', pin: { x: 192, y: 0 } },
       ],
     }
 

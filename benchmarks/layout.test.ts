@@ -166,19 +166,6 @@ describe('the layout', () => {
     }
   }, 20_000)
 
-  it('has no defect in 100 random diagrams with mixed directions', async () => {
-    for (let seed = 1; seed <= 100; seed++) {
-      const random = randomDiagram(seed)
-      const groups = random.groups?.map((group, index) => ({
-        ...group,
-        direction: ([null, 'LR', 'TB'] as const)[(seed + index) % 3],
-      }))
-      const diagram = { ...random, groups }
-
-      expect(check(diagram, await layoutInNode(diagram)).defects, `diagram ${seed}`).toEqual([])
-    }
-  }, 20_000)
-
   it('has no defect after a component is added to, or removed from, 25 random diagrams', async () => {
     for (let seed = 1; seed <= 25; seed++) {
       const whole = randomDiagram(seed)
@@ -297,15 +284,15 @@ describe('the sizes, with the fonts of the app', () => {
     expect(measure(text, 'name')).toBeLessThan(apart - 2)
   })
 
-  it('makes a card higher for a name on two lines', () => {
+  it('makes a component higher for a name on two lines', () => {
     const one = { id: 'a', name: 'Orders', subtitle: 'Go' }
     const two = { id: 'b', name: 'Orders and payments service', subtitle: 'Go' }
 
     const { boxes, text } = measureDiagram({ components: [one, two] }, measure, tokens)
 
     expect(text.b?.name).toEqual(['Orders and', 'payments service'])
-    expect(boxes.get('a')).toEqual({ w: 184, h: 60 })
-    expect(boxes.get('b')).toEqual({ w: 184, h: 80 })
+    expect(boxes.get('a')).toEqual({ w: 112, h: 160 })
+    expect(boxes.get('b')).toEqual({ w: 112, h: 180 })
   })
 
   it('keeps the whole text of a label of 60 characters', () => {

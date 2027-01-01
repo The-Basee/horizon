@@ -34,14 +34,11 @@ it('names the search field and takes what is typed', async () => {
   expect(screen.getByRole('searchbox')).toHaveValue('redis')
 })
 
-it('shows the name, the subtitle and the state of a component', () => {
-  const { container } = render(
-    <DiagramComponent name="PostgreSQL" subtitle="Main" icon={<svg />} state="agent" />,
-  )
+it('shows the name and the subtitle of a component', () => {
+  render(<DiagramComponent name="PostgreSQL" subtitle="Main" icon={<svg />} />)
 
   expect(screen.getByText('PostgreSQL')).toBeInTheDocument()
   expect(screen.getByText('Main')).toBeInTheDocument()
-  expect(container.firstChild).toHaveAttribute('data-state', 'agent')
 })
 
 it('ships the logo in the app, never from an address', () => {

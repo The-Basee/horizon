@@ -72,6 +72,8 @@ export const commands = {
 	getDrawing: (diagramId: string, options?: InvokeOptions) => __TAURI_INVOKE<Mark[]>("get_drawing", { diagramId }, options),
 	/** Replaces the whole drawing. */
 	saveDrawing: (diagramId: string, marks: Mark[], options?: InvokeOptions) => __TAURI_INVOKE<null>("save_drawing", { diagramId, marks }, options),
+	/** Turns the groups of an older diagram into drawings. Answers whether it was done. */
+	replaceGroups: (diagramId: string, revision: number, places: Placed[], marks: Mark[], geometry: string | null, options?: InvokeOptions) => __TAURI_INVOKE<boolean>("replace_groups", { diagramId, revision, places, marks, geometry }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
 	/** Every icon of the kit and of the project, with where it comes from. Without the pictures. */
@@ -327,7 +329,10 @@ export type Component = {
 	icon?: AssetKey | null,
 	/**  The group that holds this component. Absent: the top level. */
 	group?: ItemId | null,
+	/**  Not used any more: every component is a picture with its name under it. Older files still have it. */
 	form?: Form,
+	/**  The side of its picture, from 24 to 512 pixels. Absent: 112. */
+	size?: number | null,
 	/**  At most 500 visible characters. */
 	note?: string | null,
 	/**  Where the person put it by hand. Absent: the layout decides. */
@@ -340,6 +345,8 @@ export type ComponentPatch = {
 	subtitle?: string | null,
 	icon?: AssetKey | null,
 	form?: Form,
+	/**  `null`: 112 pixels. */
+	size?: number | null,
 	note?: string | null,
 };
 
@@ -514,7 +521,7 @@ export type FolderState = {
 	problems: FileProblem[],
 };
 
-/**  How a component is drawn. */
+/**  How a component was drawn before every one was a picture. */
 export type Form = "card" | "icon" | "illustration";
 
 export type Format = "svg" | "png" | "pdf";
@@ -657,10 +664,16 @@ export type OpError = {
 export type Operation = { op: "add_component"; ref?: string | null; name: string; subtitle?: string | null; 
 /**  Absent: the generic look. */
 icon?: AssetKey | null; 
-/**  Absent: the top level. */
-group?: Target | null; form?: Form | null; note?: string | null } | { op: "update_component"; target: Target; patch: ComponentPatch } | 
+/**  Absent: the top level. Not told to agents, which make no groups. */
+group?: Target | null; 
+/**  Not used any more. */
+form?: Form | null; 
+/**  The side of its picture, from 24 to 512 pixels. Absent: 112. */
+size?: number | null; note?: string | null } | { op: "update_component"; target: Target; patch: ComponentPatch } | 
 /**  Its connections go with it. */
-{ op: "remove_component"; target: Target } | { op: "add_group"; ref?: string | null; name: string; icon?: AssetKey | null; 
+{ op: "remove_component"; target: Target } | 
+/**  Groups are from older diagrams, and the board turns them into rectangles. Not offered to agents. */
+{ op: "add_group"; ref?: string | null; name: string; icon?: AssetKey | null; 
 /**  The group that holds the new one. Absent: the top level. */
 group?: Target | null; color?: Color | null; border?: Border | null; 
 /**  Absent: the direction of the diagram. */
@@ -689,6 +702,12 @@ subtitle?: string | null; direction?: Direction; show_legend?: boolean } |
 
 /**  Operations that are not read yet, so that a wrong one is reported with its index. */
 export type Operations = Operation[];
+
+/**  Where a component is now. */
+export type Placed = {
+	id: ItemId,
+	at: Point,
+};
 
 /**  A place on the canvas in whole pixels, so that a file never changes by a rounding. */
 export type Point = {

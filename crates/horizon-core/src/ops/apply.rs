@@ -127,6 +127,7 @@ impl Work<'_> {
                 icon,
                 group,
                 form,
+                size,
                 note,
             } => {
                 let component = Component {
@@ -136,6 +137,7 @@ impl Work<'_> {
                     asset: icon,
                     group_id: self.group_id(group.as_ref())?,
                     form: form.unwrap_or_default(),
+                    size,
                     note,
                     pin: None,
                 };
@@ -149,6 +151,7 @@ impl Work<'_> {
                 set(&mut component.subtitle, patch.subtitle);
                 set(&mut component.asset, patch.icon);
                 set(&mut component.form, patch.form);
+                set(&mut component.size, patch.size);
                 set(&mut component.note, patch.note);
             }
             Operation::RemoveComponent { target } => {

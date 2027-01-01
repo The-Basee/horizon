@@ -131,8 +131,7 @@ it('canvas_list_matches_diagram', async () => {
   const list = within(await screen.findByRole('region', { name: 'The diagram as text' }))
   expect(list.getAllByRole('listitem').map((item) => item.firstChild?.textContent)).toEqual([
     'Web app. Connects to REST API, HTTPS.',
-    'Server, group',
-    'REST API, in Server.',
+    'REST API.',
   ])
   await userEvent.tab()
   expect(await screen.findByRole('group', { name: 'Web app, selected' })).toBeInTheDocument()

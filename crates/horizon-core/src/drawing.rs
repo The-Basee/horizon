@@ -106,18 +106,17 @@ impl From<rusqlite::Error> for DrawingError {
 /// # Errors
 /// When the diagram does not exist, or what is saved cannot be read.
 pub fn read(db: &Db, diagram: ItemId) -> Result<Vec<Mark>, DrawingError> {
+    db.read(|db| Ok(read_in(db, diagram)))?
+}
+
+pub(crate) fn read_in(db: &Connection, diagram: ItemId) -> Result<Vec<Mark>, DrawingError> {
+    if !exists(db, diagram)? {
+        return Err(DrawingError::NotFound);
+    }
     let marks: Option<String> = db
-        .read(|db| {
-            if !exists(db, diagram)? {
-                return Ok(None);
-            }
-            let marks = db
-                .prepare_cached("SELECT marks FROM drawings WHERE diagram_id = ?1")?
-                .query_row([diagram.to_string()], |row| row.get(0))
-                .optional()?;
-            Ok(Some(marks))
-        })?
-        .ok_or(DrawingError::NotFound)?;
+        .prepare_cached("SELECT marks FROM drawings WHERE diagram_id = ?1")?
+        .query_row([diagram.to_string()], |row| row.get(0))
+        .optional()?;
     // an error and not an empty drawing: the next save would erase what is there
     marks.map_or_else(
         || Ok(Vec::new()),
@@ -130,22 +129,25 @@ pub fn read(db: &Db, diagram: ItemId) -> Result<Vec<Mark>, DrawingError> {
 /// # Errors
 /// When the diagram does not exist, or a mark is outside the limits.
 pub fn save(db: &Db, diagram: ItemId, marks: &[Mark]) -> Result<(), DrawingError> {
+    db.write(|db| write(db, diagram, marks))
+}
+
+/// The same, inside the transaction of the caller.
+pub(crate) fn write(db: &Connection, diagram: ItemId, marks: &[Mark]) -> Result<(), DrawingError> {
     check(marks)?;
     let json = serde_json::to_string(marks).map_err(|_| DrawingError::Refused("not a drawing"))?;
     if json.len() > MAX_BYTES {
         return Err(DrawingError::Refused("a drawing has at most 8 MB"));
     }
-    db.write(|db| {
-        if !exists(db, diagram)? {
-            return Err(DrawingError::NotFound);
-        }
-        db.prepare_cached(
-            "INSERT INTO drawings (diagram_id, marks) VALUES (?1, ?2)
-             ON CONFLICT (diagram_id) DO UPDATE SET marks = excluded.marks",
-        )?
-        .execute((diagram.to_string(), json))?;
-        Ok(touch(db, diagram, now())?)
-    })
+    if !exists(db, diagram)? {
+        return Err(DrawingError::NotFound);
+    }
+    db.prepare_cached(
+        "INSERT INTO drawings (diagram_id, marks) VALUES (?1, ?2)
+         ON CONFLICT (diagram_id) DO UPDATE SET marks = excluded.marks",
+    )?
+    .execute((diagram.to_string(), json))?;
+    Ok(touch(db, diagram, now())?)
 }
 
 fn exists(db: &Connection, diagram: ItemId) -> Result<bool, DbError> {

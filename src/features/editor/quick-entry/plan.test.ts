@@ -33,7 +33,6 @@ it('uses API again, makes PostgreSQL and connects them', () => {
       name: 'PostgreSQL',
       subtitle: null,
       icon: 'postgresql',
-      group: null,
     },
     { op: 'connect', from: 'api', to: 'c0', kind: 'request', label: 'SQL' },
   ])
@@ -93,39 +92,8 @@ it('connects each target of a step with each one of the next', () => {
   ])
 })
 
-it('puts an item in its group, which is made when it does not exist', () => {
-  expect(operations('Server / API ~> Server / Worker', { components: [API] })).toEqual([
-    { op: 'add_group', ref: 'g0', name: 'Server' },
-    {
-      op: 'add_component',
-      ref: 'c0',
-      name: 'Worker',
-      subtitle: null,
-      icon: undefined,
-      group: 'g0',
-    },
-    { op: 'move_to_group', target: 'api', group: 'g0' },
-    { op: 'connect', from: 'api', to: 'c0', kind: 'async', label: null },
-  ])
-})
-
-it('does not take an item out of another group, but makes one of the same name', () => {
-  const diagram = {
-    groups: [
-      { id: 'eu', name: 'EU' },
-      { id: 'us', name: 'US' },
-    ],
-    components: [{ ...API, group: 'eu' }],
-  }
-
-  expect(operations('eu / api > us / api', diagram)).toMatchObject([
-    { op: 'add_component', ref: 'c0', group: 'us' },
-    { op: 'connect', from: 'api', to: 'c0' },
-  ])
-})
-
-it('changes the subtitle that is written, and connects a group by its name', () => {
-  const diagram = { components: [API], groups: [{ id: 'data', name: 'Data' }] }
+it('changes the subtitle that is written', () => {
+  const diagram = { components: [API, { id: 'data', name: 'Data' }] }
 
   expect(operations('api | Go > data', diagram)).toEqual([
     { op: 'update_component', target: 'api', patch: { subtitle: 'Go' } },

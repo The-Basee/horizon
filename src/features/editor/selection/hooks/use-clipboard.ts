@@ -7,10 +7,9 @@ import { useDiagramStore } from '@/stores/diagram-store'
 import { useDrawingStore } from '@/stores/drawing-store'
 import { loadKit, useKitStore } from '@/stores/kit-store'
 import { isMarkSelected, selectMarks, useToolStore } from '../../draw/tool-store'
-import { MOST_LEVELS } from '../../groups/make-group'
 import type { Send } from '../../panel/hooks/use-save'
 import { readClipboard, writeCopied } from '../clipboard'
-import { copyOf, fits, pastedItems, pasteMarks, pasteOperations, targetOf } from '../copied'
+import { copyOf, pastedItems, pasteMarks, pasteOperations } from '../copied'
 import { useCopiedStore } from '../copied-store'
 
 interface ClipboardOptions {
@@ -59,13 +58,9 @@ export function useClipboard({
       const { diagram, diagramId: openId } = useDiagramStore.getState()
       // another project can be open by now
       if (!diagram || openId !== diagramId) return
-      const target = targetOf(copied, diagram, selection)
-      if (!fits(copied, diagram, target)) {
-        return refuse(`groups go at most ${MOST_LEVELS} levels deep`)
-      }
-      const items = [...copied.groups, ...copied.components]
-      if (items.some(({ icon }) => icon?.startsWith('project:'))) void loadKit(projectId)
-      const operations = pasteOperations(copied, target)
+      if (copied.components.some(({ icon }) => icon?.startsWith('project:')))
+        void loadKit(projectId)
+      const operations = pasteOperations(copied)
       const created = operations.length > 0 ? await send(operations) : {}
       if (!created || useDiagramStore.getState().diagramId !== diagramId) return
       const marks = pasteMarks(copied, created)

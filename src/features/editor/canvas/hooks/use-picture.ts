@@ -3,6 +3,7 @@ import { commands } from '@/ipc'
 import { createLayout, type Geometry, type LayoutClient } from '@/layout'
 import { loadIcons } from '@/stores/asset-store'
 import { openDiagram, useDiagramStore } from '@/stores/diagram-store'
+import { replaceGroups } from '../old-groups'
 import type { Picture } from '../to-flow'
 
 export type CanvasState =
@@ -44,7 +45,12 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
   // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` asks for the same layout again
   useEffect(() => {
     if (!diagram) return
-    const show = (geometry: Geometry) => {
+    const show = (geometry: Geometry, isRough = false) => {
+      if (diagram.groups?.length) {
+        return void replaceGroups(diagramId, revision, { diagram, geometry }, isRough).catch(() =>
+          setHasFailed(true),
+        )
+      }
       setPicture({ diagram, geometry })
       setHasFailed(false)
     }
@@ -64,7 +70,7 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
     layout.current?.layout(diagram, revision, last).then((result) => {
       if (isOld) return
       if (!result.ok) return fail()
-      show(result.geometry)
+      show(result.geometry, result.isRough)
       if (result.isRough) return
       // not saved: the layout is computed again when the diagram is opened again
       commands.saveLayout(diagramId, revision, JSON.stringify(result.geometry)).catch(() => {})

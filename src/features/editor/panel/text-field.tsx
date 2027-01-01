@@ -27,7 +27,7 @@ export function TextField({
 }: TextFieldProps) {
   const id = useId()
   const element = useRef<HTMLInputElement & HTMLTextAreaElement>(null)
-  const field = useField({ value, save: onSave, limit, isRequired })
+  const field = useField({ value, save: onSave, limit, isRequired, isLive: true })
   const whole = useRef<HTMLDivElement>(null)
   // the button below belongs to the field: going there does not leave it
   const handleBlur = ({ relatedTarget }: FocusEvent) => {

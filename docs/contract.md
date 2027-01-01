@@ -31,12 +31,14 @@ A diagram has no id and no revision here: they belong to the database, and trave
 | `name` | text, 80 | required |
 | `subtitle` | text, 120 | none |
 | `icon` | icon | none: the generic look |
-| `group` | id of the group that holds it | none: the top level |
-| `form` | `card`, `icon` or `illustration` | `card` |
+| `size` | the side of its picture, 24 to 512 pixels | none: 112 |
+| `group` | id of the group that holds it, in an older file | none: the top level |
+| `form` | `card`, `icon` or `illustration`, in an older file. Not used any more: every component is its picture with its name under it | `card` |
 | `note` | text, 500 | none |
 | `pin` | `{ "x", "y" }`, whole pixels | none: the layout decides |
 
-**Group**
+**Group.** Only in older files, templates and Mermaid: when the diagram is opened, each group becomes a rectangle that the person can move,
+in the drawing over the diagram, and every component stays where it is. The undo history of the diagram starts again.
 
 | Field | Type | Default |
 | --- | --- | --- |
@@ -117,7 +119,7 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
   { "op": "add_component", "ref": "api", "name": "REST API", "icon": "go", "group": "srv" },
   { "op": "add_component", "ref": "db", "name": "PostgreSQL 16", "subtitle": "Main database", "icon": "postgresql" },
   { "op": "connect", "ref": "sql", "from": "api", "to": "db", "label": "SQL" },
-  { "op": "update_component", "target": "db", "patch": { "form": "icon", "subtitle": null } },
+  { "op": "update_component", "target": "db", "patch": { "size": 200, "subtitle": null } },
   { "op": "update_group", "target": "srv", "patch": { "name": "Backend", "direction": "TB" } },
   { "op": "update_connection", "target": "sql", "patch": { "kind": "two_way" } },
   { "op": "move_to_group", "target": "api", "group": null },
@@ -133,10 +135,10 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
 
 | `op` | Fields | Notes |
 | --- | --- | --- |
-| `add_component` | `name`, and optional `ref`, `subtitle`, `icon`, `group`, `form`, `note` | |
-| `update_component` | `target`, `patch`: `name`, `subtitle`, `icon`, `form`, `note` | |
+| `add_component` | `name`, and optional `ref`, `subtitle`, `icon`, `size`, `group`, `form`, `note` | `group` and `form` are not offered to agents |
+| `update_component` | `target`, `patch`: `name`, `subtitle`, `icon`, `size`, `form`, `note` | `form` is not offered to agents |
 | `remove_component` | `target` | its connections go with it |
-| `add_group` | `name`, and optional `ref`, `icon`, `group`, `color`, `border`, `direction` | `group` is the group that holds the new one |
+| `add_group` | `name`, and optional `ref`, `icon`, `group`, `color`, `border`, `direction` | `group` is the group that holds the new one. None of the four group operations is offered to agents |
 | `update_group` | `target`, `patch`: `name`, `icon`, `color`, `border`, `direction` | |
 | `remove_group` | `target`, optional `content` | `keep_members` (default) or `with_content` |
 | `move_to_group` | `target`, `group` | `group` is always written; `null` is the top level. A component that changes its group loses its pin |
@@ -154,7 +156,7 @@ A batch is a list of at most 500 operations, applied completely or not at all. T
 - **`ref`:** `^[a-z][a-z0-9_-]{0,39}$`, not a UUID, used once in a batch, and never saved.
 - **Changing:** in a `patch` and in `set_diagram`, an absent field does not change and `null` removes the value. `null` is refused where a
   value is always needed, such as a name.
-- No operation takes a size or an arrow path, and only `pin` takes a position.
+- No operation takes an arrow path, and only `pin` takes a position.
 
 ## Errors
 

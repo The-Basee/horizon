@@ -3,10 +3,9 @@ import type { AppError, Diagram, ProjectSummary, View } from '@/ipc'
 import { useProjectStore } from '@/stores/project-store'
 
 const DIAGRAM: Diagram = {
-  groups: [{ id: 'server', name: 'Server' }],
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API', group: 'server', icon: 'go' },
+    { id: 'api', name: 'REST API', icon: 'go' },
   ],
   connections: [{ id: 'https', from: 'web', to: 'api', label: 'HTTPS' }],
 }

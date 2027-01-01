@@ -1,6 +1,6 @@
 # The kit and your own icons
 
-Press `K` for the Kit: technologies, general shapes and groups, found by name, by another name ("postgres", "pg") or with a small mistake.
+Press `K` for the Kit: technologies and general shapes, found by name, by another name ("postgres", "pg") or with a small mistake.
 
 ## Your own icons
 

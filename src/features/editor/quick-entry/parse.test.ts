@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { type Kind, parse } from './parse'
 
-/** A line back as text, with `[Group]name(subtitle)`, or where its problem is. */
+/** A line back as text, with `name(subtitle)`, or where its problem is. */
 function read(text: string): string {
   const result = parse(text)
   if ('problem' in result) return `problem ${result.problem.line}:${result.problem.column}`
@@ -10,9 +10,7 @@ function read(text: string): string {
     .map(({ steps, links, label }) => {
       const names = steps.map((items) =>
         items
-          .map(({ name, subtitle, group }) =>
-            [group && `[${group}]`, name, subtitle && `(${subtitle})`].filter(Boolean).join(''),
-          )
+          .map(({ name, subtitle }) => [name, subtitle && `(${subtitle})`].filter(Boolean).join(''))
           .join(','),
       )
       const chain = names.map((name, index) => {
@@ -30,8 +28,7 @@ it.each([
   ['web > api > postgres', 'web > api > postgres'],
   ['API > Redis, PostgreSQL', 'API > Redis,PostgreSQL'],
   ['a, b > c, d: x', 'a,b > c,d: x'],
-  ['Server / API ~> Worker', '[Server]API ~> Worker'],
-  ['Server/API > Data/DB', '[Server]API > [Data]DB'],
+  ['CI/CD ~> a / b', 'CI/CD ~> a / b'],
   ['a <> b', 'a <> b'],
   ['a - b', 'a - b'],
   ['a > b ~> c <> d - e', 'a > b ~> c <> d - e'],
@@ -39,14 +36,14 @@ it.each([
   ['API', 'API'],
   ['API, Web', 'API,Web'],
   ['API | Go', 'API(Go)'],
-  ['Server / API | Go 1.26 > DB | main', '[Server]API(Go 1.26) > DB(main)'],
+  ['API | Go 1.26 > DB | main', 'API(Go 1.26) > DB(main)'],
   ['API | CI/CD > DB', 'API(CI/CD) > DB'],
   ['API | > DB', 'API > DB'],
   ['micro-service > job-queue', 'micro-service > job-queue'],
   ['load - balancer', 'load - balancer'],
   ['"CI/CD" > Server', 'CI/CD > Server'],
   ['"a > b": x', 'problem 1:8'],
-  ['"a, b" / "c: d" > e', '[a, b]c: d > e'],
+  ['"a, b" > "c: d"', 'a, b > c: d'],
   ['"a" - "b"', 'a - b'],
   ['a > b: 10:30', 'a > b: 10:30'],
   ['a > b: https://example.com/x?a=b', 'a > b: https://example.com/x?a=b'],
@@ -61,8 +58,6 @@ it.each([
   ['> a', 'problem 1:1'],
   ['a > > b', 'problem 1:5'],
   ['a,, b', 'problem 1:3'],
-  ['/ a', 'problem 1:1'],
-  ['a / b / c', 'problem 1:7'],
   ['a < b', 'problem 1:3'],
   ['a: label', 'problem 1:2'],
   ['"a > b', 'problem 1:1'],

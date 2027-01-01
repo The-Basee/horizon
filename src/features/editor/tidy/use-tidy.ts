@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { Diagram, ItemId, Operation } from '@/ipc'
+import type { ItemId, Operation } from '@/ipc'
 import { movedItems } from '@/layout/changes'
 import { useDiagramStore } from '@/stores/diagram-store'
 import { pinnedIn, tidyUp } from '../canvas/arrange'
@@ -8,9 +8,6 @@ import type { Save } from '../panel/hooks/use-save'
 
 /** Up to this many pixels, nothing moved. */
 const STILL = 4
-
-/** A direction that the person chose: of the diagram, or of this group. */
-type Turn = { group: ItemId | null; direction: string | null }
 
 /** Tidy up, and what the person is told or asked about it. */
 export function useTidy(picture: Picture | null, hasFailed: boolean, save: Save) {
@@ -22,7 +19,8 @@ export function useTidy(picture: Picture | null, hasFailed: boolean, save: Save)
   const [done, setDone] = useState<{ picture: Picture; hasMoved: boolean; isTurn: boolean } | null>(
     null,
   )
-  const [turn, setTurn] = useState<Turn | null>(null)
+  /** The direction that the person chose last. */
+  const [turn, setTurn] = useState<string | null>(null)
 
   useEffect(() => {
     if (!diagram || !picture) return
@@ -60,7 +58,8 @@ export function useTidy(picture: Picture | null, hasFailed: boolean, save: Save)
     [picture, save],
   )
 
-  const turned = diagram && turn && isStill(diagram, turn) ? turn : null
+  // after an undo, there is nothing to ask any more
+  const isTurned = turn !== null && (diagram?.direction ?? 'LR') === turn
   const last = done?.picture === picture ? done : null
   return {
     tidy,
@@ -71,22 +70,10 @@ export function useTidy(picture: Picture | null, hasFailed: boolean, save: Save)
     /** Saves, then asks about the pins when a direction changed. */
     saveTurn,
     /** The pins that a new direction did not move. */
-    heldBack: diagram && turned ? pinnedIn(diagram, turned.group) : [],
+    heldBack: diagram && isTurned ? pinnedIn(diagram) : [],
     keepPins: useCallback(() => setTurn(null), []),
   }
 }
 
-function turnOf(operation: Operation): Turn | null {
-  if (operation.op === 'set_diagram' && operation.direction)
-    return { group: null, direction: operation.direction }
-  if (operation.op === 'update_group' && operation.patch.direction !== undefined)
-    return { group: operation.target, direction: operation.patch.direction }
-  return null
-}
-
-/** After an undo, there is nothing to ask any more. */
-function isStill({ direction, groups }: Diagram, turn: Turn): boolean {
-  if (turn.group === null) return (direction ?? 'LR') === turn.direction
-  const group = groups?.find(({ id }) => id === turn.group)
-  return group !== undefined && (group.direction ?? null) === turn.direction
-}
+const turnOf = (operation: Operation) =>
+  operation.op === 'set_diagram' ? (operation.direction ?? null) : null

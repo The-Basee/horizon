@@ -101,7 +101,7 @@ it('asks which one when names are equal, with the keyboard alone', async () => {
   await screen.findByRole('group', { name: 'Which api?' })
   await userEvent.keyboard('{Enter}')
   expect(apply).not.toHaveBeenCalled()
-  await vi.waitFor(() => expect(screen.getByRole('button', { name: /in no group/ })).toHaveFocus())
+  await vi.waitFor(() => expect(screen.getByRole('button', { name: /no subtitle/ })).toHaveFocus())
   await userEvent.tab()
   await userEvent.keyboard('{Enter}')
   expect(field()).toHaveFocus()

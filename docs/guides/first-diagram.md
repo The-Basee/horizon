@@ -16,7 +16,8 @@ go > postgres: SQL
 
 | To | Do |
 | --- | --- |
-| Put components in a group | Select them, press `G`, type its name |
+| Show what belongs together | Press `2` and draw a rectangle around it. Double-click an empty place to write its name |
+| Change the size of a logo | Select it and drag a corner |
 | Move something | Drag it. It stays there: "Keep in place" in the details turns on |
 | Place everything again | `Shift+T` |
 | Take back a change | `Ctrl+Z` |

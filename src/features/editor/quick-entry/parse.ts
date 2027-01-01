@@ -2,8 +2,8 @@ import type { Connection } from '@/ipc'
 import { LIMITS } from '@/lib/text-limits'
 
 export type Kind = NonNullable<Connection['kind']>
-/** One name of a line, with the group written before it. */
-export type Item = { name: string; subtitle: string | null; group: string | null }
+/** One name of a line. */
+export type Item = { name: string; subtitle: string | null }
 /** `A, B > C ~> D: label`: `links[0]` is between `steps[0]` and `steps[1]`. The label is for each of them. */
 export type Line = { steps: Item[][]; links: Kind[]; label: string | null }
 /** Counted from 1. */
@@ -67,54 +67,44 @@ function parseLine(source: string): Line {
   }
 }
 
-/** `Group / name | subtitle`, from `start` to the symbol after it. */
+/** `name | subtitle`, from `start` to the symbol after it. */
 function readItem(source: string, start: number): { item: Item; end: number } {
-  let { text: name, at, end } = readText(source, start, true)
-  let group: string | null = null
-  if (source[end] === '/') {
-    group = checked(needed(name, at, 'the group'), 'name', at)
-    ;({ text: name, at, end } = readText(source, end + 1, true))
-    if (source[end] === '/') throw new LineError(end, 'Only one group can be before a name')
-  }
-  checked(needed(name, at, 'a name'), 'name', at)
-  if (source[end] !== '|') return { item: { name, subtitle: null, group }, end }
-  const subtitle = readText(source, end + 1, false)
+  const { text: name, at, end } = readText(source, start)
+  if (!name) throw new LineError(at, 'Write a name here')
+  checked(name, 'name', at)
+  if (source[end] !== '|') return { item: { name, subtitle: null }, end }
+  const subtitle = readText(source, end + 1)
+  if (source[subtitle.end] === '|')
+    throw new LineError(subtitle.end, 'A component has one subtitle')
   checked(subtitle.text, 'subtitle', subtitle.at)
-  return { item: { name, subtitle: subtitle.text || null, group }, end: subtitle.end }
+  return { item: { name, subtitle: subtitle.text || null }, end: subtitle.end }
 }
 
 /** A text up to the next symbol, or between quotes. `at` is where it starts, for a problem. */
-function readText(source: string, start: number, isName: boolean) {
+function readText(source: string, start: number) {
   const at = start + (source.slice(start).match(/^\s*/)?.[0].length ?? 0)
   if (source[at] === '"') {
     const close = source.indexOf('"', at + 1)
     if (close < 0) throw new LineError(at, 'These quotes are not closed')
     const end = close + 1 + (source.slice(close + 1).match(/^\s*/)?.[0].length ?? 0)
     // the space before a dash is a part of its symbol
-    if (end < source.length && !isSymbol(source, end, isName))
+    if (end < source.length && !isSymbol(source, end))
       throw new LineError(end, 'A symbol is missing after the quotes')
     return { text: source.slice(at + 1, close).trim(), at, end }
   }
   let end = at
-  while (end < source.length && !isSymbol(source, end, isName)) end++
+  while (end < source.length && !isSymbol(source, end)) end++
   if (source[end] === '<' && source[end + 1] !== '>')
     throw new LineError(end, 'Write the connection from left to right, with >')
-  if (isName === false && source[end] === '|')
-    throw new LineError(end, 'A component has one subtitle')
   return { text: source.slice(at, end).trim(), at, end }
 }
 
-function isSymbol(source: string, at: number, isName: boolean): boolean {
+function isSymbol(source: string, at: number): boolean {
   const letter = source[at] ?? ''
-  if (',:|<'.includes(letter) || (letter === '/' && isName)) return true
+  if (',:|<'.includes(letter)) return true
   if (LINK.test(source.slice(at))) return true
   // with a space on both sides, so that a name can have a dash
   return letter === '-' && /\s/.test(source[at - 1] ?? '') && /\s/.test(source[at + 1] ?? '')
-}
-
-function needed(text: string, at: number, what: string): string {
-  if (!text) throw new LineError(at, `Write ${what} here`)
-  return text
 }
 
 function checked(text: string, part: keyof typeof LIMITS, at: number): string {

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import type { Diagram } from '@/ipc'
 import { layoutInNode, readBenchmark } from '../../../../benchmarks/layout'
-import { type Arrow, LAYERS, toFlow } from './to-flow'
+import { type Arrow, toFlow } from './to-flow'
 
 const copy = <T>(value: T): T => structuredClone(value)
 
@@ -10,15 +10,14 @@ async function pictureOf(diagram: Diagram, revision = 1) {
 }
 
 it('puts each item at the place of the geometry', async () => {
-  const picture = await pictureOf(readBenchmark('m4-payments'))
+  const picture = await pictureOf(readBenchmark('s1-web-api-db'))
   const { nodes, edges } = toFlow(picture)
-  const { boxes, groups, routes } = picture.geometry
+  const { boxes, routes } = picture.geometry
 
   const places = Object.fromEntries(
     nodes.map(({ id, position, width, height }) => [id, { ...position, w: width, h: height }]),
   )
-  const frames = Object.entries(groups).map(([id, { frame }]) => [id, frame])
-  expect(places).toEqual({ ...boxes, ...Object.fromEntries(frames) })
+  expect(places).toEqual(boxes)
   expect(Object.fromEntries(edges.map(({ id, data }) => [id, data?.arrows[0]?.route]))).toEqual(
     routes,
   )
@@ -56,22 +55,6 @@ it('keeps the drawing of an item that only moves', async () => {
     before.nodes.map(({ position }) => position.x + 10),
   )
   for (const [n, { data }] of nodes.entries()) expect(data).toBe(before.nodes[n]?.data)
-})
-
-it('puts an inner group over its outer group, and under the arrows and the components', async () => {
-  const diagram: Diagram = {
-    groups: [
-      { id: 'inner', name: 'Inner', group: 'outer' },
-      { id: 'outer', name: 'Outer' },
-    ],
-    components: [{ id: 'a', name: 'A', group: 'inner' }],
-  }
-
-  const { nodes } = toFlow(await pictureOf(diagram))
-
-  const layer = Object.fromEntries(nodes.map(({ id, zIndex }) => [id, zIndex ?? 0]))
-  expect(layer).toEqual({ outer: 0, inner: 1, a: LAYERS.component })
-  expect(LAYERS.arrow).toBeGreaterThan(1)
 })
 
 it('leaves out what has no place yet, and its arrows', async () => {

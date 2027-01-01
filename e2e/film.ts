@@ -48,17 +48,15 @@ it('films an agent that draws Horizon', async () => {
   await edit(
     { op: 'add_component', ref: 'dev', name: 'Developer', icon: 'user' },
     { op: 'add_component', ref: 'agent', name: 'AI agent', icon: 'claude' },
-    { op: 'add_group', ref: 'app', name: 'Horizon, on your computer' },
-    { op: 'add_component', ref: 'ui', name: 'Interface', icon: 'react', group: 'app' },
-    { op: 'add_component', ref: 'mcp', name: 'horizon-mcp', icon: 'rust', group: 'app' },
+    { op: 'add_component', ref: 'ui', name: 'Interface', icon: 'react' },
+    { op: 'add_component', ref: 'mcp', name: 'horizon-mcp', icon: 'rust' },
     { op: 'connect', from: 'dev', to: 'ui', label: 'draws' },
     { op: 'connect', from: 'agent', to: 'mcp', label: 'MCP' },
   )
   await look(3.5)
-  const app = await id('Horizon, on your computer')
   await edit(
-    { op: 'add_component', ref: 'core', name: 'Core', icon: 'rust', group: app },
-    { op: 'add_component', ref: 'db', name: 'Projects', icon: 'sqlite', group: app },
+    { op: 'add_component', ref: 'core', name: 'Core', icon: 'rust' },
+    { op: 'add_component', ref: 'db', name: 'Projects', icon: 'sqlite' },
     { op: 'connect', from: await id('Interface'), to: 'core', label: 'IPC' },
     { op: 'connect', from: await id('horizon-mcp'), to: 'core', label: 'socket' },
     { op: 'connect', from: 'core', to: 'db', label: 'SQL' },

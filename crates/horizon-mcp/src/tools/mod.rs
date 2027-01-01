@@ -18,7 +18,7 @@ use serde_json::Value;
 
 const INSTRUCTIONS: &str = "\
 Horizon draws architecture diagrams on the computer of the person. You say what the system contains and what talks to \
-what; Horizon chooses every position, size and arrow path, and the person sees each change in the open app.
+what; Horizon chooses every position and arrow path, and the person sees each change in the open app.
 
 For a new diagram: open_project, search_kit, then edit_diagram with the whole system in one batch. To change one: \
 open_project, get_diagram, edit_diagram. After an edit, look at it: check_diagram lists what is wrong or forgotten, and \
@@ -77,12 +77,11 @@ impl Tools {
     }
 
     #[tool(
-        description = "Finds icons for components and groups: technologies, cloud services, general shapes, and the \
+        description = "Finds icons for components: technologies, cloud services, general shapes, and the \
                        pictures the person added. Answers the 3 best icons for each text, as `key \"Name\"`. Use it \
                        before edit_diagram, with all the texts in one call (30 at most), and write the key in \"icon\". \
                        A product can be missing: send its general word in the same call too, such as \"s3\" and \
-                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null. \
-                       A component whose key starts with `illustration:` also needs \"form\": \"illustration\".\n\
+                       \"object storage\". Never guess a key. When nothing fits, use \"icon\": null.\n\
                        Example: {\"project_id\": \"0193...\", \"texts\": [\"next.js\", \"postgres\", \"sqs\", \"message queue\"]}",
         annotations(title = "Search icons", read_only_hint = true, open_world_hint = false)
     )]
@@ -100,8 +99,8 @@ impl Tools {
                        when search_kit has nothing that fits, or when the person asks for a picture. Send the text of \
                        an \"svg\", or the \"path\" of an image inside the linked folder. The SVG needs a \
                        viewBox and only shapes: no script, no link and no picture inside. The diagram has a dark \
-                       background. For a detailed drawing, also give the component \"form\": \"illustration\", which \
-                       shows it larger and without a card.\n\
+                       background. Every component is its picture with its name under it: for a detailed drawing, give the \
+                       component a larger \"size\", such as 200.\n\
                        Example: {\"project_id\": \"0193...\", \"name\": \"Warehouse robot\", \"svg\": \"<svg xmlns=...\"}",
         annotations(
             title = "Add a picture",
@@ -120,12 +119,12 @@ impl Tools {
     }
 
     #[tool(
-        description = "Reads the diagram as text, one line for each group, component and connection. Use it before you \
+        description = "Reads the diagram as text, one line for each component and connection. Use it before you \
                        change a diagram that is not empty, and again when an id is refused: the person can edit at the \
                        same time. Each line starts with an id, to use in edit_diagram. What has its default value is \
                        left out, and `pinned` means that the person chose the place.\n\
                        Example of a component, then of a connection from it:\n\
-                       #3f9a \"REST API\" icon=go group=#a1b0\n\
+                       #3f9a \"REST API\" icon=go subtitle=\"v2\"\n\
                        #e05d #3f9a > #77c2 request \"SQL\"",
         annotations(
             title = "Read the diagram",
@@ -146,12 +145,13 @@ impl Tools {
                        result at once and can undo the batch in one step. Send a whole system in one batch (500 \
                        operations at most).\n\
                        Give a new item a \"ref\", such as \"api\" (a-z, 0-9, _ and -), to point to it later in the same batch. For an \
-                       item that exists, use its id from get_diagram. Groups are the boundaries of the system, such as \
-                       a server, a network or a team. Connect everything that talks, with a short label such as \
-                       \"SQL\". Never send a position or a size: Horizon chooses them. At most 80 characters in a name, 120 in a subtitle, 60 in a label, 500 in a note.\n\
+                       item that exists, use its id from get_diagram. Each component is shown as the large picture of its \
+                       icon, with its name under it: \"size\" changes the side of one picture (24 to 512, 112 without it), only when \
+                       it must stand out. There are no groups: the person draws rectangles around components, and you cannot \
+                       see or draw them, so say where something runs in its subtitle. Connect everything that talks, with a short label such as \
+                       \"SQL\". Never send a position: Horizon chooses it. At most 80 characters in a name, 120 in a subtitle, 60 in a label, 500 in a note.\n\
                        Example: {\"project_id\": \"0193...\", \"operations\": [\
-                       {\"op\": \"add_group\", \"ref\": \"srv\", \"name\": \"Server\"}, \
-                       {\"op\": \"add_component\", \"ref\": \"api\", \"name\": \"REST API\", \"icon\": \"go\", \"group\": \"srv\"}, \
+                       {\"op\": \"add_component\", \"ref\": \"api\", \"name\": \"REST API\", \"icon\": \"go\", \"subtitle\": \"Go\"}, \
                        {\"op\": \"add_component\", \"ref\": \"db\", \"name\": \"PostgreSQL 16\", \"icon\": \"postgresql\"}, \
                        {\"op\": \"connect\", \"from\": \"api\", \"to\": \"db\", \"label\": \"SQL\"}]}\n\
                        Answers the new revision, the id of each ref in \"created\", and \"warnings\" to look at. When \
@@ -219,7 +219,7 @@ impl Tools {
 
     #[tool(
         description = "Shows the diagram as a picture, with the last changes. Use it after edit_diagram to see your work \
-                       as the person sees it, then correct names, groups and connections. Answers a PNG of 1600 pixels \
+                       as the person sees it, then correct names, icons and connections. Answers a PNG of 1600 pixels \
                        at most, and one line with its size, the revision and the number of components. If you cannot \
                        see pictures, use check_diagram.\n\
                        Example: {\"project_id\": \"0193...\"}",
@@ -240,7 +240,7 @@ impl Tools {
     #[tool(
         description = "Looks for problems in the diagram. Use it at the end of your work. Answers \"ok\", \
                        \"layout_defects\" with the names of the items that overlap or are too close, and \
-                       \"suggestions\": components without a connection, empty groups and missing icons. For a layout \
+                       \"suggestions\": components without a connection and missing icons. For a layout \
                        defect call tidy_diagram; for a suggestion call edit_diagram, unless it is meant.\n\
                        Example: {\"project_id\": \"0193...\"}",
         annotations(
@@ -500,10 +500,6 @@ mod tests {
                 "add_component",
                 "update_component",
                 "remove_component",
-                "add_group",
-                "update_group",
-                "remove_group",
-                "move_to_group",
                 "connect",
                 "update_connection",
                 "disconnect",

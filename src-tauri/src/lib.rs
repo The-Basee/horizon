@@ -79,6 +79,7 @@ fn registered() -> Builder<tauri::Wry> {
             commands::answer_drawing,
             commands::get_drawing,
             commands::save_drawing,
+            commands::replace_groups,
             commands::search_kit,
             commands::list_kit,
             commands::match_icons,

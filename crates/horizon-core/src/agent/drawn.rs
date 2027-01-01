@@ -152,7 +152,6 @@ pub fn check(
         suggestions.push(format!("{more} more layout defects are not listed"));
     }
     suggestions.extend(text::warnings(diagram));
-    suggestions.extend(text::empty_groups(diagram));
     if let Some(kit) = kit {
         suggestions.extend(missing_icons(db, kit, diagram)?);
     }

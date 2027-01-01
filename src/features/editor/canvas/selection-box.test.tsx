@@ -12,14 +12,13 @@ const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const DIAGRAM: Diagram = {
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API', group: 'server' },
+    { id: 'api', name: 'REST API' },
     { id: 'db', name: 'Orders' },
   ],
-  groups: [{ id: 'server', name: 'Server' }],
   connections: [{ id: 'https', from: 'web', to: 'api' }],
 }
-/** The components are at 0, 300 and 600, 184 wide and 60 high, and the group is at 0, 200, 212 wide and 110 high. */
-const PICTURE = { diagram: DIAGRAM, geometry: lineUp(DIAGRAM, 1) }
+/** The components are at 0, 300 and 600, 184 wide and 60 high. */
+const GEOMETRY = lineUp(DIAGRAM, 1)
 
 beforeEach(() => {
   fakeLayout()
@@ -71,13 +70,8 @@ async function open() {
 }
 
 it('takes each component it touches', () => {
-  expect(itemsIn(PICTURE, { x: 100, y: -20, w: 250, h: 40 })).toEqual(['web', 'api'])
-  expect(itemsIn(PICTURE, { x: 190, y: -20, w: 100, h: 200 })).toEqual([])
-})
-
-it('takes a group only when it holds all of it, and then not what is in it', () => {
-  expect(itemsIn(PICTURE, { x: -10, y: 150, w: 100, h: 200 })).toEqual([])
-  expect(itemsIn(PICTURE, { x: -10, y: -10, w: 520, h: 330 })).toEqual(['server', 'web'])
+  expect(itemsIn(GEOMETRY, { x: 100, y: -20, w: 250, h: 40 })).toEqual(['web', 'api'])
+  expect(itemsIn(GEOMETRY, { x: 190, y: -20, w: 100, h: 200 })).toEqual([])
 })
 
 it('selects with a box, without the arrows, and does not move the board', async () => {

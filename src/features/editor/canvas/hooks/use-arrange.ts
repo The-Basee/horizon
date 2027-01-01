@@ -1,4 +1,3 @@
-import type { ReactFlowInstance } from '@xyflow/react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ItemId, Mark, Point } from '@/ipc'
 import type { Geometry } from '@/layout'
@@ -7,10 +6,9 @@ import { takesKeys } from '@/lib/takes-keys'
 import { useDrawingStore } from '@/stores/drawing-store'
 import { carried } from '../../draw/edit'
 import { isMarkSelected, useToolStore } from '../../draw/tool-store'
-import { newGroups } from '../../groups/new-groups'
 import type { Save } from '../../panel/hooks/use-save'
 import { arrange } from '../arrange'
-import type { ConnectionEdge, FlowNode, Picture } from '../to-flow'
+import type { FlowNode, Picture } from '../to-flow'
 
 /** What is moved by hand stops at each 8 px, so that things line up. */
 const onGrid = (value: number) => Math.round(value / 8) * 8
@@ -34,8 +32,6 @@ type Move = {
   by: Point
   /** How far the selected drawings are from where they are saved. */
   marksBy: Point
-  /** On the canvas. `null` with the keys. */
-  pointer: Point | null
   geometry: Geometry
   /** One step was slow. */
   isQuick: boolean
@@ -59,11 +55,10 @@ interface ArrangeOptions {
   save: Save
 }
 
-/** Moves components and groups, with the pointer or the arrow keys. */
+/** Moves components, with the pointer or the arrow keys. */
 export function useArrange({ picture, selection, save }: ArrangeOptions) {
   const [move, setMove] = useState<Move | null>(null)
   const isCancelled = useRef(false)
-  const flow = useRef<ReactFlowInstance<FlowNode, ConnectionEdge>>(null)
   const current = move?.of === picture.geometry.revision ? move : null
   const shown = useMemo(
     (): Picture => (current ? { ...current.from, geometry: current.geometry } : picture),
@@ -71,7 +66,7 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
   )
 
   const drop = async (move: Move) => {
-    const operations = arrange(shown, move.ids, move.pointer)
+    const operations = arrange(shown, move.ids)
     if (operations.length === 0) return setMove(null)
     const { marksBy } = move
     const { marks, change } = useDrawingStore.getState()
@@ -101,8 +96,8 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
       const step = STEPS[event.key]
       const isOther = event.shiftKey || event.ctrlKey || event.metaKey || event.altKey
       if (!step || isOther || event.defaultPrevented || takesKeys(event.target)) return
-      const { boxes, groups } = picture.geometry
-      const ids = selection.filter((id) => boxes[id] || groups[id])
+      const { boxes } = picture.geometry
+      const ids = selection.filter((id) => boxes[id])
       if (ids.length === 0 || useToolStore.getState().selectedId) return
       event.preventDefault()
       const isSame = current?.ids.join() === ids.join()
@@ -116,7 +111,6 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
             ids,
             by: { x: by.x + step.x, y: by.y + step.y },
             marksBy: { x: marksBy.x + step.x, y: marksBy.y + step.y },
-            pointer: null,
           },
           current,
         ),
@@ -136,35 +130,26 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
   }, [])
 
   const start = useRef(shown)
-  const pointer = current?.pointer
   return {
     shown,
-    /** The group that takes what is dragged, when it is released now. */
-    target: (current && pointer && newGroups(shown, current.ids, pointer)[0]?.group) || null,
     isMoving: current !== null,
     marksBy: current?.marksBy ?? null,
-    flow,
     handlers: {
-      onInit: (instance: ReactFlowInstance<FlowNode, ConnectionEdge>) => {
-        flow.current = instance
-      },
       onNodeDragStart: () => {
         isCancelled.current = false
         start.current = shown
       },
-      onNodeDrag: (event: MouseEvent | TouchEvent, node: FlowNode, nodes: FlowNode[]) => {
+      onNodeDrag: (_: MouseEvent | TouchEvent, node: FlowNode, nodes: FlowNode[]) => {
         if (isCancelled.current) return
         // a picture that arrived meanwhile has other places
         const from = !current && shown !== start.current ? picture : start.current
         start.current = from
-        const { boxes, groups } = from.geometry
-        const place = boxes[node.id] ?? groups[node.id]?.frame
+        const { [node.id]: place } = from.geometry.boxes
         if (!place) return
         const by = {
           x: onGrid(node.position.x) - place.x,
           y: onGrid(node.position.y) - place.y,
         }
-        const on = 'touches' in event ? event.touches[0] : event
         const others = nodes.flatMap(({ id }) => (id === node.id ? [] : id))
         setMove(
           stepTo(
@@ -174,9 +159,6 @@ export function useArrange({ picture, selection, save }: ArrangeOptions) {
               ids: [node.id, ...others],
               by,
               marksBy: by,
-              pointer:
-                (on && flow.current?.screenToFlowPosition({ x: on.clientX, y: on.clientY })) ??
-                null,
             },
             current,
           ),
