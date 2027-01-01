@@ -5,7 +5,7 @@ Thank you. Small corrections can go straight to a pull request. For anything lar
 1. [Run Horizon from the source](README.md#run-it-from-the-source).
 2. Take an [issue](https://github.com/The-Basee/horizon/issues) and say in it that you do.
 3. Branch from `develop`. The rules of the code are in [AGENTS.md](AGENTS.md) and [guides/](guides/README.md).
-4. Before you push, `pnpm check` passes. After you add or update a dependency, run `pnpm licences` too.
+4. Before you push, `pnpm check` passes. After you add or update a dependency, run `pnpm licences:update` too.
 5. Open the pull request against `develop`, with `Refs #issue` and a picture of what changed on the screen.
    [What "done" means](docs/definition-of-done.md).
 

@@ -430,16 +430,24 @@ mod tests {
     }
 
     #[test]
-    fn same_input_same_content() {
+    fn same_input_same_content_and_the_first_packs_are_complete() {
+        // both things in one test, and side by side: each build draws every icon
         let (first, second) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
-        for out in [&first, &second, &second] {
-            build(&real_packs(), out.path()).unwrap();
+        // the files of an earlier build are replaced
+        for file in ["kit.db", "kit.db.tmp", "preview.html"] {
+            fs::write(second.path().join(file), "old").unwrap();
         }
+        std::thread::scope(|scope| {
+            for out in [&first, &second] {
+                scope.spawn(|| build(&real_packs(), out.path()).unwrap());
+            }
+        });
 
         for file in ["kit.db", "preview.html"] {
             let read = |out: &TempDir| fs::read(out.path().join(file)).unwrap();
             assert!(read(&first) == read(&second), "{file}");
         }
+        first_packs_are_complete(&open(first.path()));
     }
 
     #[test]
@@ -457,11 +465,7 @@ mod tests {
         }
     }
 
-    #[test]
-    fn the_first_packs_are_complete() {
-        let out = tempfile::tempdir().unwrap();
-        build(&real_packs(), out.path()).unwrap();
-        let db = open(out.path());
+    fn first_packs_are_complete(db: &Connection) {
         let count = |sql: &str| db.query_row(sql, [], |row| row.get::<_, i64>(0)).unwrap();
 
         assert_eq!(
