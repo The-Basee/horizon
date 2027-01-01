@@ -33,6 +33,16 @@ it('shows the new name', async () => {
 })
 ```
 
+## The real app
+
+`pnpm e2e:build`, then `pnpm e2e` (on a server, inside `xvfb-run`). Five scenarios run at the same time, each with its own data: by hand to a PNG, an
+agent, a linked folder with a conflict, an import, and a stop by force.
+
+- This build has the feature `e2e`, which listens to `HORIZON_DATA_DIR`. It is never shipped.
+- A failure leaves its picture and its log in `e2e/results/`, and CI keeps them.
+- `E2E_UPDATE=1 pnpm e2e` writes the reference pictures again. Look at them before you commit.
+- Find things by what a person reads (`e2e/lib/hands.ts`), and wait for a state, never for a time.
+
 ## Rules
 
 - Fake the border with `mockIPC` from `@tauri-apps/api/mocks`, never a module of `src/ipc`.
