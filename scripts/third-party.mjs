@@ -12,7 +12,6 @@ const FILE = join(root, 'THIRD-PARTY.md')
 const NOT_IMPORTED = [
   '@fontsource-variable/geist-mono',
   '@fontsource-variable/inter',
-  'elkjs',
   'tailwindcss',
   'tw-animate-css',
 ]

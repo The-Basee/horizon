@@ -50,7 +50,9 @@ export function fakeLayout() {
     onmessage: ((event: MessageEvent<LayoutAnswer>) => void) | null = null
     onerror = null
     terminate() {}
-    postMessage({ request, diagram, revision, previous }: LayoutQuestion) {
+    postMessage(question: LayoutQuestion | { elk: MessagePort }) {
+      if ('elk' in question) return
+      const { request, diagram, revision, previous } = question
       layout.asked.push(revision)
       layout.previous = previous
       const result = layout.isBroken
