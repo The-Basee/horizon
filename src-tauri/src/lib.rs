@@ -132,6 +132,9 @@ pub fn export_bindings(path: &Path) -> Result<(), Error> {
 fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
     if cfg!(debug_assertions) {
         Ok(Path::new(env!("CARGO_MANIFEST_DIR")).join("../kit/kit.db"))
+    } else if cfg!(feature = "perf") {
+        // scripts/perf.mjs puts it there. Tauri only looks there when the folder above has the name "target"
+        Ok(std::env::current_exe()?.with_file_name("kit.db"))
     } else {
         app.path().resolve("kit.db", BaseDirectory::Resource)
     }

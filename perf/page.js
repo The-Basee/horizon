@@ -192,6 +192,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   try {
     answer({ ok: await (job.kind === 'seed' ? seed() : measure()) })
   } catch (error) {
-    answer({ error: (error instanceof Error ? error.message : JSON.stringify(error)).slice(0, 2000) })
+    // the web view of Linux cuts a title at 1,000 characters
+    answer({ error: (error instanceof Error ? error.message : JSON.stringify(error)).slice(0, 400) })
   }
 })
