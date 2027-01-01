@@ -85,6 +85,11 @@ const SCREENS: Record<string, () => Promise<unknown>> = {
     await run('Back up')
     await screen.findByRole('dialog')
   },
+  about: async () => {
+    render(<App />)
+    await run('About')
+    await screen.findByRole('dialog')
+  },
   help: async () => {
     render(<App />)
     await run('Keyboard shortcuts')

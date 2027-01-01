@@ -12,7 +12,7 @@ How each screen is checked, and what is known to be missing. Horizon has a dark 
 | Messages | Said once, without taking the focus | `role="status"` elements that are always on the page |
 
 Screens of the axe check: Home, Kit, trash, agents, canvas, both, document, add, details, the diagram as text, export, Mermaid import,
-backups, shortcuts.
+backups, shortcuts, About.
 
 ## Only with the keyboard
 
