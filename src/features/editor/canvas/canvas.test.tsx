@@ -86,8 +86,8 @@ it('shows the legend under the diagram, and no title over it, without a new layo
   open()
 
   await component('Web app')
+  expect(await screen.findByText('Request')).toBeInTheDocument()
   expect(screen.queryByText('Shop')).not.toBeInTheDocument()
-  expect(screen.getByText('Request')).toBeInTheDocument()
   expect(layout.asked).toEqual([])
 })
 
