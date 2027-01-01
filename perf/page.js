@@ -16,7 +16,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   const components = () => all('.react-flow__node-component')
 
   /** Looks at each frame, so that the answer is never later than what is seen. */
-  async function until(what, ask, longest = 20_000) {
+  async function until(what, ask, longest = job.isServer ? 120_000 : 20_000) {
     answer({ step: what })
     const end = performance.now() + longest
     while (performance.now() < end) {
@@ -127,11 +127,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     })
   }
 
-  /** Makes the projects, and opens each one so that its layout is saved. */
+  /** Makes the projects, each with its layout: the app gives up after 5 s, and a slow server takes longer. */
   async function seed() {
-    for (const { count, items, connections } of job.diagrams) {
-      const { id, diagram_id: diagramId } = await call('create_project', { name: `Perf ${count}`, template: null })
+    for (const { count, items, connections, geometry } of job.diagrams) {
+      const { diagram_id: diagramId } = await call('create_project', { name: `Perf ${count}`, template: null })
       const ids = {}
+      let revision
       for (const list of [items, connections])
         for (let at = 0; at < list.length; at += 400) {
           const operations = list.slice(at, at + 400).map((it) => {
@@ -139,23 +140,18 @@ window.addEventListener('DOMContentLoaded', async () => {
             for (const field of ['group', 'from', 'to']) if (ids[it[field]]) known[field] = ids[it[field]]
             return known
           })
-          Object.assign(ids, (await call('apply_batch', { diagramId, operations, expectedRevision: null })).created)
+          const result = await call('apply_batch', { diagramId, operations, expectedRevision: null })
+          Object.assign(ids, result.created)
+          revision = result.revision
         }
-      job.seeded = { ...job.seeded, [count]: { id, diagramId } }
-    }
-    location.hash = 'seeded'
-    await until('the projects', () => button('Perf 40'))
-    const result = {}
-    for (const { count } of job.diagrams) {
-      result[`first${count}`] = await open(count)
-      const { diagramId } = job.seeded[count]
-      while (!(await call('get_diagram', { diagramId })).geometry) await wait(50)
-      answer({ step: `the layout of ${count} is saved` })
+      const places = geometry.replaceAll(/"(c\d+-[0-9a-f]{8})"/g, (_, ref) => `"${ids[ref]}"`)
+      await call('save_layout', { diagramId, revision, geometry: places })
+      if (!(await call('get_diagram', { diagramId })).geometry) throw new Error(`the layout of ${count} was not saved`)
+      answer({ step: `${count} components are saved` })
       await wait(50)
     }
     // the app opens on its last project, and the start is measured up to Home
     await call('save_project_on_screen', { id: null })
-    return result
   }
 
   async function measure() {

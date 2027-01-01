@@ -17,11 +17,11 @@ The reference laptop is a **MacBook Air 15" (Mac15,12), Apple M3, 16 GB, macOS 2
 ## How it measures
 
 - Each value is the median of 5 starts of the app, each with a copy of the same data. The small change is the slowest of the 30 of
-  `benchmarks/changes/`, and the median of 3 for each.
+  `benchmarks/changes/`, and the median of 5 for each.
 - The diagrams have 40, 100 and 500 components: `diagram.mjs` puts copies of `l5-dense` side by side.
 - `page.js` runs in the page. The app only loads it in a build with the feature `perf`, which also takes its folder from the script. That
   build is in `target/perf`, and is never shipped.
-- A fixed calculation runs before each start. On a day when the computer is slower, the times are made shorter by as much before they are
-  compared with the saved ones. Less than one frame (17 ms) is never a problem.
+- A fixed calculation runs before each start. On a day when the computer is slower, the times are made shorter by as much, and the frames
+  more, before they are compared with the saved ones. Less than one frame (17 ms) is never a problem.
 - In CI, the values are compared with those of CI and not with the limits: the server has no graphics card.
 - The limits are in `compare.mjs`. Raising one is a decision of the team.

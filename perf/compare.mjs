@@ -31,9 +31,9 @@ export function median(values) {
 
 /**
  * The measures that are over their limit, or worse than the saved ones. `calculation` is the time of a fixed
- * calculation: on a day when the computer is slower, its times are made shorter by as much. Never longer: a part of
- * them is waiting, which a fast computer does not shorten. The limits are for the reference laptop: a server without a
- * graphics card is only compared with itself.
+ * calculation: on a day when the computer is slower, its times are made shorter by as much, and its frames more. Never
+ * the other way: a part of them is waiting, which a fast computer does not shorten. The limits are for the reference
+ * laptop: a server without a graphics card is only compared with itself.
  */
 export function problems(now, saved, { isReference = true } = {}) {
   const slower = saved ? Math.max(1, now.calculation / saved.calculation) : 1
@@ -43,7 +43,7 @@ export function problems(now, saved, { isReference = true } = {}) {
     if (isReference && (isMore ? value < limit : value > limit)) found.push(`${what}: ${value} ${unit}, the limit is ${limit}`)
     const before = saved?.values[name]
     if (before === undefined) return found
-    const fair = isClock ? value / slower : value
+    const fair = isClock ? value / slower : isMore ? value * slower : value
     const isWorse = isMore ? fair * WORSE < before : fair > before * WORSE
     if (isWorse && !(isClock && fair - before < FRAME_MS)) found.push(`${what}: ${value} ${unit}, it was ${before}`)
     return found
