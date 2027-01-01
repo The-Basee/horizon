@@ -58,17 +58,30 @@ export function marksOfGroups({ diagram, geometry }: Picture): Mark[] {
 const placesOf = ({ boxes }: Geometry): Placed[] =>
   Object.entries(boxes).map(([id, box]) => ({ id, at: round(box) }))
 
+/** The same places, without the groups and what was connected to them. */
+export function placesWithoutGroups({ diagram, geometry }: Picture): Geometry {
+  const isGone = ({ from, to }: { from: ItemId; to: ItemId }) =>
+    diagram.groups?.some(({ id }) => id === from || id === to)
+  const gone = new Set((diagram.connections ?? []).filter(isGone).map(({ id }) => id))
+  const routes = Object.fromEntries(Object.entries(geometry.routes).filter(([id]) => !gone.has(id)))
+  return { ...geometry, revision: geometry.revision + 1, groups: {}, routes }
+}
+
 /**
  * Older diagrams, templates and Mermaid have groups, and the board has none: they become rectangles that the person
- * can move, and everything stays where it is. The diagram without groups arrives as any other change.
+ * can move, and everything stays where it is. The places are saved too: a large diagram does not wait for a second
+ * layout, except when they are rough, made before the fonts. The diagram without groups arrives as any other change.
  */
 export async function replaceGroups(
   diagramId: string,
   revision: number,
   picture: { diagram: Diagram; geometry: Geometry },
+  isRough = false,
 ): Promise<void> {
   const marks = marksOfGroups(picture)
-  if (await commands.replaceGroups(diagramId, revision, placesOf(picture.geometry), marks)) {
+  const places = placesOf(picture.geometry)
+  const geometry = isRough ? null : JSON.stringify(placesWithoutGroups(picture))
+  if (await commands.replaceGroups(diagramId, revision, places, marks, geometry)) {
     reloadDrawing(diagramId)
   }
 }

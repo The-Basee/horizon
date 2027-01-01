@@ -73,7 +73,7 @@ export const commands = {
 	/** Replaces the whole drawing. */
 	saveDrawing: (diagramId: string, marks: Mark[], options?: InvokeOptions) => __TAURI_INVOKE<null>("save_drawing", { diagramId, marks }, options),
 	/** Turns the groups of an older diagram into drawings. Answers whether it was done. */
-	replaceGroups: (diagramId: string, revision: number, places: Placed[], marks: Mark[], options?: InvokeOptions) => __TAURI_INVOKE<boolean>("replace_groups", { diagramId, revision, places, marks }, options),
+	replaceGroups: (diagramId: string, revision: number, places: Placed[], marks: Mark[], geometry: string | null, options?: InvokeOptions) => __TAURI_INVOKE<boolean>("replace_groups", { diagramId, revision, places, marks, geometry }, options),
 	/** The icons of the kit and of the project, the best match first. At most 100. An empty text gives the last ones used. */
 	searchKit: (text: string, projectId: string | null, limit: number, options?: InvokeOptions) => __TAURI_INVOKE<KitHit[]>("search_kit", { text, projectId, limit }, options),
 	/** Every icon of the kit and of the project, with where it comes from. Without the pictures. */

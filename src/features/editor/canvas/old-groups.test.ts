@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import type { Diagram } from '@/ipc'
 import { layoutInNode } from '../../../../benchmarks/layout'
-import { marksOfGroups } from './old-groups'
+import { marksOfGroups, placesWithoutGroups } from './old-groups'
 
 it('makes a rectangle with a name of each group, the outer one first, and an arrow of its connections', async () => {
   const diagram: Diagram = {
@@ -40,5 +40,8 @@ it('makes a rectangle with a name of each group, the outer one first, and an arr
       end: { x: Math.round(frame.x + frame.w), y: Math.round(frame.y + frame.h) },
     },
   })
+  const places = placesWithoutGroups({ diagram, geometry })
+  expect(places).toMatchObject({ revision: 2, groups: {}, boxes: geometry.boxes })
+  expect(Object.keys(places.routes)).toEqual(['kept'])
   expect(marks[4]?.shape).toMatchObject({ from: { id: 'web' }, to: { id: 'outer' } })
 })

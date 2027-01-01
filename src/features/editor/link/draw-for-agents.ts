@@ -60,6 +60,7 @@ async function draw(diagramId: ItemId, layout: LayoutClient): Promise<Drawn | nu
   // an icon that is not found is a letter
   await loadIcons(diagram)
   let geometry: Geometry
+  let isRough: boolean | undefined
   if (saved) {
     geometry = JSON.parse(saved)
   } else {
@@ -67,13 +68,14 @@ async function draw(diagramId: ItemId, layout: LayoutClient): Promise<Drawn | nu
     const result = await layout.layout(diagram, revision, last)
     if (!result.ok) return null
     geometry = result.geometry
-    if (!result.isRough) {
+    isRough = result.isRough
+    if (!isRough) {
       // not saved: it is computed again the next time
       await commands.saveLayout(diagramId, revision, JSON.stringify(geometry)).catch(() => {})
     }
   }
   if (diagram.groups?.length) {
-    await replaceGroups(diagramId, revision, { diagram, geometry })
+    await replaceGroups(diagramId, revision, { diagram, geometry }, isRough)
     return draw(diagramId, layout)
   }
   const { assets } = useAssetStore.getState()
