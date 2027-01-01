@@ -61,10 +61,14 @@ fn item(icon: &Icon, theme: Background) -> String {
             "<img loading=\"lazy\" class=\"{behind}\" width=\"{size}\" height=\"{size}\" alt=\"\" src=\"{address}\">"
         )
     };
+    let images = if icon.pack == "illustrations" {
+        // the size it has on the canvas
+        image(112)
+    } else {
+        image(48) + &image(20)
+    };
     format!(
-        "<li><span class=\"icons\">{}{}</span>{}<small>{}</small></li>\n",
-        image(48),
-        image(20),
+        "<li><span class=\"icons\">{images}</span>{}<small>{}</small></li>\n",
         escape(&icon.entry.name),
         icon.entry.key
     )

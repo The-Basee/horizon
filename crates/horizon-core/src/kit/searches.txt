@@ -64,3 +64,7 @@ event bus | Topic
 waf | Firewall
 storage | Object storage
 s | Scala
+developer | Developer
+doctor | Doctor
+programmer | Developer
+fulfillment center | Warehouse

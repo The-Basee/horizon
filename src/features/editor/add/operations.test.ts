@@ -41,6 +41,14 @@ it.each([
   ])
 })
 
+it('gives an illustration its own form', () => {
+  const hit: KitHit = { key: 'illustration:doctor', name: 'Doctor', pack: 'illustrations' }
+
+  expect(addOperations({ text: 'doctor', hit, group: null, from: [] })).toMatchObject([
+    { icon: 'illustration:doctor', form: 'illustration' },
+  ])
+})
+
 it('does not repeat a number that is in the name of the icon', () => {
   const hit: KitHit = { key: 'route-53', name: 'Route 53', category: 'network' }
 
