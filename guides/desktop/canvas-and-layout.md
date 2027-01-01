@@ -65,6 +65,8 @@ diagram (from Rust) ─► src/layout/ worker ─► geometry ─► src/scene/ 
 - A group without a direction has the one of the diagram, also inside a group that has its own (`directionIn` in `src/layout/tree.ts`).
 - When pins leave something on top of something else, `src/layout/pin-conflicts.ts` finds it, and the canvas outlines it
   and offers "Fix" (moves the fewest pins) and "Unpin". The pins never move by themselves.
+- A name that is cut is shown in full while the pointer or the focus is on its item (`canvas/full-text.tsx`), by the canvas only: the export is
+  the picture.
 - Groups are flat nodes behind the others: positions are already absolute, so `parentId` is not used.
 - React Flow does not add, delete or connect by itself. Each of these is a batch.
 - With Select, a drag on the empty canvas draws a selection box (`canvas/selection-box.tsx`). It takes each component it touches, a group
