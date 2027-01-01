@@ -85,16 +85,26 @@ export function openDrawing(diagramId: string): () => void {
   const { setState } = useDrawingStore
   let isClosed = false
   setState({ ...closed, marks: [], past: [], future: [], diagramId })
-  inOrder(() => commands.getDrawing(diagramId)).then(
-    (marks) => {
-      if (!isClosed) setState({ status: 'ready', marks })
-    },
-    (error) => {
-      if (isClosed) return
-      setState({ status: 'error', failure: `The drawing cannot be shown: ${errorMessage(error)}` })
-    },
-  )
+  read(diagramId, () => isClosed)
   return () => {
     isClosed = true
   }
+}
+
+/** Reads it again after Rust changed it, when it is still the open one. */
+export function reloadDrawing(diagramId: string) {
+  read(diagramId, () => useDrawingStore.getState().diagramId !== diagramId)
+}
+
+function read(diagramId: string, isClosed: () => boolean) {
+  const { setState } = useDrawingStore
+  inOrder(() => commands.getDrawing(diagramId)).then(
+    (marks) => {
+      if (!isClosed()) setState({ status: 'ready', marks })
+    },
+    (error) => {
+      if (isClosed()) return
+      setState({ status: 'error', failure: `The drawing cannot be shown: ${errorMessage(error)}` })
+    },
+  )
 }

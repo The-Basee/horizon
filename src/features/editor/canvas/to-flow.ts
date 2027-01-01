@@ -1,7 +1,6 @@
 import { type Edge, type Node, Position } from '@xyflow/react'
-import type { Component, Connection, Diagram, Group } from '@/ipc'
+import type { Component, Connection, Diagram } from '@/ipc'
 import type { Geometry, Rect, Route, TextLines } from '@/layout'
-import { parentsOf } from '@/layout/tree'
 
 /** A diagram and the places of the same revision. */
 export type Picture = { diagram: Diagram; geometry: Geometry }
@@ -26,19 +25,15 @@ export type Arrow = { route: Route; opacity: number }
 export type Fade = { arrows: Record<string, Arrow[]>; progress: number }
 
 export type ComponentNode = Node<{ component: Component; size: Rect; text: TextLines }, 'component'>
-export type FrameNode = Node<
-  { group: Group; place: Geometry['groups'][string]; text: TextLines },
-  'frame'
->
 export type ConnectionEdge = Edge<
   /** The path of now first, then those that leave. */
   { connection: Connection; arrows: Arrow[] },
   'connection'
 >
-export type FlowNode = ComponentNode | FrameNode
+export type FlowNode = ComponentNode
 export type Flow = { nodes: FlowNode[]; edges: ConnectionEdge[] }
 
-/** What is over what, as in `Scene`: frames from outside to inside, arrows, labels, components. */
+/** What is over what, as in `Scene`: arrows, labels, components. */
 export const LAYERS = { arrow: 1000, label: 1001, component: 1002 }
 
 /**
@@ -46,36 +41,10 @@ export const LAYERS = { arrow: 1000, label: 1001, component: 1002 }
  * same as in `previous` is the same object, so that it is not drawn again.
  */
 export function toFlow({ diagram, geometry }: Picture, fade?: Fade, previous?: Flow): Flow {
-  const { boxes, groups, routes, text } = geometry
-  const parents = parentsOf(diagram)
-  const names = new Map(
-    [...(diagram.groups ?? []), ...(diagram.components ?? [])].map(({ id, name }) => [id, name]),
-  )
+  const { boxes, routes, text } = geometry
+  const names = new Map(diagram.components?.map(({ id, name }) => [id, name]))
 
-  const frames = (diagram.groups ?? []).flatMap((group): FrameNode[] => {
-    const place = groups[group.id]
-    const lines = text[group.id]
-    if (!place || !lines) return []
-    const { frame, title } = place
-    return [
-      {
-        ...placed(group.id, frame),
-        type: 'frame',
-        zIndex: parents.get(group.id)?.length ?? 0,
-        ariaRole: 'group',
-        ariaLabel: group.name,
-        data: {
-          group,
-          place: {
-            frame: { ...frame, x: 0, y: 0 },
-            title: { ...title, x: title.x - frame.x, y: title.y - frame.y },
-          },
-          text: lines,
-        },
-      },
-    ]
-  })
-  const components = (diagram.components ?? []).flatMap((component): ComponentNode[] => {
+  const nodes = (diagram.components ?? []).flatMap((component): ComponentNode[] => {
     const rect = boxes[component.id]
     const lines = text[component.id]
     if (!rect || !lines) return []
@@ -91,7 +60,6 @@ export function toFlow({ diagram, geometry }: Picture, fade?: Fade, previous?: F
       },
     ]
   })
-  const nodes = [...frames, ...components]
   const shown = new Set(nodes.map(({ id }) => id))
   const edges = (diagram.connections ?? []).flatMap((connection): ConnectionEdge[] => {
     const { id, from, to, label } = connection

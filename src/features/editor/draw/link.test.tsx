@@ -6,7 +6,7 @@ import { type Diagram, events, type Mark, type Operation } from '@/ipc'
 import { fakeLayout, lineUp } from '@/test/fake-layout'
 import { fakeProject } from '@/test/fake-projects'
 import { Views } from '../views/views'
-import { canLink, connectionAt, itemAt } from './item-at'
+import { connectionAt, itemAt } from './item-at'
 import { useToolStore } from './tool-store'
 
 const ID = '01931b9e-7c1a-7000-8000-000000000001'
@@ -14,9 +14,8 @@ const PROJECT = fakeProject({ id: ID, diagram_id: ID })
 const DIAGRAM: Diagram = {
   components: [
     { id: 'web', name: 'Web app' },
-    { id: 'api', name: 'REST API', group: 'server' },
+    { id: 'api', name: 'REST API' },
   ],
-  groups: [{ id: 'server', name: 'Server' }],
 }
 
 /** The Rust side: every diagram since the start, and the drawing. */
@@ -26,8 +25,8 @@ const now = () => rust.history.at(-1) ?? {}
 function apply(diagram: Diagram, operation: Operation): Diagram {
   const { connections = [], components = [] } = diagram
   if (operation.op === 'add_component') {
-    const { ref: id = null, name, group } = operation
-    return { ...diagram, components: [...components, { id: id ?? '', name, group }] }
+    const { ref: id = null, name } = operation
+    return { ...diagram, components: [...components, { id: id ?? '', name }] }
   }
   if (operation.op === 'connect') {
     const { from, to } = operation
@@ -194,17 +193,6 @@ it('drop_on_empty_opens_add: what is chosen there is connected, and one undo tak
   await waitFor(() => expect(now()).toBe(DIAGRAM))
 })
 
-it('adds in the group where the arrow ends', async () => {
-  await open()
-  // the test draws the API out of its group
-  drag([390, 30], [100, 280])
-  release()
-
-  await userEvent.type(await adding(), 'Redis{Enter}')
-
-  await waitFor(() => expect(now().components?.[2]).toMatchObject({ group: 'server' }))
-})
-
 it('connects a component with itself when the arrow went out of it', async () => {
   await open()
   drag([90, 30], [20, 30])
@@ -266,17 +254,7 @@ it('finds what is under a point', () => {
   const geometry = lineUp({ ...DIAGRAM, connections }, 1)
 
   expect(itemAt(geometry, { x: 10, y: 10 })).toBe('web')
-  expect(itemAt(geometry, { x: 10, y: 250 })).toBe('server')
   expect(itemAt(geometry, { x: 250, y: 30 })).toBeNull()
   expect(connectionAt(geometry, { x: 250, y: 36 }, 8)).toBe('link')
   expect(connectionAt(geometry, { x: 250, y: 60 }, 8)).toBeNull()
-})
-
-it('own_group_refused: links no group with itself or with what it holds', () => {
-  expect(canLink(DIAGRAM, 'web', 'server')).toBe(true)
-  expect(canLink(DIAGRAM, 'api', 'server')).toBe(false)
-  expect(canLink(DIAGRAM, 'server', 'api')).toBe(false)
-  expect(canLink(DIAGRAM, 'server', 'server')).toBe(false)
-  expect(canLink(DIAGRAM, 'web', 'web')).toBe(true)
-  expect(canLink(DIAGRAM, 'web', null)).toBe(false)
 })

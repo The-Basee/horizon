@@ -45,7 +45,7 @@ export function SelectionBox({ picture, selection, onSelect }: SelectionBoxProps
         w: box.width / zoom,
         h: box.height / zoom,
       }
-      const next = [...new Set([...kept, ...itemsIn(latest.current.picture, area)])]
+      const next = [...new Set([...kept, ...itemsIn(latest.current.picture.geometry, area)])]
       onSelect((now) => (now.join() === next.join() ? now : next))
       const found = marksIn(useDrawingStore.getState().marks, area)
       const marks = [...new Set([...keptMarks, ...found])]

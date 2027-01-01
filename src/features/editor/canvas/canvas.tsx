@@ -15,7 +15,6 @@ import { AgentMessages } from '../agent-changes/agent-messages'
 import { followChanges, useChangesStore } from '../agent-changes/stores/changes-store'
 import { DrawBar } from '../draw/draw-bar'
 import { useToolStore } from '../draw/tool-store'
-import { useGrouping } from '../groups/use-grouping'
 import { DetailsPanel } from '../panel/details-panel'
 import { useSave } from '../panel/hooks/use-save'
 import { QuickEntry, type QuickEntryHandle } from '../quick-entry/quick-entry'
@@ -63,16 +62,6 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const [renaming, setRenaming] = useState<ItemId | null>(null)
   const { apply, save, savedAt, send, link, repeated, failure, refuse, forgetFailure } = useSave()
   const { said, say, forget } = useSaid()
-  const group = useGrouping({
-    selection,
-    send,
-    refuse,
-    onGrouped: useCallback((id: ItemId) => {
-      setSelection([id])
-      setNewId(id)
-      setRenaming(id)
-    }, []),
-  })
   const { deletion, forgetDeletion } = useDeletion(selection)
   // one Undo at a time: the message of the agent has it first
   const hasAgentUndo = useChangesStore(({ works }) =>
@@ -100,8 +89,6 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
   const hint = useAddImages({
     pane,
     projectId,
-    geometry: picture?.geometry ?? null,
-    selection,
     send,
     onAdded: handleAdded,
   })
@@ -372,7 +359,6 @@ export function Canvas({ projectId, state, retry, isPanelOpen, onLeave }: Canvas
           selection={selection}
           onSelect={setSelection}
           save={tidying.saveTurn}
-          onGroup={group}
         />
       ) : null}
     </div>

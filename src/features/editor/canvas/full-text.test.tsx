@@ -16,10 +16,9 @@ const DIAGRAM: Diagram = {
     { id: 'web', name: 'Web app' },
     { id: 'arabic', name: ARABIC },
   ],
-  groups: [{ id: 'group', name: 'Everything that the customers never see' }],
 }
 /** What the canvas has a place for. */
-const CUT: Record<string, string> = { long: 'Service that…', arabic: 'خدمة…', group: 'Everything…' }
+const CUT: Record<string, string> = { long: 'Service that…', arabic: 'خدمة…' }
 
 beforeEach(() => {
   fakeLayout()
@@ -75,22 +74,20 @@ it('shows the name and the subtitle that were cut, while the pointer is on the c
   expect(screen.queryByText(LONG)).toBeNull()
 })
 
-it('shows them with the focus of the keyboard too, and the title of a group', async () => {
-  const group = await item('Everything that the customers never see')
+it('shows them with the focus of the keyboard too', async () => {
+  const long = await item(`${LONG}, Go`)
 
   await userEvent.keyboard('{Tab}')
-  group.focus()
-  expect(await screen.findByText('Everything that the customers never see')).toBeVisible()
+  long.focus()
+  expect(await screen.findByText(LONG)).toBeVisible()
 
-  group.blur()
-  await waitFor(() =>
-    expect(screen.queryByText('Everything that the customers never see')).toBeNull(),
-  )
+  long.blur()
+  await waitFor(() => expect(screen.queryByText(LONG)).toBeNull())
 })
 
 it('shows the one that gets the focus while the pointer rests on another', async () => {
   const long = await item(`${LONG}, Go`)
-  await userEvent.hover(await item('Everything that the customers never see'))
+  await userEvent.hover(await item(ARABIC))
 
   await userEvent.keyboard('{Tab}')
   long.focus()

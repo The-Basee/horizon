@@ -3,6 +3,7 @@ import { commands } from '@/ipc'
 import { createLayout, type Geometry, type LayoutClient } from '@/layout'
 import { loadIcons } from '@/stores/asset-store'
 import { openDiagram, useDiagramStore } from '@/stores/diagram-store'
+import { replaceGroups } from '../old-groups'
 import type { Picture } from '../to-flow'
 
 export type CanvasState =
@@ -45,6 +46,11 @@ export function usePicture(diagramId: string): { state: CanvasState; retry: () =
   useEffect(() => {
     if (!diagram) return
     const show = (geometry: Geometry) => {
+      if (diagram.groups?.length) {
+        return void replaceGroups(diagramId, revision, { diagram, geometry }).catch(() =>
+          setHasFailed(true),
+        )
+      }
       setPicture({ diagram, geometry })
       setHasFailed(false)
     }
