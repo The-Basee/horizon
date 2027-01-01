@@ -14,6 +14,7 @@ mod layout_bridge;
 mod perf;
 #[cfg(target_os = "linux")]
 mod pinch;
+mod place;
 mod tray;
 mod typing;
 
@@ -32,6 +33,7 @@ use events::{
 };
 use folders::Folders;
 use layout_bridge::Bridge;
+use place::Place;
 
 /// Every command the interface may call. `src/ipc/bindings.ts` is generated from this list.
 /// A new one is also added to `build.rs` and to `capabilities/main.json`.
@@ -53,6 +55,8 @@ fn registered() -> Builder<tauri::Wry> {
             commands::restore_project,
             commands::delete_project_forever,
             commands::open_project,
+            commands::get_project_on_screen,
+            commands::save_project_on_screen,
             commands::save_view,
             commands::set_table_refresh,
             commands::get_document,
@@ -124,8 +128,7 @@ pub fn export_bindings(path: &Path) -> Result<(), Error> {
 }
 
 /// `kit.db`: a debug build, even an installed one, reads the one `pnpm dev` left in the source folder. A release build
-/// reads the one beside the app.
-/// shortcut: the installers do not hold it yet, add it to the resources of the bundle in O5.1
+/// reads the one of its installer.
 fn kit_file(app: &tauri::App) -> tauri::Result<PathBuf> {
     if cfg!(debug_assertions) {
         Ok(Path::new(env!("CARGO_MANIFEST_DIR")).join("../kit/kit.db"))
@@ -189,19 +192,21 @@ pub fn run() -> tauri::Result<()> {
             }
             app.manage(state);
             app.manage(Background::default());
+            app.manage(Place::default());
             app.manage(Bridge::to_window(app.handle()));
             app.manage(Dropped::default());
             app.manage(commands::StopImport::default());
-            if let Some(window) = app.config().app.windows.first() {
-                let window = WebviewWindowBuilder::from_config(app.handle(), window)?;
+            if let Some(config) = app.config().app.windows.first() {
+                let window = WebviewWindowBuilder::from_config(app.handle(), config)?;
                 #[cfg(feature = "perf")]
                 let window = perf::play(window)?;
-                window
+                let window = window
                     // on Linux, a pasted image can be read in no other way
                     .enable_clipboard_access()
                     // macOS draws its buttons over the interface. Elsewhere the interface has its own, in place of a bar
                     .decorations(cfg!(target_os = "macos"))
                     .build()?;
+                place::restore(&window, config);
             }
             let app = app.handle();
             app.manage(folders.clone());
@@ -224,8 +229,10 @@ pub fn run() -> tauri::Result<()> {
         .on_window_event(|window, event| match event {
             WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
+                place::remember(window.app_handle());
                 background::hide(window.app_handle());
             }
+            WindowEvent::Moved(_) | WindowEvent::Resized(_) => place::changed(window.app_handle()),
             WindowEvent::DragDrop(event) => dropped::tell(window, event),
             _ => {}
         })

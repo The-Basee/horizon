@@ -150,6 +150,8 @@ window.addEventListener('DOMContentLoaded', async () => {
       answer({ step: `the layout of ${count} is saved` })
       await wait(50)
     }
+    // the app opens on its last project, and the start is measured up to Home
+    await call('save_project_on_screen', { id: null })
     return result
   }
 

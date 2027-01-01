@@ -14,6 +14,7 @@ export const LIMITS = {
   agentClosed: { what: 'First call of an agent, app closed', limit: 10_000, unit: 'ms', isClock: true },
   agentOpen: { what: 'Edit and picture for an agent, app open', limit: 2000, unit: 'ms', isClock: true },
   installer: { what: 'Installer', limit: 60, unit: 'MB' },
+  appImage: { what: 'AppImage', limit: 100, unit: 'MB' },
   memory: { what: 'Memory with an agent connected', limit: 400, unit: 'MB' },
 }
 

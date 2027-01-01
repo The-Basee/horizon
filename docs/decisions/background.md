@@ -72,7 +72,7 @@ Windows it does nothing either: if Windows fails, another way is needed. On macO
 ## The real app on macOS
 
 The checks of #97, on the same Mac, on 2026-12-31. The app was `pnpm tauri build --debug`, copied into a folder whose path has a space.
-The bundle had no `horizon-mcp` (O5.1 in #8 is not done), so `target/debug/horizon-mcp` was copied beside `horizon` by hand.
+The bundle had no `horizon-mcp` (`pnpm installers` puts it there since O5.1), so `target/debug/horizon-mcp` was copied beside `horizon` by hand.
 
 | Check | Result |
 | --- | --- |

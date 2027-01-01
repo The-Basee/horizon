@@ -257,7 +257,7 @@ if (options.memory) {
   for (const name of Object.keys(runs.at(-1))) now.values[name] = median(runs.map((it) => it[name]))
   Object.assign(now.values, await layouts())
   for (const name of Object.keys(runs[0])) if (!(name in now.values)) more[name] = runs[0][name]
-  if (options.installer) now.values.installer = statSync(options.installer).size / 1e6
+  if (options.installer) now.values[options.installer.endsWith('.AppImage') ? 'appImage' : 'installer'] = statSync(options.installer).size / 1e6
 }
 for (const [name, value] of Object.entries(now.values)) now.values[name] = Math.round(value * 10) / 10
 

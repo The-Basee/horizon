@@ -28,6 +28,7 @@ import { ComponentNode } from './component-node'
 import { ConflictOutline } from './conflict-outline'
 import { ConnectionEdge } from './connection-edge'
 import { FrameNode } from './frame-node'
+import { FullText } from './full-text'
 import { useArrange } from './hooks/use-arrange'
 import { useLinkKeys } from './hooks/use-link-keys'
 import { useMovement } from './hooks/use-movement'
@@ -245,6 +246,7 @@ export function FlowCanvas({
       <WantedItem geometry={picture.geometry} onSelect={onSelect} />
       {isMoving ? null : <ConflictOutline geometry={picture.geometry} items={conflicting} />}
       {target && targetRect ? <GroupOutline key={target} rect={targetRect} /> : null}
+      <FullText picture={picture} pane={pane} isMoving={isMoving} renaming={renaming} />
       {renaming ? (
         <RenameInPlace
           key={renaming}

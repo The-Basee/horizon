@@ -1,6 +1,5 @@
 {
   "name": "horizon",
-  "version": "0.0.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -11,6 +10,7 @@
     "dev:site": "vite --config site/vite.config.ts",
     "build:site": "vite build --config site/vite.config.ts",
     "tauri": "tauri",
+    "installers": "tauri build --config src-tauri/installer.conf.json",
     "typecheck": "tsc --noEmit",
     "check:arch": "node scripts/check-architecture.mjs",
     "lint": "node scripts/check-architecture.mjs && cargo clippy --workspace --all-targets -- -D warnings",

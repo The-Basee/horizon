@@ -1,11 +1,11 @@
 //! What the person chose for the last picture.
 
-use rusqlite::OptionalExtension;
 use serde::{Deserialize, Serialize};
 use specta::Type;
 
 use super::Format;
 use crate::db::{Db, DbError};
+use crate::settings;
 
 const KEY: &str = "export_choices";
 
@@ -33,16 +33,7 @@ impl Default for Choices {
 /// # Errors
 /// When the database cannot be read.
 pub fn last(db: &Db) -> Result<Choices, DbError> {
-    let saved: Option<String> = db.read(|db| {
-        Ok(db
-            .query_row("SELECT value FROM settings WHERE key = ?1", [KEY], |row| {
-                row.get(0)
-            })
-            .optional()?)
-    })?;
-    Ok(saved
-        .and_then(|saved| serde_json::from_str(&saved).ok())
-        .unwrap_or_default())
+    db.read(|db| Ok(settings::read(db, KEY)?.unwrap_or_default()))
 }
 
 /// # Errors
@@ -52,15 +43,7 @@ pub fn remember(db: &Db, choices: &Choices) -> Result<(), DbError> {
         size: choices.size.clamp(1, 3),
         ..choices.clone()
     };
-    let value = serde_json::json!(choices).to_string();
-    db.write(|db| {
-        db.execute(
-            "INSERT INTO settings (key, value) VALUES (?1, ?2)
-               ON CONFLICT (key) DO UPDATE SET value = excluded.value",
-            [KEY, &value],
-        )?;
-        Ok(())
-    })
+    db.write(|db| settings::write(db, KEY, &choices))
 }
 
 #[cfg(test)]
