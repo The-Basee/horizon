@@ -200,6 +200,30 @@ it('shows the whole diagram again when a part of it is out of view', async () =>
   await waitFor(() => expect(view()).toBe(opened))
 })
 
+it('zooms out when the diagram became wider than the window', async () => {
+  const inLine = (count: number): Diagram => ({
+    components: ['Web app', 'B', 'C', 'D', 'E', 'F']
+      .slice(0, count)
+      .map((name) => ({ id: name, name })),
+  })
+  const view = () => document.querySelector<HTMLElement>('.react-flow__viewport')?.style.transform
+  // it fills the window, so its left edge is already where a wider one starts
+  await open(inLine(4))
+  const opened = view()
+  const places = lineUp(inLine(6), 2)
+  const web = { x: 0, y: 300, w: 184, h: 60 }
+  rust.diagram = inLine(6)
+  rust.geometry = JSON.stringify({ ...places, boxes: { ...places.boxes, 'Web app': web } })
+  rust.revision += 1
+  await tellWindow()
+  await screen.findByRole('group', { name: 'F' })
+  expect(view()).toBe(opened)
+
+  pressKey()
+
+  await waitFor(() => expect(view()).not.toBe(opened))
+})
+
 /** Three arrows across and three down, which cross 9 times. The layout of this test draws them without a crossing. */
 const CROSSED: Diagram = {
   components: ['Web app', 'B', 'C', 'D'].map((name) => ({ id: name, name })),
