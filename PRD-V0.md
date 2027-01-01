@@ -140,7 +140,7 @@ One screen that shows, for each known client, the exact command or configuration
 
 ### 5.2 Desktop app (APP)
 
-- **FR-APP-001 [M]** The app shall install and run on macOS (Apple silicon and Intel), Windows 10 or later, and Linux (AppImage and `.deb`).
+- **FR-APP-001 [M]** The app shall install and run on macOS (Apple silicon and Intel), Windows 10 or later, and Linux (AppImage, `.deb` and `.rpm`).
 - **FR-APP-002 [M]** After installation, every feature shall work with no network connection. The app itself makes no network request.
 - **FR-APP-003 [M]** Only one copy of the app shall run at a time. Opening it again shows the existing window.
 - **FR-APP-004 [M]** WHEN an agent calls the MCP server and the app is closed, the system shall start the app in the background and answer the call.
