@@ -51,6 +51,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     answer({ step: `frames of ${step.name || 'drag'}` })
     const before = placeOf()
     let count = 0
+    let hasMoved = false
     const start = await frame()
     let now = start
     while (now - start < 1500) {
@@ -58,8 +59,10 @@ window.addEventListener('DOMContentLoaded', async () => {
       if (job.slow) await wait(job.slow)
       now = await frame()
       count += 1
+      // at each frame: a zoom goes in and out, and can end where it began
+      hasMoved ||= placeOf() !== before
     }
-    if (placeOf() === before) throw new Error('nothing moved')
+    if (!hasMoved) throw new Error(`nothing moved: ${step.name || 'drag'}`)
     return (count * 1000) / (now - start)
   }
   const view = () => document.querySelector('.react-flow__viewport').style.transform
