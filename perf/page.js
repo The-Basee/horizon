@@ -161,7 +161,8 @@ window.addEventListener('DOMContentLoaded', async () => {
     for (let count = 0; count < 10; count++) await frame()
     const length = ((await frame()) - first) / 11
     answer({ step: `a frame takes ${Math.round(length)} ms, ${document.visibilityState}, focus ${document.hasFocus()}` })
-    if (length > 100) throw new Error('the system does not draw the window: is it covered, or the screen off?')
+    // a server without a graphics card is that slow
+    if (length > 100 && !job.isServer) throw new Error('the system does not draw the window: is it covered, or the screen off?')
     await until('Home', () => !document.querySelector('[data-testid=splash]') && document.querySelector('h1'))
     await frame()
     const values = { start: Date.now() - job.startedAt }

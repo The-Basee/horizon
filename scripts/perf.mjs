@@ -61,7 +61,7 @@ async function play(from, job, turnsLeft = 4) {
   const place = newPlace(from)
   const page = join(place, 'page.js')
   const text = readFileSync('perf/page.js', 'utf8')
-  writeFileSync(page, `const job = ${JSON.stringify({ ...job, startedAt: Date.now() })}\n${text}`)
+  writeFileSync(page, `const job = ${JSON.stringify({ ...job, isServer: computer === 'ci', startedAt: Date.now() })}\n${text}`)
   const app = spawn(join(PROGRAMS, 'horizon'), [], {
     env: { ...process.env, HORIZON_DATA_DIR: place, HORIZON_PERF_PAGE: page },
     stdio: ['ignore', 'pipe', 'inherit'],
