@@ -14,9 +14,9 @@ it('keeps the title that is being written, and the size of a logo, when the app 
 
   await item(page, 'Go').click()
   // the driver does not find the middle of a shape in an SVG
-  const [x = 0, y = 0] = await page.execute(() => {
+  const { x, y } = await page.execute(() => {
     const corner = document.querySelector('[data-handle=bottom-right]')?.getBoundingClientRect()
-    return corner ? [corner.x + 5, corner.y + 5] : []
+    return { x: (corner?.x ?? 0) + 5, y: (corner?.y ?? 0) + 5 }
   })
   await page
     .action('pointer')
