@@ -49,7 +49,8 @@ export function DetailsPanel({
       ref={panel}
       aria-label="Details"
       tabIndex={-1}
-      className="flex w-72 shrink-0 flex-col gap-5 overflow-y-auto border-s bg-background p-5 outline-hidden max-[1100px]:absolute max-[1100px]:inset-y-0 max-[1100px]:end-0 max-[1100px]:z-20"
+      // the web view of macOS paints the whole canvas again when what is in here changes: the first drag waited seconds
+      className="contain-paint flex w-72 shrink-0 flex-col gap-5 overflow-y-auto border-s bg-background p-5 outline-hidden max-[1100px]:absolute max-[1100px]:inset-y-0 max-[1100px]:end-0 max-[1100px]:z-20"
     >
       {present.length > 1 ? (
         <SeveralPanel diagram={diagram} selection={present} save={save} onGroup={onGroup} />

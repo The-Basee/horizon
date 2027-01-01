@@ -109,6 +109,8 @@ impl Picture {
                 // a path would read a file of the person
                 resolve_string: Box::new(|_, _| None),
             },
+            // without it, each icon is drawn on a layer as large as the whole picture
+            style_sheet: Some("image { isolation: isolate }".to_owned()),
             ..Options::default()
         };
         let tree = Tree::from_xmltree(&document, &options)?;

@@ -50,11 +50,11 @@ it('waits on the third moment, and ends when ready', () => {
   expect(onDone).toHaveBeenCalledOnce()
 })
 
-it('shows the four moments in under two seconds when the app is ready at once', () => {
+it('shows the four moments in under one second when the app is ready at once', () => {
   render(<Splash isReady onDone={onDone} />)
   const seen = new Set([moment()])
 
-  for (let ms = 0; ms < 1700; ms += 10) {
+  for (let ms = 0; ms < 1000; ms += 10) {
     wait(10)
     seen.add(moment())
   }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { commands, errorMessage, type KitHit } from '@/ipc'
 
-const WAIT_MS = 60
+const WAIT_MS = 30
 
 export type Results = {
   /** What was searched: the person can have typed more since. */
