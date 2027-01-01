@@ -10,7 +10,9 @@ pub mod kit;
 pub mod model;
 pub mod ops;
 pub mod projects;
+mod settings;
 pub mod sync;
+pub mod window;
 
 use serde::Serialize;
 

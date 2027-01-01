@@ -27,6 +27,10 @@ export const commands = {
 	deleteProjectForever: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("delete_project_forever", { id }, options),
 	/** Puts it first in the list. */
 	openProject: (id: string, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("open_project", { id }, options),
+	/** The project that was on the screen when the app stopped. `null` for Home, and when it is gone or in the trash. */
+	getProjectOnScreen: (options?: InvokeOptions) => __TAURI_INVOKE<ItemId | null>("get_project_on_screen", undefined, options),
+	/** What the app opens on the next time. `null` is Home. */
+	saveProjectOnScreen: (id: ItemId | null, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_project_on_screen", { id }, options),
 	/** Remembers what an open project shows. `document_width` is in percent. */
 	saveView: (id: string, view: View, documentWidth: number, options?: InvokeOptions) => __TAURI_INVOKE<ProjectSummary>("save_view", { id, view, documentWidth }, options),
 	/** Whether the table of the components in `arch.md` follows the diagram by itself. */

@@ -20,6 +20,8 @@
     "allow-duplicate-project",
     "allow-delete-project",
     "allow-open-project",
+    "allow-get-project-on-screen",
+    "allow-save-project-on-screen",
     "allow-save-view",
     "allow-set-table-refresh",
     "allow-list-trash",
