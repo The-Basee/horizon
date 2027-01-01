@@ -90,6 +90,7 @@ export function fakeProjects(...names: string[]) {
         case 'list_kit':
           return { packs: [], icons: [] }
         case 'search_kit':
+        case 'list_backups':
           return []
         case 'create_project': {
           const made = make((args as { name: string }).name)
