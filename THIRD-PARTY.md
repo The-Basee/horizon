@@ -22,6 +22,7 @@ A free collection does not make each logo free: the name and the logo still belo
 | Source | May we include the files? | Terms | To show |
 | --- | --- | --- | --- |
 | Lucide 1.97.0 | **Yes** | [ISC](https://lucide.dev/license), some icons MIT from Feather | the licence, in the pack |
+| Excalidraw libraries, Software Architecture and Stick Figures by Youri Tjang | **Yes** | [MIT](https://github.com/excalidraw/excalidraw-libraries/blob/main/LICENSE) | the licence, in the pack |
 | Simple Icons 16.42.0 | **Yes**, except below | [CC0, "though that doesn't mean to imply that all icons within the project are also CC0"](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md) | nothing |
 | gilbarbara/logos 1.2.21 | **Yes for open source projects and tools that Simple Icons does not have**, one by one | [CC0 for the files](https://github.com/gilbarbara/logos/blob/main/LICENSE.txt); logos are ["the property of their respective owners"](https://github.com/gilbarbara/logos) | nothing |
 | Devicon | Not used | [MIT, and the policy of each brand](https://github.com/devicons/devicon) | |
