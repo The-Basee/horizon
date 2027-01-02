@@ -84,6 +84,12 @@ async function open(diagram: Diagram) {
   render(<Views project={PROJECT} isPanelOpen onLeave={() => {}} />)
   await screen.findByRole('group', { name: /Web app/ })
 }
+const view = () => document.querySelector<HTMLElement>('.react-flow__viewport')?.style.transform
+/** The components are there before the canvas moves to its first view. */
+async function openedView() {
+  await waitFor(() => expect(view()).not.toBe('translate(0px) scale(1)'))
+  return view()
+}
 const pressKey = () => fireEvent.keyDown(document.body, { key: 'T', shiftKey: true })
 async function choose(option: string) {
   const details = within(screen.getByRole('complementary', { name: 'Details' }))
@@ -177,8 +183,7 @@ it('asks nothing after a new direction when nothing is pinned', async () => {
 
 it('shows the whole diagram again when a part of it is out of view', async () => {
   await open(DIAGRAM)
-  const view = () => document.querySelector<HTMLElement>('.react-flow__viewport')?.style.transform
-  const opened = view()
+  const opened = await openedView()
   for (let i = 0; i < 8; i++)
     fireEvent.keyDown(document.body, { key: 'ArrowRight', shiftKey: true })
   await waitFor(() => expect(view()).not.toBe(opened))
@@ -199,10 +204,9 @@ it('zooms out when the diagram became wider than the window', async () => {
       .slice(0, count)
       .map((name) => ({ id: name, name })),
   })
-  const view = () => document.querySelector<HTMLElement>('.react-flow__viewport')?.style.transform
   // it fills the window, so its left edge is already where a wider one starts
   await open(inLine(4))
-  const opened = view()
+  const opened = await openedView()
   const places = lineUp(inLine(6), 2)
   const web = { x: 0, y: 300, w: 184, h: 60 }
   rust.diagram = inLine(6)
